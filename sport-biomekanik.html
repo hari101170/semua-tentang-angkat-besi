@@ -1,0 +1,2244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biomekanika Olahraga</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --panel: #121a2b;
+      --card: #1a2438;
+      --border: #2a3a55;
+      --text: #e8eef8;
+      --muted: #9aadc8;
+      --accent: #3b82f6;
+      --accent2: #22d3ee;
+      --good: #22c55e;
+      --warn: #f59e0b;
+      --bad: #ef4444;
+      --bar: #f97316;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.45;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      justify-content: space-between;
+    }
+    header h1 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    header h1 span { color: var(--accent2); }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    select, button, .file-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    select:hover, button:hover, .file-btn:hover { border-color: var(--accent); }
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    button.primary:hover { background: #2563eb; }
+    button.active-pose {
+      background: #065f46;
+      border-color: #059669;
+      color: #a7f3d0;
+    }
+    button.active-pose:hover { background: #047857; }
+    button.active-track {
+      background: #7f1d1d;
+      border-color: #dc2626;
+      color: #fecaca;
+    }
+    button.active-track:hover { background: #991b1b; }
+    button.btn-red {
+      background: #450a0a;
+      border-color: #dc2626;
+      color: #fecaca;
+    }
+    button.btn-red:hover { background: #7f1d1d; }
+    .file-btn.rec-native {
+      background: #7f1d1d;
+      border-color: #dc2626;
+      color: #fee2e2;
+      font-weight: 600;
+    }
+    .file-btn.rec-native:hover { background: #991b1b; border-color: #f87171; }
+    button.rec-live { background: #7f1d1d; border-color: #dc2626; color: #fee2e2; font-weight: 600; }
+    button.rec-live:hover:not(:disabled) { background: #991b1b; }
+    button.rec-live.recording { animation: recPulse 1.2s ease-in-out infinite; }
+    @keyframes recPulse { 50% { background: #dc2626; } }
+    @media (prefers-reduced-motion: reduce) { button.rec-live.recording { animation: none; background: #dc2626; } }
+    #videoCaptureBack, #videoCaptureFront { display: none; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    label.toggle {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .file-btn { display: inline-flex; align-items: center; gap: 6px; }
+    #videoFile { display: none; }
+    main {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 14px;
+      padding: 14px;
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+    @media (max-width: 960px) {
+      main { grid-template-columns: 1fr; }
+    }
+    .video-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    /* Layar Bar Path menempel tepat di bawah video utama */
+    .barpath-screen {
+      position: relative;
+      display: block;
+      width: 100%;
+      max-width: none;
+      margin: 10px 0 0;
+      padding: 0;
+      clear: both;
+    }
+    .barpath-card {
+      width: 100%;
+      margin: 0;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+    }
+    .barpath-card h2 { font-size: 1rem; align-self: stretch; margin: 0; }
+    .barpath-card p { color: var(--muted); font-size: .82rem; align-self: stretch; margin: 0; }
+    #barPathDisplay {
+      display: block;
+      width: 100%;
+      max-width: 820px;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      margin: 0 auto;
+      background: #070d18;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      position: relative;
+      inset: auto;
+      object-fit: contain;
+    }
+    .barpath-hint-row { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+    .barpath-hint { background:var(--card); border:1px solid var(--border); border-radius:9px; padding:9px 10px; min-width:0; }
+    .barpath-hint strong { display:block; font-size:.78rem; margin-bottom:3px; }
+    .barpath-hint span { display:block; color:var(--muted); font-size:.73rem; }
+    @media (max-width: 600px) { .barpath-hint-row { grid-template-columns:1fr; } }
+    .controls #btnMarkPoint, .controls #btnTrackAuto, .controls #btnResetPath { white-space: nowrap; }
+    .video-wrap {
+      position: relative;
+      background: #000;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      aspect-ratio: 16/9;
+      max-height: 62vh;
+    }
+    video, canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    /* Mirror only for live camera */
+    video.mirror { transform: scaleX(-1); }
+    canvas.mirror { transform: scaleX(-1); }
+    canvas { pointer-events: none; }
+    .overlay-info {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(0,0,0,0.7);
+      padding: 7px 11px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      z-index: 5;
+      backdrop-filter: blur(4px);
+      max-width: 80%;
+    }
+    /* Playback controls bar */
+    .playback-bar {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .playback-bar .group {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .playback-bar button {
+      min-width: 40px;
+      padding: 6px 10px;
+    }
+    .time-display {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      min-width: 90px;
+    }
+    .progress-wrap {
+      flex: 1;
+      min-width: 120px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .progress-wrap input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent);
+      height: 6px;
+    }
+    .speed-select {
+      padding: 5px 8px;
+      font-size: 0.8rem;
+    }
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .card h3 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 9px;
+      font-weight: 600;
+    }
+    .angle-quality { margin: 0 0 8px; color: var(--muted); font-size: .76rem; line-height: 1.4; }
+    .angle-quality.warn { color: #fbbf24; }
+    .angle-quality.good { color: #34d399; }
+    .metric-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+    .metric {
+      background: var(--card);
+      border-radius: 8px;
+      padding: 7px 9px;
+    }
+    .metric .label { font-size: 0.7rem; color: var(--muted); }
+    .metric .value {
+      font-size: 1.1rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .feedback {
+      min-height: 55px;
+      font-size: 0.85rem;
+    }
+    .feedback .item {
+      padding: 5px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 7px;
+      align-items: flex-start;
+    }
+    .feedback .item:last-child { border-bottom: none; }
+    .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+    .dot.good { background: var(--good); }
+    .dot.warn { background: var(--warn); }
+    .dot.bad { background: var(--bad); }
+    .sport-info {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 20px;
+      background: var(--card);
+    }
+    .status .led {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #64748b;
+    }
+    .status.live .led { background: var(--good); box-shadow: 0 0 8px var(--good); }
+    .status.pose .led { background: var(--accent2); box-shadow: 0 0 8px var(--accent2); }
+    footer {
+      text-align: center;
+      padding: 10px;
+      font-size: 0.72rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+    .path-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.82rem;
+    }
+    .path-stats div { display: flex; justify-content: space-between; }
+    .score-value { font-size: 1.65rem; font-weight: 800; color: var(--accent2); }
+    .score-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 10px 0; }
+    .score-tile { background: rgba(7,13,24,.55); border: 1px solid var(--border); border-radius: 9px; padding: 10px; }
+    .score-tile .label { color: var(--muted); font-size: .76rem; }
+    .score-note { color: var(--muted); font-size: .76rem; line-height: 1.45; }
+    .score-actions { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0; }
+    .score-actions button { flex: 1; min-width: 140px; }
+    .gymnastics-card { display:none; }
+    .gymnastics-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:10px 0; }
+    .gymnastics-tile { background:rgba(7,13,24,.55); border:1px solid var(--border); border-radius:9px; padding:9px; min-width:0; }
+    .gymnastics-tile .label { color:var(--muted); font-size:.72rem; }
+    .gymnastics-tile .value { font-size:1.1rem; font-weight:750; overflow-wrap:anywhere; }
+    .gymnastics-note { font-size:.78rem; line-height:1.5; color:var(--muted); }
+    .mode-badge {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--card);
+      color: var(--accent2);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🏋️ <span>Biomekanika</span> Olahraga</h1>
+    <div class="controls">
+      <select id="sportSelect">
+        <option value="angkat-besi">Angkat Besi (Olympic Weightlifting)</option>
+        <option value="powerlifting">Angkat Berat (Powerlifting)</option>
+        <option value="squat-deadlift">Squat &amp; Deadlift Umum</option>
+        <option value="bench">Bench Press</option>
+        <option value="general">General Strength (Curl, Press, dll)</option>
+        <option value="basket">Basketball (Shooting Form)</option>
+        <option value="running">Lari / Running Form</option>
+        <option value="yoga">Yoga / Mobility</option>
+        <option value="senam">Senam Artistik & Ritmik</option>
+        <option value="judo">Judo</option>
+        <option value="karate">Karate</option>
+        <option value="taekwondo">Taekwondo</option>
+        <option value="boxing">Tinju / Boxing</option>
+        <option value="wrestling">Gulat / Wrestling</option>
+        <option value="pencak-silat">Pencak Silat</option>
+        <option value="fencing">Anggar / Fencing</option>
+        <option value="football">Sepak Bola</option>
+        <option value="volleyball">Bola Voli</option>
+        <option value="badminton">Bulu Tangkis</option>
+        <option value="tennis">Tenis</option>
+        <option value="swimming">Renang</option>
+        <option value="cycling">Balap Sepeda</option>
+        <option value="golf">Golf</option>
+        <option value="climbing">Panjat Tebing</option>
+      </select>
+
+      <label class="file-btn" for="videoFile">📁 Unggah Video</label>
+      <input type="file" id="videoFile" accept="video/*" />
+
+      <label class="file-btn rec-native" for="videoCaptureBack" title="Membuka aplikasi kamera HP untuk merekam video, lalu otomatis dimuat untuk dianalisis. Berfungsi walau Live Kamera tidak bisa tersambung.">🎥 Rekam Kamera HP</label>
+      <input type="file" id="videoCaptureBack" accept="video/*" capture="environment" />
+      <label class="file-btn rec-native" for="videoCaptureFront" title="Rekam dengan kamera depan HP">🤳 Rekam Depan</label>
+      <input type="file" id="videoCaptureFront" accept="video/*" capture="user" />
+
+      <button id="btnCamera" class="primary">📷 Live Kamera</button>
+      <button id="btnRecLive" class="rec-live" disabled title="Rekam dari Live Kamera, lalu otomatis dianalisis">⏺ Rekam</button>
+      <button id="btnSaveRec" disabled title="Simpan rekaman terakhir ke HP">💾 Simpan Rekaman</button>
+      <button id="btnFlipCam" disabled title="Ganti kamera depan / belakang">🔄 Balik Kamera</button>
+      <button id="btnStopAll" disabled>⏹ Stop Semua</button>
+
+      <button id="btnPoseToggle" disabled title="Aktifkan deteksi pose (skeleton & sudut)">🎯 Live Pose OFF</button>
+      <button id="btnMarkPoint" disabled title="Tandai titik bar path saat ini">📍 Titik Bar</button>
+      <button id="btnTrackAuto" disabled title="Lacak jalur bar otomatis" class="btn-red">🔴 Lacak Otomatis OFF</button>
+      <button id="btnResetPath">↺ Reset Bar Path</button>
+
+      <label class="toggle"><input type="checkbox" id="chkSkeleton" checked> Skeleton</label>
+      <label class="toggle"><input type="checkbox" id="chkBarPath" checked> Bar Path</label>
+      <label class="toggle"><input type="checkbox" id="chkAngles" checked> Sudut</label>
+
+      <span class="status" id="status"><span class="led"></span> Siap</span>
+      <span class="mode-badge" id="modeBadge">Mode: —</span>
+    </div>
+  </header>
+
+  <main>
+    <div class="video-section">
+      <div class="video-wrap">
+        <video id="video" playsinline muted autoplay></video>
+        <canvas id="canvas"></canvas>
+        <canvas id="canvasBar" style="pointer-events:none"></canvas>
+        <div class="overlay-info" id="overlayInfo">Unggah video atau aktifkan kamera, lalu nyalakan Live Pose</div>
+      </div>
+
+      <!-- Playback controls (video file mode) -->
+      <div class="playback-bar" id="playbackBar">
+        <div class="group">
+          <button id="btnPlay" disabled title="Play">▶</button>
+          <button id="btnPause" disabled title="Pause">⏸</button>
+          <button id="btnStopVideo" disabled title="Stop & kembali ke awal">⏹</button>
+          <button id="btnMute" disabled title="Mute / Unmute suara">🔊 Suara</button>
+        </div>
+        <div class="progress-wrap">
+          <input type="range" id="seekBar" min="0" max="1000" value="0" disabled />
+          <span class="time-display" id="timeDisplay">0:00 / 0:00</span>
+        </div>
+        <div class="group">
+          <label style="font-size:0.78rem;color:var(--muted)">Kecepatan</label>
+          <select id="speedSelect" class="speed-select" disabled>
+            <option value="0.25">0.25× (Slow)</option>
+            <option value="0.5">0.5×</option>
+            <option value="0.75">0.75×</option>
+            <option value="1" selected>1× Normal</option>
+            <option value="1.25">1.25×</option>
+            <option value="1.5">1.5×</option>
+            <option value="2">2×</option>
+          </select>
+        </div>
+      </div>
+
+  <!-- Layar Bar Path tepat di bawah video utama; hanya sebagai area tampilan jalur -->
+  <section class="barpath-screen" aria-labelledby="barPathScreenTitle">
+    <div class="barpath-card">
+      <h2 id="barPathScreenTitle">📈 Layar Bar Path</h2>
+      <p>Grafik lebar untuk membaca lintasan, penyimpangan horizontal, dan kelancaran pergerakan barbel.</p>
+      <canvas id="barPathDisplay" width="760" height="428" aria-label="Grafik lintasan barbel"></canvas>
+      <div class="barpath-hint-row" aria-label="Panduan membaca Bar Path">
+        <div class="barpath-hint"><strong>📍 Titik awal</strong><span>Posisi bar saat perekaman mulai.</span></div>
+        <div class="barpath-hint"><strong>〰️ Lintasan</strong><span>Garis menunjukkan jalur bar yang terlacak.</span></div>
+        <div class="barpath-hint"><strong>🎯 Acuan tengah</strong><span>Gunakan garis tengah sebagai panduan visual, bukan standar kelulusan.</span></div>
+      </div>
+    </div>
+  </section>
+
+    </div>
+
+    <div class="sidebar">
+      <div class="card">
+        <h3>Cabang Olahraga</h3>
+        <div class="sport-info" id="sportInfo">
+          Angkat Besi — fokus pada jalur barbel (S-curve), ekstensi penuh, dan timing pull.
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Metrik Sudut Sendi (°)</h3>
+        <p id="angleQuality" class="angle-quality" role="status">Menunggu pose terdeteksi. Sudut ditampilkan jika semua titik anatomi cukup terlihat.</p>
+        <div class="metric-grid" id="angleMetrics">
+          <div class="metric"><div class="label">Lutut Kiri</div><div class="value" id="aKneeL">—</div></div>
+          <div class="metric"><div class="label">Lutut Kanan</div><div class="value" id="aKneeR">—</div></div>
+          <div class="metric"><div class="label">Pinggul Kiri</div><div class="value" id="aHipL">—</div></div>
+          <div class="metric"><div class="label">Pinggul Kanan</div><div class="value" id="aHipR">—</div></div>
+          <div class="metric"><div class="label">Siku Kiri</div><div class="value" id="aElbowL">—</div></div>
+          <div class="metric"><div class="label">Siku Kanan</div><div class="value" id="aElbowR">—</div></div>
+          <div class="metric"><div class="label">Bahu Kiri</div><div class="value" id="aShoulderL">—</div></div>
+          <div class="metric"><div class="label">Bahu Kanan</div><div class="value" id="aShoulderR">—</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Sudut Kamera &amp; Kalibrasi</h3>
+        <label for="camView" style="display:block;color:var(--muted);font-size:.8rem;margin:7px 0 4px">Posisi kamera terhadap atlet</label>
+        <select id="camView" style="width:100%">
+          <option value="side">Samping (sagital)</option>
+          <option value="front">Depan</option>
+          <option value="oblique">45° (serong)</option>
+        </select>
+        <p id="camViewNote" class="score-note" style="margin:6px 0 10px"></p>
+        <button id="btnCalib" style="width:100%">📏 Kalibrasi Plat 45 cm</button>
+        <p id="calibStatus" class="score-note" style="margin-top:6px"></p>
+      </div>
+
+      <div class="card">
+        <h3>Bar Path &amp; Performa</h3>
+        <div class="path-stats">
+          <div><span>Titik jalur</span><span id="pathPoints">0</span></div>
+          <div><span>Panjang path</span><span id="pathLength">0</span></div>
+          <div><span>Deviasi dari titik awal</span><span id="pathHoriz">0 px</span></div>
+          <div><span>Kecepatan</span><span id="pathVel">0</span></div>
+          <div><span>Posisi bar (x,y)</span><span id="barPos">—</span></div>
+          <div><span id="devLabel">Bar vs tengah kaki</span><span id="devNow">—</span></div>
+          <div><span>Deviasi maks vs tengah kaki</span><span id="devMax">—</span></div>
+          <div><span>Skala</span><span id="scaleInfo">—</span></div>
+        </div>
+      </div>
+
+      <div class="card" id="weightliftingScoreCard">
+        <h3 id="scoreCardTitle">Penilaian Otomatis — Angkat Besi</h3>
+        <label for="powerliftMode" id="powerliftModeLabel" style="display:none;color:var(--muted);font-size:.8rem;margin:7px 0 4px">Gerakan Powerlifting</label>
+        <select id="powerliftMode" style="display:none;width:100%;margin-bottom:8px">
+          <option value="squat">Squat</option>
+          <option value="bench">Bench Press</option>
+          <option value="deadlift">Deadlift</option>
+        </select>
+        <label for="liftMode" id="liftModeLabel" style="display:block;color:var(--muted);font-size:.8rem;margin:7px 0 4px">Gerakan Angkat Besi</label>
+        <select id="liftMode" style="width:100%">
+          <option value="snatch">Snatch</option>
+          <option value="clean-jerk">Clean &amp; Jerk</option>
+        </select>
+        <div class="score-grid">
+          <div class="score-tile"><div class="label">Indikator Pose Live</div><div class="score-value" id="poseScore">—</div></div>
+          <div class="score-tile"><div class="label">Kelancaran Bar Path</div><div class="score-value" id="pathScore">—</div></div>
+          <div class="score-tile"><div class="label">Skor indikator gabungan</div><div class="score-value" id="totalScore">—</div></div>
+          <div class="score-tile"><div class="label">Kualitas data</div><div class="score-value" id="scoreQuality">Belum ada</div></div>
+        </div>
+        <div id="scoreDetails" class="score-note">Nilai diperbarui otomatis saat Live Pose mendeteksi tubuh dan Bar Path merekam lintasan. Klik Titik Bar pada batang barbel, lalu nyalakan Lacak Otomatis.</div>
+        <div class="score-note" style="margin-top:10px;border:1px solid var(--border);border-radius:10px;padding:10px">
+          <strong>Analisis repetisi & fase</strong>
+          <div class="path-stats" style="margin-top:7px">
+            <div><span>Fase terdeteksi</span><span id="liftPhase">Menunggu gerakan</span></div>
+            <div><span>Repetisi terhitung</span><span id="repCount">0</span></div>
+            <div><span>Temuan teknik</span><span id="techFinding">Menunggu pose</span></div>
+          </div>
+          <div id="techAdvice" style="margin-top:8px">Pastikan seluruh tubuh dan barbel terlihat. Analisis memakai sudut 2D sehingga harus ditinjau bersama video.</div>
+        </div>
+        <p id="scoreDisclaimer" class="score-note"><strong>Catatan:</strong> skor otomatis ini merupakan indikator awal berdasarkan keterlihatan/simetri pose dan kelancaran lintasan, bukan skor resmi IWF atau penilaian teknik yang tervalidasi. Kamera samping dan pelacakan bar yang stabil sangat disarankan.</p>
+      </div>
+
+      <div class="card gymnastics-card" id="gymnasticsCard">
+        <h3>🤸 Analisis Senam — Modul Awal</h3>
+        <label for="gymnasticsMode" style="display:block;color:var(--muted);font-size:.8rem;margin:7px 0 4px">Gerakan senam</label>
+        <select id="gymnasticsMode" style="width:100%">
+          <option value="handstand">Handstand / berdiri tangan</option>
+          <option value="split">Split / kelenturan kaki</option>
+          <option value="landing">Pendaratan</option>
+          <option value="cartwheel">Meroda / cartwheel</option>
+        </select>
+        <div class="gymnastics-grid">
+          <div class="gymnastics-tile"><div class="label">Keterlihatan pose</div><div class="value" id="gymPoseCoverage">Menunggu</div></div>
+          <div class="gymnastics-tile"><div class="label">Simetri kiri-kanan</div><div class="value" id="gymSymmetry">Menunggu</div></div>
+          <div class="gymnastics-tile"><div class="label">Indikator gerakan</div><div class="value" id="gymMovementIndicator">Menunggu</div></div>
+          <div class="gymnastics-tile"><div class="label">Kualitas data</div><div class="value" id="gymDataQuality">Belum ada</div></div>
+        </div>
+        <div class="gymnastics-note"><strong>Temuan:</strong> <span id="gymFinding">Aktifkan Live Pose untuk memulai.</span></div>
+        <div class="gymnastics-note" style="margin-top:7px"><strong>Saran:</strong> <span id="gymAdvice">Gunakan kamera yang sesuai dengan bidang gerakan dan pastikan seluruh tubuh terlihat.</span></div>
+        <p class="gymnastics-note" style="margin-top:10px;border:1px solid var(--border);border-radius:9px;padding:9px">Modul ini adalah indikator eksperimen. Satu kamera 2D belum dapat menilai nilai kesulitan, kualitas artistik, rotasi 3D, atau skor resmi senam. Sudut split dan kestabilan pendaratan memerlukan pengukuran tambahan.</p>
+      </div>
+
+
+      <div class="card" id="martialYogaCard" style="display:none">
+        <h3 id="martialYogaTitle">🥋 Analisis Teknik — Modul Awal</h3>
+        <label for="martialYogaMode" style="display:block;color:var(--muted);font-size:.8rem;margin:7px 0 4px">Gerakan yang dianalisis</label>
+        <select id="martialYogaMode" style="width:100%;margin-bottom:10px"></select>
+        <div class="gymnastics-grid">
+          <div class="gymnastics-tile"><div class="label">Sudut tersedia</div><div class="value" id="myCoverage">Menunggu</div></div>
+          <div class="gymnastics-tile"><div class="label">Simetri terukur</div><div class="value" id="mySymmetry">Menunggu</div></div>
+          <div class="gymnastics-tile"><div class="label">Indikator gerak</div><div class="value" id="myIndicator">Menunggu</div></div>
+          <div class="gymnastics-tile"><div class="label">Kualitas data</div><div class="value" id="myQuality">Belum ada</div></div>
+        </div>
+        <div class="gymnastics-note"><strong>Temuan:</strong> <span id="myFinding">Aktifkan Live Pose untuk memulai.</span></div>
+        <div class="gymnastics-note" style="margin-top:7px"><strong>Saran:</strong> <span id="myAdvice">Pastikan seluruh tubuh terlihat dan pilih sudut kamera yang sesuai.</span></div>
+        <p class="gymnastics-note" style="margin-top:10px;border:1px solid var(--border);border-radius:9px;padding:9px">Modul indikator eksperimental untuk seluruh cabang di dropdown. Analisis memakai sudut pose 2D dan saran khusus gerakan; tidak mengukur gaya, daya, akurasi, rotasi 3D, atau kepatuhan penuh pada aturan. Gunakan sebagai bantuan observasi, bukan penilaian resmi atau diagnosis keselamatan.</p>
+      </div>
+
+      <div class="card">
+        <h3>Feedback Real-time</h3>
+        <div class="feedback" id="feedback">
+          <div class="item"><span class="dot good"></span><span>Sistem siap. Unggah video atau aktifkan kamera, lalu tekan Live Pose.</span></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    Biomekanika Olahraga • MediaPipe Pose • Data 100% lokal • Video: Play / Pause / Stop / Slow-mo / Mute • Live Pose aktifkan bar path otomatis
+  </footer>
+
+  <script type="module">
+    // Dimuat dinamis: jika CDN gagal, unggah/putar video tetap berfungsi
+    let PoseLandmarker, FilesetResolver;
+
+    // ========== State ==========
+    let poseLandmarker = null;
+    let cameraStream = null;
+    let animId = null;
+    let lastVideoTime = -1;
+    let mode = null;          // 'camera' | 'video' | null
+    let poseActive = false;   // Live Pose ON/OFF
+    let trackAuto = false;    // Lacak Otomatis ON/OFF — merekam jalur bar
+    let videoObjectURL = null;
+    let currentBarXY = null;  // posisi bar hasil tracker visual
+    let fixedVerticalX = null;
+    let barTemplate = null;   // patch visual dari titik bar yang diklik
+    let barTrackerCanvas = document.createElement("canvas");
+    let barTrackerCtx = barTrackerCanvas.getContext("2d", { willReadFrequently: true });
+    let markBarArmed = false;
+    let camView = "side";        // 'side' | 'front' | 'oblique'
+    let pxPerCm = null;          // hasil kalibrasi plat 45 cm
+    let calibArmed = false, calibPts = [];
+    let midFoot = null;          // tengah kaki (px) dari landmark tumit+ujung kaki
+    let curDevPx = null, maxDevAbsPx = 0;
+    const PLATE_CM = 45;
+
+    let barPath = [];           // smoothed points {x,y}
+    let lastBarPoint = null;    // last accepted raw-ish point
+    let pathLengthPx = 0;
+    let maxHorizDev = 0;
+    let pathStartX = null;
+    let lastVel = 0;
+    let framesWithoutPose = 0;
+    let smoothBar = null;       // EMA smoothed position
+    let latestLiftMetrics = null;
+    let repAnalysis = { phase: "Menunggu gerakan", count: 0, wasBottom: false, lastPhase: "", lastCountAt: 0 };
+    const MAX_PATH_POINTS = 3000;
+    const MIN_DIST_PX = 10;     // filter ketat — kurangi garis acak
+    const MAX_JUMP_PX = 60;     // putus jika loncatan besar
+    const EMA_ALPHA = 0.7;      // smoothing lebih kuat (lebih halus)
+    const VIS_THRESHOLD = 0.5;
+    const PATH_COLOR = "#facc15"; // kuning
+    const PATH_WIDTH = 5.5;
+    const VERT_LINE_COLOR = "#ef4444"; // acuan vertikal tetap merah
+    const VERT_LINE_WIDTH = 3;
+
+    const video = document.getElementById("video");
+    const canvas = document.getElementById("canvas");
+    const ctx = canvas.getContext("2d");
+    const canvasBar = document.getElementById("canvasBar");
+    const bctx = canvasBar.getContext("2d");
+    let barLoopActive = false, rvfcId = null;
+    const statusEl = document.getElementById("status");
+    const overlayInfo = document.getElementById("overlayInfo");
+    const modeBadge = document.getElementById("modeBadge");
+
+    // Landmark indices
+    const LM = {
+      L_SHOULDER: 11, R_SHOULDER: 12,
+      L_ELBOW: 13, R_ELBOW: 14,
+      L_WRIST: 15, R_WRIST: 16,
+      L_HIP: 23, R_HIP: 24,
+      L_KNEE: 25, R_KNEE: 26,
+      L_ANKLE: 27, R_ANKLE: 28,
+      L_HEEL: 29, R_HEEL: 30,
+      L_FOOT: 31, R_FOOT: 32
+    };
+
+    const POSE_CONNECTIONS = [
+      [LM.L_SHOULDER, LM.R_SHOULDER],
+      [LM.L_SHOULDER, LM.L_ELBOW], [LM.L_ELBOW, LM.L_WRIST],
+      [LM.R_SHOULDER, LM.R_ELBOW], [LM.R_ELBOW, LM.R_WRIST],
+      [LM.L_SHOULDER, LM.L_HIP], [LM.R_SHOULDER, LM.R_HIP],
+      [LM.L_HIP, LM.R_HIP],
+      [LM.L_HIP, LM.L_KNEE], [LM.L_KNEE, LM.L_ANKLE],
+      [LM.R_HIP, LM.R_KNEE], [LM.R_KNEE, LM.R_ANKLE],
+      [LM.L_ANKLE, LM.L_HEEL], [LM.L_HEEL, LM.L_FOOT],
+      [LM.R_ANKLE, LM.R_HEEL], [LM.R_HEEL, LM.R_FOOT]
+    ];
+
+    const SPORT_INFO = {
+      "angkat-besi": "Angkat Besi (Snatch / Clean & Jerk) — Fokus: jalur barbel (S-curve), ekstensi triple, bar dekat tubuh, timing pull ke catch.",
+      "powerlifting": "Powerlifting — pilih Squat, Bench Press, atau Deadlift. Pantau sudut sendi, simetri pose, dan lintasan bar dari tampilan samping. Indikator otomatis bukan penilaian resmi kompetisi.",
+      "squat-deadlift": "Squat & Deadlift Umum — Fokus: kedalaman lutut, sudut punggung, bar dekat tubuh, lutut track over toes.",
+      "bench": "Bench Press — Fokus: sudut siku, path bar, scapula retraksi, kaki menekan lantai.",
+      "general": "General Strength — Analisis sudut sendi dasar (siku, lutut, pinggul) untuk curl, press, row, dll.",
+      "basket": "Basketball Shooting — Fokus: alignment siku-pergelangan, follow-through, sudut lutut pada jump shot.",
+      "running": "Running Form — Fokus: knee drive, trunk lean, arm swing simetri, foot strike.",
+      "yoga": "Yoga / Mobility — Fokus: alignment sendi, range of motion, simetri kiri-kanan, stabilitas.",
+      "senam": "Senam Artistik & Ritmik — Fokus: garis tubuh, kontrol batang tubuh, rentang gerak bahu dan pinggul, serta pendaratan. Sudut 2D hanya referensi visual.",
+      "judo": "Judo — Fokus: posisi kuda-kuda, keseimbangan, fleksi lutut dan pinggul, serta postur saat masuk bantingan. Analisis tidak menilai keberhasilan teknik atau keselamatan bantingan.",
+      "karate": "Karate — Fokus: kuda-kuda, rotasi batang tubuh, posisi siku, dan rentang gerak tendangan. Sudut 2D bergantung pada posisi kamera.",
+      "taekwondo": "Taekwondo — Fokus: angkat lutut, ekstensi lutut saat tendangan, keseimbangan kaki tumpu, dan pemulihan posisi. Gunakan tampilan samping untuk gerak pada bidang sagital.",
+      "boxing": "Tinju / Boxing — Fokus: posisi siku, guard, rotasi batang tubuh, dan fleksi lutut. Pose 2D tidak mengukur kekuatan pukulan atau kualitas pertahanan.",
+      "wrestling": "Gulat / Wrestling — Fokus: posisi rendah, fleksi lutut dan pinggul, serta keseimbangan batang tubuh. Gerakan kontak dapat menutupi landmark.",
+      "pencak-silat": "Pencak Silat — Fokus: kuda-kuda, keseimbangan, kontrol pinggul dan lutut, serta lintasan anggota tubuh. Sudut 2D bukan penilaian resmi teknik.",
+      "fencing": "Anggar / Fencing — Fokus: fleksi lutut pada posisi siap, panjang langkah, sudut siku, dan kontrol batang tubuh.",
+      "football": "Sepak Bola — Fokus: fleksi lutut saat berlari, posisi pinggul, ayunan kaki, dan keseimbangan. Satu kamera 2D tidak cukup untuk menilai seluruh teknik tendangan.",
+      "volleyball": "Bola Voli — Fokus: fleksi lutut dan pinggul saat awalan/lompatan, posisi siku saat memukul, serta kontrol pendaratan.",
+      "badminton": "Bulu Tangkis — Fokus: posisi rendah, fleksi lutut, lunges, dan posisi siku/bahu saat pukulan. Pastikan pemain terlihat utuh.",
+      "tennis": "Tenis — Fokus: fleksi lutut, rotasi batang tubuh secara visual, serta posisi siku dan bahu saat pukulan. Rotasi 3D tidak dapat dipastikan dari satu tampilan 2D.",
+      "swimming": "Renang — Fokus: posisi bahu dan siku serta keselarasan tubuh pada cuplikan di atas air. Refleksi air dan kamera bawah air dapat mengurangi akurasi landmark.",
+      "cycling": "Balap Sepeda — Fokus: sudut lutut pada kayuhan, posisi pinggul dan batang tubuh. Gunakan tampilan samping; hasil dipengaruhi perspektif dan posisi kamera.",
+      "golf": "Golf — Fokus: fleksi lutut, posisi batang tubuh, dan posisi siku/bahu sepanjang ayunan. Rotasi bahu dan pinggul 3D tidak dapat diukur akurat dari satu tampilan.",
+      "climbing": "Panjat Tebing — Fokus: fleksi lutut dan pinggul, jangkauan bahu, serta posisi batang tubuh. Landmark dapat tertutup dinding atau pegangan."
+    };
+
+    // ========== Helpers ==========
+    // Hitung sudut 2D hanya jika ketiga landmark cukup terlihat dan koordinat valid.
+    // Ambang visibility mencegah angka yang tampak meyakinkan dari titik yang tertutup/keliru.
+    const ANGLE_VISIBILITY_MIN = 0.55;
+    function angleDeg(a, b, c) {
+      if (!a || !b || !c) return null;
+      if ([a, b, c].some(p => !Number.isFinite(p.x) || !Number.isFinite(p.y) ||
+          !Number.isFinite(p.vis) || p.vis < ANGLE_VISIBILITY_MIN)) return null;
+      const abx = a.x - b.x, aby = a.y - b.y;
+      const cbx = c.x - b.x, cby = c.y - b.y;
+      const magAB = Math.hypot(abx, aby);
+      const magCB = Math.hypot(cbx, cby);
+      if (magAB < 1e-6 || magCB < 1e-6) return null;
+      const cos = Math.max(-1, Math.min(1, (abx * cbx + aby * cby) / (magAB * magCB)));
+      return (Math.acos(cos) * 180) / Math.PI;
+    }
+
+    function clearAngleMetrics(message = "Sudut tidak tersedia: pose atau titik anatomi belum cukup terlihat.", warn = true) {
+      ["aKneeL", "aKneeR", "aHipL", "aHipR", "aElbowL", "aElbowR", "aShoulderL", "aShoulderR"]
+        .forEach(id => { document.getElementById(id).textContent = "—"; });
+      const quality = document.getElementById("angleQuality");
+      if (quality) {
+        quality.textContent = message;
+        quality.classList.toggle("warn", warn);
+        quality.classList.toggle("good", !warn);
+      }
+    }
+
+    function lmToPx(lm, w, h) {
+      return { x: lm.x * w, y: lm.y * h, vis: lm.visibility ?? 1 };
+    }
+
+    function setStatus(text, live = false, pose = false) {
+      statusEl.innerHTML = `<span class="led"></span> ${text}`;
+      statusEl.classList.toggle("live", live);
+      statusEl.classList.toggle("pose", pose);
+    }
+
+    function setModeBadge(text) {
+      modeBadge.textContent = "Mode: " + text;
+    }
+
+    function updateSportInfo() {
+      const key = document.getElementById("sportSelect").value;
+      document.getElementById("sportInfo").textContent = SPORT_INFO[key] || "";
+    }
+
+    function formatTime(sec) {
+      if (!isFinite(sec) || sec < 0) return "0:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s.toString().padStart(2, "0")}`;
+    }
+
+    function updateTimeDisplay() {
+      const cur = video.currentTime || 0;
+      const dur = video.duration || 0;
+      document.getElementById("timeDisplay").textContent = `${formatTime(cur)} / ${formatTime(dur)}`;
+      if (dur > 0) {
+        document.getElementById("seekBar").value = Math.round((cur / dur) * 1000);
+      }
+    }
+
+    // ========== MediaPipe ==========
+    let poseInitPromise = null;
+    function initPose() {
+      if (poseLandmarker) return Promise.resolve();
+      if (poseInitPromise) return poseInitPromise;
+      poseInitPromise = (async () => {
+        setStatus("Memuat model pose...");
+        ({ PoseLandmarker, FilesetResolver } = await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm"));
+        const vision = await FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
+        const make = delegate => PoseLandmarker.createFromOptions(vision, {
+          baseOptions: { modelAssetPath: "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task", delegate },
+          runningMode: "VIDEO", numPoses: 1,
+          minPoseDetectionConfidence: 0.5, minPosePresenceConfidence: 0.5, minTrackingConfidence: 0.5
+        });
+        try { poseLandmarker = await make("GPU"); }
+        catch (e) { console.warn("GPU gagal, memakai CPU", e); poseLandmarker = await make("CPU"); }
+        setStatus("Model siap");
+      })().catch(err => { poseInitPromise = null; throw err; });
+      return poseInitPromise;
+    }
+    function nowMs() { return mode === "video" ? video.currentTime * 1000 : performance.now(); }
+
+    // ========== Cleanup helpers ==========
+    function stopCameraOnly() {
+      if (cameraStream) {
+        cameraStream.getTracks().forEach(t => t.stop());
+        cameraStream = null;
+      }
+    }
+
+    function clearVideoSource() {
+      stopCameraOnly();
+      if (videoObjectURL) {
+        URL.revokeObjectURL(videoObjectURL);
+        videoObjectURL = null;
+      }
+      video.removeAttribute("src");
+      video.srcObject = null;
+      video.load();
+    }
+
+    function stopDetectionLoop() {
+      if (animId) {
+        cancelAnimationFrame(animId);
+        animId = null;
+      }
+      lastVideoTime = -1;
+    }
+
+    function stopAll() {
+      if (typeof stopLiveRecording === "function") stopLiveRecording(false);
+      stopDetectionLoop();
+      stopBarLoop();
+      poseActive = false;
+      trackAuto = false;
+      updatePoseButton();
+      updateTrackButton();
+      video.pause();
+      clearVideoSource();
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      mode = null;
+      currentBarXY = null;
+      setModeBadge("—");
+      setStatus("Berhenti");
+      clearAngleMetrics("Menunggu pose terdeteksi. Sudut ditampilkan jika semua titik anatomi cukup terlihat.", false);
+      latestLiftMetrics = null;
+      repAnalysis = { phase: "Menunggu gerakan", count: 0, wasBottom: false, lastPhase: "", lastCountAt: 0 };
+      overlayInfo.textContent = "Unggah video atau aktifkan kamera, lalu nyalakan Live Pose";
+      enablePlaybackControls(false);
+      document.getElementById("btnPoseToggle").disabled = true;
+      document.getElementById("btnTrackAuto").disabled = true;
+      document.getElementById("btnMarkPoint").disabled = true;
+      document.getElementById("btnStopAll").disabled = true;
+      document.getElementById("btnCamera").disabled = false;
+      const flipBtn = document.getElementById("btnFlipCam"); if (flipBtn) flipBtn.disabled = true;
+      const recBtn = document.getElementById("btnRecLive"); if (recBtn) recBtn.disabled = true;
+    }
+
+    // ========== Camera Mode ==========
+    let camFacing = "user"; // "user" = depan, "environment" = belakang
+
+    function isInAppBrowser() {
+      return /FBAN|FBAV|Instagram|Line\/|MicroMessenger|WhatsApp|TikTok|Telegram|GSA\/|; wv\)/i.test(navigator.userAgent);
+    }
+
+    function inIframe() { try { return window.self !== window.top; } catch (e) { return true; } }
+    function camDiag(err) {
+      return "\n\n[Info teknis] alamat=" + location.protocol + "//" + (location.host || "-") +
+        " | aman(https)=" + (window.isSecureContext ? "ya" : "TIDAK") +
+        " | di-dalam-iframe=" + (inIframe() ? "YA" : "tidak") +
+        " | error=" + ((err && err.name) || "-") + (err && err.message ? " (" + err.message + ")" : "");
+    }
+
+    function noCameraApiMessage() {
+      if (inIframe()) {
+        return "Halaman ini berjalan di dalam bingkai (iframe), misalnya Google Apps Script / Google Sites / situs lain, yang memblokir kamera.\n\nBuka halaman ini langsung di tab sendiri lewat link HTTPS-nya (bukan disematkan), atau pasang allow=\"camera\" pada iframe." + camDiag();
+      }
+      if (isInAppBrowser()) {
+        return "Halaman ini dibuka di browser bawaan aplikasi (WhatsApp/Instagram/Drive/dll) yang memblokir kamera.\n\nBuka lewat menu ⋮ → \"Buka di Chrome\" (Android) atau \"Buka di Safari\" (iPhone).";
+      }
+      if (!window.isSecureContext) {
+        return "Kamera hanya bisa dipakai jika halaman dibuka lewat alamat HTTPS (https://...), bukan http:// atau file lokal.\n\nUpload file ini ke hosting HTTPS (mis. GitHub Pages / Netlify / Cloudflare Pages), lalu buka link-nya di Chrome/Safari HP.";
+      }
+      return "Browser ini tidak mendukung akses kamera. Gunakan Chrome (Android) atau Safari (iPhone) versi terbaru.";
+    }
+
+    function cameraErrorMessage(err) {
+      const n = err && err.name;
+      if (inIframe() && (n === "NotAllowedError" || n === "PermissionDeniedError" || n === "SecurityError"))
+        return "Kamera diblokir karena halaman ini berjalan di dalam bingkai (iframe), misalnya Google Apps Script / Google Sites / situs lain. Pengaturan izin di browser tidak akan membantu.\n\nBuka halaman ini langsung di tab sendiri lewat link HTTPS-nya (bukan disematkan), atau pasang allow=\"camera\" pada iframe." + camDiag(err);
+      return cameraErrorMessageCore(err) + camDiag(err);
+    }
+    function cameraErrorMessageCore(err) {
+      const n = err && err.name;
+      if (n === "NotAllowedError" || n === "PermissionDeniedError")
+        return "Izin kamera ditolak.\n\nIzinkan kamera lewat ikon gembok/pengaturan situs di address bar (atau Pengaturan HP → Browser → Kamera), lalu muat ulang halaman dan coba lagi.";
+      if (n === "NotFoundError" || n === "DevicesNotFoundError")
+        return "Kamera tidak ditemukan di perangkat ini.";
+      if (n === "NotReadableError" || n === "TrackStartError")
+        return "Kamera sedang dipakai aplikasi lain (aplikasi Kamera, Zoom, WhatsApp, dll).\n\nTutup aplikasi tersebut lalu coba lagi.";
+      if (n === "SecurityError")
+        return noCameraApiMessage();
+      return "Tidak bisa mengakses kamera" + (n ? " (" + n + ")" : "") + ". Pastikan izin diberikan.";
+    }
+
+    // Coba beberapa konfigurasi, dari yang paling lengkap sampai paling longgar
+    async function openCameraStream(facing) {
+      const attempts = [
+        { video: { facingMode: { ideal: facing }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false },
+        { video: { facingMode: { ideal: facing } }, audio: false },
+        { video: true, audio: false }
+      ];
+      let lastErr;
+      for (const constraints of attempts) {
+        try { return await navigator.mediaDevices.getUserMedia(constraints); }
+        catch (e) {
+          lastErr = e;
+          if (["NotAllowedError", "PermissionDeniedError", "SecurityError", "NotFoundError", "NotReadableError"].includes(e.name)) break;
+        }
+      }
+      throw lastErr;
+    }
+
+    async function startCamera(facing) {
+      if (facing !== "user" && facing !== "environment") facing = camFacing;
+      if (!navigator.mediaDevices?.getUserMedia) {
+        alert(noCameraApiMessage() + "\n\nSolusi cepat: tekan tombol \"🎥 Rekam Kamera HP\" untuk merekam memakai aplikasi kamera HP, videonya langsung dianalisis di sini.");
+        overlayInfo.textContent = "Live Kamera tidak tersedia di halaman ini. Gunakan tombol 🎥 Rekam Kamera HP.";
+        return;
+      }
+
+      stopAll(); // bersihkan sesi sebelumnya (sinkron, masih dalam "sentuhan" pengguna)
+      resetBarPath(); clearCalibration();
+      setStatus("Meminta izin kamera...");
+      try {
+        // PENTING: kamera diminta LEBIH DULU, sebelum model dimuat.
+        // Di HP, menunggu model (unduhan besar) dulu membuat izin kamera ditolak/hilang
+        // dan jika model gagal dimuat kamera tidak pernah menyala.
+        cameraStream = await openCameraStream(facing);
+        camFacing = facing;
+        const track = cameraStream.getVideoTracks()[0];
+        const st = (track && track.getSettings && track.getSettings()) || {};
+        const isFront = st.facingMode ? st.facingMode === "user" : facing === "user";
+
+        video.muted = true;
+        video.setAttribute("muted", "");
+        video.setAttribute("playsinline", "");
+        video.srcObject = cameraStream;
+        video.classList.toggle("mirror", isFront);
+        canvas.classList.toggle("mirror", isFront);
+        canvasBar.classList.toggle("mirror", isFront);
+        await video.play();
+        for (let i = 0; i < 30 && !video.videoWidth; i++) await new Promise(r => setTimeout(r, 100));
+        resizeCanvas();
+
+        if (track) track.addEventListener("ended", () => {
+          if (mode === "camera") { stopAll(); setStatus("Kamera terputus"); alert("Kamera terputus. Tekan Live Kamera untuk menyalakan lagi."); }
+        });
+
+        mode = "camera";
+        setModeBadge(isFront ? "Live Kamera (depan)" : "Live Kamera (belakang)");
+        document.getElementById("btnStopAll").disabled = false;
+        document.getElementById("btnPoseToggle").disabled = false;
+        document.getElementById("btnTrackAuto").disabled = false;
+        document.getElementById("btnMarkPoint").disabled = false;
+        document.getElementById("btnCamera").disabled = true;
+        document.getElementById("btnFlipCam").disabled = false;
+        document.getElementById("btnRecLive").disabled = !window.MediaRecorder;
+        enablePlaybackControls(false); // no seek/play for live
+        setStatus("Kamera aktif", true);
+        overlayInfo.textContent = "Kamera aktif — tekan 🎯 Live Pose, lalu 🔴 Lacak Otomatis untuk jalur bar";
+
+        // Muat model di latar belakang; kegagalan tidak menghentikan kamera
+        initPose().then(() => {
+          if (mode === "camera" && !poseActive) setStatus("Kamera aktif", true);
+        }).catch(() => {
+          if (mode === "camera") overlayInfo.textContent = "Kamera aktif, tetapi model pose belum bisa dimuat (cek internet). Tekan Live Pose untuk mencoba lagi.";
+        });
+      } catch (err) {
+        console.error(err);
+        stopAll();
+        setStatus("Gagal akses kamera");
+        alert(cameraErrorMessage(err));
+        overlayInfo.textContent = "Live Kamera gagal tersambung. Gunakan tombol 🎥 Rekam Kamera HP sebagai gantinya.";
+      }
+    }
+
+    function flipCamera() {
+      startCamera(camFacing === "user" ? "environment" : "user");
+    }
+
+    // ========== Rekam Video ==========
+    // (A) Rekam lewat aplikasi kamera bawaan HP (input capture) — tidak butuh izin getUserMedia/HTTPS.
+    // (B) Rekam dari Live Kamera di halaman ini (MediaRecorder).
+    let mediaRecorder = null, recChunks = [], recTimer = null, recStartTs = 0, recAutoLoad = false;
+    let lastRecordingBlob = null, lastRecordingName = "";
+
+    function pickRecMime() {
+      if (!window.MediaRecorder) return null;
+      const list = ["video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm", "video/mp4;codecs=avc1", "video/mp4"];
+      for (const t of list) { try { if (MediaRecorder.isTypeSupported(t)) return t; } catch (e) {} }
+      return "";
+    }
+
+    function recLabel(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0"), s = String(Math.floor(sec % 60)).padStart(2, "0");
+      return m + ":" + s;
+    }
+
+    function startLiveRecording() {
+      if (mode !== "camera" || !cameraStream) { alert("Nyalakan Live Kamera dulu, lalu tekan Rekam."); return; }
+      if (!window.MediaRecorder) { alert("Browser ini tidak mendukung perekaman di halaman. Gunakan tombol 🎥 Rekam Kamera HP."); return; }
+      const mime = pickRecMime();
+      try {
+        mediaRecorder = mime ? new MediaRecorder(cameraStream, { mimeType: mime, videoBitsPerSecond: 4000000 }) : new MediaRecorder(cameraStream);
+      } catch (e) {
+        mediaRecorder = null;
+        alert("Perekaman gagal dimulai (" + (e && e.name || "error") + "). Gunakan tombol 🎥 Rekam Kamera HP.");
+        return;
+      }
+      recChunks = [];
+      recAutoLoad = false;
+      const rec = mediaRecorder;
+      rec.ondataavailable = (ev) => { if (ev.data && ev.data.size) recChunks.push(ev.data); };
+      rec.onstop = () => {
+        clearInterval(recTimer); recTimer = null;
+        const btn = document.getElementById("btnRecLive");
+        btn.classList.remove("recording");
+        btn.textContent = "⏺ Rekam";
+        if (!recChunks.length) { mediaRecorder = null; return; }
+        const type = rec.mimeType || mime || "video/webm";
+        const ext = type.includes("mp4") ? "mp4" : "webm";
+        const d = new Date(), pad = n => String(n).padStart(2, "0");
+        lastRecordingName = `rekaman-${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}.${ext}`;
+        lastRecordingBlob = new Blob(recChunks, { type });
+        recChunks = [];
+        mediaRecorder = null;
+        document.getElementById("btnSaveRec").disabled = false;
+        if (recAutoLoad) loadVideoFile(new File([lastRecordingBlob], lastRecordingName, { type }));
+      };
+      rec.start(1000);
+      recStartTs = performance.now();
+      const btn = document.getElementById("btnRecLive");
+      btn.classList.add("recording");
+      btn.textContent = "⏹ Stop Rekam 00:00";
+      recTimer = setInterval(() => { btn.textContent = "⏹ Stop Rekam " + recLabel((performance.now() - recStartTs) / 1000); }, 500);
+      overlayInfo.textContent = "Merekam… tekan ⏹ Stop Rekam untuk selesai dan menganalisis videonya.";
+    }
+
+    // analyze=true: setelah berhenti, video rekaman langsung dimuat untuk dianalisis
+    function stopLiveRecording(analyze) {
+      if (!mediaRecorder || mediaRecorder.state === "inactive") return;
+      recAutoLoad = !!analyze;
+      try { mediaRecorder.stop(); } catch (e) {}
+    }
+
+    function toggleLiveRecording() {
+      if (mediaRecorder && mediaRecorder.state !== "inactive") stopLiveRecording(true);
+      else startLiveRecording();
+    }
+
+    function saveLastRecording() {
+      if (!lastRecordingBlob) return;
+      const url = URL.createObjectURL(lastRecordingBlob);
+      const a = document.createElement("a");
+      a.href = url; a.download = lastRecordingName || "rekaman.webm";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+    }
+
+    // Video dari aplikasi kamera HP: simpan juga sebagai "rekaman terakhir" agar bisa disimpan ulang
+    function handleNativeCapture(e) {
+      const file = e.target.files && e.target.files[0];
+      e.target.value = "";
+      if (!file) return;
+      lastRecordingBlob = file;
+      lastRecordingName = file.name || "rekaman.mp4";
+      document.getElementById("btnSaveRec").disabled = false;
+      loadVideoFile(file);
+    }
+
+    document.getElementById("videoCaptureBack").addEventListener("change", handleNativeCapture);
+    document.getElementById("videoCaptureFront").addEventListener("change", handleNativeCapture);
+    document.getElementById("btnRecLive").addEventListener("click", toggleLiveRecording);
+    document.getElementById("btnSaveRec").addEventListener("click", saveLastRecording);
+
+    // ========== Video File Mode ==========
+    function loadVideoFile(file) {
+      // Beberapa HP mengirim file hasil rekam tanpa MIME type; terima juga berdasarkan ekstensi
+      const looksVideo = file && ((file.type && file.type.startsWith("video/")) || (!file.type && /\.(mp4|mov|m4v|webm|3gp|mkv)$/i.test(file.name || "")));
+      if (!looksVideo) {
+        alert("Pilih file video yang valid.");
+        return;
+      }
+      stopAll();
+      resetBarPath(); clearCalibration();
+      videoObjectURL = URL.createObjectURL(file);
+      video.src = videoObjectURL;
+      video.classList.remove("mirror");
+      canvas.classList.remove("mirror");
+      canvasBar.classList.remove("mirror");
+      video.muted = true; // default mute agar tidak mengganggu
+      video.preload = "auto";
+      video.onloadeddata = () => { resizeCanvas(); if (video.paused && video.currentTime === 0) video.currentTime = 0.01; }; // tampilkan frame pertama
+      video.playbackRate = 1;
+      document.getElementById("speedSelect").value = "1";
+      document.getElementById("btnMute").textContent = "🔇 Mute";
+
+      video.onloadedmetadata = () => {
+        resizeCanvas();
+        mode = "video";
+        setModeBadge("Video File");
+        document.getElementById("btnStopAll").disabled = false;
+        document.getElementById("btnPoseToggle").disabled = false;
+        document.getElementById("btnTrackAuto").disabled = false;
+        document.getElementById("btnMarkPoint").disabled = false;
+        document.getElementById("btnCamera").disabled = false;
+        enablePlaybackControls(true);
+        updateTimeDisplay();
+        setStatus("Video siap");
+        overlayInfo.textContent = `Video dimuat (${formatTime(video.duration)}) — Play → Live Pose → Lacak Otomatis`;
+      };
+      video.onerror = () => {
+        if (!video.getAttribute("src")) return;
+        setStatus("Gagal load video");
+        alert("Gagal memuat video. Format/codec mungkin tidak didukung browser (mis. HEVC/.mov). Coba konversi ke MP4 (H.264).");
+      };
+    }
+
+    function enablePlaybackControls(on) {
+      ["btnPlay", "btnPause", "btnStopVideo", "btnMute", "seekBar", "speedSelect"].forEach(id => {
+        document.getElementById(id).disabled = !on;
+      });
+    }
+
+    function resizeCanvas() {
+      const w = video.videoWidth || 1280;
+      const h = video.videoHeight || 720;
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+        canvasBar.width = w;
+        canvasBar.height = h;
+      }
+    }
+
+    // ========== Pose Toggle ==========
+    function updatePoseButton() {
+      const btn = document.getElementById("btnPoseToggle");
+      if (poseActive) {
+        btn.textContent = "🎯 Live Pose ON";
+        btn.classList.add("active-pose");
+      } else {
+        btn.textContent = "🎯 Live Pose OFF";
+        btn.classList.remove("active-pose");
+      }
+    }
+
+    function updateTrackButton() {
+      const btn = document.getElementById("btnTrackAuto");
+      if (trackAuto) {
+        btn.textContent = "🔴 Lacak Otomatis ON";
+        btn.classList.add("active-track");
+      } else {
+        btn.textContent = "🔴 Lacak Otomatis OFF";
+        btn.classList.remove("active-track");
+      }
+    }
+
+    async function togglePose() {
+      if (!mode) return;
+      if (!poseActive) {
+        try { await initPose(); } catch (e) { setStatus("Gagal muat model"); alert("Model pose gagal dimuat. Cek koneksi internet."); return; }
+        poseActive = true;
+        updatePoseButton();
+        startBarLoop();
+        setStatus(mode === "camera" ? "LIVE + Pose" : "Pose aktif", mode === "camera", true);
+        overlayInfo.textContent = "Live Pose aktif — tekan 🔴 Lacak Otomatis untuk merekam jalur bar";
+        if (mode === "camera" && video.paused) video.play();
+        detectLoop();
+      } else {
+        poseActive = false;
+        trackAuto = false;
+        updatePoseButton();
+        updateTrackButton();
+        stopDetectionLoop();
+        stopBarLoop();
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        setStatus(mode === "camera" ? "Kamera aktif" : "Video siap", mode === "camera");
+        overlayInfo.textContent = "Live Pose dimatikan";
+      }
+    }
+
+    function toggleTrackAuto() {
+      if (!mode) return;
+      if (!poseActive) {
+        alert("Aktifkan Live Pose terlebih dahulu, baru Lacak Otomatis.");
+        return;
+      }
+      if (!trackAuto && !barTemplate) {
+        overlayInfo.textContent = "Titik bar belum ditandai. Klik tombol Titik Bar, lalu klik tepat pada batang/barbel di layar video sebelum menyalakan Lacak Otomatis.";
+        document.getElementById("scoreDetails").textContent = "Bar Path belum dimulai: klik Titik Bar, klik batang barbel pada video, lalu aktifkan Lacak Otomatis saat gerakan dimulai.";
+        return;
+      }
+      trackAuto = !trackAuto;
+      updateTrackButton();
+      if (trackAuto) {
+        overlayInfo.textContent = "Lacak Otomatis ON — pastikan titik kuning mengikuti batang barbel. Rekam satu repetisi penuh.";
+      } else {
+        overlayInfo.textContent = "Lacak Otomatis OFF — jalur berhenti direkam (tetap tampil)";
+      }
+    }
+
+    function markBarPoint() {
+      if (!mode || !video.videoWidth) {
+        overlayInfo.textContent = "Muat video/kamera dulu, lalu klik Titik Bar.";
+        return;
+      }
+      markBarArmed = true; calibArmed = false; updateCalibStatus();
+      overlayInfo.textContent = "Klik tepat pada bagian barbel di video untuk menetapkan titik pelacakan.";
+      canvas.style.cursor = "crosshair";
+    }
+
+    // Simpan patch kecil dari frame video pada koordinat yang ditandai.
+    // Tracker mencocokkan patch ini pada frame berikutnya; tidak memakai landmark pergelangan.
+    function sizeForPatch(radius) { return radius * 2 + 1; }
+
+    function captureBarTemplate(x, y) {
+      const w = canvas.width, h = canvas.height;
+      barTrackerCanvas.width = w;
+      barTrackerCanvas.height = h;
+      barTrackerCtx.drawImage(video, 0, 0, w, h);
+      const radius = 12; // patch lebih besar: batang polos terlalu ambigu bila patch kecil
+      const left = Math.max(0, Math.min(w - 2 * radius - 1, Math.round(x) - radius));
+      const top = Math.max(0, Math.min(h - 2 * radius - 1, Math.round(y) - radius));
+      const data = barTrackerCtx.getImageData(left, top, radius * 2 + 1, radius * 2 + 1).data;
+      const gray = [];
+      // Sampling pattern identik dengan pola yang digunakan saat pencocokan.
+      for (let py = 0; py < sizeForPatch(radius); py += 2) {
+        for (let px = 0; px < sizeForPatch(radius); px += 2) {
+          const i = (py * (radius * 2 + 1) + px) * 4;
+          gray.push(data[i] * 0.299 + data[i+1] * 0.587 + data[i+2] * 0.114);
+        }
+      }
+      barTemplate = { gray, size: radius * 2 + 1, x, y, vx: 0, vy: 0, lost: 0 };
+      currentBarXY = { x, y };
+      fixedVerticalX = x;
+      pathStartX = x;
+      smoothBar = { x, y };
+      lastBarPoint = { x, y, t: nowMs() };
+      overlayInfo.textContent = `Titik bar ditetapkan (${Math.round(x)}, ${Math.round(y)}). Nyalakan Lacak Otomatis untuk merekam jalurnya.`;
+      document.getElementById("barPos").textContent = `${Math.round(x)}, ${Math.round(y)}`;
+    }
+
+    function trackMarkedBar() {
+      if (!barTemplate || !video.videoWidth) return null;
+      const w = canvas.width, h = canvas.height, half = Math.floor(barTemplate.size / 2);
+      const sc = Math.max(1, w / 1280);
+      const clampX = v => Math.max(half, Math.min(w - half - 1, Math.round(v))), clampY = v => Math.max(half, Math.min(h - half - 1, Math.round(v)));
+      const cx = clampX(barTemplate.x + barTemplate.vx), cy = clampY(barTemplate.y + barTemplate.vy); // prediksi gerak
+      const radius = Math.round(Math.min(55 + barTemplate.lost * 12, 220) * sc); // melebar saat bar hilang
+      const x0 = Math.max(0, cx - radius - half), y0 = Math.max(0, cy - radius - half);
+      const x1 = Math.min(w, cx + radius + half + 1), y1 = Math.min(h, cy + radius + half + 1);
+      const rw = x1 - x0, rh = y1 - y0;
+      if (rw < barTemplate.size || rh < barTemplate.size) return null;
+      barTrackerCanvas.width = rw; barTrackerCanvas.height = rh;
+      barTrackerCtx.drawImage(video, x0, y0, rw, rh, 0, 0, rw, rh);
+      const img = barTrackerCtx.getImageData(0, 0, rw, rh).data;
+      const gray = (x, y) => { const i = ((y - y0) * rw + (x - x0)) * 4; return img[i] * 0.299 + img[i + 1] * 0.587 + img[i + 2] * 0.114; };
+      const sad = (x, y) => {
+        let acc = 0, k = 0;
+        for (let py = -half; py <= half; py += 2) for (let px = -half; px <= half; px += 2) acc += Math.abs(gray(x + px, y + py) - barTemplate.gray[k++]);
+        return acc;
+      };
+      let best = { x: cx, y: cy, s: Infinity };
+      const search = (xa, xb, ya, yb, step) => {
+        for (let y = ya; y <= yb; y += step) for (let x = xa; x <= xb; x += step) { const v = sad(x, y); if (v < best.s) best = { x, y, s: v }; }
+      };
+      const bnd = (cx_, cy_, r) => [Math.max(x0 + half, cx_ - r), Math.min(x1 - half - 1, cx_ + r), Math.max(y0 + half, cy_ - r), Math.min(y1 - half - 1, cy_ + r)];
+      search(...bnd(cx, cy, radius), 4);
+      search(...bnd(best.x, best.y, 4), 1);
+      const avgDiff = best.s / barTemplate.gray.length;
+      if (!isFinite(best.s) || avgDiff > 55) { barTemplate.lost++; barTemplate.vx *= 0.8; barTemplate.vy *= 0.8; return null; }
+      barTemplate.vx = 0.5 * (best.x - barTemplate.x) + 0.5 * barTemplate.vx;
+      barTemplate.vy = 0.5 * (best.y - barTemplate.y) + 0.5 * barTemplate.vy;
+      if (avgDiff < 20) { let k = 0; for (let py = -half; py <= half; py += 2) for (let px = -half; px <= half; px += 2) { barTemplate.gray[k] = 0.95 * barTemplate.gray[k] + 0.05 * gray(best.x + px, best.y + py); k++; } }
+      barTemplate.lost = 0; barTemplate.x = best.x; barTemplate.y = best.y;
+      return { x: best.x, y: best.y };
+    }
+
+    // Canvas di-mirror via CSS pada mode kamera; teks harus dibalik agar terbaca
+    function fillTextM(t, x, y, c = ctx) {
+      if (canvas.classList.contains("mirror")) { c.save(); c.translate(x, y); c.scale(-1, 1); c.fillText(t, 0, 0); c.restore(); }
+      else c.fillText(t, x, y);
+    }
+
+    /** Gambar garis vertikal tetap (acuan bar path) */
+    function drawFixedVerticalLine(h) {
+      if (fixedVerticalX == null) return;
+      bctx.save();
+      bctx.strokeStyle = VERT_LINE_COLOR;
+      bctx.lineWidth = VERT_LINE_WIDTH;
+      bctx.setLineDash([10, 6]);
+      bctx.beginPath();
+      bctx.moveTo(fixedVerticalX, 0);
+      bctx.lineTo(fixedVerticalX, h);
+      bctx.stroke();
+      bctx.setLineDash([]);
+      // Label kecil di atas
+      bctx.fillStyle = VERT_LINE_COLOR;
+      bctx.font = "bold 13px sans-serif";
+      bctx.textAlign = "center";
+      fillTextM("│ BAR", fixedVerticalX, 18, bctx);
+      bctx.restore();
+    }
+
+    // ========== Detection Loop ==========
+    function detectLoop() {
+      if (!poseActive || !mode) return;
+
+      // For video mode: only process while playing (or always if we want frame-by-frame when paused — here we process when ready)
+      const now = performance.now();
+      if (video.readyState >= 2) {
+        // Avoid re-processing same frame for video
+        if (mode === "video" && video.currentTime === lastVideoTime && !video.paused) {
+          // still request next frame
+        } else if (video.currentTime !== lastVideoTime || mode === "camera") {
+          lastVideoTime = video.currentTime;
+          try {
+            const results = poseLandmarker.detectForVideo(video, now);
+            processResults(results);
+          } catch (e) {
+            console.warn("Frame dilewati:", e);
+          }
+        }
+      }
+      if (mode === "video") updateTimeDisplay();
+      animId = requestAnimationFrame(detectLoop);
+    }
+
+    function processResults(results) {
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const showSkeleton = document.getElementById("chkSkeleton").checked;
+      const showBarPath = document.getElementById("chkBarPath").checked;
+      const showAngles = document.getElementById("chkAngles").checked;
+      const sport = document.getElementById("sportSelect").value;
+
+      if (!results.landmarks || results.landmarks.length === 0) {
+        clearAngleMetrics("Pose tidak terdeteksi pada frame ini; nilai sudut disembunyikan agar tidak menampilkan data lama.");
+        midFoot = null;
+        if (!barLoopActive) updateBar(w, h, showBarPath);
+        latestLiftMetrics = null;
+        updateAutomaticLiftScore(); updateGymnasticsAssessment(); updateMartialYogaAssessment();
+        if (poseActive) overlayInfo.textContent = "Tidak ada pose terdeteksi pada frame ini";
+        redrawBarPathDisplay();
+        return;
+      }
+
+      const lms = results.landmarks[0];
+      const pts = lms.map(lm => lmToPx(lm, w, h));
+
+      // Skeleton
+      if (showSkeleton) {
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = "#22d3ee";
+        for (const [i, j] of POSE_CONNECTIONS) {
+          if (pts[i].vis > 0.4 && pts[j].vis > 0.4) {
+            ctx.beginPath();
+            ctx.moveTo(pts[i].x, pts[i].y);
+            ctx.lineTo(pts[j].x, pts[j].y);
+            ctx.stroke();
+          }
+        }
+        for (const p of pts) {
+          if (p.vis > 0.4) {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 5, 0, Math.PI * 2);
+            ctx.fillStyle = "#3b82f6";
+            ctx.fill();
+          }
+        }
+      }
+
+      { const mf = computeMidFoot(pts); if (mf) midFoot = midFoot ? { x: 0.3 * mf.x + 0.7 * midFoot.x, y: 0.3 * mf.y + 0.7 * midFoot.y } : mf; }
+      if (!barLoopActive) updateBar(w, h, showBarPath);
+
+      // Angles
+      const kneeL = angleDeg(pts[LM.L_HIP], pts[LM.L_KNEE], pts[LM.L_ANKLE]);
+      const kneeR = angleDeg(pts[LM.R_HIP], pts[LM.R_KNEE], pts[LM.R_ANKLE]);
+      const hipL = angleDeg(pts[LM.L_SHOULDER], pts[LM.L_HIP], pts[LM.L_KNEE]);
+      const hipR = angleDeg(pts[LM.R_SHOULDER], pts[LM.R_HIP], pts[LM.R_KNEE]);
+      const elbowL = angleDeg(pts[LM.L_SHOULDER], pts[LM.L_ELBOW], pts[LM.L_WRIST]);
+      const elbowR = angleDeg(pts[LM.R_SHOULDER], pts[LM.R_ELBOW], pts[LM.R_WRIST]);
+      const shoulderL = angleDeg(pts[LM.L_ELBOW], pts[LM.L_SHOULDER], pts[LM.L_HIP]);
+      const shoulderR = angleDeg(pts[LM.R_ELBOW], pts[LM.R_SHOULDER], pts[LM.R_HIP]);
+
+      const fmt = v => (v == null ? "—" : `${Math.round(v)}°`);
+      document.getElementById("aKneeL").textContent = fmt(kneeL);
+      document.getElementById("aKneeR").textContent = fmt(kneeR);
+      document.getElementById("aHipL").textContent = fmt(hipL);
+      document.getElementById("aHipR").textContent = fmt(hipR);
+      document.getElementById("aElbowL").textContent = fmt(elbowL);
+      document.getElementById("aElbowR").textContent = fmt(elbowR);
+      document.getElementById("aShoulderL").textContent = fmt(shoulderL);
+      document.getElementById("aShoulderR").textContent = fmt(shoulderR);
+
+      const angleValues = [kneeL, kneeR, hipL, hipR, elbowL, elbowR, shoulderL, shoulderR];
+      const validAngles = angleValues.filter(v => v != null).length;
+      const quality = document.getElementById("angleQuality");
+      if (quality) {
+        if (validAngles === angleValues.length) {
+          quality.textContent = "8/8 sudut tersedia • landmark cukup terlihat. Sudut adalah estimasi 2D, bukan pengukuran 3D.";
+          quality.classList.remove("warn"); quality.classList.add("good");
+        } else {
+          quality.textContent = `${validAngles}/8 sudut tersedia • angka dengan landmark kurang terlihat disembunyikan. Pastikan tubuh tidak tertutup dan kamera melihat bidang gerak dari samping/depan yang sesuai. Estimasi 2D.`;
+          quality.classList.add("warn"); quality.classList.remove("good");
+        }
+      }
+
+      if (showAngles) {
+        ctx.font = "bold 14px sans-serif";
+        ctx.fillStyle = "#fbbf24";
+        ctx.textAlign = "center";
+        const drawA = (p, val, dx = 0, dy = -14) => {
+          if (val != null && p && p.vis >= ANGLE_VISIBILITY_MIN) {
+            fillTextM(`${Math.round(val)}°`, p.x + dx, p.y + dy);
+          }
+        };
+        // Label digambar pada sendi yang sesuai; bahu juga ditampilkan.
+        drawA(pts[LM.L_KNEE], kneeL, -18, -12);
+        drawA(pts[LM.R_KNEE], kneeR, 18, -12);
+        drawA(pts[LM.L_HIP], hipL, -18, -12);
+        drawA(pts[LM.R_HIP], hipR, 18, -12);
+        drawA(pts[LM.L_ELBOW], elbowL, -16, -12);
+        drawA(pts[LM.R_ELBOW], elbowR, 16, -12);
+        drawA(pts[LM.L_SHOULDER], shoulderL, -18, -14);
+        drawA(pts[LM.R_SHOULDER], shoulderR, 18, -14);
+      }
+
+      latestLiftMetrics = {
+        kneeL, kneeR, hipL, hipR, elbowL, elbowR, shoulderL, shoulderR,
+        maxHorizDev, lastVel, devCm: getDevCm(),
+        validCount: angleValues.filter(v => v != null).length,
+        timestamp: performance.now()
+      };
+      generateFeedback(sport, latestLiftMetrics);
+      updateRepPhaseAnalysis(sport, latestLiftMetrics);
+      updateAutomaticLiftScore();
+      updateGymnasticsAssessment();
+      updateMartialYogaAssessment();
+      redrawBarPathDisplay();
+    }
+
+    function updateBar(w, h, showBarPath) {
+      bctx.clearRect(0, 0, w, h);
+      const sc = Math.max(1, w / 1280); // skala resolusi
+      drawOverlayExtras(w, h, showBarPath);
+      // ===== Bar Path: tracking visual dari titik barbel yang ditandai pengguna =====
+      // Tidak lagi mengambil koordinat dari landmark pergelangan tangan.
+      const tracked = trackMarkedBar();
+      let rawX = tracked ? tracked.x : null;
+      let rawY = tracked ? tracked.y : null;
+      if (tracked) framesWithoutPose = 0;
+      else framesWithoutPose++;
+
+      if (framesWithoutPose > 8) {
+        lastBarPoint = null;
+        smoothBar = null;
+      }
+
+      // Selalu gambar garis vertikal tetap (jika sudah ditandai)
+      if (showBarPath) drawFixedVerticalLine(h);
+
+      if (rawX !== null) {
+        if (!smoothBar) {
+          smoothBar = { x: rawX, y: rawY };
+        } else {
+          smoothBar.x = EMA_ALPHA * rawX + (1 - EMA_ALPHA) * smoothBar.x;
+          smoothBar.y = EMA_ALPHA * rawY + (1 - EMA_ALPHA) * smoothBar.y;
+        }
+        const barX = smoothBar.x;
+        const barY = smoothBar.y;
+        currentBarXY = { x: barX, y: barY };
+        const t = nowMs();
+
+        // Hanya rekam jika Lacak Otomatis ON
+        if (trackAuto) {
+          if (lastBarPoint) {
+            const dx = barX - lastBarPoint.x;
+            const dy = barY - lastBarPoint.y;
+            const dist = Math.hypot(dx, dy);
+            const dt = (t - lastBarPoint.t) / 1000;
+            const rate = 1;
+            if (dist > MAX_JUMP_PX * sc || dt < 0) {
+              lastBarPoint = { x: barX, y: barY, t };
+            } else if (dist >= MIN_DIST_PX * sc) {
+              pathLengthPx += dist;
+              const refX = fixedVerticalX != null ? fixedVerticalX : (pathStartX != null ? pathStartX : barX);
+              if (pathStartX === null) pathStartX = barX;
+              maxHorizDev = Math.max(maxHorizDev, Math.abs(barX - refX));
+              lastVel = dt > 0 ? (dist / dt) * rate : 0;
+              barPath.push({ x: barX, y: barY });
+              if (barPath.length > MAX_PATH_POINTS) barPath.shift();
+              lastBarPoint = { x: barX, y: barY, t };
+            }
+          } else {
+            barPath.push({ x: barX, y: barY });
+            if (pathStartX === null) pathStartX = barX;
+            lastBarPoint = { x: barX, y: barY, t };
+          }
+        }
+
+        // Gambar jalur MERAH tebal + titik
+        if (showBarPath) {
+          if (barPath.length > 1) {
+            bctx.lineWidth = PATH_WIDTH;
+            bctx.lineCap = "round";
+            bctx.lineJoin = "round";
+            bctx.strokeStyle = PATH_COLOR;
+            bctx.beginPath();
+            bctx.moveTo(barPath[0].x, barPath[0].y);
+            for (let i = 1; i < barPath.length; i++) {
+              bctx.lineTo(barPath[i].x, barPath[i].y);
+            }
+            bctx.stroke();
+
+            // Titik awal = hijau
+            const start = barPath[0];
+            bctx.beginPath();
+            bctx.arc(start.x, start.y, 8, 0, Math.PI * 2);
+            bctx.fillStyle = "#22c55e";
+            bctx.fill();
+            bctx.strokeStyle = "#fff";
+            bctx.lineWidth = 2;
+            bctx.stroke();
+          }
+
+          // Titik bar saat ini = merah (selalu tampil saat pose terdeteksi)
+          bctx.beginPath();
+          bctx.arc(barX, barY, 10, 0, Math.PI * 2);
+          bctx.fillStyle = PATH_COLOR;
+          bctx.fill();
+          bctx.strokeStyle = "#fff";
+          bctx.lineWidth = 2;
+          bctx.stroke();
+        }
+
+        document.getElementById("pathPoints").textContent = barPath.length;
+        if (midFoot) {
+          curDevPx = barX - midFoot.x;
+          if (trackAuto) maxDevAbsPx = Math.max(maxDevAbsPx, Math.abs(curDevPx));
+          if (showBarPath) {
+            bctx.save(); bctx.strokeStyle = "#e879f9"; bctx.lineWidth = 2.5; bctx.setLineDash([6, 4]);
+            bctx.beginPath(); bctx.moveTo(midFoot.x, barY); bctx.lineTo(barX, barY); bctx.stroke(); bctx.restore();
+          }
+        }
+        updateBarStats();
+        document.getElementById("barPos").textContent = `${Math.round(barX)}, ${Math.round(barY)}`;
+      }
+
+    }
+
+    const CAM_NOTES = {
+      side: "Terbaik untuk sudut sendi dan deviasi bar depan–belakang. Sisi tubuh yang dekat kamera lebih akurat; asimetri kiri–kanan tidak dinilai.",
+      front: "Cocok untuk simetri kiri–kanan dan deviasi LATERAL bar. Fleksi lutut/pinggul serta jarak depan–belakang tidak terukur akurat dari depan.",
+      oblique: "Kompromi: deviasi horizontal diperkirakan dengan koreksi ×1,41 (cos 45°). Akurasi lebih rendah; sudut dan jarak hanya estimasi."
+    };
+    function el(id, t) { const e = document.getElementById(id); if (e) e.textContent = t; }
+    function updateCalibStatus() {
+      el("calibStatus", calibArmed ? `Klik tepi ${calibPts.length === 0 ? "ATAS" : "BAWAH"} plat (diameter ${PLATE_CM} cm).`
+        : pxPerCm ? `Terkalibrasi: 1 cm = ${pxPerCm.toFixed(2)} px (plat ${PLATE_CM} cm). Berlaku untuk bidang yang sama dengan plat.`
+        : `Belum dikalibrasi. Jeda video di frame plat terlihat jelas, tekan tombol, lalu klik tepi atas & bawah plat ${PLATE_CM} cm (standar kompetisi). Tanpa kalibrasi hasil dalam piksel.`);
+    }
+    function clearCalibration() { pxPerCm = null; calibPts = []; calibArmed = false; updateCalibStatus(); updateBarStats(); }
+    function getDevCm() {
+      return (pxPerCm && maxDevAbsPx > 0) ? maxDevAbsPx * (camView === "oblique" ? Math.SQRT2 : 1) / pxPerCm : null;
+    }
+    function updateBarStats() {
+      const cal = pxPerCm, f = camView === "oblique" ? Math.SQRT2 : 1;
+      el("pathLength", cal ? (pathLengthPx / cal).toFixed(1) + " cm" : Math.round(pathLengthPx) + " px");
+      el("pathHoriz", cal ? (maxHorizDev * f / cal).toFixed(1) + " cm" : Math.round(maxHorizDev) + " px");
+      el("pathVel", cal ? (lastVel / cal / 100).toFixed(2) + " m/s" : Math.round(lastVel) + " px/s");
+      el("devLabel", camView === "front" ? "Bar vs tengah kaki (lateral)" : camView === "oblique" ? "Bar vs tengah kaki (estimasi)" : "Bar vs tengah kaki");
+      const fmt = v => cal ? `${v > 0 ? "+" : ""}${(v * f / cal).toFixed(1)} cm` : `${v > 0 ? "+" : ""}${Math.round(v)} px`;
+      el("devNow", curDevPx == null ? "—" : fmt(curDevPx));
+      el("devMax", maxDevAbsPx > 0 ? (cal ? (maxDevAbsPx * f / cal).toFixed(1) + " cm" : Math.round(maxDevAbsPx) + " px") : "—");
+      el("scaleInfo", cal ? `1 cm = ${cal.toFixed(2)} px` : "Belum dikalibrasi");
+    }
+    function computeMidFoot(pts) {
+      const xs = [], ys = [], ok = i => pts[i] && pts[i].vis >= 0.5;
+      for (const [a, hl, ft] of [[LM.L_ANKLE, LM.L_HEEL, LM.L_FOOT], [LM.R_ANKLE, LM.R_HEEL, LM.R_FOOT]]) {
+        if (ok(hl) && ok(ft)) { xs.push((pts[hl].x + pts[ft].x) / 2); ys.push((pts[hl].y + pts[ft].y) / 2); }
+        else if (ok(a)) { xs.push(pts[a].x); ys.push(pts[a].y); }
+      }
+      return xs.length ? { x: xs.reduce((p, q) => p + q) / xs.length, y: ys.reduce((p, q) => p + q) / ys.length } : null;
+    }
+    function drawOverlayExtras(w, h, showBarPath) {
+      if (calibPts.length) {
+        bctx.save(); bctx.strokeStyle = "#22d3ee"; bctx.fillStyle = "#22d3ee"; bctx.lineWidth = 3;
+        calibPts.forEach(p => { bctx.beginPath(); bctx.arc(p.x, p.y, 6, 0, Math.PI * 2); bctx.fill(); });
+        if (calibPts.length === 2) {
+          bctx.beginPath(); bctx.moveTo(calibPts[0].x, calibPts[0].y); bctx.lineTo(calibPts[1].x, calibPts[1].y); bctx.stroke();
+          bctx.font = "bold 14px sans-serif"; bctx.textAlign = "left";
+          fillTextM("Ø 45 cm", (calibPts[0].x + calibPts[1].x) / 2 + 10, (calibPts[0].y + calibPts[1].y) / 2, bctx);
+        }
+        bctx.restore();
+      }
+      if (showBarPath && midFoot) {
+        bctx.save(); bctx.strokeStyle = "#e879f9"; bctx.fillStyle = "#e879f9"; bctx.lineWidth = 3; bctx.setLineDash([4, 4]);
+        bctx.beginPath(); bctx.moveTo(midFoot.x, midFoot.y - h * 0.15); bctx.lineTo(midFoot.x, midFoot.y + 10); bctx.stroke();
+        bctx.setLineDash([]); bctx.beginPath(); bctx.arc(midFoot.x, midFoot.y, 7, 0, Math.PI * 2); bctx.fill();
+        bctx.font = "bold 12px sans-serif"; bctx.textAlign = "center"; fillTextM("tengah kaki", midFoot.x, midFoot.y + 28, bctx);
+        bctx.restore();
+      }
+    }
+
+    // Pelacak bar dijalankan pada SETIAP frame video yang tampil (requestVideoFrameCallback),
+    // terpisah dari inferensi pose yang lambat.
+    function barFrameStep() {
+      if (!poseActive || !mode || !video.videoWidth) return;
+      updateBar(canvas.width, canvas.height, document.getElementById("chkBarPath").checked);
+    }
+    function stopBarLoop() {
+      if (rvfcId != null && video.cancelVideoFrameCallback) video.cancelVideoFrameCallback(rvfcId);
+      rvfcId = null; barLoopActive = false; bctx.clearRect(0, 0, canvasBar.width, canvasBar.height);
+    }
+    function startBarLoop() {
+      stopBarLoop();
+      if (!("requestVideoFrameCallback" in video)) return; // fallback: ikut loop pose
+      barLoopActive = true;
+      const cb = () => { if (!poseActive || !mode) { rvfcId = null; barLoopActive = false; return; }
+        barFrameStep(); rvfcId = video.requestVideoFrameCallback(cb); };
+      rvfcId = video.requestVideoFrameCallback(cb);
+    }
+
+    function generateFeedback(sport, m) {
+      const fb = [];
+      const add = (type, text) => fb.push({ type, text });
+
+      if (camView === "front" && m.kneeL != null && m.kneeR != null) {
+        const diff = Math.abs(m.kneeL - m.kneeR);
+        if (diff > 18) add("warn", `Asimetri lutut (${Math.round(diff)}°). Perhatikan balance.`);
+        else if (diff < 8) add("good", "Simetri lutut baik.");
+      }
+
+      switch (sport) {
+        case "angkat-besi":
+          if (m.devCm != null && camView !== "front") {
+            if (m.devCm > 10) add("warn", `Bar menjauh hingga ${m.devCm.toFixed(1)} cm dari tengah kaki. Jaga bar dekat tubuh (acuan umum, bukan standar resmi).`);
+            else if (m.devCm <= 5) add("good", `Bar dekat tengah kaki (maks ${m.devCm.toFixed(1)} cm).`);
+          } else if (m.devCm != null) {
+            if (m.devCm > 5) add("warn", `Bar bergeser lateral hingga ${m.devCm.toFixed(1)} cm dari tengah kaki.`);
+          } else if (m.maxHorizDev > 80) add("warn", "Deviasi horizontal bar besar (belum dikalibrasi). Jaga bar dekat tubuh.");
+          else if (m.maxHorizDev > 0 && m.maxHorizDev < 40) add("good", "Jalur bar relatif dekat tubuh (belum dikalibrasi).");
+          if ([m.hipL, m.hipR, m.kneeL, m.kneeR].some(Number.isFinite) && Math.min(...[m.hipL, m.hipR, m.kneeL, m.kneeR].filter(Number.isFinite)) > 160)
+            add("good", "Ekstensi penuh terdeteksi.");
+          if (m.lastVel > 350) add("good", "Kecepatan bar tinggi — power bagus.");
+          break;
+        case "powerlifting": {
+          const exercise = document.getElementById("powerliftMode")?.value || "squat";
+          if (exercise === "squat") {
+            if (m.kneeL != null && m.kneeL < 100) add("good", "Fleksi lutut terdeteksi pada fase turun; periksa kedalaman terhadap standar kompetisi dan posisi pinggul.");
+            else if (m.kneeL != null) add("warn", "Fleksi lutut terlihat terbatas pada frame ini; pastikan video mencakup fase bawah squat.");
+            if (m.hipL != null && m.kneeL != null && Math.abs(m.hipL-m.kneeL)>35) add("warn", "Sudut pinggul dan lutut berbeda cukup besar; tinjau posisi batang tubuh dan keseimbangan.");
+          } else if (exercise === "bench") {
+            if (m.elbowL != null && m.elbowL < 100) add("good", "Fase fleksi siku terdeteksi; amati titik sentuh bar dan kontrol turun.");
+            if (m.elbowL != null && m.elbowL > 160) add("good", "Ekstensi siku mendekati lockout terdeteksi.");
+            if (m.shoulderL != null && m.elbowL != null) add("good", "Pantau konsistensi sudut bahu-siku dan lintasan bar sepanjang repetisi.");
+          } else {
+            if (m.hipL != null && m.kneeL != null && m.hipL < 120 && m.kneeL < 120) add("good", "Fleksi pinggul dan lutut terdeteksi pada fase tarik; tinjau posisi awal dan bar tetap dekat tubuh.");
+            if (m.hipL != null && m.kneeL != null && m.hipL > 155 && m.kneeL > 155) add("good", "Ekstensi pinggul dan lutut mendekati lockout terdeteksi.");
+          }
+          if (m.maxHorizDev > 60) add("warn", "Deviasi horizontal bar besar; tinjau jalur bar relatif terhadap tubuh.");
+          break;
+        }
+        case "squat-deadlift":
+          if (m.kneeL != null && m.kneeL < 90) add("good", "Fleksi lutut dalam terdeteksi; cek kedalaman dengan tampilan samping.");
+          else if (m.kneeL != null && m.kneeL < 110) add("warn", "Coba periksa rentang gerak squat pada fase bawah.");
+          if (m.maxHorizDev > 60) add("warn", "Bar path kurang vertikal.");
+          break;
+        case "bench":
+          if (m.elbowL != null && m.elbowL < 90) add("good", "Siku < 90° — range bagus.");
+          if (m.elbowL != null && m.elbowL > 160) add("good", "Lockout terdeteksi.");
+          break;
+        case "general":
+          if (m.elbowL != null) {
+            if (m.elbowL < 50) add("good", "Range curl/press penuh.");
+            if (m.elbowL > 160) add("good", "Ekstensi siku penuh.");
+          }
+          break;
+        case "basket":
+          if (m.elbowR != null && m.elbowR > 140) add("good", "Follow-through baik.");
+          break;
+        case "running":
+          if (m.kneeL != null && m.kneeR != null && Math.max(m.kneeL, m.kneeR) < 100)
+            add("good", "Knee drive cukup tinggi.");
+          break;
+        case "yoga":
+          if (m.kneeL != null && m.kneeR != null && Math.abs(m.kneeL - m.kneeR) < 10)
+            add("good", "Alignment lutut simetris.");
+          break;
+        // Cabang olahraga tambahan: tampilkan metrik yang terukur tanpa
+        // mengklaim teknik benar/salah dari sudut 2D saja.
+        case "senam": case "judo": case "karate": case "taekwondo":
+        case "boxing": case "wrestling": case "pencak-silat": case "fencing":
+        case "football": case "volleyball": case "badminton": case "tennis":
+        case "swimming": case "cycling": case "golf": case "climbing":
+          {
+            const validAngles = [m.kneeL, m.kneeR, m.hipL, m.hipR,
+              m.elbowL, m.elbowR, m.shoulderL, m.shoulderR].filter(v => v != null).length;
+            if (validAngles > 0) {
+              add("good", `${validAngles}/8 sudut terukur. Gunakan angka sebagai referensi gerak 2D, bukan penilaian teknik otomatis.`);
+            } else {
+              add("warn", "Landmark belum cukup terlihat untuk menghitung sudut. Atur posisi kamera atau pastikan tubuh tidak tertutup.");
+            }
+          }
+          break;
+      }
+      if (fb.length === 0) add("good", "Gerakan terdeteksi. Lanjutkan kontrol yang baik.");
+
+      document.getElementById("feedback").innerHTML = fb.slice(0, 4).map(f =>
+        `<div class="item"><span class="dot ${f.type}"></span><span>${f.text}</span></div>`
+      ).join("");
+    }
+
+    // Analisis fase/repetisi berbasis ambang sudut 2D. Ini indikator eksperimental,
+    // bukan pengganti penilaian pelatih atau sistem resmi kompetisi.
+    function updateRepPhaseAnalysis(sport, m) {
+      const phaseEl = document.getElementById("liftPhase");
+      const countEl = document.getElementById("repCount");
+      const findEl = document.getElementById("techFinding");
+      const adviceEl = document.getElementById("techAdvice");
+      if (!phaseEl || !countEl || !findEl || !adviceEl || !m) return;
+      let phase = "Gerakan belum jelas", bottom = false, top = false;
+      const exercise = document.getElementById("powerliftMode")?.value || "squat";
+      const knee = [m.kneeL,m.kneeR].filter(Number.isFinite);
+      const hip = [m.hipL,m.hipR].filter(Number.isFinite);
+      const elbow = [m.elbowL,m.elbowR].filter(Number.isFinite);
+      const avg = a => a.length ? a.reduce((x,y)=>x+y,0)/a.length : null;
+      const k=avg(knee), h=avg(hip), e=avg(elbow);
+      if (sport === "powerlifting") {
+        if (exercise === "squat" && k != null) {
+          bottom = k < 115; top = k > 155;
+          phase = bottom ? "Fase bawah / kedalaman" : top ? "Berdiri / lockout" : (repAnalysis.phase.includes("turun") ? "Turun (eksperimental)" : "Transisi squat");
+          if (!bottom && !top) phase = k < 140 ? "Turun atau naik squat" : "Menuju posisi berdiri";
+        } else if (exercise === "bench" && e != null) {
+          bottom = e < 105; top = e > 155;
+          phase = bottom ? "Bar bawah / siku fleksi" : top ? "Lockout siku" : "Turun atau dorong bench";
+        } else if (exercise === "deadlift" && (k != null || h != null)) {
+          bottom = (k != null && k < 140) || (h != null && h < 140);
+          top = (k == null || k > 155) && (h == null || h > 155);
+          phase = top ? "Lockout / berdiri" : bottom ? "Setup atau tarikan awal" : "Tarikan / transisi";
+        }
+      } else if (sport === "angkat-besi") {
+        if (k != null && h != null) {
+          if (k < 110 && h < 120) { phase = "Posisi tangkapan rendah (indikasi)"; bottom = true; }
+          else if (k > 155 && h > 155) { phase = "Ekstensi / berdiri"; top = true; }
+          else phase = "Tarikan atau transisi";
+        } else phase = "Sudut belum cukup untuk fase";
+      }
+      // Hanya menghitung satu repetisi ketika posisi bawah diikuti posisi atas.
+      if (sport === "powerlifting" || sport === "angkat-besi") {
+        if (bottom) repAnalysis.wasBottom = true;
+        if (top && repAnalysis.wasBottom && performance.now()-repAnalysis.lastCountAt > 700) {
+          repAnalysis.count += 1; repAnalysis.wasBottom = false; repAnalysis.lastCountAt = performance.now();
+        }
+      }
+      repAnalysis.phase = phase;
+      phaseEl.textContent = phase;
+      countEl.textContent = String(repAnalysis.count);
+      const symmetry = knee.length===2 ? Math.abs(knee[0]-knee[1]) : null;
+      let finding = "Sudut terukur; perlu tinjauan visual";
+      let advice = "Periksa rekaman penuh dari sudut samping. Satu frame 2D tidak cukup untuk memutuskan valid/tidaknya repetisi.";
+      if (sport === "powerlifting" && exercise === "squat") {
+        if (k == null) { finding="Sudut lutut belum tersedia"; advice="Tampilkan pinggul, lutut, dan pergelangan kaki tanpa tertutup; gunakan kamera samping."; }
+        else if (bottom) { finding="Fase bawah terdeteksi"; advice="Periksa kedalaman secara visual: aturan kompetisi menilai posisi pinggul relatif terhadap puncak lutut; sudut lutut saja tidak membuktikannya."; }
+        else if (top) { finding="Posisi berdiri terdeteksi"; advice="Pastikan lutut dan pinggul ekstensi serta tubuh stabil sebelum repetisi berikutnya."; }
+        else { finding="Repetisi sedang berlangsung"; advice="Jaga pijakan stabil dan kontrol turun-naik; cek lutut, pinggul, serta bar dari tampak samping."; }
+      } else if (sport === "powerlifting" && exercise === "bench") {
+        if (e == null) { finding="Sudut siku belum tersedia"; advice="Pastikan bahu, siku, dan pergelangan tangan terlihat dari kamera samping."; }
+        else if (bottom) { finding="Fase siku fleksi terdeteksi"; advice="Pastikan bar menyentuh area dada yang sesuai dan tidak memantul; aplikasi tidak dapat memastikan sentuhan dada dari sudut saja."; }
+        else if (top) { finding="Ekstensi siku terdeteksi"; advice="Periksa ekstensi siku dan kestabilan bar; kepatuhan aturan juga bergantung pada jeda dan perintah juri."; }
+        else { finding="Fase turun/dorong"; advice="Amati kontrol bar, posisi pergelangan tangan, bahu, dan konsistensi lintasan."; }
+      } else if (sport === "powerlifting" && exercise === "deadlift") {
+        if (k==null && h==null) { finding="Sudut pinggul/lutut belum tersedia"; advice="Pastikan bahu, pinggul, lutut, dan pergelangan kaki terlihat dari samping."; }
+        else if (top) { finding="Posisi berdiri terdeteksi"; advice="Periksa lutut dan pinggul ekstensi, bahu tegak, dan bar terkendali; hindari menilai lockout dari satu frame saja."; }
+        else { finding="Tarikan/setup terdeteksi"; advice="Jaga bar dekat tubuh dan kontrol posisi tulang belakang; estimasi sudut 2D bukan diagnosis keselamatan."; }
+      } else {
+        finding = "Fase angkat besi: indikator awal";
+        advice = "Tinjau fase tarikan, ekstensi, tangkapan, dan pemulihan secara visual. Aplikasi belum memvalidasi fase resmi Snatch atau Clean & Jerk.";
+      }
+      if (camView === "front" && symmetry != null && symmetry > 18) { finding += " • asimetri lutut"; advice += " Perbedaan sudut lutut kiri-kanan terukur cukup besar; cek posisi kamera dan keseimbangan."; }
+      findEl.textContent = finding; adviceEl.textContent = advice;
+    }
+
+    const LIFT_ANGLE_KEYS = ["kneeL", "hipL", "elbowL", "shoulderL"];
+    function setScoreText(id, value) { const el=document.getElementById(id); if(el) el.textContent=value; }
+    function calculateAutoPoseScore(m) {
+      if (!m) return null;
+      const vals=[m.kneeL,m.kneeR,m.hipL,m.hipR,m.elbowL,m.elbowR,m.shoulderL,m.shoulderR];
+      const valid=vals.filter(Number.isFinite).length; if(valid<2) return null;
+      const diffs=[];
+      for(const [a,b] of [[m.kneeL,m.kneeR],[m.hipL,m.hipR],[m.elbowL,m.elbowR],[m.shoulderL,m.shoulderR]]) if(Number.isFinite(a)&&Number.isFinite(b)) diffs.push(Math.abs(a-b));
+      const symmetryScore=diffs.length?Math.max(0,100-(diffs.reduce((x,y)=>x+y,0)/diffs.length)*1.1):72;
+      const wSym=camView==="front"?.8:camView==="oblique"?.5:.3; return {score:Math.round(symmetryScore*wSym+Math.min(100,valid/8*100)*(1-wSym)),valid,pairs:diffs.length};
+    }
+    function calculateAutoPathScore(points) {
+      if(!Array.isArray(points)||points.length<5) return null;
+      const pts=points.filter((_,i)=>i%Math.max(1,Math.floor(points.length/60))===0); if(pts.length<4)return null;
+      const angles=[];
+      for(let i=1;i<pts.length-1;i++){const ax=pts[i].x-pts[i-1].x,ay=pts[i].y-pts[i-1].y,bx=pts[i+1].x-pts[i].x,by=pts[i+1].y-pts[i].y,la=Math.hypot(ax,ay),lb=Math.hypot(bx,by);if(la<1||lb<1)continue;angles.push(Math.acos(Math.max(-1,Math.min(1,(ax*bx+ay*by)/(la*lb))))*180/Math.PI);}
+      if(angles.length<2)return null; const meanTurn=angles.reduce((a,b)=>a+b,0)/angles.length,sharp=angles.filter(a=>a>65).length/angles.length;
+      return {score:Math.max(0,Math.min(100,Math.round(100-Math.max(0,meanTurn-18)*.75-sharp*25))),points:points.length,meanTurn};
+    }
+    function updateGymnasticsAssessment() {
+      const sport = document.getElementById("sportSelect")?.value;
+      const card = document.getElementById("gymnasticsCard");
+      if (!card) return;
+      const active = sport === "senam";
+      card.style.display = active ? "block" : "none";
+      if (!active) return;
+      const m = latestLiftMetrics;
+      const mode = document.getElementById("gymnasticsMode")?.value || "handstand";
+      const vals = m ? [m.kneeL,m.kneeR,m.hipL,m.hipR,m.elbowL,m.elbowR,m.shoulderL,m.shoulderR].filter(Number.isFinite) : [];
+      const valid = vals.length;
+      const pairs = m ? [[m.kneeL,m.kneeR],[m.hipL,m.hipR],[m.elbowL,m.elbowR],[m.shoulderL,m.shoulderR]].filter(p=>Number.isFinite(p[0])&&Number.isFinite(p[1])) : [];
+      const diffs = pairs.map(p=>Math.abs(p[0]-p[1]));
+      const avgDiff = diffs.length ? diffs.reduce((a,b)=>a+b,0)/diffs.length : null;
+      document.getElementById("gymPoseCoverage").textContent = `${valid}/8 sudut`;
+      document.getElementById("gymSymmetry").textContent = avgDiff == null ? "Belum ada" : `${Math.round(avgDiff)}° beda rata-rata`;
+      document.getElementById("gymDataQuality").textContent = valid >= 6 ? "Cukup" : valid >= 3 ? "Terbatas" : "Rendah";
+      let indicator = "Belum tersedia", finding = "Menunggu pose terdeteksi.", advice = "Pastikan atlet terlihat utuh, pencahayaan baik, dan kamera tidak terlalu miring.";
+      const avg = arr => { const a=arr.filter(Number.isFinite); return a.length?a.reduce((x,y)=>x+y,0)/a.length:null; };
+      const knee=avg([m?.kneeL,m?.kneeR]), hip=avg([m?.hipL,m?.hipR]), elbow=avg([m?.elbowL,m?.elbowR]), shoulder=avg([m?.shoulderL,m?.shoulderR]);
+      if (valid >= 3) {
+        if (mode === "handstand") {
+          const checks=[]; if(elbow!=null) checks.push(elbow>=155); if(hip!=null) checks.push(hip>=155); if(shoulder!=null) checks.push(shoulder>=140);
+          indicator = checks.length ? `${Math.round(checks.filter(Boolean).length/checks.length*100)}% cek garis` : "Sudut belum cukup";
+          finding = `Siku ${elbow==null?"—":Math.round(elbow)+"°"}; bahu ${shoulder==null?"—":Math.round(shoulder)+"°"}; pinggul ${hip==null?"—":Math.round(hip)+"°"}.`;
+          advice = checks.length && checks.every(Boolean) ? "Sudut yang tersedia tampak mendukung ekstensi; periksa garis tubuh, tumpuan tangan, dan kestabilan secara visual. Ini bukan pengesahan handstand." : "Periksa ekstensi siku dan keselarasan bahu-pinggul. Sudut ini hanya proksi 2D; gunakan tampak samping dan tinjau video.";
+        } else if (mode === "split") {
+          indicator = "Sudut split belum terukur"; finding = `Sudut pinggul kiri/kanan ${m.hipL==null?"—":Math.round(m.hipL)+"°"} / ${m.hipR==null?"—":Math.round(m.hipR)+"°"}.`;
+          advice = "Sistem saat ini tidak menghitung jarak sudut kedua kaki terhadap garis split. Nilai rentang split perlu deteksi koordinat panggul, lutut, dan pergelangan kaki yang khusus; jangan gunakan skor ini sebagai ukuran kelenturan.";
+        } else if (mode === "landing") {
+          indicator = knee==null ? "Sudut lutut belum tersedia" : knee<100 ? "Lutut sangat fleksi" : knee<145 ? "Fleksi lutut terdeteksi" : "Lutut relatif lurus";
+          finding = `Sudut lutut rata-rata ${knee==null?"—":Math.round(knee)+"°"}; pinggul ${hip==null?"—":Math.round(hip)+"°"}. Satu frame tidak menunjukkan besarnya gaya benturan.`;
+          advice = "Tinjau video beberapa frame setelah kontak: kestabilan, lutut mengikuti arah kaki, dan kontrol batang tubuh. Aplikasi belum mengukur gaya benturan atau memastikan pendaratan aman.";
+        } else {
+          indicator = "Fase belum tervalidasi"; finding = "Meroda memerlukan urutan waktu, orientasi tubuh, dan posisi tangan-kaki.";
+          advice = "Gunakan video lambat dan periksa urutan tangan menyentuh lantai, kaki melewati atas, serta pendaratan. Modul ini belum mendeteksi fase meroda otomatis.";
+        }
+        if(avgDiff!=null && avgDiff>18) finding += ` Ada perbedaan kiri-kanan sekitar ${Math.round(avgDiff)}°; pastikan bukan akibat perspektif kamera.`;
+      }
+      document.getElementById("gymMovementIndicator").textContent = indicator;
+      document.getElementById("gymFinding").textContent = finding;
+      document.getElementById("gymAdvice").textContent = advice;
+    }
+
+    // Modul observasi khusus untuk seluruh cabang non-angkat-besi/powerlifting/senam.
+    // Sudut dan saran adalah indikator 2D eksperimental, bukan skor resmi.
+    const MARTIAL_YOGA_MODES = {
+      "squat-deadlift": [["squat", "Squat: fase turun/naik"],["deadlift", "Deadlift: setup/tarikan"],["hinge", "Hip hinge / pola pinggul"]],
+      bench: [["bench-setup", "Bench press: setup"],["bench-lower", "Bench press: fase turun"],["bench-press", "Bench press: dorong/lockout"]],
+      general: [["curl", "Biceps curl"],["overhead-press", "Overhead press"],["row", "Row / tarikan"]],
+      basket: [["jump-shot", "Jump shot"],["set-shot", "Set shot"],["landing", "Pendaratan setelah lompatan"]],
+      running: [["running-stride", "Siklus langkah lari"],["knee-drive", "Knee drive"],["running-posture", "Postur batang tubuh"]],
+      yoga: [["tree", "Tree pose / keseimbangan satu kaki"],["warrior", "Warrior pose"],["down-dog", "Downward-facing dog"]],
+      judo: [["ready-stance", "Kuda-kuda dan postur siap"],["entry", "Masuk teknik / kuzushi (observasi postur)"],["turn", "Rotasi masuk bantingan (observasi 2D)"]],
+      karate: [["stance", "Kuda-kuda / stance"],["punch-guard", "Pukulan dan guard"],["front-kick", "Tendangan depan"]],
+      taekwondo: [["kick-chamber", "Tendangan: chamber / angkat lutut"],["kick-extension", "Tendangan: ekstensi kaki"],["kick-recovery", "Tendangan: pemulihan posisi"]],
+      boxing: [["boxing-guard", "Guard / posisi siap"],["straight-punch", "Pukulan lurus"],["boxing-footwork", "Footwork / posisi kaki"]],
+      wrestling: [["wrestling-stance", "Kuda-kuda rendah"],["level-change", "Perubahan level"],["shot-entry", "Masuk serangan / shot entry"]],
+      "pencak-silat": [["silat-stance", "Kuda-kuda"],["silat-kick", "Tendangan"],["silat-punch", "Pukulan dan tangkisan"]],
+      fencing: [["en-garde", "En garde / posisi siap"],["lunge", "Lunge / langkah serang"],["recovery", "Pemulihan posisi"]],
+      football: [["football-run", "Lari tanpa bola"],["kick-prep", "Persiapan tendangan"],["kick-follow", "Ayunan dan follow-through"]],
+      volleyball: [["volley-approach", "Awalan lompatan"],["spike", "Smash / spike"],["volley-landing", "Pendaratan"]],
+      badminton: [["ready", "Posisi siap"],["lunge", "Lunge / langkah menjangkau"],["overhead", "Pukulan overhead"]],
+      tennis: [["tennis-ready", "Posisi siap"],["forehand", "Forehand"],["serve", "Servis"]],
+      swimming: [["freestyle", "Gaya bebas (di atas air)"],["breaststroke", "Gaya dada (di atas air)"],["streamline", "Posisi streamline"]],
+      cycling: [["cycling-fit", "Posisi sepeda / badan"],["pedal", "Kayuhan: sudut lutut"],["upper-body", "Stabilitas tubuh atas"]],
+      golf: [["address", "Address / setup"],["backswing", "Backswing"],["downswing", "Downswing dan follow-through"]],
+      climbing: [["climbing-reach", "Jangkauan lengan"],["high-step", "High step / angkat kaki"],["hip-position", "Posisi pinggul dan batang tubuh"]]
+    };
+    const SPORT_TITLES = {
+      "squat-deadlift":"Analisis Squat & Deadlift Umum", bench:"Analisis Bench Press", general:"Analisis General Strength",
+      basket:"Analisis Basketball", running:"Analisis Lari", yoga:"Analisis Yoga / Mobility", judo:"Analisis Judo",
+      karate:"Analisis Karate", taekwondo:"Analisis Taekwondo", boxing:"Analisis Tinju / Boxing", wrestling:"Analisis Gulat",
+      "pencak-silat":"Analisis Pencak Silat", fencing:"Analisis Anggar", football:"Analisis Sepak Bola", volleyball:"Analisis Bola Voli",
+      badminton:"Analisis Bulu Tangkis", tennis:"Analisis Tenis", swimming:"Analisis Renang", cycling:"Analisis Balap Sepeda",
+      golf:"Analisis Golf", climbing:"Analisis Panjat Tebing"
+    };
+    const ANGLE_NAMES = {knee:"lutut",hip:"pinggul",elbow:"siku",shoulder:"bahu"};
+    const MODE_GUIDANCE = {
+      "squat-deadlift": {squat:["knee","Fase lutut teramati","Periksa kedalaman, kestabilan kaki, arah lutut, dan kontrol batang tubuh pada video samping."],deadlift:["hip","Sudut pinggul teramati","Periksa posisi awal, bar dekat tubuh, lintasan tarikan, dan lockout. Sudut saja tidak membuktikan repetisi valid."],hinge:["hip","Pola fleksi-ekstensi pinggul teramati","Jaga gerak dari pinggul dan periksa bentuk punggung secara visual; satu kamera 2D tidak menilai beban tulang belakang."]},
+      bench:{"bench-setup":["shoulder","Posisi bahu teramati","Periksa posisi bahu, kaki, pergelangan tangan, dan kestabilan sebelum mulai."],"bench-lower":["elbow","Fleksi siku teramati","Tinjau lintasan bar, kontrol saat turun, dan apakah bar menyentuh dada. Sentuhan dada tidak bisa dipastikan dari sudut siku."],"bench-press":["elbow","Ekstensi siku teramati","Periksa kesimetrisan dorongan, lockout, dan kestabilan bar; jeda serta perintah juri tidak bisa dideteksi dari pose."]},
+      general:{curl:["elbow","Fleksi siku teramati","Jaga siku relatif stabil dan hindari ayunan batang tubuh; cocokkan dengan tujuan latihan."],"overhead-press":["shoulder","Sudut bahu teramati","Periksa lintasan tangan/bar di atas kepala, kontrol batang tubuh, dan kenyamanan bahu."],row:["elbow","Gerak siku teramati","Periksa tarikan siku, kontrol bahu, dan hindari momentum berlebih."]},
+      basket:{"jump-shot":["elbow","Sudut siku teramati","Periksa urutan tekuk-lurus lutut, siku, pergelangan, dan follow-through pada video; sudut saja tidak menilai akurasi tembakan."],"set-shot":["elbow","Posisi siku teramati","Amati keselarasan siku dan tangan tembak, serta konsistensi posisi awal."],landing:["knee","Fleksi lutut saat pendaratan teramati","Periksa pendaratan terkontrol, lutut searah kaki, dan keseimbangan; sistem tidak mengukur gaya benturan."]},
+      running:{"running-stride":["knee","Sudut lutut saat langkah teramati","Gunakan video samping lambat untuk membandingkan langkah. Deteksi fase gait dan kontak kaki belum tervalidasi."],"knee-drive":["hip","Sudut pinggul teramati","Periksa ayunan kaki dan postur batang tubuh sepanjang beberapa langkah, bukan satu frame."],"running-posture":["shoulder","Sudut bahu teramati","Tinjau postur batang tubuh dan ayunan lengan; sudut bahu bukan ukuran efisiensi lari."]},
+      boxing:{"boxing-guard":["elbow","Posisi siku teramati","Tinjau posisi guard, dagu, kaki, dan gerak kepala pada video; landmark tidak menilai pertahanan secara penuh."],"straight-punch":["elbow","Ekstensi siku teramati","Periksa urutan kaki-pinggul-batang tubuh-lengan dan kembalinya guard. Sistem tidak mengukur daya pukul."],"boxing-footwork":["knee","Fleksi lutut teramati","Periksa basis tumpuan dan keseimbangan dari rekaman beberapa langkah."]},
+      wrestling:{"wrestling-stance":["knee","Fleksi lutut teramati","Periksa posisi rendah, lebar pijakan, dan keseimbangan. Kontak lawan dapat menutupi landmark."],"level-change":["hip","Perubahan level pinggul teramati","Tinjau urutan menekuk lutut dan pinggul serta posisi kepala pada video."],"shot-entry":["knee","Sudut lutut teramati","Periksa langkah masuk, perubahan level, dan pemulihan bersama pelatih; sistem tidak menilai keberhasilan atau keselamatan kontak."]},
+      "pencak-silat":{"silat-stance":["knee","Fleksi lutut teramati","Tinjau arah lutut terhadap kaki, lebar kuda-kuda, dan distribusi berat secara visual."],"silat-kick":["knee","Ekstensi lutut teramati","Periksa chamber, ekstensi, dan pemulihan dalam urutan frame; daya tendangan tidak terukur."],"silat-punch":["elbow","Sudut siku teramati","Amati koordinasi batang tubuh, lengan, tangkisan, dan kembali ke posisi siap."]},
+      fencing:{"en-garde":["knee","Fleksi lutut teramati","Periksa posisi en garde, jarak kaki, dan postur batang tubuh dari tampak samping."],lunge:["knee","Fase lunge teramati","Tinjau panjang langkah, kontrol lutut depan, dan pemulihan; jarak serta validitas serangan tidak terukur."],recovery:["hip","Sudut pinggul teramati","Periksa apakah atlet kembali ke posisi siap dengan keseimbangan dan kontrol."]},
+      football:{"football-run":["knee","Sudut lutut saat berlari teramati","Bandingkan beberapa langkah dan ayunan lengan. Satu frame tidak cukup menilai teknik lari."],"kick-prep":["hip","Sudut pinggul teramati","Periksa kaki tumpu, posisi panggul, dan persiapan ayunan dari beberapa frame."],"kick-follow":["knee","Ekstensi/fleksi lutut teramati","Tinjau ayunan kaki dan follow-through; akurasi, kecepatan bola, dan daya tendang tidak diukur."]},
+      volleyball:{"volley-approach":["knee","Fleksi lutut saat awalan teramati","Periksa ritme awalan, ayunan lengan, dan koordinasi lompatan melalui video."],spike:["shoulder","Sudut bahu teramati","Tinjau urutan awalan, rotasi batang tubuh, kontak tangan dan follow-through; tinggi lompatan tidak dihitung dari sudut ini."],"volley-landing":["knee","Fleksi lutut saat pendaratan teramati","Periksa pendaratan seimbang dan lutut mengikuti arah kaki; gaya benturan tidak diukur."]},
+      badminton:{ready:["knee","Fleksi lutut posisi siap teramati","Periksa posisi siap, tumpuan, dan kesiapan bergerak dari video."],lunge:["knee","Fleksi lutut saat lunge teramati","Periksa jarak langkah, kontrol lutut, dan pemulihan ke posisi tengah."],overhead:["shoulder","Sudut bahu teramati","Tinjau rotasi batang tubuh, posisi siku, dan follow-through; kecepatan shuttle tidak diukur."]},
+      tennis:{"tennis-ready":["knee","Fleksi lutut posisi siap teramati","Periksa keseimbangan dan basis tumpuan."],forehand:["shoulder","Sudut bahu teramati","Amati persiapan, rotasi batang tubuh, kontak raket, dan follow-through dalam urutan frame."],serve:["shoulder","Sudut bahu saat servis teramati","Periksa urutan toss, posisi bahu/siku, dan pendaratan; beban bahu 3D tidak dapat disimpulkan."]},
+      swimming:{freestyle:["shoulder","Sudut bahu pada cuplikan teramati","Gunakan video jelas di atas air; refleksi, percikan, dan kamera bawah air dapat menurunkan akurasi."],breaststroke:["knee","Sudut lutut pada cuplikan teramati","Periksa urutan tarikan kaki pada beberapa frame; model ini bukan analisis hidrodinamika."],streamline:["shoulder","Sudut bahu teramati","Periksa keselarasan tubuh dari tampak samping. Pose 2D tidak mengukur hambatan air."]},
+      cycling:{"cycling-fit":["hip","Sudut pinggul teramati","Periksa posisi sadel, jangkauan setang, dan kenyamanan bersama ahli bike-fit; sudut tunggal bukan diagnosis."],pedal:["knee","Sudut lutut teramati","Rekam satu siklus penuh dari samping dan evaluasi titik atas/bawah pedal; video 2D tidak menentukan daya kayuh."],"upper-body":["shoulder","Sudut bahu teramati","Tinjau stabilitas bahu dan batang tubuh sepanjang beberapa putaran pedal."]},
+      golf:{address:["hip","Sudut pinggul saat setup teramati","Periksa postur awal, lutut rileks, dan jarak bola sesuai instruksi pelatih."],backswing:["shoulder","Sudut bahu teramati","Tinjau urutan putaran, keseimbangan, dan posisi pergelangan pada beberapa frame; rotasi 3D tidak terukur akurat."],downswing:["hip","Gerak pinggul teramati","Bandingkan transisi downswing dan follow-through; sudut ini tidak memprediksi arah atau jarak bola."]},
+      climbing:{"climbing-reach":["shoulder","Jangkauan bahu teramati","Periksa kontrol skapula dan posisi kaki; pegangan/dinding dapat menutupi landmark."],"high-step":["hip","Fleksi pinggul teramati","Tinjau penempatan kaki dan kontrol pinggul tanpa memaksa rentang gerak."],"hip-position":["hip","Sudut pinggul teramati","Periksa kedekatan pinggul dengan dinding, pijakan, dan keseimbangan melalui video."]},
+      taekwondo:{"kick-chamber":["knee","Fleksi lutut teramati","Rekam dari samping; periksa chamber, keseimbangan kaki tumpu, dan posisi guard."],"kick-extension":["knee","Ekstensi lutut teramati","Periksa lintasan kaki, posisi panggul, dan kontrol tanpa mengunci lutut secara paksa."],"kick-recovery":["knee","Pemulihan perlu ditinjau video","Periksa kaki kembali ke posisi siap dan keseimbangan pada beberapa frame."]},
+      karate:{stance:["knee","Fleksi lutut teramati","Tinjau lebar kuda-kuda, arah lutut terhadap kaki, dan postur."],"punch-guard":["elbow","Sudut siku teramati","Periksa posisi guard, rotasi batang tubuh, dan kembalinya tangan; daya pukul tidak diukur."],"front-kick":["knee","Ekstensi lutut teramati","Tinjau chamber, ekstensi, dan pemulihan secara berurutan."]},
+      judo:{"ready-stance":["knee","Postur siap teramati","Periksa posisi dasar, fleksi lutut-pinggul, dan keseimbangan."],entry:["hip","Sudut pinggul saat masuk teramati","Tinjau urutan langkah dan perubahan level; sistem tidak mendeteksi kuzushi atau kontak pasangan."],turn:["shoulder","Orientasi tubuh perlu ditinjau video","Rotasi/bantingan memerlukan tampak multi-sudut dan pengawasan pelatih; tidak menilai keberhasilan atau keselamatan."]},
+      yoga:{tree:["knee","Sudut lutut dan keseimbangan perlu ditinjau","Pose pohon asimetris; perbedaan kiri-kanan tidak otomatis salah. Periksa kestabilan selama beberapa detik."],warrior:["knee","Fleksi lutut teramati","Pastikan kamera dan arah kaki sesuai variasi Warrior I/II; variasi pose memiliki alignment berbeda."],"down-dog":["shoulder","Sudut bahu teramati","Periksa panjang tulang belakang, kenyamanan bahu/pergelangan, dan instruksi guru; sudut 2D bukan diagnosis."]}
+    };
+    function updateMartialYogaAssessment() {
+      const sport = document.getElementById("sportSelect")?.value;
+      const card = document.getElementById("martialYogaCard");
+      if (!card) return;
+      const active = Object.prototype.hasOwnProperty.call(MARTIAL_YOGA_MODES, sport) && sport !== "angkat-besi" && sport !== "powerlifting" && sport !== "senam";
+      card.style.display = active ? "block" : "none";
+      if (!active) return;
+      const select = document.getElementById("martialYogaMode");
+      const modes = MARTIAL_YOGA_MODES[sport] || [];
+      const previous = select.value;
+      if (select.dataset.sport !== sport) {
+        select.innerHTML = modes.map(([v, label]) => `<option value="${v}">${label}</option>`).join("");
+        select.dataset.sport = sport;
+        if (modes.some(([v]) => v === previous)) select.value = previous;
+      }
+      document.getElementById("martialYogaTitle").textContent = (SPORT_TITLES[sport] || "Analisis Cabang Olahraga") + " — Indikator Awal";
+      const mode = select.value || modes[0]?.[0];
+      const m = latestLiftMetrics;
+      const vals = m ? [m.kneeL,m.kneeR,m.hipL,m.hipR,m.elbowL,m.elbowR,m.shoulderL,m.shoulderR].filter(Number.isFinite) : [];
+      const pairs = m ? [[m.kneeL,m.kneeR],[m.hipL,m.hipR],[m.elbowL,m.elbowR],[m.shoulderL,m.shoulderR]].filter(p=>Number.isFinite(p[0])&&Number.isFinite(p[1])) : [];
+      const diffs = pairs.map(p=>Math.abs(p[0]-p[1]));
+      const avgDiff = diffs.length ? diffs.reduce((a,b)=>a+b,0)/diffs.length : null;
+      const avg = a => { const x=a.filter(Number.isFinite); return x.length?x.reduce((p,q)=>p+q,0)/x.length:null; };
+      const knee=avg([m?.kneeL,m?.kneeR]), hip=avg([m?.hipL,m?.hipR]), elbow=avg([m?.elbowL,m?.elbowR]), shoulder=avg([m?.shoulderL,m?.shoulderR]);
+      const guidance = MODE_GUIDANCE[sport]?.[mode];
+      const key = guidance?.[0] || "knee";
+      const value = ({knee,hip,elbow,shoulder})[key];
+      document.getElementById("myCoverage").textContent = `${vals.length}/8 sudut`;
+      document.getElementById("mySymmetry").textContent = avgDiff==null ? "Belum ada" : `${Math.round(avgDiff)}° beda rata-rata`;
+      document.getElementById("myQuality").textContent = vals.length>=6 ? "Cukup" : vals.length>=3 ? "Terbatas" : "Rendah";
+      let indicator="Belum tersedia", finding="Menunggu pose terdeteksi.", advice="Pastikan atlet terlihat utuh, pencahayaan baik, dan kamera sesuai bidang gerak.";
+      if(vals.length>=2) {
+        if(value==null) indicator=`Sudut ${ANGLE_NAMES[key]||key} belum tersedia`;
+        else if(key==="knee") indicator=value<115?"Fleksi lutut relatif besar":value>155?"Lutut relatif terbuka":"Fleksi/ekstensi lutut teramati";
+        else if(key==="hip") indicator=value<115?"Fleksi pinggul teramati":value>155?"Pinggul relatif terbuka":"Gerak pinggul teramati";
+        else if(key==="elbow") indicator=value<100?"Fleksi siku teramati":value>155?"Ekstensi siku teramati":"Gerak siku teramati";
+        else indicator=value>150?"Bahu relatif terbuka":"Sudut bahu teramati";
+        finding = `${guidance?.[1] || "Sudut sendi terukur"}: ${value==null?"—":Math.round(value)+"°"}. Sudut lain — pinggul ${hip==null?"—":Math.round(hip)+"°"}, lutut ${knee==null?"—":Math.round(knee)+"°"}, siku ${elbow==null?"—":Math.round(elbow)+"°"}, bahu ${shoulder==null?"—":Math.round(shoulder)+"°"}.`;
+        advice = guidance?.[2] || "Tinjau urutan gerak melalui video dari sudut yang sesuai; satu frame tidak cukup untuk menilai seluruh teknik.";
+        if(avgDiff!=null&&avgDiff>20) finding+=` Selisih kiri-kanan rata-rata ${Math.round(avgDiff)}°; periksa apakah akibat gerak atau perspektif kamera.`;
+      }
+      document.getElementById("myIndicator").textContent=indicator;
+      document.getElementById("myFinding").textContent=finding;
+      document.getElementById("myAdvice").textContent=advice;
+    }
+
+    function calculateTechniqueIndicator(sport, m, pose, path) {
+      if (!m || !pose) return null;
+      let score=pose.score, notes=[]; const exercise=document.getElementById("powerliftMode")?.value||"squat";
+      const avg=(a)=>{const v=a.filter(Number.isFinite);return v.length?v.reduce((x,y)=>x+y,0)/v.length:null;};
+      const knee=avg([m.kneeL,m.kneeR]), hip=avg([m.hipL,m.hipR]), elbow=avg([m.elbowL,m.elbowR]);
+      if(sport==="powerlifting"){
+        if(exercise==="squat"){
+          if(knee==null){score-=10;notes.push("sudut lutut belum lengkap");}
+          else if(knee<115) notes.push("fase bawah terdeteksi; validasi kedalaman secara visual");
+          else if(knee>155) notes.push("posisi berdiri terdeteksi");
+          else notes.push("transisi squat terdeteksi");
+          if(Number.isFinite(m.kneeL)&&Number.isFinite(m.kneeR)&&Math.abs(m.kneeL-m.kneeR)>18){score-=10;notes.push("periksa asimetri lutut");}
+        } else if(exercise==="bench"){
+          if(elbow==null){score-=10;notes.push("sudut siku belum lengkap");}
+          else if(elbow<105)notes.push("fase siku fleksi terdeteksi; cek sentuhan dada secara visual");
+          else if(elbow>155)notes.push("ekstensi siku terdeteksi; cek lockout secara visual");
+          else notes.push("fase turun/dorong terdeteksi");
+          if(Number.isFinite(m.elbowL)&&Number.isFinite(m.elbowR)&&Math.abs(m.elbowL-m.elbowR)>18){score-=10;notes.push("periksa asimetri siku");}
+        } else {
+          if(knee==null||hip==null){score-=10;notes.push("sudut pinggul/lutut belum lengkap");}
+          else if(knee>155&&hip>155)notes.push("posisi berdiri/lockout terdeteksi; validasi visual");
+          else notes.push("fase setup/tarikan terdeteksi");
+          if(Number.isFinite(m.kneeL)&&Number.isFinite(m.kneeR)&&Math.abs(m.kneeL-m.kneeR)>18){score-=8;notes.push("periksa asimetri lutut");}
+        }
+      } else {
+        notes.push(document.getElementById("liftMode")?.value==="snatch"?"Snatch: tinjau tarikan, tangkapan, dan stabilitas secara visual":"Clean & Jerk: tinjau clean, front rack, dip-drive, jerk, dan stabilitas secara visual");
+      }
+      if(path) notes.push(`lintasan ${path.points} titik; skor kelancaran ${path.score}/100`); else notes.push("Bar Path belum cukup untuk dianalisis");
+      return {score:Math.max(0,Math.min(100,Math.round(score))),notes};
+    }
+    function updateAutomaticLiftScore() {
+      const sport=document.getElementById("sportSelect").value; if(sport!=="angkat-besi"&&sport!=="powerlifting")return;
+      const modeName=sport==="powerlifting"?({squat:"Squat",bench:"Bench Press",deadlift:"Deadlift"}[document.getElementById("powerliftMode").value]||"Squat"):(document.getElementById("liftMode").value==="snatch"?"Snatch":"Clean & Jerk");
+      const pose=calculateAutoPoseScore(latestLiftMetrics), path=calculateAutoPathScore(barPath), tech=calculateTechniqueIndicator(sport,latestLiftMetrics,pose,path);
+      setScoreText("poseScore",pose?`${pose.score}/100`:"Menunggu pose"); setScoreText("pathScore",path?`${path.score}/100`:"Menunggu bar");
+      if(tech){setScoreText("totalScore",`${tech.score}/100`);setScoreText("scoreQuality",pose.valid>=6?(path&&path.points>=20?"Cukup":"Pose saja"):"Terbatas");setScoreText("scoreDetails",`${modeName} • Skor indikator eksperimental: ${tech.notes.join("; ")}. Bukan nilai kompetisi dan bukan ukuran validitas repetisi.`);}
+      else {setScoreText("totalScore","Menunggu data");setScoreText("scoreQuality","Menunggu");setScoreText("scoreDetails",`${modeName}: aktifkan Live Pose dan pastikan minimal dua sudut terukur. Untuk lintasan, tandai bar lalu aktifkan Lacak Otomatis.`);}
+    }
+
+    // Layar portrait kedua: menampilkan jalur saja, diskalakan agar seluruh lintasan terlihat.
+    function redrawBarPathDisplay() {
+      const display = document.getElementById("barPathDisplay");
+      if (!display) return;
+      const dctx = display.getContext("2d");
+      const W = display.width, H = display.height;
+      dctx.clearRect(0, 0, W, H);
+      dctx.fillStyle = "#070d18";
+      dctx.fillRect(0, 0, W, H);
+
+      // Grid dan garis tengah membantu melihat penyimpangan horizontal.
+      dctx.strokeStyle = "rgba(148,163,184,.16)";
+      dctx.lineWidth = 1;
+      for (let x = 36; x < W; x += 36) {
+        dctx.beginPath(); dctx.moveTo(x, 20); dctx.lineTo(x, H - 20); dctx.stroke();
+      }
+      for (let y = 40; y < H; y += 40) {
+        dctx.beginPath(); dctx.moveTo(20, y); dctx.lineTo(W - 20, y); dctx.stroke();
+      }
+      dctx.strokeStyle = "rgba(34,211,238,.45)";
+      dctx.setLineDash([6, 6]);
+      dctx.beginPath(); dctx.moveTo(W / 2, 20); dctx.lineTo(W / 2, H - 20); dctx.stroke();
+      dctx.setLineDash([]);
+
+      if (!barPath.length) {
+        dctx.fillStyle = "#9aadc8";
+        dctx.font = "16px Segoe UI, sans-serif";
+        dctx.textAlign = "center";
+        dctx.fillText("Bar Path belum direkam", W / 2, H / 2 - 8);
+        dctx.font = "12px Segoe UI, sans-serif";
+        dctx.fillText("Tandai titik bar lalu aktifkan Lacak Otomatis", W / 2, H / 2 + 18);
+        return;
+      }
+
+      const xs = barPath.map(p => p.x), ys = barPath.map(p => p.y);
+      const minX = Math.min(...xs), maxX = Math.max(...xs);
+      const minY = Math.min(...ys), maxY = Math.max(...ys);
+      const pad = 54;
+      const spanX = Math.max(40, maxX - minX), spanY = Math.max(40, maxY - minY);
+      const scale = Math.min((W - pad * 2) / spanX, (H - pad * 2) / spanY);
+      const drawW = spanX * scale, drawH = spanY * scale;
+      const left = (W - drawW) / 2, top = (H - drawH) / 2;
+      const mapPoint = p => ({ x: left + (p.x - minX) * scale, y: top + (p.y - minY) * scale });
+
+      dctx.lineWidth = 5;
+      dctx.lineCap = "round";
+      dctx.lineJoin = "round";
+      dctx.strokeStyle = "#f97316";
+      dctx.beginPath();
+      const first = mapPoint(barPath[0]);
+      dctx.moveTo(first.x, first.y);
+      for (let i = 1; i < barPath.length; i++) {
+        const q = mapPoint(barPath[i]);
+        dctx.lineTo(q.x, q.y);
+      }
+      dctx.stroke();
+
+      // Start marker green; last recorded point red.
+      dctx.fillStyle = "#22c55e";
+      dctx.beginPath(); dctx.arc(first.x, first.y, 8, 0, Math.PI * 2); dctx.fill();
+      const last = mapPoint(barPath[barPath.length - 1]);
+      dctx.fillStyle = "#ef4444";
+      dctx.beginPath(); dctx.arc(last.x, last.y, 8, 0, Math.PI * 2); dctx.fill();
+      dctx.fillStyle = "#e8eef8";
+      dctx.font = "12px Segoe UI, sans-serif";
+      dctx.textAlign = "left";
+      dctx.fillText(`Titik: ${barPath.length}`, 14, H - 12);
+    }
+
+    function resetBarPath() {
+      barPath = [];
+      lastBarPoint = null;
+      smoothBar = null;
+      framesWithoutPose = 0;
+      pathLengthPx = 0;
+      maxHorizDev = 0;
+      pathStartX = null;
+      lastVel = 0;
+      fixedVerticalX = null;
+      barTemplate = null;
+      currentBarXY = null;
+      markBarArmed = false;
+      document.getElementById("pathPoints").textContent = "0";
+      curDevPx = null; maxDevAbsPx = 0; midFoot = null;
+      updateBarStats();
+      document.getElementById("barPos").textContent = "—";
+      redrawBarPathDisplay();
+      updateAutomaticLiftScore();
+    }
+
+    // ========== Event Listeners ==========
+    document.getElementById("btnCamera").addEventListener("click", () => startCamera(camFacing));
+    document.getElementById("btnFlipCam").addEventListener("click", flipCamera);
+    // Di HP, kamera bisa berhenti saat pindah tab/aplikasi; lanjutkan saat kembali
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && mode === "camera" && video.paused) video.play().catch(() => {});
+    });
+    document.getElementById("btnStopAll").addEventListener("click", stopAll);
+    document.getElementById("btnPoseToggle").addEventListener("click", togglePose);
+    document.getElementById("btnTrackAuto").addEventListener("click", toggleTrackAuto);
+    document.getElementById("btnMarkPoint").addEventListener("click", markBarPoint);
+    document.getElementById("btnResetPath").addEventListener("click", resetBarPath);
+    function updateStrengthBranchUI() {
+      const sport = document.getElementById("sportSelect").value;
+      const card = document.getElementById("weightliftingScoreCard");
+      const isWeightlifting = sport === "angkat-besi";
+      const isPowerlifting = sport === "powerlifting";
+      card.style.display = (isWeightlifting || isPowerlifting) ? "block" : "none";
+      document.getElementById("liftMode").style.display = isWeightlifting ? "block" : "none";
+      document.getElementById("liftModeLabel").style.display = isWeightlifting ? "block" : "none";
+      document.getElementById("powerliftMode").style.display = isPowerlifting ? "block" : "none";
+      document.getElementById("powerliftModeLabel").style.display = isPowerlifting ? "block" : "none";
+      document.getElementById("scoreCardTitle").textContent = isPowerlifting ? "Penilaian Otomatis — Powerlifting" : "Penilaian Otomatis — Angkat Besi";
+      document.getElementById("scoreDisclaimer").innerHTML = isPowerlifting
+        ? "<strong>Catatan:</strong> skor adalah indikator awal dari keterlihatan/simetri pose dan kelancaran lintasan; bukan penilaian resmi IPF, bukan validasi teknik, dan tidak memeriksa semua aturan kompetisi. Gunakan kamera samping dan bar yang terlihat jelas."
+        : "<strong>Catatan:</strong> skor otomatis ini merupakan indikator awal berdasarkan keterlihatan/simetri pose dan kelancaran lintasan, bukan skor resmi IWF atau penilaian teknik yang tervalidasi. Kamera samping dan pelacakan bar yang stabil sangat disarankan.";
+      repAnalysis={phase:"Menunggu gerakan",count:0,wasBottom:false,lastPhase:"",lastCountAt:0};
+      updateAutomaticLiftScore();
+    }
+    document.getElementById("sportSelect").addEventListener("change", () => { updateStrengthBranchUI(); updateGymnasticsAssessment(); updateMartialYogaAssessment(); });
+    document.getElementById("liftMode").addEventListener("change", updateAutomaticLiftScore);
+    document.getElementById("gymnasticsMode").addEventListener("change", updateGymnasticsAssessment);
+    document.getElementById("martialYogaMode").addEventListener("change", updateMartialYogaAssessment);
+    document.getElementById("powerliftMode").addEventListener("change", () => { repAnalysis={phase:"Menunggu gerakan",count:0,wasBottom:false,lastPhase:"",lastCountAt:0}; updateAutomaticLiftScore(); });
+    document.getElementById("camView").addEventListener("change", (e) => {
+      camView = e.target.value;
+      el("camViewNote", CAM_NOTES[camView]);
+      updateBarStats(); updateAutomaticLiftScore();
+    });
+    document.getElementById("btnCalib").addEventListener("click", () => {
+      if (!mode || !video.videoWidth) { overlayInfo.textContent = "Muat video/kamera dulu, lalu kalibrasi."; return; }
+      markBarArmed = false; calibArmed = true; calibPts = []; pxPerCm = null;
+      canvas.style.cursor = "crosshair";
+      overlayInfo.textContent = "Kalibrasi: klik tepi ATAS lalu tepi BAWAH plat (diameter 45 cm).";
+      updateCalibStatus(); updateBarStats();
+    });
+    el("camViewNote", CAM_NOTES[camView]); updateCalibStatus(); updateBarStats();
+    updateStrengthBranchUI();
+    updateGymnasticsAssessment();
+    updateMartialYogaAssessment();
+    redrawBarPathDisplay();
+    updateAutomaticLiftScore();
+
+    // Klik pada video/canvas untuk menandai titik bar manual (garis vertikal tetap)
+    // Berguna dari samping saat pergelangan tertutup barbel
+    canvas.style.pointerEvents = "auto";
+    canvas.style.cursor = "default";
+    canvas.addEventListener("click", (e) => {
+      if (!mode || (!markBarArmed && !calibArmed)) return;
+      const rect = canvas.getBoundingClientRect();
+      // object-fit: contain memberi letterbox (video portrait) — hitung area gambar sebenarnya
+      const sc = Math.min(rect.width / canvas.width, rect.height / canvas.height);
+      const offX = (rect.width - canvas.width * sc) / 2, offY = (rect.height - canvas.height * sc) / 2;
+      let ex = e.clientX - rect.left;
+      if (canvas.classList.contains("mirror")) ex = rect.width - ex;
+      const x = (ex - offX) / sc, y = (e.clientY - rect.top - offY) / sc;
+      if (x < 0 || y < 0 || x > canvas.width || y > canvas.height) return;
+      if (calibArmed) {
+        calibPts.push({ x, y });
+        if (calibPts.length === 2) {
+          const dx = calibPts[1].x - calibPts[0].x, dy = calibPts[1].y - calibPts[0].y;
+          const dist = camView === "side" ? Math.hypot(dx, dy) : Math.abs(dy); // depan/45°: pakai tinggi (vertikal) plat
+          if (dist < 10) { alert("Titik terlalu dekat. Klik tepi atas dan tepi bawah plat."); calibPts = []; }
+          else { pxPerCm = dist / PLATE_CM; calibArmed = false; canvas.style.cursor = "default"; }
+          updateBarStats();
+        }
+        updateCalibStatus();
+        if (poseActive) { lastVideoTime = -1; barFrameStep(); }
+        else { bctx.clearRect(0, 0, canvas.width, canvas.height); drawOverlayExtras(canvas.width, canvas.height, true); }
+        return;
+      }
+      resetBarPath();
+      captureBarTemplate(x, y);
+      markBarArmed = false;
+      canvas.style.cursor = "default";
+      barPath.push({ x, y });
+      document.getElementById("pathPoints").textContent = barPath.length;
+      if (poseActive) { lastVideoTime = -1; barFrameStep(); }
+      else { bctx.clearRect(0, 0, canvas.width, canvas.height); drawFixedVerticalLine(canvas.height); bctx.beginPath(); bctx.arc(x, y, 10, 0, Math.PI * 2); bctx.fillStyle = PATH_COLOR; bctx.fill(); }
+    });
+    document.getElementById("sportSelect").addEventListener("change", () => {
+      updateSportInfo();
+      resetBarPath();
+    });
+
+    document.getElementById("videoFile").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (file) loadVideoFile(file);
+      e.target.value = "";
+    });
+
+    // Playback
+    document.getElementById("btnPlay").addEventListener("click", () => {
+      if (mode === "video") {
+        video.play().catch(() => {});
+        if (poseActive && !animId) detectLoop();
+      }
+    });
+    document.getElementById("btnPause").addEventListener("click", () => {
+      if (mode === "video") video.pause();
+    });
+    document.getElementById("btnStopVideo").addEventListener("click", () => {
+      if (mode === "video") {
+        video.pause();
+        video.currentTime = 0;
+        lastVideoTime = -1;
+        repAnalysis = { phase: "Menunggu gerakan", count: 0, wasBottom: false, lastPhase: "", lastCountAt: 0 };
+        updateTimeDisplay();
+        // keep pose loop running so last frame can still be analyzed if desired
+      }
+    });
+    document.getElementById("btnMute").addEventListener("click", () => {
+      video.muted = !video.muted;
+      document.getElementById("btnMute").textContent = video.muted ? "🔇 Mute" : "🔊 Suara";
+    });
+    document.getElementById("speedSelect").addEventListener("change", (e) => {
+      video.playbackRate = parseFloat(e.target.value);
+    });
+    document.getElementById("seekBar").addEventListener("input", (e) => {
+      if (mode === "video" && video.duration) {
+        video.currentTime = (e.target.value / 1000) * video.duration;
+        updateTimeDisplay();
+        // force re-detect on seek
+        lastVideoTime = -1;
+      }
+    });
+
+    video.addEventListener("timeupdate", () => {
+      if (mode === "video") updateTimeDisplay();
+    });
+    video.addEventListener("ended", () => {
+      if (mode === "video") updateTimeDisplay();
+    });
+
+    // Init
+    updateSportInfo();
+    if (!navigator.mediaDevices?.getUserMedia) {
+      overlayInfo.textContent = "Live Kamera tidak tersedia di halaman ini (butuh HTTPS). Gunakan tombol 🎥 Rekam Kamera HP.";
+    }
+    initPose().catch(err => {
+      console.error(err);
+      setStatus("Gagal muat model");
+      overlayInfo.textContent = "Gagal memuat MediaPipe. Cek koneksi internet.";
+    });
+  </script>
+</body>
+</html>

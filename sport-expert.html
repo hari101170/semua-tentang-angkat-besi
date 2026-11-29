@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kalkulator Sport Expert | Weightlifting Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0b0f19;
+      --bg-secondary: #121826;
+      --bg-card: #1a2234;
+      --bg-input: #0f1520;
+      --border: #2a3548;
+      --accent: #ff6b35;
+      --accent-glow: rgba(255, 107, 53, 0.35);
+      --accent-soft: #ff8c5a;
+      --blue: #3b82f6;
+      --blue-soft: #60a5fa;
+      --green: #22c55e;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --success: #10b981;
+      --radius: 16px;
+      --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      background-image: 
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(255, 107, 53, 0.12), transparent),
+        radial-gradient(ellipse 60% 40% at 100% 100%, rgba(59, 130, 246, 0.08), transparent);
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 32px 20px 60px;
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, rgba(255, 107, 53, 0.15), rgba(255, 107, 53, 0.05));
+      border: 1px solid rgba(255, 107, 53, 0.3);
+      color: var(--accent-soft);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 5vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, #fff 0%, #cbd5e1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* Control Panel */
+    .control-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .control-panel::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--blue));
+    }
+
+    .control-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 640px) {
+      .control-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    select, input[type="number"] {
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      background: var(--bg-input);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      padding: 14px 16px;
+      width: 100%;
+      transition: all 0.2s ease;
+      outline: none;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 42px;
+      cursor: pointer;
+    }
+
+    select:hover, input[type="number"]:hover {
+      border-color: #3d4a63;
+    }
+
+    select:focus, input[type="number"]:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      opacity: 0.6;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: 4px;
+    }
+
+    /* Total Display */
+    .total-display {
+      margin-top: 24px;
+      padding: 20px;
+      background: linear-gradient(135deg, rgba(255, 107, 53, 0.12), rgba(59, 130, 246, 0.08));
+      border: 1px solid rgba(255, 107, 53, 0.25);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .total-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .total-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+    }
+
+    .total-unit {
+      font-size: 1rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-left: 4px;
+    }
+
+    /* Results Table */
+    .results-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .results-header {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .results-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .results-count {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-dim);
+      background: var(--bg-input);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead {
+      background: var(--bg-secondary);
+    }
+
+    th {
+      text-align: left;
+      padding: 14px 20px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    th:last-child,
+    td:last-child {
+      text-align: right;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s ease;
+    }
+
+    tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    tbody tr.active-row {
+      background: rgba(255, 107, 53, 0.08);
+    }
+
+    tbody tr.active-row td {
+      color: var(--accent-soft);
+    }
+
+    td {
+      padding: 16px 20px;
+      font-size: 15px;
+      vertical-align: middle;
+    }
+
+    .no-col {
+      color: var(--text-dim);
+      font-weight: 600;
+      font-size: 13px;
+      width: 48px;
+    }
+
+    .jenis {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .percent {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: var(--blue-soft);
+      background: rgba(59, 130, 246, 0.1);
+      padding: 4px 10px;
+      border-radius: 8px;
+      display: inline-block;
+    }
+
+    .hasil {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--green);
+    }
+
+    .hasil span {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-dim);
+      margin-left: 2px;
+    }
+
+    /* Footer note */
+    .footer-note {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-dim);
+    }
+
+    .footer-note strong {
+      color: var(--text-muted);
+    }
+
+    /* Responsive table */
+    @media (max-width: 600px) {
+      th, td {
+        padding: 12px 14px;
+      }
+      .hasil {
+        font-size: 14px;
+      }
+      .total-value {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6.5 6.5h11v11h-11z"/><path d="M2 12h4M18 12h4M12 2v4M12 18v4"/></svg>
+        Sport Expert
+      </div>
+      <h1>Kalkulator Angkatan</h1>
+      <p class="subtitle">Hitung beban ideal untuk setiap gerakan berdasarkan Total Angkatan atau lift tertentu</p>
+    </header>
+
+    <div class="control-panel">
+      <div class="control-grid">
+        <div class="field-group">
+          <label for="baseLift">Pilih Basis Perhitungan</label>
+          <select id="baseLift" aria-label="Pilih jenis angkatan sebagai basis">
+            <option value="0">1. Total Angkatan</option>
+            <option value="1">2. Snatch</option>
+            <option value="2">3. Clean &amp; Jerk</option>
+            <option value="3">4. Standing Snatch</option>
+            <option value="4">5. Standing Clean</option>
+            <option value="5">6. Jerk Standard</option>
+            <option value="6">7. Front Squat</option>
+            <option value="7">8. Back Squat</option>
+            <option value="8">9. Dead Lift</option>
+            <option value="9">10. Bench Press</option>
+          </select>
+          <p class="hint">Pilih lift yang ingin Anda input, lalu masukkan beratnya</p>
+        </div>
+
+        <div class="field-group">
+          <label for="inputValue">Input Berat (kg)</label>
+          <input type="number" id="inputValue" value="303" min="0" step="0.5" placeholder="Masukkan berat...">
+          <p class="hint">Semua nilai lain akan terhitung otomatis</p>
+        </div>
+      </div>
+
+      <div class="total-display">
+        <div>
+          <div class="total-label">Total Angkatan (dihitung)</div>
+          <div class="total-value" id="totalDisplay">303<span class="total-unit">kg</span></div>
+        </div>
+        <div style="font-size:13px;color:var(--text-dim);max-width:220px;text-align:right;">
+          Semua lift di bawah dihitung dari Total Angkatan × Model %
+        </div>
+      </div>
+    </div>
+
+    <div class="results-card">
+      <div class="results-header">
+        <span class="results-title">Hasil Perhitungan</span>
+        <span class="results-count">10 Gerakan</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>Jenis Angkatan</th>
+            <th>Model %</th>
+            <th>Hasil Hitung</th>
+          </tr>
+        </thead>
+        <tbody id="resultsBody">
+          <!-- filled by JS -->
+        </tbody>
+      </table>
+    </div>
+
+    <p class="footer-note">
+      Model % bersifat <strong>tetap</strong> · Ubah basis atau input → semua nilai update otomatis
+    </p>
+  </div>
+
+  <script>
+    // Data lengkap 10 pilihan (saling terkoneksi)
+    const lifts = [
+      { no: 1, name: "Total Angkatan",   pct: 1.000 },
+      { no: 2, name: "Snatch",            pct: 0.444 },
+      { no: 3, name: "Clean & Jerk",      pct: 0.556 },
+      { no: 4, name: "Standing Snatch",   pct: 0.364 },
+      { no: 5, name: "Standing Clean",    pct: 0.456 },
+      { no: 6, name: "Jerk Standard",     pct: 0.525 },
+      { no: 7, name: "Front Squat",       pct: 0.620 },
+      { no: 8, name: "Back Squat",        pct: 0.720 },
+      { no: 9, name: "Dead Lift",         pct: 0.750 },
+      { no:10, name: "Bench Press",       pct: 0.400 }
+    ];
+
+    const baseSelect = document.getElementById('baseLift');
+    const inputEl    = document.getElementById('inputValue');
+    const totalDisp  = document.getElementById('totalDisplay');
+    const tbody      = document.getElementById('resultsBody');
+
+    function formatKg(val) {
+      // Tampilkan 1 desimal jika ada, atau bulat
+      return Number.isInteger(val) ? val.toString() : val.toFixed(1);
+    }
+
+    function calculate() {
+      const baseIdx = parseInt(baseSelect.value, 10);
+      const inputVal = parseFloat(inputEl.value) || 0;
+
+      // Hitung Total Angkatan dari lift yang dipilih
+      const total = inputVal / lifts[baseIdx].pct;
+
+      // Update tampilan total
+      totalDisp.innerHTML = formatKg(total) + '<span class="total-unit">kg</span>';
+
+      // Render semua baris
+      tbody.innerHTML = lifts.map((lift, idx) => {
+        const hasil = total * lift.pct;
+        const isActive = idx === baseIdx;
+        return `
+          <tr class="${isActive ? 'active-row' : ''}">
+            <td class="no-col">${lift.no}</td>
+            <td class="jenis">${lift.name}${isActive ? ' ✦' : ''}</td>
+            <td><span class="percent">${(lift.pct * 100).toFixed(1)}%</span></td>
+            <td class="hasil">${formatKg(hasil)}<span>kg</span></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // Event listeners – saling terkoneksi
+    baseSelect.addEventListener('change', () => {
+      // Saat ganti basis, set input ke nilai hasil lift tersebut (biar smooth)
+      const totalNow = parseFloat(totalDisp.textContent) || 303;
+      const newBasePct = lifts[parseInt(baseSelect.value, 10)].pct;
+      inputEl.value = formatKg(totalNow * newBasePct);
+      calculate();
+    });
+
+    inputEl.addEventListener('input', calculate);
+
+    // Init
+    calculate();
+  </script>
+</body>
+</html>
