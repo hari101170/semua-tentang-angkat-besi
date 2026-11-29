@@ -1,0 +1,1794 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alat Analisis & Evaluasi Faktor Kekuatan Atlet Angkat Besi</title>
+<style>
+:root{--bg:#f3f6fa;--card:#fff;--ink:#172033;--muted:#687386;--line:#dce3ec;--accent:#155eef;--accent2:#0b7a5c;--warn:#8a5a00;--danger:#b42318}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:1150px;margin:0 auto;padding:24px}
+.header{background:linear-gradient(135deg,#102a43,#155eef);color:#fff;border-radius:18px;padding:25px 28px;box-shadow:0 10px 30px #102a4318}
+.header h1{margin:0 0 7px;font-size:26px}.header p{margin:0;opacity:.92;font-size:14.5px;line-height:1.5}
+.tabs{display:flex;gap:8px;margin:18px 0;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:#fff;padding:11px 16px;border-radius:10px;cursor:pointer;font-weight:700;font-size:14px}
+.tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 5px 18px #1822300a}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:block;font-weight:700;font-size:13px;margin-bottom:6px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:9px;font-size:14.5px;background:#fff;font-family:inherit}
+textarea{resize:vertical;min-height:60px}
+input:focus,select:focus,textarea:focus{outline:2px solid #155eef30;border-color:#155eef}
+.btn{padding:12px 18px;border:0;border-radius:10px;background:var(--accent);color:#fff;font-weight:800;font-size:14.5px;cursor:pointer}
+.btn:hover{filter:brightness(.95)}
+.btn-outline{background:#fff;color:var(--accent);border:2px solid var(--accent)}
+.btn-green{background:var(--accent2)}
+.btn-red{background:var(--danger)}
+.small{color:var(--muted);font-size:12.5px}
+.info{line-height:1.6;color:#334155;font-size:14.5px}
+.hidden{display:none}
+.badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:.3px}
+.badge-tinggi{background:#fde2e1;color:#b42318}
+.badge-sedang{background:#dbe9ff;color:#155eef}
+.badge-rendah{background:#ece3ff;color:#6b21a8}
+.badge-konteks{background:#e6e9ee;color:#475467}
+.badge-cat{background:#eef5ff;color:#1049b5;font-weight:700;font-size:11.5px;padding:3px 9px;border-radius:7px}
+.status-select{font-weight:700}
+.status-baik{color:#0b7a5c}
+.status-perlu{color:#b98900}
+.status-lemah{color:#b42318}
+.status-belum{color:#687386}
+.checklist-item{border:1px solid var(--line);border-radius:13px;padding:16px;margin-bottom:12px}
+.checklist-item.stat-Lemah{border-left:4px solid var(--danger)}
+.checklist-item.stat-Perlu-Perbaikan{border-left:4px solid var(--warn)}
+.checklist-item.stat-Baik{border-left:4px solid var(--accent2)}
+.rec-box{margin-top:12px;background:#fff8e8;border:1px solid #f4e2b0;border-radius:10px;padding:12px 14px;font-size:13.5px;line-height:1.55}
+.rec-box b{display:block;margin-bottom:4px;color:#684800}
+.factor-card{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px;cursor:pointer}
+.factor-card .fhead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.factor-detail{margin-top:10px;font-size:13.5px;line-height:1.6;display:none}
+.factor-card.open .factor-detail{display:block}
+.factor-detail dt{font-weight:800;color:#334155;margin-top:8px}
+.factor-detail dd{margin:2px 0 0}
+.progress-outer{background:#eef1f5;border-radius:999px;height:14px;overflow:hidden;margin-top:8px}
+.progress-inner{background:linear-gradient(90deg,#155eef,#0b7a5c);height:100%;transition:width .3s}
+.statgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.statbox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+.statbox b{display:block;font-size:26px;margin-top:4px}
+.priority-bar{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.priority-bar .lbl{width:150px;font-size:12.5px;font-weight:700}
+.priority-bar .track{flex:1;background:#eef1f5;border-radius:999px;height:16px;overflow:hidden;display:flex}
+.priority-bar .seg-baik{background:#0b7a5c}
+.priority-bar .seg-perlu{background:#e0a800}
+.priority-bar .seg-lemah{background:#b42318}
+.priority-bar .seg-belum{background:#cbd5e1}
+.hist-item{border:1px solid var(--line);border-radius:11px;padding:12px 14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.footer{font-size:12px;color:#697586;line-height:1.55;margin-top:18px}
+@media print{
+ .tabs,.btn,.no-print{display:none!important}
+ section{display:block!important}
+ .card{box-shadow:none;border:1px solid #ccc}
+}
+@media(max-width:800px){.grid,.grid2,.statgrid{grid-template-columns:1fr}.wrap{padding:12px}.priority-bar .lbl{width:110px;font-size:11px}}
+.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:8px}
+.tres{margin-top:10px;font-size:13.5px;line-height:1.5;min-height:20px}
+.tb{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:800}
+.tb-Baik{background:#d1f2e6;color:#0b7a5c}.tb-Perlu-Perbaikan{background:#fff1c9;color:#8a5a00}.tb-Lemah{background:#fde2e1;color:#b42318}
+.tfill{height:100%;border-radius:999px}
+.tcat{margin:22px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+@media print{#tBody input,#tBody select{border:0;padding:0}}
+
+/* ===== COVER ===== */
+.cover{position:fixed;inset:0;z-index:9999;overflow:auto;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 20% 15%,#1d4ed8 0,transparent 45%),radial-gradient(circle at 85% 90%,#0b7a5c 0,transparent 40%),linear-gradient(160deg,#07162b,#102a43 55%,#0a1f3a);color:#fff;font-family:Arial,Helvetica,sans-serif}
+.cover.gone{display:none}
+.cover-inner{width:100%;max-width:980px;display:grid;grid-template-columns:1.05fr 1fr;gap:34px;align-items:center}
+.cover-tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:2.5px;color:#9fd0ff;border:1px solid #9fd0ff55;border-radius:999px;padding:6px 14px;margin-bottom:18px}
+.cover h1{margin:0 0 6px;font-size:clamp(30px,5vw,50px);line-height:1.08;font-weight:900;letter-spacing:.5px;text-transform:uppercase}
+.cover h1 span{color:#ffd166}
+.cover-line{width:90px;height:5px;border-radius:4px;background:linear-gradient(90deg,#ffd166,#ef476f);margin:18px 0}
+.cover-by{font-size:13px;letter-spacing:3px;color:#b9c8dc;font-weight:700}
+.cover-name{font-size:clamp(22px,3.2vw,30px);font-weight:900;margin:4px 0 20px}
+.cover-desc{font-size:14.5px;line-height:1.6;color:#cfdbea;max-width:430px;margin:0 0 26px}
+.btn-masuk{display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;font-weight:900;font-size:17px;letter-spacing:1px;color:#102a43;background:linear-gradient(135deg,#ffd166,#ffb703);padding:15px 38px;border-radius:14px;box-shadow:0 10px 28px #ffb70355;transition:transform .15s,box-shadow .15s}
+.btn-masuk:hover{transform:translateY(-2px);box-shadow:0 14px 34px #ffb70380}
+.btn-masuk:focus-visible{outline:3px solid #fff}
+.cover-art{background:#ffffff0d;border:1px solid #ffffff22;border-radius:24px;padding:10px;box-shadow:0 20px 50px #0006}
+.cover-art svg{width:100%;height:auto;display:block}
+.header-row{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.btn-keluar{flex:none;background:#ffffff1f;color:#fff;border:1.5px solid #ffffff80;border-radius:10px;padding:10px 18px;font-weight:800;font-size:14px;cursor:pointer;white-space:nowrap}
+.btn-keluar:hover{background:#b42318;border-color:#b42318}
+@media(max-width:800px){.cover-inner{grid-template-columns:1fr;gap:20px}.cover-art{order:-1;max-width:420px;margin:0 auto}.header-row{flex-direction:column}}
+@media print{.cover{display:none!important}}
+.pulse{animation:pl 3s ease-in-out infinite}@keyframes pl{0%,100%{opacity:.55}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none}}
+#printSheet{display:none}
+@media print{
+ body.printing-sheet .wrap,body.printing-sheet .cover{display:none!important}
+ body.printing-sheet #printSheet{display:block;padding:6px 4px;font-family:Arial,Helvetica,sans-serif;color:#000;font-size:12.5px;line-height:1.45}
+ #printSheet h1{font-size:21px;margin:0 0 2px} #printSheet h2{font-size:15px;margin:14px 0 4px;padding-bottom:3px;border-bottom:2px solid #000}
+ #printSheet table{width:100%;border-collapse:collapse;margin:4px 0} #printSheet td,#printSheet th{border:1px solid #444;padding:4px 6px;text-align:left;vertical-align:top}
+ #printSheet .blk{page-break-inside:avoid;margin-bottom:10px} #printSheet .ln{border-bottom:1px solid #777;height:22px}
+}
+.tgrow{border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin-bottom:10px}
+.tgrow.overdue{border-left:4px solid var(--danger)}.tgrow.soon{border-left:4px solid #e0a800}.tgrow.done{border-left:4px solid var(--accent2)}
+</style>
+</head>
+<body>
+<div id="cover" class="cover no-print">
+  <div class="cover-inner">
+    <div>
+      <div class="cover-tag">ANALISA &amp; EVALUASI</div>
+      <h1>Analisa Kelemahan <span>Atlet Angkat Besi</span></h1>
+      <div class="cover-line"></div>
+      <div class="cover-by">OLEH</div>
+      <div class="cover-name">Hari Setiawan</div>
+      <p class="cover-desc">Checklist evaluasi, baterai tes kuantitatif, profil kekuatan &amp; kelemahan, serta rekomendasi otomatis untuk memantau perkembangan atlet.</p>
+      <button type="button" class="btn-masuk" id="btnMasuk" onclick="masukAplikasi()">MASUK &#10140;</button>
+    </div>
+    <div class="cover-art"><svg viewBox="0 0 520 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi atlet angkat besi dan grafik radar analisis kelemahan">
+<defs>
+<linearGradient id="gPlate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ef476f"/><stop offset="1" stop-color="#b42318"/></linearGradient>
+<linearGradient id="gPlate2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient>
+<linearGradient id="gBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd166"/><stop offset="1" stop-color="#ff9f1c"/></linearGradient>
+</defs>
+<rect width="520" height="520" rx="18" fill="#0b1e38"/>
+<g stroke="#ffffff14" stroke-width="1"><path d="M0 130H520M0 260H520M0 390H520M130 0V520M260 0V520M390 0V520"/></g>
+<!-- radar -->
+<g transform="translate(260 318)" fill="none">
+<polygon points="0,-150 130,-75 130,75 0,150 -130,75 -130,-75" stroke="#ffffff30"/>
+<polygon points="0,-100 87,-50 87,50 0,100 -87,50 -87,-50" stroke="#ffffff30"/>
+<polygon points="0,-50 43,-25 43,25 0,50 -43,25 -43,-25" stroke="#ffffff30"/>
+<path d="M0-150V150M-130-75L130 75M130-75L-130 75" stroke="#ffffff22"/>
+<polygon points="0,-120 100,-60 55,32 0,52 -92,55 -105,-52" fill="#06d6a055" stroke="#06d6a0" stroke-width="3" class="pulse"/>
+<circle cx="0" cy="-120" r="6" fill="#06d6a0"/><circle cx="100" cy="-60" r="6" fill="#06d6a0"/><circle cx="55" cy="32" r="6" fill="#ffd166"/>
+<circle cx="0" cy="52" r="10" fill="#ef476f" stroke="#fff" stroke-width="2"/><circle cx="-92" cy="55" r="6" fill="#ffd166"/><circle cx="-105" cy="-52" r="6" fill="#06d6a0"/>
+</g>
+<g font-family="Arial" font-size="11" font-weight="700" fill="#b9c8dc" text-anchor="middle">
+<text x="260" y="152">KEKUATAN</text><text x="402" y="228">TEKNIK</text><text x="402" y="410">POWER</text>
+<text x="260" y="486" fill="#ef476f">TITIK LEMAH</text><text x="118" y="410">MOBILITAS</text><text x="118" y="228">MASSA OTOT</text>
+</g>
+<!-- barbell -->
+<g>
+<rect x="40" y="60" width="440" height="9" rx="4" fill="#cbd5e1"/>
+<rect x="40" y="52" width="10" height="25" rx="2" fill="#94a3b8"/><rect x="470" y="52" width="10" height="25" rx="2" fill="#94a3b8"/>
+<rect x="58" y="44" width="12" height="42" rx="3" fill="#ffd166"/><rect x="72" y="34" width="16" height="62" rx="4" fill="url(#gPlate2)"/><rect x="90" y="24" width="20" height="82" rx="5" fill="url(#gPlate)"/>
+<rect x="450" y="44" width="12" height="42" rx="3" fill="#ffd166"/><rect x="432" y="34" width="16" height="62" rx="4" fill="url(#gPlate2)"/><rect x="410" y="24" width="20" height="82" rx="5" fill="url(#gPlate)"/>
+</g>
+<!-- lifter -->
+<g stroke="url(#gBody)" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path d="M222 66L242 130M298 66L278 130" stroke-width="13"/>
+<path d="M242 130H278L284 208H236Z" stroke-width="12" fill="#ffb703"/>
+<path d="M246 214L212 262L222 298M274 214L316 258L308 298" stroke-width="15"/>
+</g>
+<circle cx="260" cy="104" r="19" fill="url(#gBody)"/>
+<g fill="#ffd166"><rect x="196" y="296" width="34" height="9" rx="4"/><rect x="296" y="296" width="34" height="9" rx="4"/></g>
+<rect x="150" y="306" width="220" height="7" rx="3" fill="#ffffff33"/>
+<!-- magnifier -->
+<g transform="translate(404 458)"><circle r="26" fill="#0b1e38" stroke="#ffd166" stroke-width="5"/><path d="M19 19L40 40" stroke="#ffd166" stroke-width="7" stroke-linecap="round"/><path d="M-12 4L-4 -6L4 2L12 -10" stroke="#06d6a0" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg></div>
+  </div>
+</div>
+<div class="wrap hidden" id="appRoot">
+  <div class="header">
+    <div class="header-row">
+    <div>
+    <h1>Alat Analisis & Evaluasi Faktor Kekuatan Atlet Angkat Besi</h1>
+    <p>Berdasarkan 22 faktor ilmiah (fisiologis, neuromuskular, teknis, latihan, demografis, psikologis) yang memengaruhi kekuatan atlet Olympic Weightlifting & Powerlifting. Isi checklist evaluasi, jalankan baterai tes kuantitatif (±50 tes + rasio diagnostik), lihat profil kekuatan & kelemahan, rekomendasi otomatis, dan pantau perkembangan atlet dari waktu ke waktu.</p>
+    </div>
+    <button type="button" class="btn-keluar no-print" id="btnKeluar" onclick="keluarAplikasi()">&#10162; Keluar</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">Data Atlet & Evaluasi</h2>
+    <div class="grid">
+      <div><label for="aName">Nama Atlet</label><input id="aName" type="text" placeholder="Nama atlet"></div>
+      <div><label for="aDate">Tanggal Evaluasi</label><input id="aDate" type="date"></div>
+      <div><label for="aGender">Jenis Kelamin</label><select id="aGender"><option value="">— Pilih —</option><option value="male">Pria</option><option value="female">Wanita</option></select></div>
+      <div><label for="aAge">Kelompok Umur</label><select id="aAge"><option value="">— Pilih —</option><option>Senior</option><option>Junior</option><option>Youth</option></select></div>
+      <div><label for="aClass">Kelas Berat Badan</label><input id="aClass" type="text" placeholder="Contoh: 73 kg"></div>
+      <div><label for="aBW">Berat Badan Aktual (kg)</label><input id="aBW" type="number" step="any" min="0" placeholder="Dipakai di Baterai Tes"></div>
+      <div><label for="aCoach">Evaluator / Pelatih</label><input id="aCoach" type="text" placeholder="Nama pelatih"></div>
+    </div>
+    <p class="small" style="margin-top:10px">Data di atas dan seluruh isian checklist tersimpan otomatis di peramban ini. Gunakan tombol <b>"Simpan sebagai Riwayat"</b> di tab Dashboard untuk menyimpan snapshot evaluasi ini agar bisa dibandingkan pada evaluasi berikutnya (disarankan setiap 4–8 minggu).</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('checklist',this)">Checklist Evaluasi</button>
+    <button class="tab" onclick="showTab('tests',this)">Baterai Tes</button>
+    <button class="tab" onclick="showTab('factors',this)">Ringkasan Faktor Lengkap</button>
+    <button class="tab" onclick="showTab('dashboard',this)">Dashboard & Riwayat</button>
+    <button class="tab" onclick="showTab('atlet',this)">Daftar Atlet</button>
+    <button class="tab" id="tabPlan" onclick="showTab('plan',this)">Rencana Perbaikan</button>
+    <button class="tab" onclick="showTab('target',this)">Target & Tes Ulang</button>
+    <button class="tab" onclick="showTab('notes',this)">Catatan & Referensi Ilmiah</button>
+  </div>
+
+  <section id="checklist" class="card">
+    <h2 style="margin-top:0">Checklist Evaluasi Sistematis</h2>
+    <p class="info">Isi status setiap faktor kunci untuk atlet Anda. Saat status diisi <b>"Perlu Perbaikan"</b> atau <b>"Lemah"</b>, rekomendasi tindakan akan muncul otomatis berdasarkan faktor terkait.</p>
+    <div class="progress-outer"><div class="progress-inner" id="checklistProgress" style="width:0%"></div></div>
+    <p class="small" id="checklistProgressText" style="margin-top:6px"></p>
+    <div id="checklistBody" style="margin-top:14px"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap" class="no-print">
+      <button class="btn btn-outline" onclick="resetChecklist()">↺ Kosongkan Checklist</button>
+      <button class="btn" onclick="showTab('dashboard', document.querySelectorAll('.tab')[3])">📊 Lihat Dashboard</button>
+    </div>
+  </section>
+
+    <section id="tests" class="card hidden">
+    <h2 style="margin-top:0">Baterai Tes Kekuatan & Kelemahan Atlet</h2>
+    <p class="info">Masukkan hasil tes lapangan/laboratorium. Alat menilai tiap hasil secara otomatis (<b>Baik / Perlu Perbaikan / Lemah</b>) sesuai jenis kelamin dan level atlet, menghitung rasio antar-angkatan, lalu menyusun <b>profil kekuatan & kelemahan</b>. Tes yang tidak dilakukan boleh dikosongkan.</p>
+    <div class="grid">
+      <div><label>Berat Badan (dari Data Atlet)</label><div class="small" id="tBWshow" style="padding:11px 0"></div></div>
+      <div><label for="tLvl">Level Acuan Norma</label><select id="tLvl" onchange="setMeta('lvl',this.value)"><option value="pemula">Pemula / Klub (×0,8)</option><option value="nasional">Kompetitif / Nasional (×1,0)</option><option value="elite">Elite (×1,15)</option></select></div>
+      <div><label>Jenis Kelamin (dari Data Atlet)</label><div class="small" id="tGender" style="padding:11px 0"></div></div>
+    </div>
+    <p class="small">Catatan: norma bersifat <b>indikatif</b> (kisaran praktik kepelatihan untuk atlet senior), bukan standar resmi federasi. Atlet Junior/Youth sebaiknya dibandingkan dengan level "Pemula" atau dengan data diri sendiri dari waktu ke waktu. Seluruh isian tersimpan otomatis dan ikut Riwayat, Ekspor, dan Impor.</p>
+    <div id="tProfile" style="margin-top:14px"></div>
+    <div id="tBody"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px" class="no-print">
+      <label style="display:flex;gap:6px;align-items:center;font-weight:600;font-size:13.5px"><input type="checkbox" id="tAuto" style="width:auto" onchange="setMeta('auto',this.checked)"> Sinkron otomatis ke Checklist</label>
+      <button class="btn btn-green" onclick="syncChecklist()">⇄ Paksa Terapkan (timpa isian manual)</button>
+      <button class="btn" onclick="showTab('dashboard',document.querySelectorAll('.tab')[3])">📊 Dashboard</button>
+      <button class="btn btn-outline" onclick="window.print()">🖨️ Cetak</button>
+      <button class="btn btn-outline" onclick="resetTests()">↺ Kosongkan Tes</button>
+    </div>
+  </section>
+
+  <section id="factors" class="card hidden">
+    <h2 style="margin-top:0">Ringkasan Faktor Lengkap (22 Faktor)</h2>
+    <p class="info">Referensi lengkap: apa yang memengaruhi setiap faktor, indikator kekurangan, dan tindakan perbaikan yang direkomendasikan. Gunakan pencarian atau filter kategori untuk mempersempit.</p>
+    <div class="grid2 no-print">
+      <div><label for="factorSearch">Cari Faktor</label><input id="factorSearch" type="text" placeholder="Ketik nama faktor, kata kunci..." oninput="renderFactors()"></div>
+      <div><label for="factorCatFilter">Filter Kategori</label><select id="factorCatFilter" onchange="renderFactors()"><option value="">Semua Kategori</option></select></div>
+    </div>
+    <div id="factorsBody" style="margin-top:14px"></div>
+  </section>
+
+  <section id="dashboard" class="card hidden">
+    <h2 style="margin-top:0">Dashboard Ringkasan Evaluasi</h2>
+    <div class="statgrid" id="statGrid"></div>
+    <h3 style="margin-top:22px">Distribusi Status per Prioritas</h3>
+    <div id="priorityBars" style="margin-top:10px"></div>
+    <h3 style="margin-top:22px">🕸️ Radar Profil Faktor (Checklist)</h3>
+    <div id="dashRadar"></div>
+    <h3 style="margin-top:22px">🏆 Peringkat Prioritas Faktor</h3>
+    <div id="dashRank"></div>
+    <h3 style="margin-top:22px">📏 Capaian terhadap Norma</h3>
+    <div id="dashNorm"></div>
+    <h3 style="margin-top:22px">🎯 Target &amp; Tes Ulang</h3>
+    <div id="dashTg"></div>
+    <h3 style="margin-top:22px">🧪 Profil Baterai Tes</h3>
+    <div id="dashTests"></div>
+    <h3 style="margin-top:22px">🛠️ Prioritas Perbaikan & Jenis Latihan</h3>
+    <div id="dashPlan"></div>
+    <h3 style="margin-top:22px">🎯 Fokus Utama (Prioritas TINGGI, butuh perbaikan)</h3>
+    <div id="focusList"></div>
+    <h3 style="margin-top:22px">📌 Perhatian Berikutnya (Prioritas SEDANG & RENDAH-SEDANG)</h3>
+    <div id="otherFocusList"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px" class="no-print">
+      <button class="btn btn-green" onclick="saveHistory()">💾 Simpan sebagai Riwayat</button>
+      <button class="btn btn-outline" onclick="window.print()">🖨️ Cetak / Simpan sebagai PDF</button>
+      <button class="btn btn-outline" onclick="exportData()">⬇ Ekspor Data (JSON)</button>
+      <button class="btn btn-outline" onclick="exportCSV()">⬇ Ekspor Evaluasi (Excel/CSV)</button>
+      <button class="btn btn-outline" onclick="exportHistoryCSV()">⬇ Ekspor Riwayat (Excel/CSV)</button>
+      <button class="btn btn-outline" onclick="document.getElementById('importFile').click()">⬆ Impor Data</button>
+      <input type="file" id="importFile" accept="application/json,.json" class="hidden" onchange="importData(this)">
+    </div>
+    <h3 style="margin-top:26px">⚖️ Bandingkan Dua Evaluasi</h3>
+    <p class="small">Pilih dua evaluasi (dari riwayat atau evaluasi saat ini) untuk melihat perubahan status, skor kategori, dan radar tumpang-tindih.</p>
+    <div class="grid2 no-print">
+      <div><label for="cmpA">Evaluasi A (pembanding / awal)</label><select id="cmpA"></select></div>
+      <div><label for="cmpB">Evaluasi B (terbaru)</label><select id="cmpB"></select></div>
+    </div>
+    <div style="margin-top:10px" class="no-print"><button class="btn" onclick="runCompare()">⚖️ Bandingkan</button></div>
+    <div id="cmpResult" style="margin-top:14px"></div>
+    <h3 style="margin-top:26px">Riwayat Evaluasi Tersimpan</h3>
+    <div id="historyList"></div>
+  </section>
+
+  <section id="atlet" class="card hidden no-print">
+    <h2 style="margin-top:0">Daftar Atlet</h2>
+    <p class="info">Ringkasan semua atlet yang evaluasinya sudah disimpan di Riwayat (dikelompokkan menurut nama). Tiap atlet menampilkan evaluasi terbarunya dan tren dibanding evaluasi sebelumnya.</p>
+    <div class="statgrid" id="atlSummary"></div>
+    <div class="grid" style="margin-top:14px">
+      <div><label for="atlQ">Cari nama</label><input id="atlQ" type="search" placeholder="Ketik nama atlet" oninput="renderAthletes()"></div>
+      <div><label for="atlG">Jenis kelamin</label><select id="atlG" onchange="renderAthletes()"><option value="">Semua</option><option value="male">Pria</option><option value="female">Wanita</option></select></div>
+      <div><label for="atlA">Kelompok umur</label><select id="atlA" onchange="renderAthletes()"><option value="">Semua</option><option>Senior</option><option>Junior</option><option>Youth</option></select></div>
+    </div>
+    <div class="grid" style="margin-top:10px">
+      <div><label for="atlS">Urutkan</label><select id="atlS" onchange="renderAthletes()"><option value="nama">Nama (A–Z)</option><option value="lemah">Faktor Lemah terbanyak</option><option value="skor">Skor tes terendah</option><option value="terbaru">Evaluasi terbaru</option></select></div>
+      <div><label>Filter</label><label style="font-weight:400;display:flex;gap:8px;align-items:center;padding:11px 0"><input type="checkbox" id="atlW" style="width:auto" onchange="renderAthletes()"> Hanya atlet dengan faktor Lemah</label></div>
+      <div><label>&nbsp;</label><button class="btn btn-green" onclick="newAthlete()">➕ Atlet Baru (kosongkan form)</button></div>
+    </div>
+    <div id="atlList" style="margin-top:16px"></div>
+  </section>
+
+    <section id="plan" class="card hidden">
+    <h2 style="margin-top:0">Rencana Perbaikan: Saran & Jenis Latihan</h2>
+    <p class="info">Disusun otomatis dari hasil Baterai Tes dan rasio diagnostik, diurutkan dari prioritas tertinggi. Isinya dirangkum dari sumber kepelatihan angkat besi dan penelitian (tautan tiap bagian ada di akhir kartu).</p>
+    <div class="rec-box" style="background:#eef5ff;border-color:#cfe0ff"><b>Cara memakai</b>Ambil 2–3 prioritas teratas untuk satu blok latihan 4–6 minggu, selipkan latihan yang dipilih di sesi pendukung, dan tetap latih snatch serta clean & jerk. Dosis adalah <b style="display:inline;color:inherit">acuan umum praktik kepelatihan</b> dan perlu disesuaikan oleh pelatih dengan level, fase latihan, dan toleransi atlet. Nyeri menetap perlu dinilai tenaga medis.</div>
+    <div class="no-print" style="margin-top:12px"><button class="btn btn-outline" onclick="printSheet()">🖨️ Cetak Lembar Latihan Korektif</button> <span class="small">Lembar cetak (sekitar 2 halaman) berisi 3 prioritas teratas, latihan &amp; dosis, target tes ulang, dan ruang catatan pelatih.</span></div>
+    <div id="planBody" style="margin-top:14px"></div>
+  </section>
+
+  <section id="target" class="card hidden">
+    <h2 style="margin-top:0">Target &amp; Jadwal Tes Ulang</h2>
+    <p class="info">Tetapkan target untuk tiap tes lengkap dengan tanggal tes ulang. Setelah tes diulang dan hasilnya diisi di tab Baterai Tes, kemajuan dan status tercapai terhitung otomatis. Target tersimpan per nama atlet di peramban ini.</p>
+    <div class="small" id="tgWho" style="margin-bottom:10px"></div>
+    <div class="card" style="background:#f8fafc">
+      <div class="grid">
+        <div><label for="tgTest">Tes / faktor</label><select id="tgTest" onchange="tgOnTest()"></select></div>
+        <div id="tgLabelBox" class="hidden"><label for="tgLabel">Nama target</label><input id="tgLabel" type="text" placeholder="Contoh: Mobilitas pergelangan"></div>
+        <div><label for="tgTarget">Target <span id="tgUnit"></span></label><input id="tgTarget" type="number" step="any"></div>
+        <div><label for="tgDue">Tanggal tes ulang</label><input id="tgDue" type="date"></div>
+        <div><label for="tgNote">Catatan</label><input id="tgNote" type="text" placeholder="Opsional"></div>
+      </div>
+      <div class="small" id="tgHint" style="margin:8px 0"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" onclick="addTarget()">➕ Tambah Target</button><button class="btn btn-outline" onclick="autoTargets()">✨ Buat target dari kelemahan (tes ulang 8 minggu)</button></div>
+    </div>
+    <div id="tgList" style="margin-top:14px"></div>
+  </section>
+
+  <section id="notes" class="card hidden">
+    <h2 style="margin-top:0">Catatan Penting & Ringkasan Ilmiah</h2>
+    <h3>Temuan Kunci dari Penelitian</h3>
+    <div id="findingsBody"></div>
+    <h3 style="margin-top:20px">Cara Menggunakan Alat Ini</h3>
+    <ol id="howtoBody" class="info" style="padding-left:20px"></ol>
+    <div class="rec-box" style="margin-top:16px;background:#eef5ff;border-color:#cfe0ff">
+      <b>Catatan:</b> <span id="finalNote"></span>
+    </div>
+  </section>
+
+  <div class="footer" style="text-align:center;font-weight:700">Hari Setiawan</div>
+</div>
+
+<div id="printSheet"></div>
+<script>
+const FACTORS = [{"no": 1, "cat": "1. Fisiologis & Struktural", "factor": "Massa Otot Lean (Lean Body Mass)", "why": "Prediktor terkuat kekuatan absolut. Otot lebih besar = force lebih tinggi. Berkorelasi sangat kuat dengan total angkatan.", "indicator": "Massa otot rendah relatif terhadap berat badan; relative strength lemah; performa stagnan meski latihan intens.", "action": "Program hipertrofi progresif (8-12 reps, volume tinggi); surplus kalori + protein 1.6-2.2g/kgBB; fokus compound lifts (squat, deadlift, press)."}, {"no": 2, "cat": "1. Fisiologis & Struktural", "factor": "Cross-Sectional Area (CSA) Otot Agonist", "why": "Luas penampang otot menentukan kapasitas force production. CSA besar = potensi kekuatan tinggi.", "indicator": "Ukuran otot lengan/tungkai kecil dibanding atlet sekelas; circumference lemah.", "action": "Latihan hipertrofi spesifik otot target (quad, glute, hamstring, back, shoulder); progressive overload; ultrasound/measurement berkala."}, {"no": 3, "cat": "1. Fisiologis & Struktural", "factor": "Arsitektur Otot (Pennation Angle & Fascicle Length)", "why": "Sudut pennation & panjang fascicle memengaruhi force & velocity. Hipertrofi tipe II menguntungkan.", "indicator": "RFD rendah; kesulitan menghasilkan force cepat; performa snatch/C&J lemah meski 1RM bagus.", "action": "Latihan explosive (Olympic lifts, jumps, plyometrics); fokus kecepatan bar; contrast training."}, {"no": 4, "cat": "1. Fisiologis & Struktural", "factor": "Komposisi Tubuh (% Lemak)", "why": "Lemak berlebih menurunkan relative strength. Atlet elite biasanya lean.", "indicator": "Body fat tinggi; relative strength rendah di kelas berat; sulit naik kelas tanpa menambah lemak berlebih.", "action": "Defisit kalori terkontrol (0.5-1% BB/minggu); prioritaskan protein; maintain strength training intensitas tinggi."}, {"no": 5, "cat": "1. Fisiologis & Struktural", "factor": "Proporsi Antropometri (Limb Length, Brachial Index, Torso)", "why": "Lengan/tungkai pendek + torso relatif panjang = keuntungan mekanis (lever lebih pendek, jarak vertical bar lebih kecil).", "indicator": "Lengan/tungkai sangat panjang relatif tinggi badan; kesulitan di posisi bottom squat/snatch; torque tinggi.", "action": "Fokus teknik optimalisasi leverage; mobility work; pilih variasi lift yang sesuai proporsi (misal high-bar vs low-bar); terima keterbatasan genetik & maksimalkan faktor lain."}, {"no": 6, "cat": "2. Neuromuskular", "factor": "Aktivasi Neural & Motor Unit Recruitment", "why": "Kemampuan sistem saraf merekrut motor unit maksimal menentukan ekspresi kekuatan. Adaptasi neural cepat di pemula.", "indicator": "1RM jauh di bawah potensi hipertrofi; kesulitan \"mengaktifkan\" otot penuh; rate of force development rendah.", "action": "Latihan heavy (>85-90% 1RM); intent maksimal tiap repetisi; isometric holds; post-activation potentiation; technique-focused heavy singles."}, {"no": 7, "cat": "2. Neuromuskular", "factor": "Kekuatan Maksimal Lower Body (Squat 1RM)", "why": "Front/back squat 1RM berkorelasi hampir sempurna (r=0.98-0.99) dengan performa snatch & clean & jerk.", "indicator": "Squat 1RM lemah dibanding atlet sekelas; stuck di posisi bottom; leg drive lemah di clean/jerk.", "action": "Program strength-focused (3-6 reps, heavy loads); pause squat; front squat prioritas; progressive overload sistematis."}, {"no": 8, "cat": "2. Neuromuskular", "factor": "Power & Ballistic Capability (RFD, Jump Impulse)", "why": "Kemampuan menghasilkan force cepat dalam constraint waktu teknis. Propulsive impulse CMJ/DSJ sangat berkorelasi.", "indicator": "Jump height/impulse rendah; bar speed lambat di snatch/C&J; kesulitan di second pull.", "action": "Plyometrics, Olympic lifts dengan intent speed, medicine ball throws, contrast training, velocity-based training."}, {"no": 9, "cat": "2. Neuromuskular", "factor": "Handgrip & Back Strength", "why": "Grip & back strength penting untuk hold bar & transfer force. Prediktor signifikan di beberapa model.", "indicator": "Bar slip di snatch/C&J; upper back collapse; grip fail sebelum otot utama lelah.", "action": "Farmer walks, dead hang, thick bar work, rows, pulls, specific grip training; strengthen upper back (face pulls, band pull-aparts)."}, {"no": 10, "cat": "3. Teknis & Biomekanik", "factor": "Teknik Snatch / Clean & Jerk (atau Squat/Bench/DL)", "why": "Efisiensi teknis menentukan seberapa besar kekuatan yang benar-benar tertransfer ke bar. Di elite, teknik sering pembeda.", "indicator": "Bar path tidak efisien; kehilangan posisi; miss lift di berat yang seharusnya mampu; inkonsistensi.", "action": "Video analysis rutin; coaching feedback; drill teknis (hang, block, pause); templat teknik individual; volume teknis tinggi di fase tertentu."}, {"no": 11, "cat": "3. Teknis & Biomekanik", "factor": "Koordinasi Inter/Intra-Muscular & Timing", "why": "Sinkronisasi otot & timing fase (first pull, second pull, turnover, catch) sangat kritis.", "indicator": "Timing off; early arm pull; incomplete extension; catch tidak stabil.", "action": "Drill spesifik fase; slow-motion practice; proprioceptive training; competition simulation under fatigue."}, {"no": 12, "cat": "3. Teknis & Biomekanik", "factor": "Mobility & Range of Motion", "why": "Mobility ankle, hip, thoracic, shoulder menentukan posisi optimal & depth yang aman/efektif.", "indicator": "Tidak bisa deep squat/overhead position; compensations; injury risk tinggi.", "action": "Daily mobility routine (ankle, hip, T-spine, shoulder); soft tissue work; overhead squat & snatch balance volume tinggi."}, {"no": 13, "cat": "4. Latihan & Adaptasi", "factor": "Volume, Intensitas & Periodisasi", "why": "Stimulus latihan yang tepat (dose) menentukan adaptasi. Periodisasi mencegah plateau & overtraining.", "indicator": "Stagnasi berkepanjangan; overreaching/overtraining; peaking buruk di kompetisi.", "action": "Periodisasi terstruktur (accumulation → intensification → realization); track volume/intensity; deload rutin; monitor readiness (RPE, HRV, jump)."}, {"no": 14, "cat": "4. Latihan & Adaptasi", "factor": "Pengalaman Latihan (Training Age) & Spesifisitas", "why": "Semakin lama & spesifik latihan, semakin besar kapasitas adaptasi & efisiensi teknis.", "indicator": "Pemula cepat progress lalu plateau; transfer dari general strength ke Olympic lifts lemah.", "action": "Fokus early specialization yang bijak; competition practice sejak muda; variation + specificity balance; long-term athletic development plan."}, {"no": 15, "cat": "4. Latihan & Adaptasi", "factor": "Recovery Antar Sesi", "why": "Mulai set dalam kondisi minim fatigue memaksimalkan kualitas stimulus kekuatan.", "indicator": "Performa menurun di sesi berikutnya; chronic fatigue; sleep buruk; mood turun.", "action": "Sleep 7-9 jam; nutrisi recovery; active recovery; manage life stress; monitor fatigue markers; sesuaikan volume jika needed."}, {"no": 16, "cat": "5. Demografis", "factor": "Jenis Kelamin", "why": "Pria umumnya relative strength lebih tinggi (pengaruh hormon, komposisi tubuh). Gap kekuatan ada meski dikontrol body size.", "indicator": "Tidak relevan sebagai \"kekurangan\", tapi perlu pertimbangan programming berbeda.", "action": "Programming individual berdasarkan respons; wanita bisa fokus volume & recovery yang berbeda; hormati perbedaan fisiologis."}, {"no": 17, "cat": "5. Demografis", "factor": "Usia", "why": "Relative strength cenderung menurun setelah open class, terutama pria. Puncak biasanya di open age.", "indicator": "Penurunan performa dengan usia; recovery lebih lambat; injury risk naik.", "action": "Fokus quality over quantity; prioritize recovery & mobility; strength maintenance; reduce high-impact volume; longer warm-up."}, {"no": 18, "cat": "5. Demografis", "factor": "Kelas Berat / Body Mass", "why": "Relative strength menurun seiring kenaikan body mass (scaling non-linear). Absolute strength naik.", "indicator": "Relative strength rendah di kelas berat; sulit naik kelas tanpa kehilangan relative.", "action": "Optimasi body composition di kelas target; strategic weight cut/gain; fokus relative strength di kelas lebih ringan jika memungkinkan."}, {"no": 19, "cat": "6. Psikologis & Lainnya", "factor": "Usaha Mental Maksimal & Konsentrasi", "why": "Strength expression butuh intent maksimal. Psikologi memainkan peran besar di 1RM attempts.", "indicator": "Miss lift yang seharusnya mampu; arousal terlalu tinggi/rendah; choking under pressure.", "action": "Mental skills training; arousal regulation; pre-lift routine konsisten; visualization; competition simulation; sports psychology support."}, {"no": 20, "cat": "6. Psikologis & Lainnya", "factor": "Kepercayaan Diri & Manajemen Anxiety", "why": "Self-efficacy memengaruhi willingness to attempt heavy loads & perform under pressure.", "indicator": "Avoidance heavy attempts; anxiety tinggi pre-competition; self-doubt.", "action": "Gradual exposure ke heavy loads; success journaling; process goals; breathing techniques; professional mental coaching jika perlu."}, {"no": 21, "cat": "6. Psikologis & Lainnya", "factor": "Nutrisi & Status Gizi", "why": "Protein untuk hipertrofi, karbohidrat untuk performa & recovery, overall energy availability kritis.", "indicator": "Energy deficiency; protein rendah; performa drop; recovery lambat; hormonal disruption.", "action": "Asupan energi cukup (atau surplus untuk hipertrofi); protein 1.6-2.2g/kg; timing nutrient sekitar latihan; konsultasi ahli gizi olahraga."}, {"no": 22, "cat": "6. Psikologis & Lainnya", "factor": "Genetika", "why": "Potensi hipertrofi, tipe serat, proporsi tubuh, respons latihan sebagian ditentukan genetik.", "indicator": "Progress lebih lambat dibanding peers; keterbatasan leverage/proporsi.", "action": "Maksimalkan faktor yang bisa dikontrol (teknik, neural, recovery, consistency); long-term patient approach; fokus relative progress individu."}];
+const CHECKLIST = [{"priority": "TINGGI", "factor": "1RM Front Squat & Back Squat", "method": "Tes 1RM atau estimated 1RM dari 3-5RM. Bandingkan dengan standar atlet sekelas/berat.", "related": [7]}, {"priority": "TINGGI", "factor": "Lean Body Mass & Body Composition", "method": "DEXA / InBody / skinfold + circumference. Hitung relative strength (total/BB).", "related": [1, 4]}, {"priority": "TINGGI", "factor": "Teknik Snatch & Clean & Jerk", "method": "Video analysis dari berbagai sudut. Checklist posisi kunci (start, first pull, second pull, catch).", "related": [10]}, {"priority": "TINGGI", "factor": "Power / Ballistic (Jump Impulse atau Bar Speed)", "method": "CMJ/DSJ di force plate atau estimated jump height. Atau velocity-based training metrics.", "related": [8]}, {"priority": "SEDANG", "factor": "Mobility (Ankle, Hip, Thoracic, Shoulder)", "method": "Overhead squat assessment, ankle dorsiflexion test, shoulder flexion/external rotation.", "related": [12]}, {"priority": "SEDANG", "factor": "Handgrip & Upper Back Strength", "method": "Handgrip dynamometer, dead hang time, row strength relative.", "related": [9]}, {"priority": "SEDANG", "factor": "Recovery & Readiness", "method": "Sleep log, RPE, HRV (jika ada), mood, jump performance trend.", "related": [15]}, {"priority": "SEDANG", "factor": "Nutrisi & Energy Availability", "method": "Food log 3-7 hari, berat badan trend, performa, hormonal signs (jika relevan).", "related": [21]}, {"priority": "RENDAH-SEDANG", "factor": "Aspek Psikologis (Confidence, Arousal, Anxiety)", "method": "Self-report, observasi behaviour di heavy attempts & kompetisi, kuesioner singkat.", "related": [19, 20]}, {"priority": "KONTEKS", "factor": "Usia, Jenis Kelamin, Training Age, Kelas Berat", "method": "Data demografis + history latihan. Digunakan untuk normalisasi ekspektasi.", "related": [17, 16, 14, 18]}, {"priority": "SEDANG", "factor": "Volume, Intensitas & Periodisasi", "method": "Tinjau log latihan 4-8 minggu terakhir: volume mingguan, distribusi intensitas, fase periodisasi, dan tren performa (stagnasi atau kemajuan).", "related": [13]}, {"priority": "RENDAH-SEDANG", "factor": "Struktur Otot & Proporsi Tubuh (CSA, Arsitektur, Antropometri)", "method": "Ukur lingkar otot target (atau ultrasound bila tersedia), panjang tungkai, lengan, dan torso; bandingkan dengan atlet sekelas.", "related": [2, 3, 5]}, {"priority": "RENDAH-SEDANG", "factor": "Aktivasi Neural, Koordinasi & Timing", "method": "Analisis video lintasan barbel dan timing fase tarikan, konsistensi teknik antar-repetisi, serta kecepatan bar / RFD.", "related": [6, 11]}, {"priority": "KONTEKS", "factor": "Genetika & Potensi Bawaan", "method": "Catat riwayat respons latihan dan kecenderungan struktural. Faktor ini tidak dapat diubah; gunakan sebagai konteks individualisasi program.", "related": [22]}];
+const FINDINGS = [{"title": "1. Relative Strength vs Body Mass", "text": "Relative strength cenderung menurun seiring kenaikan body mass (baik pria maupun wanita). Hubungan ini sangat kuat (R² > 0.93)."}, {"title": "2. Usia", "text": "Relative strength menurun dengan usia, lebih jelas pada pria. Open class biasanya puncak performa."}, {"title": "3. Jenis Kelamin", "text": "Pria memiliki relative strength lebih tinggi secara konsisten di semua angkatan."}, {"title": "4. Squat 1RM", "text": "Front & back squat 1RM berkorelasi hampir sempurna (r = 0.98–0.99) dengan total weightlifting performance."}, {"title": "5. Power Metrics", "text": "Propulsive net impulse dari CMJ/DSJ sangat berkorelasi (r = 0.96–0.99). Jump height saja kurang reliable di elite."}, {"title": "6. Structural Factors", "text": "Lean mass, agonist CSA, dan brachial index adalah prediktor utama di bench press & strength sports."}, {"title": "7. Teknik di Elite", "text": "Pada level sangat tinggi, perbedaan teknis sering lebih menentukan daripada perbedaan kekuatan absolut."}];
+const HOWTO = ["Isi Data Atlet & Evaluasi di bagian atas (nama, tanggal, jenis kelamin, kelompok umur, kelas berat, evaluator).", "Di tab Checklist Evaluasi, beri status setiap faktor (Baik / Perlu Perbaikan / Lemah) dan tulis catatan. Rekomendasi tindakan muncul otomatis untuk status Perlu Perbaikan atau Lemah.", "Buka tab Ringkasan Faktor Lengkap untuk detail 22 faktor: mengapa penting, indikator kekurangan, dan tindakan perbaikan.", "Di tab Dashboard & Riwayat, prioritaskan faktor TINGGI yang berstatus Perlu Perbaikan atau Lemah, lalu simpan evaluasi sebagai Riwayat.", "Evaluasi ulang setiap 4–8 minggu atau setelah fase latihan tertentu. Riwayat menampilkan perubahan status dibanding evaluasi sebelumnya untuk atlet dengan nama yang sama.", "Data hanya tersimpan di peramban ini. Gunakan Ekspor Data (JSON) untuk cadangan dan Impor Data untuk memulihkan atau memindahkan ke perangkat lain."];
+const FINAL_NOTE = "File ini bersifat edukatif & berdasarkan literatur ilmiah. Individualisasi selalu diperlukan. Konsultasikan dengan pelatih berpengalaman & tenaga medis/gizi jika diperlukan.";
+
+const STORAGE_KEY='evalAtletAngkatBesi_current_v1';
+const HISTORY_KEY='evalAtletAngkatBesi_history_v1';
+const STATUS_OPTIONS=['Belum Dievaluasi','Baik','Perlu Perbaikan','Lemah'];
+const PRIORITY_BADGE={'TINGGI':'badge-tinggi','SEDANG':'badge-sedang','RENDAH-SEDANG':'badge-rendah','KONTEKS':'badge-konteks'};
+
+function showTab(id,btn){
+ ['checklist','tests','factors','dashboard','atlet','plan','target','notes'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));
+ document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active')); btn.classList.add('active');
+ if(id==='dashboard') renderDashboard();
+ if(id==='atlet') renderAthletes();
+ if(id==='target') renderTargets();
+ if(id==='factors') renderFactors();
+ if(id==='tests') renderTests();
+ if(id==='plan') renderPlan();
+ if(id==='checklist') renderChecklist();
+}
+
+function esc(v){ return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+const PRIORITY_RANK={'TINGGI':0,'SEDANG':1,'RENDAH-SEDANG':2,'KONTEKS':3};
+function prioRank(p){ return PRIORITY_RANK[p]!==undefined?PRIORITY_RANK[p]:9; }
+function statusClass(st){ return 'stat-'+String(st).replace(/ /g,'-'); }
+function factorByNo(no){ return FACTORS.find(f=>f.no===no); }
+
+function loadState(){
+ try{
+  const raw=localStorage.getItem(STORAGE_KEY);
+  if(raw){
+   const d=JSON.parse(raw);
+   if(d && typeof d==='object') return {athlete:(d.athlete&&typeof d.athlete==='object')?d.athlete:{}, items:(d.items&&typeof d.items==='object')?d.items:{}, tests:d.tests||null};
+  }
+ }catch(e){}
+ return {athlete:{},items:{}};
+}
+let STATE=loadState(); normTests();
+
+function saveState(){
+ try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(STATE)); }catch(e){}
+}
+
+function initAthleteFields(){
+ const a=STATE.athlete||{};
+ document.getElementById('aName').value=a.name||'';
+ document.getElementById('aDate').value=a.date||'';
+ document.getElementById('aGender').value=a.gender||'';
+ document.getElementById('aAge').value=a.age||'';
+ document.getElementById('aClass').value=a.cls||'';
+ document.getElementById('aCoach').value=a.coach||'';
+ document.getElementById('aBW').value=a.bw||'';
+ if(initAthleteFields._bound) return;
+ initAthleteFields._bound=true;
+ ['aName','aDate','aGender','aAge','aClass','aCoach','aBW'].forEach(id=>{
+  document.getElementById(id).addEventListener('input',syncAthlete);
+  document.getElementById(id).addEventListener('change',syncAthlete);
+ });
+}
+function syncAthlete(){
+ STATE.athlete={
+  name:document.getElementById('aName').value,
+  date:document.getElementById('aDate').value,
+  gender:document.getElementById('aGender').value,
+  age:document.getElementById('aAge').value,
+  cls:document.getElementById('aClass').value,
+  coach:document.getElementById('aCoach').value,
+  bw:document.getElementById('aBW').value
+ };
+ saveState();
+}
+
+function renderChecklist(){
+ const body=document.getElementById('checklistBody');
+ // urutkan tampilan menurut prioritas; kunci simpan (item_idx) tetap stabil
+ const order=CHECKLIST.map((item,idx)=>({item,idx})).sort((x,y)=>prioRank(x.item.priority)-prioRank(y.item.priority)||x.idx-y.idx);
+ body.innerHTML=order.map(({item,idx})=>{
+  const key='item_'+idx;
+  const saved=STATE.items[key]||{status:'Belum Dievaluasi',note:''};
+  const status=STATUS_OPTIONS.includes(saved.status)?saved.status:'Belum Dievaluasi';
+  const relatedHtml=item.related.map(no=>{
+   const f=factorByNo(no);
+   if(!f) return '';
+   return `<div style="margin-bottom:10px"><b>${f.factor}</b> — ${f.why}<br><b style="color:#684800">Indikator kekurangan:</b> ${f.indicator}<br><b style="color:#0b7a5c">Tindakan perbaikan:</b> ${f.action}</div>`;
+  }).join('');
+  const showRec = (status==='Perlu Perbaikan' || status==='Lemah');
+  return `<div class="checklist-item ${statusClass(status)}" id="ci_${idx}">
+   <div class="fhead" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+    <div>
+     <span class="badge ${PRIORITY_BADGE[item.priority]||'badge-konteks'}">${item.priority}</span>
+     <b style="margin-left:8px;font-size:15px">${item.factor}</b>${saved.src==='tes'&&status!=='Belum Dievaluasi'?' <span class="badge-cat" title="Status diisi otomatis dari Baterai Tes">🧪 otomatis dari tes</span>':''}
+    </div>
+   </div>
+   <p class="small" style="margin:8px 0 10px">Cara ukur: ${item.method}</p>
+   <div class="grid2">
+    <div><label for="st_${idx}">Status</label>
+     <select id="st_${idx}" class="status-select" onchange="updateItem(${idx}, 'status', this.value)">
+      ${STATUS_OPTIONS.map(s=>`<option value="${s}" ${s===status?'selected':''}>${s}</option>`).join('')}
+     </select>
+    </div>
+    <div><label for="nt_${idx}">Catatan & Rencana Tindakan</label>
+     <textarea id="nt_${idx}" oninput="updateItem(${idx}, 'note', this.value)" placeholder="Catatan pelatih...">${esc(saved.note)}</textarea>
+    </div>
+   </div>
+   <div class="rec-box" id="rec_${idx}" style="${showRec?'':'display:none'}">
+    <b>💡 Rekomendasi terkait faktor ini:</b>
+    ${relatedHtml}
+   </div>
+  </div>`;
+ }).join('');
+ updateChecklistProgress();
+}
+
+function updateItem(idx,field,value){
+ const key='item_'+idx;
+ if(!STATE.items[key]) STATE.items[key]={status:'Belum Dievaluasi',note:''};
+ STATE.items[key][field]=value;
+ if(field==='status') STATE.items[key].src='manual';
+ saveState();
+ if(field==='status'){
+  // perbarui kartu terkait saja (tanpa render ulang) agar isian lain tidak hilang
+  const card=document.getElementById('ci_'+idx);
+  if(card) card.className='checklist-item '+statusClass(value);
+  const rec=document.getElementById('rec_'+idx);
+  if(rec) rec.style.display=(value==='Perlu Perbaikan'||value==='Lemah')?'':'none';
+  updateChecklistProgress();
+ }
+}
+
+function updateChecklistProgress(){
+ const total=CHECKLIST.length;
+ let filled=0;
+ CHECKLIST.forEach((item,idx)=>{
+  const s=(STATE.items['item_'+idx]||{}).status;
+  if(s && s!=='Belum Dievaluasi') filled++;
+ });
+ const pct=Math.round(filled/total*100);
+ document.getElementById('checklistProgress').style.width=pct+'%';
+ document.getElementById('checklistProgressText').textContent=`${filled} dari ${total} faktor sudah dievaluasi (${pct}%).`;
+}
+
+function resetChecklist(){
+ if(!confirm('Kosongkan seluruh isian checklist untuk evaluasi saat ini?')) return;
+ STATE.items={};
+ saveState();
+ renderChecklist();
+}
+
+// ====== Ringkasan Faktor Lengkap ======
+function populateCategoryFilter(){
+ const sel=document.getElementById('factorCatFilter');
+ const cats=[...new Set(FACTORS.map(f=>f.cat))];
+ sel.innerHTML='<option value="">Semua Kategori</option>'+cats.map(c=>`<option value="${c}">${c}</option>`).join('');
+}
+function renderFactors(){
+ const q=(document.getElementById('factorSearch').value||'').toLowerCase();
+ const catFilter=document.getElementById('factorCatFilter').value;
+ const body=document.getElementById('factorsBody');
+ let filtered=FACTORS.filter(f=>{
+  const matchQ = !q || (f.factor+' '+f.why+' '+f.indicator+' '+f.action).toLowerCase().includes(q);
+  const matchCat = !catFilter || f.cat===catFilter;
+  return matchQ && matchCat;
+ });
+ if(filtered.length===0){ body.innerHTML='<p class="small">Tidak ada faktor yang cocok dengan pencarian/filter.</p>'; return; }
+ body.innerHTML=filtered.map(f=>`
+  <div class="factor-card" onclick="this.classList.toggle('open')">
+   <div class="fhead">
+    <div><span class="badge-cat">${f.cat}</span> <b style="margin-left:8px">${f.no}. ${f.factor}</b></div>
+    <span class="small">klik untuk detail ▾</span>
+   </div>
+   <dl class="factor-detail">
+    <dt>Mengapa penting</dt><dd>${f.why}</dd>
+    <dt>Indikator kekurangan / masalah</dt><dd>${f.indicator}</dd>
+    <dt>Tindakan perbaikan direkomendasikan</dt><dd>${f.action}</dd>${testsForFactor(f.no)}
+   </dl>
+  </div>`).join('');
+}
+
+// ====== Dashboard ======
+function renderDashboard(){
+ const counts={'Baik':0,'Perlu Perbaikan':0,'Lemah':0,'Belum Dievaluasi':0};
+ const byPriority={};
+ CHECKLIST.forEach((item,idx)=>{
+  const s=(STATE.items['item_'+idx]||{}).status || 'Belum Dievaluasi';
+  counts[s]=(counts[s]||0)+1;
+  if(!byPriority[item.priority]) byPriority[item.priority]={'Baik':0,'Perlu Perbaikan':0,'Lemah':0,'Belum Dievaluasi':0};
+  byPriority[item.priority][s]++;
+ });
+ const statGrid=document.getElementById('statGrid');
+ statGrid.innerHTML=`
+  <div class="statbox"><span class="small">Baik</span><b style="color:#0b7a5c">${counts['Baik']}</b></div>
+  <div class="statbox"><span class="small">Perlu Perbaikan</span><b style="color:#b98900">${counts['Perlu Perbaikan']}</b></div>
+  <div class="statbox"><span class="small">Lemah</span><b style="color:#b42318">${counts['Lemah']}</b></div>
+  <div class="statbox"><span class="small">Belum Dievaluasi</span><b style="color:#687386">${counts['Belum Dievaluasi']}</b></div>`;
+
+ const order=['TINGGI','SEDANG','RENDAH-SEDANG','KONTEKS'];
+ const bars=document.getElementById('priorityBars');
+ bars.innerHTML=order.filter(p=>byPriority[p]).map(p=>{
+  const d=byPriority[p]; const tot=d['Baik']+d['Perlu Perbaikan']+d['Lemah']+d['Belum Dievaluasi'];
+  const pct=x=>tot?(x/tot*100):0;
+  return `<div class="priority-bar">
+   <div class="lbl"><span class="badge ${PRIORITY_BADGE[p]}">${p}</span></div>
+   <div class="track">
+    <div class="seg-baik" style="width:${pct(d['Baik'])}%"></div>
+    <div class="seg-perlu" style="width:${pct(d['Perlu Perbaikan'])}%"></div>
+    <div class="seg-lemah" style="width:${pct(d['Lemah'])}%"></div>
+    <div class="seg-belum" style="width:${pct(d['Belum Dievaluasi'])}%"></div>
+   </div>
+  </div>`;
+ }).join('')+`<p class="small" style="margin-top:6px">🟢 Baik &nbsp; 🟡 Perlu Perbaikan &nbsp; 🔴 Lemah &nbsp; ⚪ Belum Dievaluasi</p>`;
+
+ const rated=CHECKLIST.map((item,idx)=>({item,idx,status:(STATE.items['item_'+idx]||{}).status||'Belum Dievaluasi'}))
+   .filter(x=>x.status==='Lemah' || x.status==='Perlu Perbaikan');
+ const recBox=x=>{
+   const recs=x.item.related.map(no=>{const f=factorByNo(no); return f? `<div style="margin-top:6px"><b>${f.factor}:</b> ${f.action}</div>`:'';}).join('');
+   return `<div class="rec-box" style="background:${x.status==='Lemah'?'#fdeceb':'#fff8e8'};border-color:${x.status==='Lemah'?'#f3c6c2':'#f4e2b0'}">
+    <b style="color:${x.status==='Lemah'?'#b42318':'#684800'}">${x.item.factor} — ${x.status}</b>${recs}
+   </div>`;
+ };
+ const focus=rated.filter(x=>x.item.priority==='TINGGI');
+ const other=rated.filter(x=>x.item.priority==='SEDANG' || x.item.priority==='RENDAH-SEDANG');
+ document.getElementById('focusList').innerHTML = focus.length===0
+  ? '<p class="small">Belum ada faktor prioritas TINGGI yang ditandai Perlu Perbaikan/Lemah. Isi Checklist Evaluasi terlebih dahulu.</p>'
+  : focus.map(recBox).join('');
+ document.getElementById('otherFocusList').innerHTML = other.length===0
+  ? '<p class="small">Belum ada faktor prioritas SEDANG / RENDAH-SEDANG yang ditandai Perlu Perbaikan/Lemah.</p>'
+  : other.map(recBox).join('');
+ renderProfile(TESTS.map(t=>({t,r:evalTest(t)})),'dashTests'); renderPlan();
+ renderHistory(); renderFactorRadar(); renderRank(); renderNormGap(); renderDashTg();
+}
+
+// ====== Riwayat Evaluasi ======
+function loadHistory(){
+ try{ const raw=localStorage.getItem(HISTORY_KEY); if(raw) return JSON.parse(raw); }catch(e){}
+ return [];
+}
+function saveHistory(){
+ const hist=loadHistory();
+ const snapshot={
+  id:Date.now(),
+  athlete:JSON.parse(JSON.stringify(STATE.athlete||{})),
+  items:JSON.parse(JSON.stringify(STATE.items||{})),
+  tests:JSON.parse(JSON.stringify(STATE.tests||{})),
+  savedAt:new Date().toISOString()
+ };
+ hist.unshift(snapshot);
+ try{ localStorage.setItem(HISTORY_KEY, JSON.stringify(hist)); }catch(e){ alert('Gagal menyimpan riwayat (penyimpanan peramban tidak tersedia).'); return; }
+ renderHistory();
+ alert('Evaluasi tersimpan ke Riwayat.');
+}
+const STATUS_RANK={'Lemah':1,'Perlu Perbaikan':2,'Baik':3};
+function sameAthlete(a,b){ const n=x=>String((x&&x.name)||'').trim().toLowerCase(); return !!n(a) && n(a)===n(b); }
+function compareSnapshots(cur,prev){
+ let up=0,down=0;
+ CHECKLIST.forEach((_,i)=>{
+  const k='item_'+i;
+  const x=STATUS_RANK[((cur.items||{})[k]||{}).status], y=STATUS_RANK[((prev.items||{})[k]||{}).status];
+  if(x&&y){ if(x>y) up++; else if(x<y) down++; }
+ });
+ return {up,down};
+}
+function renderHistory(){
+ const hist=loadHistory();
+ const el=document.getElementById('historyList');
+ fillCompareSelects(hist);
+ if(!el) return;
+ if(hist.length===0){ el.innerHTML='<p class="small">Belum ada riwayat evaluasi tersimpan.</p>'; return; }
+ el.innerHTML=hist.map((h,pos)=>{
+  const a=h.athlete||{};
+  const d=new Date(h.savedAt);
+  const dateStr=isNaN(d)?'-':d.toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  let lemah=0,perlu=0,baik=0;
+  Object.values(h.items||{}).forEach(it=>{ if(it.status==='Lemah')lemah++; else if(it.status==='Perlu Perbaikan')perlu++; else if(it.status==='Baik')baik++; });
+  const prev=hist.slice(pos+1).find(p=>sameAthlete(p.athlete,a));
+  let delta='';
+  if(prev){
+   const c=compareSnapshots(h,prev);
+   delta=`<br><span class="small">Dibanding evaluasi sebelumnya: ${(c.up||c.down)?`<b style="color:#0b7a5c">▲ ${c.up} membaik</b> • <b style="color:#b42318">▼ ${c.down} menurun</b>`:'tidak ada perubahan status'}</span>`;
+  }
+  const tinfo=histTestInfo(h,prev);
+  return `<div class="hist-item">
+   <div><b>${esc(a.name)||'(Tanpa nama)'}</b> — ${esc(a.cls)||'-'} • ${a.gender==='male'?'Pria':(a.gender==='female'?'Wanita':'-')} • ${esc(a.age)||'-'}<br>
+   <span class="small">Disimpan: ${dateStr} • Tanggal evaluasi: ${esc(a.date)||'-'} • 🟢${baik} 🟡${perlu} 🔴${lemah}</span>${delta}${tinfo}</div>
+   <div style="display:flex;gap:8px" class="no-print">
+    <button class="btn btn-outline" style="padding:8px 12px" onclick="loadHistoryItem(${Number(h.id)})">Muat</button>
+    <button class="btn btn-red" style="padding:8px 12px" onclick="deleteHistoryItem(${Number(h.id)})">Hapus</button>
+   </div>
+  </div>`;
+ }).join('');
+}
+function exportData(){
+ const payload={app:'ANALISIS_KEKUATAN_DAN_KELEMAHAN_AB',version:1,exportedAt:new Date().toISOString(),state:STATE,history:loadHistory(),targets:loadTargets()};
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);
+ a.download='evaluasi_atlet_angkat_besi_'+new Date().toISOString().slice(0,10)+'.json';
+ document.body.appendChild(a); a.click(); a.remove();
+ setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function importData(input){
+ const file=input.files&&input.files[0];
+ if(!file) return;
+ const r=new FileReader();
+ r.onload=()=>{
+  try{
+   const d=JSON.parse(r.result);
+   if(!d||typeof d!=='object'||!d.state||typeof d.state!=='object'||!d.state.items||typeof d.state.items!=='object'||!Array.isArray(d.history)) throw new Error('format');
+   if(!confirm('Impor data? Isian checklist dan riwayat saat ini akan digantikan oleh isi berkas.')){ input.value=''; return; }
+   STATE={athlete:(d.state.athlete&&typeof d.state.athlete==='object')?d.state.athlete:{}, items:d.state.items, tests:d.state.tests||null}; normTests();
+   saveState();
+   const cleanHist=d.history.filter(h=>h&&typeof h==='object'&&typeof h.id==='number'&&h.items&&typeof h.items==='object');
+   try{ localStorage.setItem(HISTORY_KEY, JSON.stringify(cleanHist)); }catch(e){}
+   if(d.targets&&typeof d.targets==='object'&&!Array.isArray(d.targets)) saveTargets(d.targets);
+   initAthleteFields(); renderChecklist(); renderDashboard();
+   alert('Data berhasil diimpor.');
+  }catch(e){
+   alert('Berkas tidak valid. Pilih berkas JSON hasil Ekspor dari alat ini.');
+  }
+  input.value='';
+ };
+ r.readAsText(file);
+}
+function loadHistoryItem(id){
+ const hist=loadHistory();
+ const found=hist.find(h=>h.id===id);
+ if(!found) return;
+ if(!confirm('Muat evaluasi ini? Isian checklist saat ini akan digantikan.')) return;
+ STATE={athlete:found.athlete, items:found.items, tests:found.tests||null}; normTests();
+ saveState();
+ initAthleteFields();
+ renderChecklist();
+ renderDashboard();
+ showTab('checklist', document.querySelectorAll('.tab')[0]);
+}
+function deleteHistoryItem(id){
+ if(!confirm('Hapus riwayat evaluasi ini?')) return;
+ let hist=loadHistory();
+ hist=hist.filter(h=>h.id!==id);
+ try{ localStorage.setItem(HISTORY_KEY, JSON.stringify(hist)); }catch(e){}
+ renderHistory();
+}
+
+// ====== Catatan & Referensi ======
+function renderNotes(){
+ document.getElementById('findingsBody').innerHTML=FINDINGS.map(f=>`
+  <div class="rec-box" style="background:#f8fafc;border-color:var(--line)"><b style="color:#1049b5">${f.title}</b>${f.text}</div>`).join('');
+ document.getElementById('howtoBody').innerHTML=HOWTO.map(h=>`<li style="margin-bottom:6px">${h}</li>`).join('');
+ document.getElementById('finalNote').textContent=FINAL_NOTE;
+}
+
+// ====== Baterai Tes Kuantitatif ======
+const TCATS=['Kekuatan Maksimal','Power & Ballistik','Grip & Upper Body','Mobilitas & Posisi','Teknik & Konsistensi','Stabilitas, Simetri & Cedera','Komposisi & Antropometri','Recovery, Nutrisi & Beban','Psikologis'];
+const TSHORT=['Kekuatan','Power','Grip/Upper','Mobilitas','Teknik','Stabilitas','Komposisi','Recovery','Mental'];
+const LV={pemula:.8,nasional:1,elite:1.15};
+const SR={'Lemah':0,'Perlu Perbaikan':1,'Baik':2};
+const SCORE={'Baik':100,'Perlu Perbaikan':50,'Lemah':0};
+const SC4='0 = tidak mampu/nyeri · 1 = banyak kompensasi · 2 = kompensasi ringan · 3 = sempurna';
+const TESTS=[];
+function T(c,id,name,unit,kind,n,f,o){TESTS.push(Object.assign({c,id,name,unit,kind,n,f,dir:'hi'},o||{}));}
+// kind: rel (beban kg ÷ BB), num, score (0-3), bi (kiri/kanan + asimetri), acwr (akut ÷ kronis)
+// dir: hi = makin tinggi makin baik; lo = makin rendah makin baik; rg = ada rentang ideal. n = [batas Perlu, batas Baik]
+T(0,'bsq','Back Squat 1RM','kg','rel',{m:[1.5,2],f:[1.2,1.6]},[7,1],{s:1});
+T(0,'fsq','Front Squat 1RM','kg','rel',{m:[1.25,1.7],f:[1,1.4]},[7],{s:1});
+T(0,'sn','Snatch 1RM','kg','rel',{m:[.9,1.2],f:[.7,1]},[10,8],{s:1});
+T(0,'cj','Clean & Jerk 1RM','kg','rel',{m:[1.1,1.5],f:[.9,1.25]},[10,7],{s:1});
+T(0,'cl','Clean (full) 1RM — untuk rasio','kg','rel',null,[10]);
+T(0,'jk','Jerk dari rak 1RM — untuk rasio','kg','rel',null,[10,9]);
+T(0,'ps','Power Snatch 1RM — untuk rasio','kg','rel',null,[10]);
+T(0,'pc','Power Clean 1RM — untuk rasio','kg','rel',null,[10]);
+T(0,'spl','Snatch Pull 1RM — untuk rasio (tarikan dari lantai tanpa catch)','kg','rel',null,[10]);
+T(0,'cpl','Clean Pull 1RM — untuk rasio (tarikan dari lantai tanpa catch)','kg','rel',null,[10]);
+T(0,'dl','Deadlift 1RM','kg','rel',{m:[1.75,2.4],f:[1.4,2]},[9,6],{s:1});
+T(1,'cmj','Countermovement Jump (CMJ)','cm','num',{m:[31,38],f:[22,27]},[8,3],{s:1});
+T(1,'sj','Squat Jump (tanpa countermovement)','cm','num',{m:[26,33],f:[20,25]},[8,2],{s:1});
+T(1,'bj','Standing Broad Jump','cm','num',{m:[230,260],f:[190,220]},[8],{s:1});
+T(1,'sp','Sprint 20 m','detik','num',{m:[3,3.3],f:[3.4,3.7]},[8],{s:1,dir:'lo'});
+T(2,'ohp','Strict Overhead Press 1RM','kg','rel',{m:[.55,.8],f:[.35,.55]},[9],{s:1});
+T(2,'pu','Pull-up maksimal','rep','num',{m:[8,15],f:[3,8]},[9],{s:1});
+T(2,'dh','Dead Hang (tahan di palang)','detik','num',[30,60],[9]);
+T(2,'gr','Handgrip dinamometer (kiri / kanan)','kg','bi',{m:[40,50],f:[28,38]},[9],{s:1});
+T(3,'ank','Ankle dorsiflexion knee-to-wall (sisi terburuk)','cm','num',[10,12],[12]);
+T(3,'shf','Fleksi bahu overhead aktif (wall test)','derajat','num',[155,170],[12]);
+T(3,'tsr','Rotasi thoracic posisi duduk (sisi terburuk)','derajat','num',[35,45],[12]);
+T(3,'slr','Straight Leg Raise (sisi terburuk)','derajat','num',[70,80],[12]);
+T(3,'ohs','Overhead Squat (0–3)','skor','score',[2,3],[12,11],{h:SC4+'. Nilai: lengan lurus di atas kepala, tumit menapak, torso tegak, depth di bawah paralel.'});
+T(3,'fr','Posisi Front Rack (0–3)','skor','score',[2,3],[12],{h:SC4+'. Nilai: siku tinggi dan bar tertahan nyaman tanpa nyeri pergelangan.'});
+T(3,'dsq','Deep Squat tanpa beban (0–3)','skor','score',[2,3],[12],{h:SC4+'. Nilai: tumit menapak, lutut sejajar kaki, punggung netral.'});
+T(4,'msn','Make-rate Snatch (4 minggu, percobaan ≥85% 1RM)','%','num',[70,85],[10,19]);
+T(4,'mcj','Make-rate Clean & Jerk (4 minggu, percobaan ≥85% 1RM)','%','num',[70,85],[10,19]);
+T(4,'ts1','Snatch: start & first pull (0–3)','skor','score',[2,3],[10,11],{h:SC4+' (dinilai dari video).'});
+T(4,'ts2','Snatch: second pull & ekstensi penuh (0–3)','skor','score',[2,3],[10,11,8],{h:SC4+' (dinilai dari video).'});
+T(4,'ts3','Snatch: turnover, catch & recovery (0–3)','skor','score',[2,3],[10,11,12],{h:SC4+' (dinilai dari video).'});
+T(4,'tc1','Clean: pull, catch & recovery (0–3)','skor','score',[2,3],[10,11],{h:SC4+' (dinilai dari video).'});
+T(4,'tc2','Jerk: dip-drive, split & lockout (0–3)','skor','score',[2,3],[10,11],{h:SC4+' (dinilai dari video).'});
+T(5,'pl','Plank (tahan)','detik','num',[60,120],[9,12]);
+T(5,'sd','Side Plank (kiri / kanan)','detik','bi',[45,75],[9]);
+T(5,'sb','Single-leg balance mata tertutup (sisi terburuk)','detik','num',[10,25],[6,11]);
+T(5,'slc','Single-leg CMJ (kiri / kanan) — dinilai dari asimetri','cm','bi',null,[8,6]);
+T(5,'slh','Single-leg hop for distance (kiri / kanan) — dinilai dari asimetri','cm','bi',null,[8,6]);
+T(5,'pn','Nyeri/keluhan terburuk saat ini (VAS 0–10: lutut, punggung bawah, bahu, siku, pergelangan)','0–10','num',[1,3],[15,13],{dir:'lo'});
+T(6,'bf','Persentase lemak tubuh','%','num',{m:[12,18],f:[20,26]},[4,1],{dir:'lo'});
+T(7,'ho','Indeks Hooper (tidur+stres+kelelahan+nyeri otot, masing-masing 1–7, dijumlah)','4–28','num',[12,17],[15],{dir:'lo'});
+T(7,'sl','Durasi tidur rata-rata 7 hari','jam','num',[6,7],[15],{h:'Konsensus pakar: < 7 jam/malam dianggap pendek; kebutuhan tidur bersifat individual.'});
+T(7,'rh','Denyut nadi istirahat pagi','bpm','num',[60,70],[15],{dir:'lo'});
+T(7,'pr','Asupan protein harian','g/kgBB','num',[1.2,1.6],[21,1]);
+T(7,'ea','Energy availability = (asupan − energi latihan) ÷ FFM','kkal/kgFFM','num',[30,45],[21],{h:'Rujukan RED-S/IOC: < 30 = rendah; 30–45 = subklinis; ≥ 45 optimal (pada pria ≥ 40 sering dianggap memadai).'});
+T(7,'ur','Warna urin pagi (skala 1–8, 1 = bening)','1–8','num',[3,5],[21],{dir:'lo'});
+T(7,'ac','Beban latihan: akut 7 hari (kiri) ÷ kronis rata-rata 4 minggu (kanan), mis. sRPE × menit','','acwr',[.5,.8,1.3,1.5],[13,15],{dir:'rg'});
+T(8,'cf','Kepercayaan diri pada beban berat (1–10)','1–10','num',[5,7],[20]);
+T(8,'fo','Fokus & konsentrasi saat percobaan (1–10)','1–10','num',[5,7],[19]);
+T(8,'ar','Kemampuan mengatur arousal (1–10)','1–10','num',[5,7],[19]);
+T(8,'an','Kecemasan pra-kompetisi (1–10, makin tinggi makin buruk)','1–10','num',[4,6],[20],{dir:'lo'});
+const RATIOS=[
+['Snatch ÷ Clean & Jerk','sn','cj',[74,78,85,88],'Snatch tertinggal dari C&J: periksa mobilitas overhead, kecepatan second pull, stabilitas catch → snatch balance, hang/power snatch, overhead squat.','C&J tertinggal dari snatch: periksa kekuatan kaki, jerk, dan recovery clean → front squat, jerk dip-drive, clean pull berat.'],
+['Front Squat ÷ Back Squat','fsq','bsq',[78,82,92,95],'Front squat relatif lemah: periksa upper back, core, posisi rack, mobilitas thoracic/pergelangan → front squat pause, rows, mobilitas rack.','Back squat relatif lemah: tambah volume back squat dan kekuatan posterior chain.'],
+['Snatch ÷ Back Squat','sn','bsq',[52,58,70,74],'Kekuatan kaki belum tertransfer ke snatch: teknik/kecepatan jadi pembatas → speed-strength, pull dari blok, drill teknik.','Kekuatan kaki membatasi snatch: naikkan squat dan pull.'],
+['Clean & Jerk ÷ Front Squat','cj','fsq',[76,82,92,96],'C&J rendah dibanding front squat: teknik clean/jerk jadi pembatas → drill clean & jerk, jerk dari rak.','Front squat membatasi C&J: tingkatkan front squat dan recovery clean.'],
+['Jerk ÷ Clean','jk','cl',[95,100,110,115],'Jerk lebih rendah dari clean: perkuat bahu/triseps, dip-drive, footwork → push press, jerk dari blok.','Clean membatasi (jerk jauh di atas clean): perbaiki pull, catch, dan recovery clean.'],
+['CMJ ÷ Squat Jump','cmj','sj',[95,100,115,125],'CMJ tidak melebihi SJ: pemanfaatan stretch-shortening cycle rendah → plyometrics reaktif, drop jump.','SJ jauh di bawah CMJ: kekuatan konsentrik dari posisi statis lemah → pause squat, jump squat dari bawah.'],
+['Clean & Jerk ÷ Back Squat','cj','bsq',[68,74,86,92],'C&J rendah dibanding back squat: kekuatan kaki belum tertransfer ke C&J → teknik clean/jerk, drill jerk dari rak, recovery clean.','C&J sangat dekat dengan back squat: squat membatasi → naikkan kekuatan squat dan kaki.'],
+['Strict Press ÷ Jerk','ohp','jk',[55,62,75,82],'Strict press rendah dibanding jerk: kekuatan dorong bahu/triseps terbatas → push press, strict press, dip bahu.','Strict press tinggi tetapi jerk tertinggal: teknik jerk (dip-drive, footwork) jadi pembatas → drill jerk, jerk dari blok.'],
+['Front Squat ÷ Clean (full)','fsq','cl',[105,110,125,130],'Front squat rendah dibanding clean: kekuatan kaki membatasi recovery clean → front squat jeda, back squat.','Front squat jauh di atas clean: teknik clean (pull/catch) membatasi → clean pull, drill catch, clean dari blok.'],
+['Power Snatch ÷ Snatch','ps','sn',[70,78,90,95],'Power snatch rendah dibanding snatch: kecepatan/tinggi tarikan terbatas → snatch pull, high-hang snatch, speed-strength.','Power snatch hampir sama dengan snatch: catch bawah/mobilitas membatasi snatch → overhead squat, mobilitas bahu-pergelangan.'],
+['Power Clean ÷ Clean (full)','pc','cl',[72,80,92,97],'Power clean rendah dibanding clean: kekuatan tarikan terbatas → clean pull, high-hang clean, speed-strength.','Power clean hampir sama dengan clean: recovery dari squat membatasi → front squat, drill catch dalam.'],
+['Snatch Pull ÷ Snatch','spl','sn',[95,100,115,125],'Snatch pull rendah dibanding snatch: kekuatan tarikan membatasi → snatch pull berat, deadlift, snatch dari blok.','Snatch pull jauh di atas snatch: teknik catch/mobilitas membatasi → drill snatch, overhead squat, mobilitas bahu.'],
+['Clean Pull ÷ Clean (full)','cpl','cl',[100,105,120,130],'Clean pull rendah dibanding clean: kekuatan tarikan membatasi → clean pull berat, deadlift, RDL.','Clean pull jauh di atas clean: catch/recovery membatasi → front squat, drill catch, mobilitas rack.']
+];
+function normTests(){
+ const t=(STATE.tests&&typeof STATE.tests==='object')?STATE.tests:{};
+ STATE.tests={bw:t.bw||'',lvl:['pemula','nasional','elite'].includes(t.lvl)?t.lvl:'nasional',auto:t.auto!==false,v:(t.v&&typeof t.v==='object')?t.v:{}};
+}
+const gk=()=>STATE.athlete.gender==='male'?'m':(STATE.athlete.gender==='female'?'f':'');
+const needG=t=>t.n&&!Array.isArray(t.n)&&!gk();
+const fmt=x=>+(+x).toFixed(2);
+function badge(st){return `<span class="tb tb-${String(st).replace(/ /g,'-')}">${st}</span>`;}
+function worst(a,b){if(!a)return b||null;if(!b)return a;return SR[a]<=SR[b]?a:b;}
+function getNorm(t){
+ let n=t.n; if(!n) return null;
+ if(!Array.isArray(n)){const g=gk(); if(!g) return null; n=n[g];}
+ const M=LV[STATE.tests.lvl]||1, k=t.s?(t.dir==='lo'?1/M:M):1;
+ return n.map(x=>x*k);
+}
+function rateV(t,v){
+ const n=getNorm(t); if(!n) return null;
+ if(t.dir==='rg') return (v>=n[1]&&v<=n[2])?'Baik':(v>=n[0]&&v<=n[3])?'Perlu Perbaikan':'Lemah';
+ if(t.dir==='lo') return v<=n[0]?'Baik':v<=n[1]?'Perlu Perbaikan':'Lemah';
+ return v>=n[1]?'Baik':v>=n[0]?'Perlu Perbaikan':'Lemah';
+}
+function normText(t){
+ if(!t.n) return 'Tanpa norma baku — dinilai dari asimetri / dipakai untuk rasio diagnostik.';
+ if(needG(t)) return 'Norma bergantung jenis kelamin — pilih jenis kelamin di Data Atlet.';
+ const n=getNorm(t).map(x=>fmt(x)), u=t.kind==='rel'?'× BB':t.unit; let s;
+ if(t.dir==='rg') s=`Baik ${n[1]}–${n[2]} · Perlu perbaikan ${n[0]}–${n[1]} atau ${n[2]}–${n[3]} · Lemah di luar itu`;
+ else if(t.dir==='lo') s=`Baik ≤ ${n[0]} · Perlu perbaikan ≤ ${n[1]} · Lemah > ${n[1]} ${u}`;
+ else s=`Baik ≥ ${n[1]} · Perlu perbaikan ${n[0]}–${n[1]} · Lemah < ${n[0]} ${u}`;
+ if(t.kind==='bi') s+=' · Asimetri: Baik ≤10%, Perlu ≤15%, Lemah >15%';
+ return s;
+}
+function evalTest(t){
+ const d=STATE.tests.v[t.id]||{}, bw=getBW(), a=parseFloat(d.a), b=parseFloat(d.b), r={st:null,txt:''};
+ if(t.kind==='rel'){
+  if(isNaN(a)) return r;
+  if(!(bw>0)){r.txt='Isi Berat Badan Aktual di Data Atlet.';return r;}
+  const v=a/bw; r.txt=fmt(v)+' × BB'; r.st=rateV(t,v);
+ }else if(t.kind==='acwr'){
+  if(isNaN(a)||isNaN(b)||b<=0) return r;
+  const v=a/b; r.txt='ACWR '+fmt(v); r.st=rateV(t,v);
+ }else if(t.kind==='bi'){
+  if(isNaN(a)||isNaN(b)||Math.max(a,b)<=0) return r;
+  const avg=(a+b)/2, as=Math.abs(a-b)/Math.max(a,b)*100;
+  r.txt=`Rata-rata ${fmt(avg)} ${t.unit} · asimetri ${as.toFixed(1)}%`;
+  r.as=as; r.ns=t.n?rateV(t,avg):null; r.st=worst(r.ns, as<=10?'Baik':as<=15?'Perlu Perbaikan':'Lemah');
+ }else{
+  if(isNaN(a)) return r;
+  r.txt=t.kind==='score'?'Skor '+fmt(a):fmt(a)+' '+t.unit; r.st=rateV(t,a);
+ }
+ if(!r.st&&needG(t)) r.txt+=' — pilih jenis kelamin di Data Atlet untuk penilaian.';
+ return r;
+}
+function recoTxt(t,st){
+ if(st!=='Lemah'&&st!=='Perlu Perbaikan') return '';
+ const f=factorByNo(t.f[0]); if(!f) return '';
+ const d=(t.kind==='bi'&&(!PD[t.id]||evalTest(t).as>10))?'asim':PD[t.id], p=PLAN[d];
+ return `<div class="small" style="margin-top:6px">💡 <b style="display:inline;color:#684800">${f.factor}:</b> ${f.action}`+(p?`<br>🏋️ <b>Latihan:</b> ${p.ex.slice(0,2).map(e=>e[0]).join(', ')} <a href="#" class="no-print" onclick="goPlan('${d}');return false">→ rencana lengkap</a>`:'')+'</div>';
+}
+function inputsFor(t){
+ const d=STATE.tests.v[t.id]||{}, v=k=>esc(d[k]==null?'':d[k]);
+ const num=(k,ph)=>`<input type="number" step="any" placeholder="${ph}" value="${v(k)}" oninput="setT('${t.id}','${k}',this.value)" aria-label="${esc(t.name)} ${ph}">`;
+ if(t.kind==='score') return `<select onchange="setT('${t.id}','a',this.value)" aria-label="${esc(t.name)}"><option value="">— Pilih skor —</option>${[0,1,2,3].map(i=>`<option value="${i}" ${String(d.a)===String(i)?'selected':''}>${i}</option>`).join('')}</select>`;
+ if(t.kind==='bi') return num('a','Kiri')+num('b','Kanan');
+ if(t.kind==='acwr') return num('a','Akut')+num('b','Kronis');
+ return num('a',t.kind==='rel'?'kg':(t.unit||'nilai'));
+}
+function renderTests(){
+ const T0=STATE.tests;
+  document.getElementById('tLvl').value=T0.lvl;
+ document.getElementById('tAuto').checked=T0.auto;
+ let h='';
+ TCATS.forEach((cn,ci)=>{
+  h+=`<h3 class="tcat">${ci+1}. ${cn}</h3>`;
+  TESTS.filter(t=>t.c===ci).forEach(t=>{
+   h+=`<div class="checklist-item" id="tc_${t.id}"><b style="font-size:14.5px">${t.name}</b>
+   <p class="small" style="margin:5px 0 0">${t.h?t.h+'<br>':''}<span id="tn_${t.id}">${normText(t)}</span></p>
+   <div class="tg">${inputsFor(t)}</div><div class="tres" id="tr_${t.id}"></div></div>`;
+  });
+  if(ci===6){
+   const a=T0.v.anth||{}, f=(k,l)=>`<div><label>${l}</label><input type="number" step="any" value="${esc(a[k]==null?'':a[k])}" oninput="setT('anth','${k}',this.value)"></div>`;
+   h+=`<div class="checklist-item"><b style="font-size:14.5px">Proporsi Antropometri (informatif, tanpa nilai baik/lemah)</b>
+   <p class="small" style="margin:5px 0 0">Proporsi tubuh sebagian besar bersifat genetik: gunakan untuk menyesuaikan teknik, stance, dan pilihan variasi latihan — bukan sebagai "kelemahan".</p>
+   <div class="tg">${f('tb','Tinggi badan (cm)')}${f('ts','Tinggi duduk (cm)')}${f('fe','Panjang femur (cm)')}${f('ti','Panjang tibia (cm)')}${f('ua','Lengan atas (cm)')}${f('fa','Lengan bawah (cm)')}</div>
+   <div class="tres" id="tAnth"></div></div>`;
+  }
+ });
+ h+=`<h3 class="tcat">Rasio Diagnostik Antar-Angkatan (otomatis)</h3><p class="small">Muncul otomatis bila kedua angkatan/tes terkait sudah diisi.</p><div id="tRatio"></div>`;
+ document.getElementById('tBody').innerHTML=h;
+ refreshTests();
+}
+function setMeta(k,val){STATE.tests[k]=val;saveState();if(k==='lvl')renderTests();else refreshTests();}
+function setT(id,k,val){
+ if(!STATE.tests.v[id]) STATE.tests.v[id]={};
+ STATE.tests.v[id][k]=val; saveState(); refreshTests();
+}
+function resetTests(){
+ if(!confirm('Kosongkan seluruh hasil tes (berat badan tetap)?')) return;
+ STATE.tests.v={}; saveState(); renderTests();
+}
+function refreshTests(){
+ const g=document.getElementById('tGender'); if(!g) return;
+ document.getElementById('tBWshow').textContent=getBW()>0?getBW()+' kg':'Belum diisi — isi "Berat Badan Aktual" di Data Atlet.';
+ g.textContent=gk()?(gk()==='m'?'Pria':'Wanita'):'Belum dipilih — pilih di Data Atlet (norma memerlukannya).';
+ const ev=TESTS.map(t=>({t,r:evalTest(t)}));
+ ev.forEach(({t,r})=>{
+  const el=document.getElementById('tr_'+t.id); if(!el) return;
+  el.innerHTML=(r.st?badge(r.st)+' ':'')+esc(r.txt)+recoTxt(t,r.st);
+  document.getElementById('tc_'+t.id).className='checklist-item '+(r.st?statusClass(r.st):'');
+  document.getElementById('tn_'+t.id).textContent=normText(t);
+ });
+ if(STATE.tests.auto) applySync(false);
+ renderAnth(); renderRatios(); renderProfile(ev); renderPlan();
+}
+function snapScores(h){
+ const o=[STATE.tests,STATE.athlete], t=h.tests||{}; let res;
+ STATE.tests={bw:t.bw||'',lvl:['pemula','nasional','elite'].includes(t.lvl)?t.lvl:'nasional',auto:false,v:t.v||{}}; STATE.athlete=h.athlete||{};
+ try{
+  const ev=TESTS.map(x=>({t:x,r:evalTest(x)}));
+  res=TCATS.map((_,i)=>{const rs=ev.filter(x=>x.t.c===i&&x.r.st);return rs.length?Math.round(rs.reduce((s,x)=>s+SCORE[x.r.st],0)/rs.length):null;});
+  res.n=ev.filter(x=>x.r.st).length;
+ }finally{STATE.tests=o[0];STATE.athlete=o[1];}
+ return res;
+}
+function histTestInfo(h,prev){
+ const c=snapScores(h); if(!c.n) return '';
+ const w=c.filter(x=>x!==null), ov=Math.round(w.reduce((a,b)=>a+b,0)/w.length);
+ let s=`<br><span class="small">🧪 Tes: ${c.n} dinilai · skor ${ov}%`;
+ if(prev){const p=snapScores(prev); if(p.n){const d=[]; c.forEach((x,i)=>{if(x!==null&&p[i]!==null&&x!==p[i]){const df=x-p[i];d.push(`<b style="color:${df>0?'#0b7a5c':'#b42318'}">${TSHORT[i]} ${df>0?'▲':'▼'}${Math.abs(df)}</b>`);}}); s+=' · vs sebelumnya: '+(d.length?d.join(', '):'tidak ada perubahan kategori');}}
+ return s+'</span>';
+}
+function getBW(){return parseFloat(STATE.athlete.bw||STATE.tests.bw);}
+function testsForFactor(no){
+ const ts=TESTS.filter(t=>t.f.includes(no));
+ if(!ts.length) return '<dt>Tes terkait</dt><dd>Faktor konteks/bawaan — tidak diukur lewat tes; pertimbangkan sebagai konteks programming.</dd>';
+ return '<dt>Tes terkait di Baterai Tes</dt><dd>'+ts.map(t=>{const r=evalTest(t);return `• ${t.name} — ${r.st?badge(r.st):'<span class="small">belum diisi</span>'}`;}).join('<br>')+'</dd>';
+}
+function renderAnth(){
+ const el=document.getElementById('tAnth'); if(!el) return;
+ const a=STATE.tests.v.anth||{}, n=k=>parseFloat(a[k]), L=[], bw=getBW(), bf=parseFloat((STATE.tests.v.bf||{}).a);
+ if(n('fa')>0&&n('ua')>0) L.push(`Indeks brakial (lengan bawah ÷ lengan atas): <b>${(n('fa')/n('ua')*100).toFixed(1)}</b> — makin rendah, lengan bawah relatif makin pendek; cenderung mengurangi jarak vertikal bar.`);
+ if(n('ti')>0&&n('fe')>0) L.push(`Indeks krural (tibia ÷ femur): <b>${(n('ti')/n('fe')*100).toFixed(1)}</b> — femur yang relatif panjang (indeks rendah) cenderung membuat torso lebih condong saat squat; sesuaikan stance dan sepatu/tumit.`);
+ if(n('fe')>0&&n('tb')>0) L.push(`Femur ÷ tinggi badan: <b>${(n('fe')/n('tb')*100).toFixed(1)}%</b>.`);
+ if(n('ts')>0&&n('tb')>0) L.push(`Tinggi duduk ÷ tinggi badan: <b>${(n('ts')/n('tb')*100).toFixed(1)}%</b> — torso relatif panjang dengan tungkai lebih pendek umumnya menguntungkan secara mekanis.`);
+ if(bw>0&&bf>0&&bf<100){const lbm=bw*(1-bf/100); L.push(`Lean body mass: <b>${lbm.toFixed(1)} kg</b>`+(n('tb')>0?` · FFMI: <b>${(lbm/Math.pow(n('tb')/100,2)).toFixed(1)}</b>`:'')+` · kekuatan relatif terhadap LBM dapat dihitung dari angkatan ÷ LBM.`);}
+ el.innerHTML=L.length?L.map(x=>`<div style="margin-top:4px">${x}</div>`).join(''):'<span class="small">Isi pengukuran (dan berat badan + % lemak) untuk melihat indeks proporsi.</span>';
+}
+function renderRatios(){
+ const el=document.getElementById('tRatio'); if(!el) return;
+ const val=id=>parseFloat((STATE.tests.v[id]||{}).a);
+ el.innerHTML=RATIOS.map(([nm,x,y,n,lo,hi])=>{
+  const a=val(x), b=val(y); if(!(a>0&&b>0)) return `<div class="rec-box" style="background:#f8fafc;border-color:var(--line)"><b style="color:#475467">${nm}</b><span class="small">Belum lengkap — isi kedua tes terkait.</span></div>`;
+  const p=a/b*100, st=(p>=n[1]&&p<=n[2])?'Baik':(p>=n[0]&&p<=n[3])?'Perlu Perbaikan':'Lemah';
+  return `<div class="checklist-item ${statusClass(st)}"><b>${nm}</b> — ${p.toFixed(1)}% ${badge(st)}<div class="small">Rentang ideal indikatif: ${n[1]}–${n[2]}%</div>`+(st==='Baik'?'':`<div class="small" style="margin-top:6px">💡 ${p<n[1]?lo:hi}</div>`)+`</div>`;
+ }).join('');
+}
+function radar(vals){
+ const N=vals.length,cx=170,cy=150,R=100,pt=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/N;return [cx+r*Math.cos(a),cy+r*Math.sin(a)];};
+ const poly=r=>vals.map((_,i)=>pt(i,r).map(n=>n.toFixed(1)).join(',')).join(' ');
+ let s=`<svg viewBox="-40 0 420 300" style="width:100%;max-width:380px;display:block;margin:auto" role="img" aria-label="Radar skor per kategori">`;
+ [25,50,75,100].forEach(p=>s+=`<polygon points="${poly(R*p/100)}" fill="none" stroke="#dce3ec"/>`);
+ vals.forEach((_,i)=>{const [x,y]=pt(i,R);s+=`<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#dce3ec"/>`;});
+ s+=`<polygon points="${vals.map((v,i)=>pt(i,R*(v||0)/100).map(n=>n.toFixed(1)).join(',')).join(' ')}" fill="#155eef33" stroke="#155eef" stroke-width="2"/>`;
+ vals.forEach((v,i)=>{const [x,y]=pt(i,R+16),c=Math.cos(-Math.PI/2+i*2*Math.PI/N);s+=`<text x="${x.toFixed(1)}" y="${(y+4).toFixed(1)}" font-size="11" font-weight="700" fill="#334155" text-anchor="${c>.3?'start':c<-.3?'end':'middle'}">${TSHORT[i]}</text>`;});
+ return s+'</svg>';
+}
+function renderProfile(ev,id){
+ const el=document.getElementById(id||'tProfile'); if(!el) return;
+ const cats=TCATS.map((nm,i)=>{
+  const rs=ev.filter(x=>x.t.c===i&&x.r.st), tot=TESTS.filter(t=>t.c===i&&(t.n||t.kind==='bi')).length;
+  return {nm,n:rs.length,tot,sc:rs.length?Math.round(rs.reduce((s,x)=>s+SCORE[x.r.st],0)/rs.length):null};
+ });
+ const rated=ev.filter(x=>x.r.st), withSc=cats.filter(c=>c.sc!==null);
+ if(!rated.length){el.innerHTML='<div class="rec-box" style="background:#eef5ff;border-color:#cfe0ff"><b>Profil belum tersedia</b>Isi berat badan dan beberapa hasil tes di bawah — profil kekuatan & kelemahan akan muncul di sini secara otomatis.</div>';return;}
+ const overall=Math.round(withSc.reduce((s,c)=>s+c.sc,0)/withSc.length);
+ const col=s=>s>=75?'#0b7a5c':s>=40?'#e0a800':'#b42318';
+ const bars=cats.map(c=>`<div class="priority-bar"><div class="lbl" style="width:200px;flex:none">${c.nm}</div><div class="track"><div class="tfill" style="width:${c.sc||0}%;background:${col(c.sc||0)}"></div></div><span class="small" style="width:92px">${c.sc===null?'belum ada data':c.sc+'% ('+c.n+'/'+c.tot+')'}</span></div>`).join('');
+ const list=(st,title,color,lim)=>{
+  const rs=ev.filter(x=>x.r.st===st).slice(0,lim);
+  return `<div><h4 style="color:${color};margin:0 0 8px">${title} (${ev.filter(x=>x.r.st===st).length})</h4>`+(rs.length?rs.map(x=>`<div class="rec-box" style="margin-top:6px"><b style="color:${color}">${x.t.name}</b>${esc(x.r.txt)}${st==='Baik'?'':recoTxt(x.t,st)}</div>`).join(''):'<p class="small">Tidak ada.</p>')+'</div>';
+ };
+ el.innerHTML=`<div class="card" style="background:#f8fafc;margin-bottom:0"><h3 style="margin-top:0">Profil Kekuatan & Kelemahan — skor keseluruhan ${overall}%</h3>
+ <p class="small">${rated.length} tes sudah dinilai. Skor kategori: Baik = 100, Perlu Perbaikan = 50, Lemah = 0 (rata-rata tes yang dinilai).</p>
+ <div class="grid2"><div>${radar(cats.map(c=>c.sc))}</div><div style="align-self:center">${bars}</div></div>
+ <div class="grid2" style="margin-top:14px">${list('Lemah','🔴 Kelemahan utama','#b42318',8)}${list('Baik','🟢 Kekuatan utama','#0b7a5c',8)}</div>
+ <div style="margin-top:14px">${list('Perlu Perbaikan','🟡 Perlu perbaikan','#8a5a00',8)}</div></div>`;
+}
+function computeSync(){
+ const ev=TESTS.map(t=>({t,r:evalTest(t)})), out=[];
+ CHECKLIST.forEach((it,idx)=>{
+  const rs=ev.filter(x=>x.r.st&&x.t.f.some(f=>it.related.includes(f))); if(!rs.length) return;
+  const sc=rs.reduce((s,x)=>s+SCORE[x.r.st],0)/rs.length;
+  out.push([idx,sc<34?'Lemah':sc<75?'Perlu Perbaikan':'Baik']);
+ });
+ return out;
+}
+function applySync(force){
+ let n=0;
+ computeSync().forEach(([idx,st])=>{
+  const k='item_'+idx, it=STATE.items[k];
+  if(force||!it||!it.status||it.status==='Belum Dievaluasi'||it.src==='tes'){
+   if(!it) STATE.items[k]={status:'Belum Dievaluasi',note:''};
+   const c=STATE.items[k]; if(c.status!==st||c.src!=='tes'){c.status=st;c.src='tes';n++;}
+  }
+ });
+ if(n) saveState();
+ return n;
+}
+function syncChecklist(){
+ const out=computeSync();
+ if(!out.length){alert('Belum ada hasil tes yang dapat diterjemahkan. Isi baterai tes terlebih dahulu.');return;}
+ if(!confirm(`Terapkan hasil tes ke ${out.length} faktor di Checklist, termasuk yang sudah Anda isi manual? (catatan tetap)`)) return;
+ applySync(true); showTab('checklist',document.querySelectorAll('.tab')[0]);
+}
+document.getElementById('aGender').addEventListener('change',()=>setTimeout(renderTests,0));
+document.getElementById('aBW').addEventListener('input',()=>setTimeout(refreshTests,0));
+HOWTO.push('Sinkronisasi: selama opsi "Sinkron otomatis" aktif, hasil tes mengisi Checklist dan Dashboard secara otomatis (ditandai 🧪). Status yang Anda ubah manual di Checklist tidak akan ditimpa kecuali Anda menekan "Paksa Terapkan". Berat badan cukup diisi sekali di Data Atlet.');
+HOWTO.splice(2,0,'Di tab Baterai Tes, isi hasil tes kuantitatif (kekuatan, power, mobilitas, teknik, stabilitas, komposisi, recovery, psikologis). Status dihitung otomatis, rasio antar-angkatan dianalisis, dan profil kekuatan & kelemahan ditampilkan. Gunakan tombol "Terapkan Hasil Tes ke Checklist" untuk mengisi checklist dari hasil tes.');
+
+// ====== Rencana Perbaikan (saran & jenis latihan dari hasil riset web) ======
+const SRC={
+a:['Catalyst Athletics — Fix the Lift by Finding the Limiter','https://catalystathletics.com/article/2271/Fix-The-Lift-by-Finding-The-Limiter'],
+b:['CrossFit Pro Coach — Clean and Jerk Imbalances','https://www.crossfit.com/pro-coach/crossfit-weightlifting-coaching-4'],
+c:['TrainHeroic — Help Athletes with Strength Deficits','https://www.trainheroic.com/?p=6099'],
+d:['BoxLife — Snatch to Clean & Jerk Ratio','https://boxlifemagazine.com/your-clean-are-your-numbers-off/'],
+e:['Queensland Weightlifting — The Snatch (kesalahan & koreksi)','https://www.qwa.org/wp-includes/docs/The%20Snatch.pdf'],
+f:['Stronger By Science — Research Spotlight: Split Jerk','https://www.strongerbyscience.com/research-spotlight-split-jerk/'],
+g:['Morris et al. 2022, Sports Medicine — meta-analisis weightlifting vs plyometrik','https://link.springer.com/article/10.1007/s40279-021-01627-2'],
+h:['Wang et al. 2025, Frontiers in Physiology — network meta-analysis weightlifting vs plyometrik','https://www.frontiersin.org/articles/10.3389/fphys.2025.1637520/full'],
+i:['BarBend — Mobility checklist untuk overhead squat','https://barbend.com/ankle-knee-and-hip-mobility-checklist-for-the-overhead-squat/'],
+j:['The Barbell Physio — Snatch mobility drills','https://thebarbellphysio.com/?p=34657'],
+k:['Catalyst Athletics — Thoracic Mobility for Olympic Weightlifting','https://catalystathletics.com/article/2214/Thoracic-Mobility-for-Olympic-Weightlifting'],
+l:['Westside Barbell — Grip strength','https://www.westside-barbell.com/blogs/the-blog/wsbb-blog-deadlift-grip-strength'],
+m:['Catalyst Athletics — Grip Training for Weightlifters','https://catalystathletics.com/article/2226/Grip-Training-for-Weightlifters-and-Beyond'],
+n:['Univ. of Hertfordshire — Asymmetry in sport','https://sport.herts.ac.uk/news-asymmetry-in-sport-is-it-an-issue-964'],
+o:['Sun et al. 2025, Frontiers in Physiology — plyometrik unilateral & asimetri','https://www.frontiersin.org/articles/10.3389/fphys.2025.1551523/full'],
+p:['Parkinson et al. 2021, JSSM — ambang asimetri antar-sisi','https://www.jssm.org/jssm-20-594.xml-Fulltext'],
+q:['Backhouse et al. — Dietary recommendations for body mass & composition (scoping review)','https://eprints.leedsbeckett.ac.uk/id/eprint/12325/1/DietaryRecommendationsForBodyMassAndCompositionManipulationInMaleAndFemaleAthletesAScopingReviewPV-BACKHOUSE.pdf'],
+r:['Melin et al. 2019 — Energy availability in athletics','https://acuresearchbank.acu.edu.au/download/14271036aa625ea2c51dba0f24f80e387ea59a0ae45717847932b71cd4bcfb35/285296/OA_Melin_2019_Energy_availability_in_athletics_health_performance.pdf'],
+s:['Walsh et al. 2021, BJSM — Sleep and the athlete (konsensus pakar)','https://www.pubmed.gov/33144349/'],
+t:['Alecu & Onea 2025, Frontiers in Psychology — program keterampilan mental','https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2025.1701631/full'],
+u:['Science for Sport — mental skills & kecemasan atlet','https://www.scienceforsport.com/?p=21213']
+};
+const PLAN={
+kaki:{n:'Kekuatan Kaki (Squat & Pull)',why:'Kekuatan squat sangat berkorelasi dengan performa snatch dan C&J. Bila angkatan macet di beban tertentu atau squat jauh di bawah rasio ideal, kekuatan kaki adalah pembatas yang paling umum.',
+do:['Bangun kekuatan bertahap: beberapa minggu volume menengah, lalu turunkan repetisi dan naikkan intensitas.','Pastikan posisi squat stabil sebelum menambah beban; prioritaskan front squat bila C&J tertinggal.','Tetap sertakan snatch dan C&J di program selama fase penguatan agar kekuatan tertransfer.'],
+ex:[['Front squat dengan jeda 2 detik','4 × 3–5 @ 75–88% 1RM, 2×/minggu'],['Back squat','4–5 × 3–5 @ 80–90% 1RM, 1–2×/minggu'],['Tempo squat (turun 3 detik)','3 × 5 @ 65–75% 1RM'],['Romanian deadlift','3 × 6–8, untuk rantai posterior'],['Snatch / clean pull','4 × 3 @ 90–105% dari angkatan terkait']],
+re:'Tes ulang squat/estimasi 1RM tiap 4–8 minggu; target rasio × BB naik dan rasio angkatan terhadap squat masuk rentang.',src:['c','a','d']},
+snatch:{n:'Teknik & Konsistensi Snatch',why:'Bila kekuatan sudah memadai tetapi angkatan tidak naik, teknik adalah pembatasnya. Kesalahan fase pull biasanya dikoreksi dengan latihan khusus fase, bukan sekadar menambah beban.',
+do:['Rekam video (samping dan depan) lalu nilai per fase: start, first pull, transisi, second pull, catch, recovery.','Pilih satu kesalahan dominan per blok latihan dan koreksi dengan drill fase terkait.','Contoh koreksi: bar menjauh dari tulang kering → pull dari berbagai ketinggian dan snatch dari hang/blok; press-out → snatch balance dan fleksibilitas; melompat/jinjit terlalu dini → pull dengan telapak kaki rata.'],
+ex:[['Hang snatch (di atas & di bawah lutut)','5 × 2–3 @ 65–80% snatch'],['Snatch dari blok','5 × 2 @ 70–85%'],['Snatch balance','4 × 2–3, bobot ringan–sedang'],['Pause snatch (jeda di bawah lutut)','4 × 2 @ 70–80%'],['Snatch pull','4 × 3 @ 90–105% snatch'],['Overhead squat','3 × 5, kontrol posisi']],
+re:'Make-rate ≥ 85% pada percobaan berat dan skor video ≥ 2–3 di semua fase; ulangi penilaian video tiap 2–4 minggu.',src:['a','e','d']},
+cj:{n:'Teknik & Kekuatan Clean (C&J)',why:'Ketidakseimbangan antara clean dan jerk perlu didiagnosis: periksa recovery setelah catch, stabilitas midline (condong ke depan/punggung membulat), dan efisiensi jalur bar.',
+do:['Tentukan bagian lemah: pull, catch, atau recovery front squat.','Perkuat front squat dan pull, lalu latih catch dan recovery dengan variasi jeda.','Jaga rasio snatch ÷ C&J sekitar 78–82% (acuan praktisi); di luar itu cek teknik, kekuatan squat, dan berat badan ideal terhadap tinggi.'],
+ex:[['Clean pull','4 × 3 @ 90–105% clean'],['Pause clean (jeda di bawah lutut)','4 × 2 @ 70–80%'],['Power clean + front squat','4 × (2+2) @ 65–75%'],['Front squat','4 × 3–5 @ 75–88%'],['Clean dari blok','4 × 2 @ 75–85%']],
+re:'Skor video clean ≥ 2–3; make-rate C&J ≥ 85%; rasio C&J ÷ front squat dalam rentang.',src:['b','d','c']},
+jerk:{n:'Jerk & Kekuatan Overhead',why:'Kekuatan press overhead dan squat berhubungan dengan kekuatan split jerk; jerk juga menuntut kecepatan bar dan stabilitas overhead.',
+do:['Latih tenaga eksplosif (push press/jerk) dan kekuatan dorong (strict press) bergantian dalam satu minggu.','Perbaiki dip-drive dan footwork sebelum menambah beban jerk.','Periksa punggung melengkung berlebihan saat menahan bar di atas kepala — perkuat core dan mobilitas bahu.'],
+ex:[['Push press','4 × 3–5 @ 75–90% jerk'],['Jerk dari rak/blok','5 × 2–3 @ 80–90%'],['Dip-drive jerk (tanpa split)','3 × 5 @ 60–70%'],['Strict press','4 × 5 @ 70–80%'],['Overhead hold','3 × 15–20 detik']],
+re:'Rasio jerk ÷ clean 100–110%; skor video jerk ≥ 2–3.',src:['f','b','c']},
+power:{n:'Power & Ballistik',why:'Meta-analisis menunjukkan latihan weightlifting dan plyometrik sama-sama meningkatkan lompatan, kekuatan, dan kecepatan; plyometrik cenderung unggul untuk lompatan karena melatih stretch-shortening cycle, derivatif angkat besi lebih mendukung kecepatan/sprint.',
+do:['Kombinasikan derivatif angkat besi (hang/power snatch & clean, jump shrug) dengan plyometrik dalam program terperiodisasi.','Bila CMJ tidak melebihi squat jump, tambahkan plyometrik reaktif; bila squat jump jauh di bawah CMJ, tambahkan kekuatan konsentrik dari posisi statis.','Lakukan latihan power saat segar (awal sesi), kualitas gerak di atas jumlah repetisi.'],
+ex:[['Jump squat ringan','4 × 3–5 @ 0–30% 1RM'],['Box jump / drop jump','3–4 × 4–5, istirahat penuh'],['Hang power snatch / power clean','5 × 2–3 @ 60–75%'],['Jump shrug','4 × 3 @ 30–50% clean'],['Contrast: squat berat lalu lompat','3 × (3 + 4)'],['Sprint 10–20 m','6 × 1, istirahat penuh']],
+re:'Tes ulang CMJ, squat jump, broad jump dan sprint 4–6 minggu; rasio CMJ ÷ SJ masuk rentang.',src:['g','h']},
+grip:{n:'Grip & Upper Body (Tarik)',why:'Grip sering menjadi titik terlemah rantai tarikan: tarikan punggung yang kuat tidak berguna bila tangan lepas lebih dulu.',
+do:['Pakai hook grip pada snatch/clean pull dan latih toleransinya secara bertahap.','Sisipkan latihan grip 2–3×/minggu di akhir sesi atau pada sesi upper body.','Kuatkan punggung atas dan tarikan (pull-up, row) bersamaan dengan grip.'],
+ex:[['Farmer\'s carry','3–4 × 30–60 detik, berat berat'],['Dead hang','3 × waktu maksimal (berhenti sebelum gagal total)'],['Towel pull-up','3 × maksimal, 1–2×/minggu'],['Snatch/clean pull tanpa strap (hook grip)','4 × 3'],['Plate pinch','3 × 20–30 detik'],['Row terkontrol','3 × 8–12']],
+re:'Tes ulang handgrip, dead hang dan pull-up tiap 4–6 minggu.',src:['l','m']},
+ankle:{n:'Mobilitas Pergelangan Kaki',why:'Dorsifleksi ankle terbatas membuat lutut sulit maju, tumit terangkat, dan tubuh berkompensasi di posisi bawah squat/catch.',
+do:['Latih mobilitas 2–3×/minggu dan sebelum sesi snatch/clean.','Kombinasikan peregangan dengan beban eksentrik dan squat dalam posisi lutut maju.'],
+ex:[['Knee-to-wall rocks','3 × 10 per sisi'],['Calf eccentric (heel drop)','3 × 10–15'],['Goblet squat hold, tumit menapak','3 × 30–45 detik'],['Heel-elevated squat','3 × 8']],
+re:'Ukur ulang knee-to-wall tiap 4 minggu (target ≥ 12 cm).',src:['i','j']},
+thor:{n:'Mobilitas & Kekuatan Thoracic',why:'Ekstensi thoracic yang kurang membuat bar jatuh ke depan dan posisi overhead tidak stabil. Sering yang kurang justru kekuatan ekstensi aktif, bukan hanya mobilitas pasif.',
+do:['Tambahkan drill ekstensi thoracic aktif, bukan hanya peregangan pasif.','Tetap latih angkatan dengan posisi terbaik yang bisa dicapai; itu cara terbaik meningkatkan mobilitas spesifik.'],
+ex:[['Ekstensi thoracic di foam roller/bangku','2 × 10'],['Side-lying thoracic rotation','2 × 8 per sisi'],['Reach and lift (ekstensi aktif)','3 × 8'],['Snatch-grip press / overhead hold','3 × 8 / 3 × 20 detik']],
+re:'Ukur ulang rotasi thoracic dan skor overhead squat tiap 4 minggu.',src:['k','j']},
+sho:{n:'Posisi Overhead & Front Rack',why:'Bahu, lat, dan thoracic yang kaku menyebabkan siku menekuk dan bar goyah di catch overhead; posisi rack yang buruk membuat clean tidak nyaman.',
+do:['Gunakan drill aktif yang memaksa posisi overhead penuh, bukan peregangan saja.','Untuk front rack: kerjakan mobilitas lat, triseps, dan pergelangan tangan sebelum clean/front squat.'],
+ex:[['Band squat Y','3 × 8'],['Overhead squat hold (bar kosong/PVC)','3 × 20–30 detik'],['Snatch balance ringan','3 × 5'],['Front rack hold','3 × 20 detik'],['Lat stretch dengan beban eksentrik ringan','2 × 30 detik']],
+re:'Ulangi tes fleksi bahu, overhead squat, dan front rack tiap 4 minggu.',src:['j','i']},
+hip:{n:'Mobilitas Pinggul & Hamstring',why:'Keterbatasan pinggul dan hamstring membatasi depth squat dan posisi start yang efisien.',
+do:['Latih deep squat hold dan mobilitas pinggul 2–3×/minggu.','Perkuat hamstring pada rentang panjang agar mobilitas bisa dipakai.'],
+ex:[['Deep squat hold','3 × 30–60 detik'],['90/90 hip','2 × 8 per sisi'],['Active straight leg raise dengan band','2 × 10 per sisi'],['Romanian deadlift','3 × 8']],
+re:'Ukur ulang SLR dan skor deep squat tiap 4 minggu.',src:['i']},
+asim:{n:'Asimetri Kiri–Kanan',why:'Perbedaan performa antar-sisi dikaitkan dengan risiko cedera dan penurunan performa lompat. Latihan unilateral, dimulai dari sisi lemah, adalah cara utama menyeimbangkan.',
+do:['Mulai setiap latihan unilateral dari sisi yang lebih lemah dan pakai beban yang sama di kedua sisi.','Beri volume lebih pada sisi lemah (mis. 3×10 vs 3×8).','Tambahkan plyometrik unilateral; satu meta-analisis menemukannya efektif menurunkan asimetri.'],
+ex:[['Bulgarian split squat / split squat','3 × 8–10 per sisi'],['Split-stance Romanian deadlift','3 × 8 per sisi'],['Single-leg hip thrust','3 × 10 per sisi'],['Single-leg CMJ / single-leg broad jump','3 × 4–5 per sisi']],
+re:'Ulangi tes single-leg 4–6 minggu; pantau tren.',note:'Ambang 10–15% adalah konvensi yang bukti ilmiahnya terbatas; gunakan sebagai penanda tren, bukan vonis tunggal.',src:['n','o','p']},
+core:{n:'Core & Stabilitas',why:'Kelemahan otot postur dan midline menyebabkan condong ke depan saat clean atau punggung melengkung saat jerk, serta mengurangi transfer tenaga.',
+do:['Jadikan latihan core bagian tetap dari program, bukan tambahan sesekali.','Progres dari stabilitas statis ke beban dan ke satu kaki.'],
+ex:[['Side plank','3 × 30–45 detik per sisi, bertahap'],['Weighted plank','3 × 30–45 detik'],['Pallof press','3 × 10 per sisi'],['Single-leg balance (mata tertutup / permukaan tidak stabil)','3 × 30 detik']],
+re:'Ulangi plank, side plank dan balance tiap 4 minggu.',src:['b','e','c']},
+komp:{n:'Komposisi Tubuh',why:'Lemak berlebih menurunkan kekuatan relatif; namun berat badan terlalu rendah untuk tinggi badan dapat menahan kemajuan C&J.',
+do:['Turunkan lemak bertahap sekitar 0,5–1,0 kg/minggu dengan defisit moderat; jangan agresif.','Jaga energy availability di atas 30 kkal/kg FFM/hari (lebih baik 40–45) dan protein 1,6–2,4 g/kg/hari.','Pertahankan latihan kekuatan intensitas tinggi selama defisit.'],
+ex:[['Defisit energi terkontrol','250–500 kkal/hari (maks ±1000 bila diawasi)'],['Protein','1,6–2,4 g/kg/hari, dibagi 4–6 kali makan'],['Pantau komposisi tubuh','tiap 4 minggu (skinfold/InBody)']],
+re:'Ukur ulang % lemak dan kekuatan relatif tiap 4 minggu; hentikan defisit bila performa atau pemulihan turun.',note:'Bila ada tanda gangguan makan atau RED-S, konsultasikan ahli gizi olahraga/dokter.',src:['q','d']},
+nutr:{n:'Nutrisi & Energy Availability',why:'Energy availability rendah menurunkan kekuatan, power, respons latihan, dan pemulihan. Protein cukup diperlukan untuk adaptasi otot.',
+do:['Catat makanan 3–7 hari dan hitung energy availability = (asupan − energi latihan) ÷ FFM.','Targetkan ≥ 45 kkal/kg FFM/hari (acuan wanita; pada pria ≥ 40 sudah dianggap memadai) dan hindari < 30.','Protein 1,6–2,4 g/kg/hari dibagi 4–6 kali makan; atur karbohidrat sesuai beban latihan; jaga hidrasi (urin pucat).'],
+ex:[['Food log + hitung EA','3–7 hari, ulangi tiap 4–8 minggu'],['Protein per hari','1,6–2,4 g/kg'],['Karbohidrat','periodisasi 3–12 g/kg sesuai beban latihan'],['Konsultasi ahli gizi olahraga','bila EA < 30 atau performa turun']],
+re:'Hitung ulang EA dan pantau berat badan, pemulihan, dan performa tiap 4–8 minggu.',src:['r','q']},
+rec:{n:'Recovery, Beban Latihan & Keluhan',why:'Tidur kurang, kelelahan menumpuk, lonjakan beban, dan nyeri yang diabaikan menurunkan kualitas latihan dan menaikkan risiko cedera.',
+do:['Targetkan tidur ≥ 7 jam; kebutuhan bersifat individual. Atlet yang tidur sekitar 7 jam dapat mencoba memperpanjang 45–110 menit.','Hindari lonjakan beban mendadak; pakai ACWR hanya sebagai indikator kasar bersama RPE dan Hooper.','Nyeri ≥ 4/10 atau menetap lebih dari 1–2 minggu: turunkan/ubah beban area terkait dan konsultasi fisioterapis/dokter olahraga.'],
+ex:[['Rutinitas tidur konsisten','jam tidur-bangun tetap, kurangi layar sebelum tidur'],['Deload','volume −30–50% setiap 3–5 minggu atau saat Hooper tinggi'],['Pantau Hooper & denyut nadi pagi','harian'],['Evaluasi beban akut:kronis','mingguan (acuan 0,8–1,3)']],
+re:'Pantau tren Hooper, tidur, nadi istirahat, dan nyeri tiap minggu.',note:'Rentang ACWR dan ambang nyeri bersifat acuan umum praktik, bukan hasil dari satu sumber.',src:['s']},
+mental:{n:'Keterampilan Mental',why:'Program keterampilan mental singkat terbukti menurunkan kecemasan kognitif dan somatik serta meningkatkan kepercayaan diri atlet; atlet kekuatan memakai imagery, self-talk, fokus perhatian, dan pengaturan arousal.',
+do:['Susun rutinitas pra-angkatan yang sama setiap set: napas, visualisasi, kata kunci, angkat.','Latih imagery dan pengaturan napas rutin, bukan hanya saat lomba.','Simulasikan kompetisi (tiga percobaan, aturan waktu) tiap 2–3 minggu dan catat keberhasilan.'],
+ex:[['Rutinitas pra-angkatan','di setiap set kerja'],['Imagery gerakan','5–10 menit/hari'],['Napas diafragma (tarik 4 detik, hembus 6 detik)','sebelum percobaan berat'],['Self-talk instruksional','kata kunci teknik per fase'],['Simulasi kompetisi','tiap 2–3 minggu']],
+re:'Nilai ulang skala kepercayaan diri, fokus, dan kecemasan tiap 4 minggu.',note:'Kecemasan tinggi yang menetap perlu pendampingan psikolog olahraga.',src:['t','u']}
+};
+const PD={bsq:'kaki',fsq:'kaki',dl:'kaki',sn:'snatch',msn:'snatch',ts1:'snatch',ts2:'snatch',ts3:'snatch',cj:'cj',cl:'cj',mcj:'cj',tc1:'cj',jk:'jerk',ohp:'jerk',tc2:'jerk',cmj:'power',sj:'power',bj:'power',sp:'power',gr:'grip',dh:'grip',pu:'grip',ank:'ankle',tsr:'thor',shf:'sho',ohs:'sho',fr:'sho',dsq:'hip',slr:'hip',sd:'core',pl:'core',sb:'core',pn:'rec',ho:'rec',sl:'rec',rh:'rec',ac:'rec',bf:'komp',pr:'nutr',ea:'nutr',ur:'nutr',cf:'mental',fo:'mental',ar:'mental',an:'mental'};
+const RDOM=[[['snatch','sho'],['cj','kaki']],[['kaki','core'],['kaki']],[['snatch','power'],['kaki']],[['cj','jerk'],['kaki']],[['jerk'],['cj']],[['power'],['kaki','power']],[['cj','jerk'],['kaki']],[['jerk'],['jerk']],[['kaki'],['cj']],[['power','kaki'],['sho','snatch']],[['power','kaki'],['kaki','cj']],[['kaki','power'],['snatch','sho']],[['kaki','power'],['cj','kaki']]];
+function ratioFlags(){
+ const val=id=>parseFloat((STATE.tests.v[id]||{}).a);
+ return RATIOS.map(([nm,x,y,n],i)=>{
+  const a=val(x),b=val(y); if(!(a>0&&b>0)) return null;
+  const p=a/b*100, st=(p>=n[1]&&p<=n[2])?'Baik':(p>=n[0]&&p<=n[3])?'Perlu Perbaikan':'Lemah';
+  return st==='Baik'?null:{nm,p,st,doms:RDOM[i][p<n[1]?0:1]};
+ }).filter(Boolean);
+}
+function planItems(){
+ const m={}, w=s=>s==='Lemah'?2:s==='Perlu Perbaikan'?1:0;
+ const add=(d,sc,txt)=>{if(!PLAN[d]||!sc)return;(m[d]=m[d]||{sc:0,it:[]});m[d].sc+=sc;m[d].it.push(txt);};
+ TESTS.forEach(t=>{
+  const r=evalTest(t); if(!r.st) return;
+  if(t.kind==='bi'){
+   if(r.as>10) add('asim',r.as>15?2:1,`${t.name.split(' (')[0]}: asimetri ${r.as.toFixed(1)}%`);
+   if(r.ns&&PD[t.id]) add(PD[t.id],w(r.ns),`${t.name.split(' (')[0]}: ${r.ns}`);
+  }else if(PD[t.id]) add(PD[t.id],w(r.st),`${t.name.split(' (')[0]}: ${r.txt} (${r.st})`);
+ });
+ ratioFlags().forEach(x=>x.doms.forEach(d=>add(d,w(x.st),`Rasio ${x.nm} ${x.p.toFixed(0)}% (${x.st})`)));
+ return Object.entries(m).sort((a,b)=>b[1].sc-a[1].sc);
+}
+function renderPlan(){
+ const el=document.getElementById('planBody'), dp=document.getElementById('dashPlan'); if(!el&&!dp) return;
+ const L=planItems(), empty='<div class="rec-box" style="background:#eef5ff;border-color:#cfe0ff"><b>Belum ada kelemahan terdeteksi</b>Isi jenis kelamin, berat badan, dan hasil Baterai Tes. Saat ada hasil Lemah/Perlu Perbaikan atau rasio di luar rentang, rencana latihan muncul otomatis.</div>';
+ const pr=sc=>sc>=3?'<span class="tb tb-Lemah">Prioritas tinggi</span>':'<span class="tb tb-Perlu-Perbaikan">Prioritas sedang</span>';
+ if(el) el.innerHTML=L.length?L.map(([d,v],i)=>{const p=PLAN[d];return `<details class="card" id="pl_${d}" ${i<3?'open':''} style="margin-bottom:12px"><summary style="cursor:pointer;font-weight:800;font-size:15px">${i+1}. ${p.n} ${pr(v.sc)}</summary>
+ <p class="small" style="margin:10px 0 4px"><b>Temuan pemicu:</b> ${v.it.join(' • ')}</p>
+ <p class="info" style="margin:6px 0"><b>Mengapa:</b> ${p.why}</p>
+ <b>Yang harus dilakukan:</b><ul class="info" style="margin:6px 0">${p.do.map(x=>`<li>${x}</li>`).join('')}</ul>
+ <b>Jenis latihan (dosis indikatif):</b><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13.5px">${p.ex.map(e=>`<tr><td style="border-top:1px solid var(--line);padding:6px 8px;font-weight:700">${e[0]}</td><td style="border-top:1px solid var(--line);padding:6px 8px">${e[1]}</td></tr>`).join('')}</table></div>
+ <p class="small" style="margin-top:8px"><b>Evaluasi ulang:</b> ${p.re}</p>${p.note?`<p class="small"><b>Catatan:</b> ${p.note}</p>`:''}
+ <p class="small"><b>Sumber:</b> ${p.src.map(k=>`<a href="${SRC[k][1]}" target="_blank" rel="noopener">${SRC[k][0]}</a>`).join(' · ')}</p></details>`;}).join(''):empty;
+ if(dp) dp.innerHTML=L.length?L.slice(0,3).map(([d,v],i)=>`<div class="rec-box"><b style="color:#1049b5">${i+1}. ${PLAN[d].n} ${pr(v.sc)}</b>Latihan utama: ${PLAN[d].ex.slice(0,3).map(e=>e[0]).join(', ')}. <a href="#" class="no-print" onclick="goPlan('${d}');return false">Lihat rencana lengkap →</a></div>`).join(''):empty;
+}
+function goPlan(d){
+ showTab('plan',document.getElementById('tabPlan'));
+ const e=document.getElementById('pl_'+d); if(e){e.open=true;e.scrollIntoView({behavior:'smooth',block:'start'});}
+}
+HOWTO.push('Rencana Perbaikan: setiap hasil Lemah/Perlu Perbaikan dan rasio di luar rentang otomatis diterjemahkan menjadi saran tindakan, jenis latihan, dosis indikatif, dan target evaluasi ulang (diurutkan menurut prioritas), lengkap dengan tautan sumber. Fokuskan 2–3 prioritas teratas per blok latihan 4–6 minggu.');
+
+HOWTO.push('Daftar Atlet: lihat semua atlet yang sudah disimpan di Riwayat, cari/saring/urutkan, muat evaluasi terakhir, atau mulai atlet baru. Di Dashboard tersedia Peringkat Prioritas Faktor (skor = tingkat kelemahan × bobot prioritas) dan tabel Capaian terhadap Norma (persentase dari batas Baik, bukan persentil populasi).');
+
+HOWTO.push('Target & Tes Ulang: tetapkan target dan tanggal tes ulang per tes (atau buat otomatis dari kelemahan). Status Tercapai / Jatuh tempo terhitung dari hasil Baterai Tes terbaru. Lembar Latihan Korektif dapat dicetak dari tab Rencana Perbaikan. Rasio diagnostik bertambah 7 (C&J÷Back Squat, Strict Press÷Jerk, Front Squat÷Clean, Power Snatch÷Snatch, Power Clean÷Clean, Snatch Pull÷Snatch, Clean Pull÷Clean); rentangnya indikatif dan dapat disesuaikan dengan pengalaman pelatih.');
+
+// ====== Init ======
+initAthleteFields();
+populateCategoryFilter();
+renderChecklist();
+renderFactors();
+renderNotes();
+renderTests();
+renderPlan();
+
+// ====== TAHAP 1: Radar faktor, bandingkan evaluasi, ekspor CSV ======
+function factorCats(){ const o=[]; FACTORS.forEach(f=>{ if(o.indexOf(f.cat)<0) o.push(f.cat); }); return o; }
+function catShort(c){ return String(c).replace(/^\d+\.\s*/,'').split(' & ')[0]; }
+// skor tiap kategori faktor dari status checklist (Baik=100, Perlu Perbaikan=50, Lemah=0); null bila belum ada data
+function catScores(items){
+ return factorCats().map(c=>{
+  const nos=FACTORS.filter(f=>f.cat===c).map(f=>f.no); let sum=0,n=0;
+  CHECKLIST.forEach((it,i)=>{
+   if((it.related||[]).some(r=>nos.indexOf(r)>=0)){
+    const st=((items||{})['item_'+i]||{}).status;
+    if(SCORE[st]!==undefined){ sum+=SCORE[st]; n++; }
+   }
+  });
+  return n?Math.round(sum/n):null;
+ });
+}
+function radarMulti(labels,series){
+ const N=labels.length, cx=170, cy=150, R=100;
+ const pt=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/N;return [cx+r*Math.cos(a),cy+r*Math.sin(a)];};
+ const poly=r=>labels.map((_,i)=>pt(i,r).map(n=>n.toFixed(1)).join(',')).join(' ');
+ let g=`<svg viewBox="-50 0 440 300" style="width:100%;max-width:400px;display:block;margin:auto" role="img" aria-label="Radar skor per kategori faktor">`;
+ [25,50,75,100].forEach(p=>g+=`<polygon points="${poly(R*p/100)}" fill="none" stroke="#dce3ec"/>`);
+ labels.forEach((_,i)=>{const q=pt(i,R);g+=`<line x1="${cx}" y1="${cy}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}" stroke="#dce3ec"/>`;});
+ series.forEach(se=>{
+  g+=`<polygon points="${se.vals.map((v,i)=>pt(i,R*(v||0)/100).map(n=>n.toFixed(1)).join(',')).join(' ')}" fill="${se.color}${se.fill?'33':'00'}" stroke="${se.color}" stroke-width="2.5"${se.dash?' stroke-dasharray="6 4"':''}/>`;
+  se.vals.forEach((v,i)=>{ if(v===null) return; const q=pt(i,R*v/100); g+=`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="3.5" fill="${se.color}"/>`; });
+ });
+ labels.forEach((l,i)=>{const q=pt(i,R+14), c=Math.cos(-Math.PI/2+i*2*Math.PI/N);
+  g+=`<text x="${q[0].toFixed(1)}" y="${(q[1]+4).toFixed(1)}" font-size="11" font-weight="700" fill="#334155" text-anchor="${c>.3?'start':c<-.3?'end':'middle'}">${esc(l)}</text>`;});
+ g+='</svg>';
+ g+='<div class="small" style="text-align:center;margin-top:4px">'+series.map(se=>`<span style="color:${se.color};font-weight:800">${se.dash?'┄':'━'}</span> ${esc(se.name)}`).join(' &nbsp; ')+'</div>';
+ return g;
+}
+function lastSameAthlete(){
+ return loadHistory().find(h=>sameAthlete(h.athlete,STATE.athlete))||null;
+}
+function renderFactorRadar(){
+ const el=document.getElementById('dashRadar'); if(!el) return;
+ const cats=factorCats(), labels=cats.map(catShort), cur=catScores(STATE.items);
+ if(cur.every(v=>v===null)){ el.innerHTML='<p class="small">Radar muncul setelah Checklist Evaluasi diisi (status Baik / Perlu Perbaikan / Lemah).</p>'; return; }
+ const prev=lastSameAthlete(), series=[];
+ let note='';
+ if(prev){ const pv=catScores(prev.items); if(pv.some(v=>v!==null)){ series.push({name:'Evaluasi sebelumnya ('+(prev.athlete&&prev.athlete.date||'riwayat')+')',vals:pv,color:'#94a3b8',dash:true}); } }
+ else note='<p class="small">Simpan evaluasi ini sebagai Riwayat; pada evaluasi berikutnya radar sebelumnya tampil sebagai garis putus-putus untuk perbandingan.</p>';
+ series.push({name:'Evaluasi saat ini',vals:cur,color:'#155eef',fill:true});
+ const rows=cats.map((c,i)=>`<div class="priority-bar"><div class="lbl" style="width:130px;flex:none">${esc(labels[i])}</div><div class="track"><div class="tfill" style="width:${cur[i]||0}%;background:${cur[i]>=75?'#0b7a5c':cur[i]>=40?'#e0a800':'#b42318'}"></div></div><span class="small" style="width:80px">${cur[i]===null?'belum ada data':cur[i]+'%'}</span></div>`).join('');
+ el.innerHTML=`<div class="grid2"><div>${radarMulti(labels,series)}</div><div style="align-self:center">${rows}<p class="small" style="margin-top:6px">Skor kategori = rata-rata status item checklist yang terkait faktor pada kategori itu. Kategori tanpa item checklist dihitung 0 di radar.</p></div></div>${note}`;
+}
+
+// ---- Bandingkan dua evaluasi ----
+function snapLabel(h){
+ const a=h.athlete||{}, d=new Date(h.savedAt);
+ const ds=isNaN(d)?'-':d.toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'});
+ return (a.name||'(Tanpa nama)')+' — eval '+(a.date||'-')+' — simpan '+ds;
+}
+function fillCompareSelects(hist){
+ const A=document.getElementById('cmpA'), B=document.getElementById('cmpB'); if(!A||!B) return;
+ const keepA=A.value, keepB=B.value;
+ const opts='<option value="cur">Evaluasi saat ini (belum tentu tersimpan)</option>'+hist.map(h=>`<option value="${Number(h.id)}">${esc(snapLabel(h))}</option>`).join('');
+ A.innerHTML=opts; B.innerHTML=opts;
+ const has=v=>v&&Array.prototype.some.call(A.options,o=>o.value===v);
+ if(has(keepA)&&has(keepB)){ A.value=keepA; B.value=keepB; return; }
+ if(hist.length>=2){ A.value=String(hist[1].id); B.value=String(hist[0].id); }
+ else if(hist.length===1){ A.value=String(hist[0].id); B.value='cur'; }
+}
+function getSnap(v){
+ if(v==='cur') return {athlete:STATE.athlete,items:STATE.items,tests:STATE.tests,savedAt:new Date().toISOString(),_cur:true};
+ return loadHistory().find(h=>String(h.id)===String(v))||null;
+}
+function stCell(st){ return SCORE[st]!==undefined?badge(st):'<span class="small">—</span>'; }
+function runCompare(){
+ const out=document.getElementById('cmpResult'); if(!out) return;
+ const va=document.getElementById('cmpA').value, vb=document.getElementById('cmpB').value;
+ if(!va||!vb||!document.getElementById('cmpA').options.length){ out.innerHTML='<p class="small">Belum ada evaluasi untuk dibandingkan. Simpan evaluasi sebagai Riwayat terlebih dahulu.</p>'; return; }
+ if(va===vb){ out.innerHTML='<div class="rec-box"><b>Pilih dua evaluasi yang berbeda.</b></div>'; return; }
+ const A=getSnap(va), B=getSnap(vb);
+ if(!A||!B){ out.innerHTML='<div class="rec-box"><b>Data evaluasi tidak ditemukan.</b></div>'; return; }
+ const nm=h=>(h.athlete&&h.athlete.name)||'(Tanpa nama)', dt=h=>(h.athlete&&h.athlete.date)||'-';
+ const warn=(!sameAthlete(A.athlete,B.athlete))?'<div class="rec-box"><b>Perhatian</b>Kedua evaluasi bukan atlet dengan nama yang sama — perbandingan tetap ditampilkan.</div>':'';
+ const cats=factorCats(), labels=cats.map(catShort), sa=catScores(A.items), sb=catScores(B.items);
+ const c=compareSnapshots(B,A);
+ const nameA='A: '+nm(A)+' ('+dt(A)+')', nameB='B: '+nm(B)+' ('+dt(B)+')';
+ const diffCell=(x,y)=>{ if(x===null||y===null) return '<span class="small">—</span>'; const d=y-x; return d===0?'<span class="small">=</span>':`<b style="color:${d>0?'#0b7a5c':'#b42318'}">${d>0?'▲ +':'▼ '}${d}</b>`; };
+ const th='style="text-align:left;padding:6px 8px;border-bottom:2px solid var(--line)"', td='style="padding:6px 8px;border-top:1px solid var(--line)"';
+ const catRows=cats.map((_,i)=>`<tr><td ${td}>${esc(labels[i])}</td><td ${td}>${sa[i]===null?'—':sa[i]+'%'}</td><td ${td}>${sb[i]===null?'—':sb[i]+'%'}</td><td ${td}>${diffCell(sa[i],sb[i])}</td></tr>`).join('');
+ const itemRows=CHECKLIST.map((it,i)=>{
+  const x=((A.items||{})['item_'+i]||{}).status, y=((B.items||{})['item_'+i]||{}).status, rx=STATUS_RANK[x], ry=STATUS_RANK[y];
+  let ch='<span class="small">—</span>'; if(rx&&ry){ ch=ry>rx?'<b style="color:#0b7a5c">▲ membaik</b>':ry<rx?'<b style="color:#b42318">▼ menurun</b>':'<span class="small">tetap</span>'; }
+  return `<tr><td ${td}>${esc(it.factor)}</td><td ${td}>${stCell(x)}</td><td ${td}>${stCell(y)}</td><td ${td}>${ch}</td></tr>`;
+ }).join('');
+ const ta=snapScores(A), tb=snapScores(B);
+ const tRows=TCATS.map((nmC,i)=>`<tr><td ${td}>${esc(nmC)}</td><td ${td}>${ta[i]===null?'—':ta[i]+'%'}</td><td ${td}>${tb[i]===null?'—':tb[i]+'%'}</td><td ${td}>${diffCell(ta[i],tb[i])}</td></tr>`).join('');
+ const tbl=(h1,rows)=>`<div style="overflow-x:auto;margin-top:8px"><table style="width:100%;border-collapse:collapse;font-size:13.5px"><tr><th ${th}>${h1}</th><th ${th}>A</th><th ${th}>B</th><th ${th}>Perubahan</th></tr>${rows}</table></div>`;
+ out.innerHTML=`${warn}<div class="card" style="background:#f8fafc;margin-bottom:0">
+  <h4 style="margin:0 0 6px">Ringkasan: <span style="color:#0b7a5c">▲ ${c.up} item membaik</span> • <span style="color:#b42318">▼ ${c.down} item menurun</span></h4>
+  <p class="small" style="margin:0 0 8px">${esc(nameA)} &nbsp;→&nbsp; ${esc(nameB)}</p>
+  <div class="grid2"><div>${radarMulti(labels,[{name:nameA,vals:sa,color:'#94a3b8',dash:true},{name:nameB,vals:sb,color:'#155eef',fill:true}])}</div>
+  <div>${tbl('Kategori faktor (checklist)',catRows)}</div></div>
+  <h4 style="margin:16px 0 0">Per item checklist</h4>${tbl('Faktor',itemRows)}
+  <h4 style="margin:16px 0 0">Skor Baterai Tes per kategori</h4>${tbl('Kategori tes',tRows)}
+ </div>`;
+}
+
+// ---- Ekspor Excel (CSV) ----
+function csvCell(v){ v=String(v==null?'':v); return /[;"\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; }
+function downloadCSV(name,rows){
+ const txt='\ufeffsep=;\r\n'+rows.map(r=>r.map(csvCell).join(';')).join('\r\n');
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv;charset=utf-8'}));
+ a.download=name; document.body.appendChild(a); a.click(); a.remove();
+ setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function fileSafe(v){ return String(v||'atlet').trim().replace(/[^\w\-]+/g,'_').replace(/^_+|_+$/g,'')||'atlet'; }
+function exportCSV(){
+ const a=STATE.athlete||{}, labels=factorCats().map(catShort), cs=catScores(STATE.items), R=[];
+ R.push(['ANALISA KELEMAHAN ATLET ANGKAT BESI — Hari Setiawan']);
+ R.push(['Nama Atlet',a.name||'']); R.push(['Tanggal Evaluasi',a.date||'']);
+ R.push(['Jenis Kelamin',a.gender==='male'?'Pria':a.gender==='female'?'Wanita':'']);
+ R.push(['Kelompok Umur',a.age||'']); R.push(['Kelas Berat Badan',a.cls||'']);
+ R.push(['Berat Badan Aktual (kg)',a.bw||'']); R.push(['Evaluator / Pelatih',a.coach||'']);
+ R.push([]); R.push(['SKOR PER KATEGORI FAKTOR (CHECKLIST)']); R.push(['Kategori','Skor (%)']);
+ labels.forEach((l,i)=>R.push([l,cs[i]===null?'belum ada data':cs[i]]));
+ R.push([]); R.push(['CHECKLIST EVALUASI']); R.push(['No','Prioritas','Faktor','Status','Catatan']);
+ CHECKLIST.forEach((it,i)=>{ const d=STATE.items['item_'+i]||{}; R.push([i+1,it.priority,it.factor,d.status||'Belum Dievaluasi',d.note||'']); });
+ R.push([]); R.push(['BATERAI TES']); R.push(['Kategori','Tes','Hasil','Penilaian']);
+ TESTS.forEach(t=>{ const r=evalTest(t); if(!r.st&&!r.txt) return; R.push([TCATS[t.c],t.name,r.txt,r.st||'Belum dinilai']); });
+ R.push([]); R.push(['RASIO DIAGNOSTIK']); R.push(['Rasio','Nilai (%)','Penilaian']);
+ const val=id=>parseFloat((STATE.tests.v[id]||{}).a);
+ RATIOS.forEach(([nm,x,y,n])=>{ const p=val(x),q=val(y); if(!(p>0&&q>0)) return; const v=p/q*100; R.push([nm,v.toFixed(1),(v>=n[1]&&v<=n[2])?'Baik':(v>=n[0]&&v<=n[3])?'Perlu Perbaikan':'Lemah']); });
+ const tl=curTargets();
+ if(tl.length){ R.push([]); R.push(['TARGET & TES ULANG']); R.push(['Target','Satuan','Awal','Target','Sekarang','Tanggal Tes Ulang','Status','Catatan']);
+  tl.forEach(x=>{ const st=tgStatus(x,STATE.tests); R.push([x.label,x.unit||'',x.base==null?'':x.base,x.target==null?'':x.target,st.cur==null?'':st.cur,x.due||'',TG_TXT[st.state],x.note||'']); }); }
+ downloadCSV('evaluasi_'+fileSafe(a.name)+'_'+new Date().toISOString().slice(0,10)+'.csv',R);
+}
+function exportHistoryCSV(){
+ const hist=loadHistory(); if(!hist.length){ alert('Belum ada riwayat evaluasi untuk diekspor.'); return; }
+ const labels=factorCats().map(catShort), R=[];
+ R.push(['Disimpan','Nama','Tanggal Evaluasi','Kelas','Jenis Kelamin','Kelompok Umur','Berat Badan (kg)','Jumlah Baik','Jumlah Perlu Perbaikan','Jumlah Lemah'].concat(labels.map(l=>'Faktor: '+l+' (%)'),['Jumlah Tes Dinilai','Skor Tes Keseluruhan (%)'],TCATS.map(c=>'Tes: '+c+' (%)')));
+ hist.slice().reverse().forEach(h=>{
+  const a=h.athlete||{}; let b=0,p=0,l=0;
+  Object.values(h.items||{}).forEach(it=>{ if(it.status==='Baik')b++; else if(it.status==='Perlu Perbaikan')p++; else if(it.status==='Lemah')l++; });
+  const cs=catScores(h.items), ts=snapScores(h), w=ts.filter(x=>x!==null), ov=w.length?Math.round(w.reduce((x,y)=>x+y,0)/w.length):'';
+  R.push([h.savedAt,a.name||'',a.date||'',a.cls||'',a.gender==='male'?'Pria':a.gender==='female'?'Wanita':'',a.age||'',a.bw||'',b,p,l].concat(cs.map(v=>v===null?'':v),[ts.n||0,ov],ts.map(v=>v===null?'':v)));
+ });
+ downloadCSV('riwayat_evaluasi_'+new Date().toISOString().slice(0,10)+'.csv',R);
+}
+
+// ====== TAHAP 2: Peringkat prioritas, capaian norma, daftar atlet ======
+const PW={'TINGGI':3,'SEDANG':2,'RENDAH-SEDANG':1,'KONTEKS':1};
+const SEV={'Lemah':2,'Perlu Perbaikan':1};
+function factorWeight(no){ let w=0; CHECKLIST.forEach(it=>{ if((it.related||[]).indexOf(no)>=0) w=Math.max(w,PW[it.priority]||1); }); return w||1; }
+function rankFactors(){
+ const m={};
+ const add=(no,sev,txt)=>{ const o=m[no]||(m[no]={sev:0,ev:[]}); o.sev=Math.max(o.sev,sev); if(o.ev.indexOf(txt)<0) o.ev.push(txt); };
+ CHECKLIST.forEach((it,i)=>{ const st=(STATE.items['item_'+i]||{}).status; if(!SEV[st]) return; (it.related||[]).forEach(no=>add(no,SEV[st],'Checklist: '+it.factor+' ('+st+')')); });
+ TESTS.forEach(t=>{ const r=evalTest(t); if(!SEV[r.st]) return; (t.f||[]).forEach(no=>add(no,SEV[r.st],'Tes: '+t.name.split(' (')[0]+' — '+r.txt+' ('+r.st+')')); });
+ return Object.keys(m).map(k=>{ const no=+k,o=m[k],w=factorWeight(no); return {no,sev:o.sev,w,score:o.sev*w,ev:o.ev}; })
+  .sort((x,y)=>y.score-x.score||y.sev-x.sev||y.w-x.w||x.no-y.no);
+}
+function renderRank(){
+ const el=document.getElementById('dashRank'); if(!el) return;
+ const L=rankFactors();
+ if(!L.length){ el.innerHTML='<p class="small">Belum ada faktor berstatus Lemah / Perlu Perbaikan. Isi Checklist Evaluasi atau Baterai Tes untuk melihat peringkat.</p>'; return; }
+ const wl=w=>w>=3?['TINGGI','badge-tinggi']:w===2?['SEDANG','badge-sedang']:['RENDAH','badge-rendah'];
+ let last=null, pos=0;
+ const top=L.slice(0,10);
+ el.innerHTML=top.map((x,i)=>{
+  if(last===null||x.score!==last) pos=i+1; last=x.score;
+  const fa=factorByNo(x.no), st=x.sev===2?'Lemah':'Perlu Perbaikan', w=wl(x.w);
+  return `<div class="checklist-item ${statusClass(st)}"><b>#${pos} ${esc(fa?fa.factor:'Faktor '+x.no)}</b> ${badge(st)} <span class="badge ${w[1]}">${w[0]}</span> <span class="small">skor ${x.score} (kelemahan ${x.sev} × bobot ${x.w})</span>
+   <div class="small" style="margin-top:6px">${x.ev.map(esc).join('<br>')}</div>
+   ${fa&&fa.action?`<div class="rec-box"><b>Tindakan utama</b>${esc(fa.action)}</div>`:''}</div>`;
+ }).join('')+`<p class="small">Skor = tingkat kelemahan (Lemah = 2, Perlu Perbaikan = 1) × bobot prioritas faktor (TINGGI = 3, SEDANG = 2, lainnya = 1, mengikuti prioritas pada Checklist). Ini urutan prioritas kerja, bukan perkiraan besarnya pengaruh terhadap total angkatan.${L.length>10?' Menampilkan 10 dari '+L.length+' faktor.':''}</p>`;
+}
+
+function normGap(t){
+ if(!t.n) return null; const n=getNorm(t); if(!n) return null;
+ const d=STATE.tests.v[t.id]||{}, a=parseFloat(d.a), b=parseFloat(d.b), bw=getBW(); let v;
+ if(t.kind==='rel'){ if(isNaN(a)||!(bw>0)) return null; v=a/bw; }
+ else if(t.kind==='acwr'){ if(isNaN(a)||isNaN(b)||b<=0) return null; v=a/b; }
+ else if(t.kind==='bi'){ if(isNaN(a)||isNaN(b)||Math.max(a,b)<=0) return null; v=(a+b)/2; }
+ else { if(isNaN(a)) return null; v=a; }
+ if(!(v>0)) return null;
+ const u=t.kind==='rel'?'× BB':(t.kind==='acwr'?'':' '+(t.unit||'')), o={v,u,pct:0,gap:0,tgt:'',dirTxt:''};
+ if(t.dir==='lo'){ o.pct=n[0]/v*100; o.gap=Math.max(0,v-n[0]); o.tgt='≤ '+fmt(n[0])+u; o.dirTxt='turunkan'; }
+ else if(t.dir==='rg'){ o.tgt=fmt(n[1])+'–'+fmt(n[2])+u;
+  if(v<n[1]){ o.pct=v/n[1]*100; o.gap=n[1]-v; o.dirTxt='naikkan'; }
+  else if(v>n[2]){ o.pct=n[2]/v*100; o.gap=v-n[2]; o.dirTxt='turunkan'; }
+  else o.pct=100; }
+ else { o.pct=v/n[1]*100; o.gap=Math.max(0,n[1]-v); o.tgt='≥ '+fmt(n[1])+u; o.dirTxt='naikkan'; }
+ if(t.kind==='rel'&&o.gap>0&&bw>0) o.kg=o.gap*bw;
+ return o;
+}
+function renderNormGap(){
+ const el=document.getElementById('dashNorm'); if(!el) return;
+ const rows=[];
+ TESTS.forEach(t=>{ const g=normGap(t); if(!g) return; const r=evalTest(t); rows.push({t,g,r}); });
+ if(!rows.length){ el.innerHTML='<p class="small">Belum ada tes bernorma yang terisi. Isi jenis kelamin, berat badan, dan hasil Baterai Tes.</p>'; return; }
+ rows.sort((x,y)=>x.g.pct-y.g.pct);
+ const col=st=>st==='Baik'?'#0b7a5c':st==='Perlu Perbaikan'?'#e0a800':'#b42318';
+ const td='style="padding:7px 8px;border-top:1px solid var(--line);vertical-align:middle"', th='style="text-align:left;padding:6px 8px;border-bottom:2px solid var(--line)"';
+ const lvl={pemula:'Pemula / Klub',nasional:'Kompetitif / Nasional',elite:'Elite'}[STATE.tests.lvl]||'Kompetitif / Nasional';
+ el.innerHTML=`<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13.5px"><tr><th ${th}>Tes</th><th ${th}>Hasil</th><th ${th}>Target Baik</th><th ${th}>Capaian</th><th ${th}>Selisih</th><th ${th}>Penilaian</th></tr>`+
+  rows.map(({t,g,r})=>{
+   const gap=g.gap>0?`${g.dirTxt} ${fmt(g.gap)}${g.u}${g.kg?` (≈ ${fmt(g.kg)} kg)`:''}`:'—';
+   return `<tr><td ${td}><b>${esc(t.name.split(' (')[0])}</b></td><td ${td}>${esc(r.txt)}</td><td ${td}>${esc(g.tgt)}</td>
+   <td ${td}><div style="display:flex;align-items:center;gap:8px"><div class="progress-outer" style="flex:1;margin:0;height:10px"><div class="tfill" style="width:${Math.min(100,Math.round(g.pct))}%;background:${col(r.st)}"></div></div><b>${Math.round(g.pct)}%</b></div></td>
+   <td ${td}>${esc(gap)}</td><td ${td}>${r.st?badge(r.st):''}</td></tr>`;
+  }).join('')+`</table></div><p class="small" style="margin-top:6px">Capaian = hasil ÷ batas "Baik" pada norma aplikasi (level acuan: ${lvl}), diurutkan dari yang paling jauh. Ini <b>bukan persentil populasi</b> — aplikasi tidak memiliki data distribusi atlet; gunakan sebagai jarak ke target.</p>`;
+}
+
+// ---- Daftar Atlet ----
+function athleteGroups(){
+ const map=new Map();
+ loadHistory().forEach(h=>{
+  const nm=String((h.athlete&&h.athlete.name)||'').trim(), key=nm?nm.toLowerCase():'__'+h.id;
+  if(!map.has(key)) map.set(key,{name:nm,list:[]});
+  map.get(key).list.push(h);
+ });
+ const out=Array.from(map.values());
+ out.forEach(g=>g.list.sort((x,y)=>String(y.savedAt).localeCompare(String(x.savedAt))));
+ const cn=String((STATE.athlete&&STATE.athlete.name)||'').trim();
+ if(cn&&!map.has(cn.toLowerCase())) out.push({name:cn,list:[{id:'cur',athlete:STATE.athlete,items:STATE.items,tests:STATE.tests,savedAt:new Date().toISOString(),_cur:true}]});
+ return out;
+}
+function athleteInfo(g){
+ const last=g.list[0], a=last.athlete||{};
+ let b=0,p=0,l=0; Object.values(last.items||{}).forEach(it=>{ if(it.status==='Baik')b++; else if(it.status==='Perlu Perbaikan')p++; else if(it.status==='Lemah')l++; });
+ const ts=snapScores(last), w=ts.filter(x=>x!==null), ov=w.length?Math.round(w.reduce((x,y)=>x+y,0)/w.length):null;
+ const cs=catScores(last.items), cl=factorCats().map(catShort); let wk=null;
+ cs.forEach((v,i)=>{ if(v!==null&&(wk===null||v<cs[wk])) wk=i; });
+ const prev=g.list[1], tr=prev?compareSnapshots(last,prev):null;
+ return {last,a,b,p,l,ov,nTes:ts.n||0,weak:wk===null?null:cl[wk]+' ('+cs[wk]+'%)',tr,prev};
+}
+function renderAthletes(){
+ const box=document.getElementById('atlList'), sum=document.getElementById('atlSummary'); if(!box) return;
+ const groups=athleteGroups().map(g=>({g,i:athleteInfo(g)}));
+ const hasHist=loadHistory().length>0;
+ const q=(document.getElementById('atlQ').value||'').trim().toLowerCase(), fg=document.getElementById('atlG').value, fa=document.getElementById('atlA').value, only=document.getElementById('atlW').checked, so=document.getElementById('atlS').value;
+ const stat=(l,v,c)=>`<div class="statbox"><span class="small">${l}</span><b${c?` style="color:${c}"`:''}>${v}</b></div>`;
+ sum.innerHTML=stat('Jumlah atlet',groups.length)+stat('Total evaluasi tersimpan',loadHistory().length)+stat('Atlet dengan faktor Lemah',groups.filter(x=>x.i.l>0).length,'#b42318')+stat('Atlet dengan ≥ 2 evaluasi',groups.filter(x=>x.g.list.length>=2).length,'#155eef');
+ let L=groups.filter(x=>(!q||(x.g.name||'').toLowerCase().indexOf(q)>=0)&&(!fg||x.i.a.gender===fg)&&(!fa||x.i.a.age===fa)&&(!only||x.i.l>0));
+ const cmp={nama:(x,y)=>(x.g.name||'~').localeCompare(y.g.name||'~','id'),
+  lemah:(x,y)=>y.i.l-x.i.l||(x.g.name||'').localeCompare(y.g.name||'','id'),
+  skor:(x,y)=>(x.i.ov===null?999:x.i.ov)-(y.i.ov===null?999:y.i.ov),
+  terbaru:(x,y)=>String(y.i.last.savedAt).localeCompare(String(x.i.last.savedAt))};
+ L.sort(cmp[so]||cmp.nama);
+ if(!L.length){ box.innerHTML='<p class="small">'+(groups.length?'Tidak ada atlet yang cocok dengan pencarian/filter.':'Belum ada atlet. Isi Data Atlet & Checklist, lalu tekan "Simpan sebagai Riwayat" di Dashboard.')+'</p>'; return; }
+ box.innerHTML=L.map(({g,i})=>{
+  const a=i.a, cur=i.last._cur, n=g.list.length;
+  const trend=i.tr?` • vs sebelumnya: <b style="color:#0b7a5c">▲ ${i.tr.up}</b> <b style="color:#b42318">▼ ${i.tr.down}</b>`:'';
+  const tgNote=tgBadge(g.name,i.last.tests);
+  const btns=(cur?'':`<button class="btn btn-outline" style="padding:8px 12px" onclick="loadHistoryItem(${Number(i.last.id)})">Muat terakhir</button>`)+
+   (i.prev&&!cur?`<button class="btn btn-outline" style="padding:8px 12px" onclick="goCompare(${Number(i.prev.id)},${Number(i.last.id)})">Bandingkan</button>`:'');
+  return `<div class="hist-item"><div><b>${esc(g.name)||'(Tanpa nama)'}</b> — ${esc(a.cls)||'-'} • ${a.gender==='male'?'Pria':a.gender==='female'?'Wanita':'-'} • ${esc(a.age)||'-'}${cur?' <span class="tb tb-Perlu-Perbaikan">aktif, belum tersimpan</span>':''}<br>
+   <span class="small">Evaluasi terakhir: ${esc(a.date)||'-'} • ${n} evaluasi • 🟢${i.b} 🟡${i.p} 🔴${i.l}${i.ov!==null?' • skor tes '+i.ov+'%':''}${trend}${tgNote}</span>
+   ${i.weak?`<br><span class="small">Kategori faktor terlemah: ${esc(i.weak)}</span>`:''}</div><div style="display:flex;gap:8px;flex-wrap:wrap">${btns}</div></div>`;
+ }).join('');
+}
+function goCompare(idA,idB){
+ showTab('dashboard',document.querySelectorAll('.tab')[3]);
+ const A=document.getElementById('cmpA'), B=document.getElementById('cmpB');
+ A.value=String(idA); B.value=String(idB); runCompare();
+ const r=document.getElementById('cmpResult'); if(r&&r.scrollIntoView) r.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function newAthlete(){
+ if(!confirm('Mulai evaluasi atlet baru? Isian saat ini akan dikosongkan.\nJika ingin menyimpannya, tekan "Simpan sebagai Riwayat" di Dashboard terlebih dahulu.')) return;
+ STATE={athlete:{},items:{},tests:null}; normTests(); saveState();
+ initAthleteFields(); renderChecklist();
+ showTab('checklist',document.querySelectorAll('.tab')[0]);
+ const n=document.getElementById('aName'); if(n) n.focus();
+}
+
+// ====== TAHAP 3: Target & tes ulang, lembar latihan korektif ======
+const TARGET_KEY='evalAtletAngkatBesi_targets_v1';
+const TG_TXT={done:'Tercapai',overdue:'Jatuh tempo',soon:'Segera (≤ 14 hari)',open:'Berjalan'};
+function loadTargets(){ try{ const r=localStorage.getItem(TARGET_KEY); if(r){ const d=JSON.parse(r); if(d&&typeof d==='object'&&!Array.isArray(d)) return d; } }catch(e){} return {}; }
+function saveTargets(o){ try{ localStorage.setItem(TARGET_KEY,JSON.stringify(o)); }catch(e){ alert('Gagal menyimpan target (penyimpanan peramban tidak tersedia).'); } }
+function tgKeyOf(n){ return String(n||'').trim().toLowerCase(); }
+function curTargets(){ const k=tgKeyOf((STATE.athlete||{}).name); return k?(loadTargets()[k]||[]):[]; }
+function setCurTargets(list){ const k=tgKeyOf((STATE.athlete||{}).name); if(!k) return; const o=loadTargets(); o[k]=list; saveTargets(o); }
+function pad2(n){ return String(n).padStart(2,'0'); }
+function todayStr(){ const d=new Date(); return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate()); }
+function addDaysStr(str,n){ const d=new Date(str+'T00:00:00'); d.setDate(d.getDate()+n); return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate()); }
+function daysTo(str){ return Math.round((new Date(str+'T00:00:00')-new Date(todayStr()+'T00:00:00'))/864e5); }
+function rawVal(T,tid){ const d=T&&T.v&&T.v[tid]; if(!d) return null; const a=parseFloat(d.a); return isNaN(a)?null:a; }
+function tgStatus(tg,T){
+ const dd=tg.due?daysTo(tg.due):null, cur=tg.tid?rawVal(T,tg.tid):null;
+ let ach=!!tg.done;
+ if(!ach&&cur!==null&&tg.target!=null) ach=tg.dir==='lo'?cur<=tg.target:cur>=tg.target;
+ let pct=null;
+ if(tg.base!=null&&cur!==null&&tg.target!=null&&tg.base!==tg.target) pct=Math.max(0,Math.min(100,Math.round((cur-tg.base)/(tg.target-tg.base)*100)));
+ if(ach) pct=100;
+ const state=ach?'done':(dd!==null&&dd<0?'overdue':(dd!==null&&dd<=14?'soon':'open'));
+ return {dd,cur,ach,pct,state};
+}
+function tgBadge(name,T){
+ const l=loadTargets()[tgKeyOf(name)]; if(!l||!l.length) return '';
+ const od=l.filter(x=>tgStatus(x,T).state==='overdue').length;
+ return od?` • <b style="color:#b42318">⏰ ${od} target jatuh tempo</b>`:'';
+}
+function tgTestOK(t){ return ['rel','num','score'].indexOf(t.kind)>=0; }
+function suggestTarget(t){
+ const n=getNorm(t); if(!n) return null;
+ const bw=getBW(), cur=rawVal(STATE.tests,t.id); let val, dir='hi';
+ if(t.dir==='lo'){ val=n[0]; dir='lo'; }
+ else if(t.dir==='rg'){ if(cur!==null&&cur>n[2]){ val=n[2]; dir='lo'; } else val=n[1]; }
+ else val=n[1];
+ if(t.kind==='rel'){ if(!(bw>0)) return null; val=val*bw; }
+ return {val:Math.round(val*10)/10,dir};
+}
+function tgFill(){
+ const sel=document.getElementById('tgTest'); if(!sel||sel._f) return; sel._f=1;
+ sel.innerHTML='<option value="">— Pilih tes —</option>'+TESTS.filter(tgTestOK).map(t=>`<option value="${t.id}">${esc(t.name.split(' (')[0])}</option>`).join('')+'<option value="__custom">Lainnya (tulis sendiri)</option>';
+ document.getElementById('tgDue').value=addDaysStr(todayStr(),56);
+}
+function tgOnTest(){
+ const v=document.getElementById('tgTest').value, lb=document.getElementById('tgLabelBox'), hint=document.getElementById('tgHint'), un=document.getElementById('tgUnit'), tt=document.getElementById('tgTarget');
+ lb.classList.toggle('hidden',v!=='__custom'); hint.textContent=''; un.textContent=''; if(v!=='__custom') tt.value='';
+ const t=TESTS.find(x=>x.id===v); if(!t) return;
+ un.textContent='('+(t.unit||'')+')';
+ const cur=rawVal(STATE.tests,t.id), sg=suggestTarget(t);
+ hint.textContent=(cur!==null?'Nilai sekarang: '+fmt(cur)+' '+(t.unit||''):'Nilai sekarang belum diisi di Baterai Tes.')+(sg?' · Saran target (batas Baik): '+fmt(sg.val)+' '+(t.unit||''):'');
+ if(sg) tt.value=sg.val;
+}
+function tgNew(base){ return Object.assign({id:Date.now()*1000+Math.floor(Math.random()*1000),done:false,note:''},base); }
+function addTarget(){
+ if(!tgKeyOf((STATE.athlete||{}).name)){ alert('Isi Nama Atlet di bagian Data Atlet terlebih dahulu — target disimpan per nama atlet.'); return; }
+ const v=document.getElementById('tgTest').value, due=document.getElementById('tgDue').value, tv=parseFloat(document.getElementById('tgTarget').value), note=document.getElementById('tgNote').value.trim();
+ if(!v){ alert('Pilih tes atau "Lainnya".'); return; }
+ if(!due){ alert('Isi tanggal tes ulang.'); return; }
+ if(isNaN(tv)){ alert('Isi nilai target.'); return; }
+ let tg;
+ if(v==='__custom'){
+  const lb=document.getElementById('tgLabel').value.trim(); if(!lb){ alert('Isi nama target.'); return; }
+  tg=tgNew({tid:'',label:lb,unit:'',base:null,target:tv,dir:'hi',due,note});
+ }else{
+  const t=TESTS.find(x=>x.id===v), sg=suggestTarget(t), cur=rawVal(STATE.tests,v);
+  tg=tgNew({tid:v,label:t.name.split(' (')[0],unit:t.unit||'',base:cur,target:tv,dir:cur!==null?(tv<cur?'lo':'hi'):(sg?sg.dir:(t.dir==='lo'?'lo':'hi')),due,note});
+ }
+ setCurTargets(curTargets().concat([tg]));
+ document.getElementById('tgNote').value=''; document.getElementById('tgLabel').value=''; document.getElementById('tgTarget').value=''; document.getElementById('tgTest').value=''; tgOnTest();
+ renderTargets();
+}
+function autoTargets(){
+ if(!tgKeyOf((STATE.athlete||{}).name)){ alert('Isi Nama Atlet di bagian Data Atlet terlebih dahulu.'); return; }
+ const list=curTargets(), due=addDaysStr(todayStr(),56); let n=0;
+ TESTS.forEach(t=>{
+  if(!tgTestOK(t)) return; const r=evalTest(t); if(!SEV[r.st]) return;
+  if(list.some(x=>x.tid===t.id&&!x.done&&!tgStatus(x,STATE.tests).ach)) return;
+  const sg=suggestTarget(t); if(!sg) return;
+  list.push(tgNew({tid:t.id,label:t.name.split(' (')[0],unit:t.unit||'',base:rawVal(STATE.tests,t.id),target:sg.val,dir:sg.dir,due})); n++;
+ });
+ setCurTargets(list); renderTargets();
+ alert(n?n+' target dibuat dari tes yang Lemah / Perlu Perbaikan (tes ulang: '+due+'). Tanggal dapat diubah.':'Tidak ada target baru: belum ada tes Lemah/Perlu Perbaikan dengan norma, atau target-nya sudah ada.');
+}
+function tgUpdate(id,field,val){ setCurTargets(curTargets().map(x=>x.id===id?Object.assign({},x,{[field]:val}):x)); renderTargets(); }
+function tgToggleDone(id){ setCurTargets(curTargets().map(x=>x.id===id?Object.assign({},x,{done:!x.done}):x)); renderTargets(); }
+function tgDelete(id){ if(!confirm('Hapus target ini?')) return; setCurTargets(curTargets().filter(x=>x.id!==id)); renderTargets(); }
+const TG_ORD={overdue:0,soon:1,open:2,done:3};
+function tgSorted(list,T){ return list.map(x=>({x,s:tgStatus(x,T)})).sort((a,b)=>TG_ORD[a.s.state]-TG_ORD[b.s.state]||String(a.x.due).localeCompare(String(b.x.due))); }
+function tgDueText(s,x){
+ if(!x.due) return '';
+ if(s.state==='done') return 'Tes ulang: '+x.due;
+ const d=s.dd; return 'Tes ulang: '+x.due+(d<0?' — terlambat '+(-d)+' hari':d===0?' — hari ini':' — '+d+' hari lagi');
+}
+function renderTargets(){
+ tgFill();
+ const who=document.getElementById('tgWho'), box=document.getElementById('tgList'); if(!box) return;
+ const nm=String((STATE.athlete||{}).name||'').trim();
+ who.innerHTML=nm?'Target untuk: <b>'+esc(nm)+'</b>':'<b style="color:#b42318">Isi Nama Atlet di Data Atlet</b> agar target dapat disimpan.';
+ const L=tgSorted(curTargets(),STATE.tests);
+ if(!L.length){ box.innerHTML='<p class="small">Belum ada target. Tambahkan manual atau tekan "Buat target dari kelemahan".</p>'; return; }
+ const col={overdue:'#b42318',soon:'#8a5a00',open:'#155eef',done:'#0b7a5c'};
+ box.innerHTML=L.map(({x,s})=>`<div class="tgrow ${s.state}">
+  <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><b>${esc(x.label)}</b><span class="tb" style="background:#eef1f5;color:${col[s.state]}">${TG_TXT[s.state]}</span></div>
+  <div class="small" style="margin-top:4px">${x.base!=null?'Awal '+fmt(x.base)+' → ':''}Target <b>${x.dir==='lo'?'≤ ':'≥ '}${fmt(x.target)}</b> ${esc(x.unit)}${s.cur!==null?' • Sekarang <b>'+fmt(s.cur)+'</b>':''}${x.note?' • '+esc(x.note):''}</div>
+  ${s.pct!==null?`<div class="progress-outer" style="height:10px"><div class="tfill" style="width:${s.pct}%;background:${col[s.state]}"></div></div><div class="small">Kemajuan ${s.pct}%</div>`:''}
+  <div class="small" style="margin-top:6px">${tgDueText(s,x)}</div>
+  <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center">
+   <label style="margin:0;font-weight:600">Ubah tanggal <input type="date" value="${esc(x.due)}" onchange="tgUpdate(${x.id},'due',this.value)" style="width:auto;padding:6px"></label>
+   ${s.state!=='done'||x.done?`<button class="btn btn-outline" style="padding:7px 12px" onclick="tgToggleDone(${x.id})">${x.done?'Batalkan selesai':'Tandai selesai'}</button>`:''}
+   ${x.tid?`<button class="btn btn-outline" style="padding:7px 12px" onclick="showTab('tests',document.querySelectorAll('.tab')[1])">Isi tes ulang →</button>`:''}
+   <button class="btn btn-red" style="padding:7px 12px" onclick="tgDelete(${x.id})">Hapus</button></div></div>`).join('');
+}
+function renderDashTg(){
+ const el=document.getElementById('dashTg'); if(!el) return;
+ if(!tgKeyOf((STATE.athlete||{}).name)){ el.innerHTML='<p class="small">Isi Nama Atlet untuk melihat target.</p>'; return; }
+ const L=tgSorted(curTargets(),STATE.tests);
+ if(!L.length){ el.innerHTML='<p class="small">Belum ada target. Buka tab <b>Target & Tes Ulang</b> untuk membuatnya.</p>'; return; }
+ const c=k=>L.filter(o=>o.s.state===k).length;
+ el.innerHTML=`<p class="small">⏰ Jatuh tempo: <b style="color:#b42318">${c('overdue')}</b> • Segera: <b>${c('soon')}</b> • Berjalan: <b>${c('open')}</b> • Tercapai: <b style="color:#0b7a5c">${c('done')}</b></p>`+
+  L.filter(o=>o.s.state!=='done').slice(0,5).map(({x,s})=>`<div class="rec-box" style="margin-top:6px"><b>${esc(x.label)} — ${TG_TXT[s.state]}</b>Target ${x.dir==='lo'?'≤ ':'≥ '}${fmt(x.target)} ${esc(x.unit)}${s.cur!==null?' (sekarang '+fmt(s.cur)+')':''} • ${tgDueText(s,x)}</div>`).join('');
+}
+
+// ---- Lembar latihan korektif (cetak) ----
+function printSheet(){
+ const L=planItems(), a=STATE.athlete||{};
+ if(!L.length){ alert('Belum ada kelemahan terdeteksi untuk dibuatkan lembar latihan. Isi Baterai Tes terlebih dahulu.'); return; }
+ const top=L.slice(0,3), tg=tgSorted(curTargets(),STATE.tests).filter(o=>o.s.state!=='done');
+ const row=(k,v)=>`<tr><th style="width:30%">${k}</th><td>${esc(v)||'&nbsp;'}</td></tr>`;
+ const blocks=top.map(([d,v],i)=>{ const p=PLAN[d];
+  return `<div class="blk"><h2>${i+1}. ${esc(p.n)}</h2>
+  <div><b>Temuan:</b> ${v.it.map(esc).join(' • ')}</div>
+  <div style="margin-top:4px"><b>Yang harus dilakukan:</b><ul style="margin:3px 0 3px 18px;padding:0">${p.do.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+  <table><tr><th style="width:40%">Latihan</th><th>Dosis indikatif</th></tr>${p.ex.map(e=>`<tr><td>${esc(e[0])}</td><td>${esc(e[1])}</td></tr>`).join('')}</table>
+  <div><b>Evaluasi ulang:</b> ${esc(p.re)}</div></div>`; }).join('');
+ const tgt=tg.length?`<h2>Target &amp; Tes Ulang</h2><table><tr><th>Target</th><th>Awal</th><th>Target</th><th>Tanggal tes ulang</th></tr>${tg.map(({x})=>`<tr><td>${esc(x.label)}</td><td>${x.base!=null?esc(fmt(x.base))+' '+esc(x.unit):'—'}</td><td>${x.dir==='lo'?'≤ ':'≥ '}${esc(fmt(x.target))} ${esc(x.unit)}</td><td>${esc(x.due)}</td></tr>`).join('')}</table>`:'';
+ document.getElementById('printSheet').innerHTML=`<h1>LEMBAR LATIHAN KOREKTIF</h1><div style="margin-bottom:6px">Analisa Kelemahan Atlet Angkat Besi</div>
+  <table>${row('Nama atlet',a.name)}${row('Tanggal evaluasi',a.date)}${row('Kelas / berat badan',[a.cls,a.bw?a.bw+' kg':''].filter(Boolean).join(' / '))}${row('Evaluator / pelatih',a.coach)}</table>
+  <div style="margin-top:6px"><b>Fokus satu blok latihan (4–6 minggu):</b> 3 prioritas teratas di bawah. Tetap latih snatch dan clean &amp; jerk; selipkan latihan ini di sesi pendukung.</div>
+  ${blocks}${tgt}
+  <h2>Catatan pelatih</h2><div class="ln"></div><div class="ln"></div><div class="ln"></div>
+  <div style="display:flex;justify-content:space-between;margin-top:22px"><div>Pelatih: ____________________</div><div>Atlet: ____________________</div></div>
+  <div style="margin-top:14px;text-align:center;font-weight:700">Hari Setiawan</div>`;
+ document.body.classList.add('printing-sheet');
+ const done=()=>{ document.body.classList.remove('printing-sheet'); window.removeEventListener('afterprint',done); };
+ window.addEventListener('afterprint',done);
+ setTimeout(done,120000);
+ window.print();
+}
+
+function masukAplikasi(){
+  document.getElementById('cover').classList.add('gone');
+  document.getElementById('appRoot').classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+function keluarAplikasi(){
+  if(!confirm('Keluar dari aplikasi dan kembali ke halaman depan?\nData yang sudah tersimpan otomatis tidak akan hilang.')) return;
+  document.getElementById('appRoot').classList.add('hidden');
+  document.getElementById('cover').classList.remove('gone');
+  window.scrollTo(0,0);
+  var b=document.getElementById('btnMasuk'); if(b) b.focus();
+}
+
+/* ===== KALKULATOR PENILAIAN (tambahan) ===== */
+T(6,'ffmi','FFMI — indeks massa bebas lemak (otomatis dari BB, % lemak, tinggi badan)','kg/m²','num',{m:[20,21.5],f:[16,17.9]},[1,2],{h:'Rumus: LBM ÷ TB² + 6,1 × (1,8 − TB), TB dalam meter (Kouri 1995). Norma: rerata atlet kampus NCAA pria 21,5 ± 1,9 dan wanita 17,9 ± 1,8 (Magee 2024, JSCR). Batas Baik = rerata, Perlu Perbaikan ≈ −1 SD.'});
+T(6,'lbmr','Total angkatan (Snatch + C&J) ÷ LBM (otomatis)','× LBM','num',{m:[2.3,3.1],f:[2.05,2.9]},[1],{s:1,h:'Norma diturunkan dari norma total ÷ BB pada tes angkatan, dikoreksi rasio LBM/BB tipikal (pria ≈ 0,88; wanita ≈ 0,78). Bersifat indikatif.'});
+const DER=['ffmi','lbmr','ho','pr','ea','msn','mcj'];
+function derive(t){
+ const V=STATE.tests.v, d=V[t.id]||(V[t.id]={}), n=x=>parseFloat(x), bw=getBW(), bf=n((V.bf||{}).a), tb=n((V.anth||{}).tb)/100;
+ const lbm=(bw>0&&bf>=0&&bf<100)?bw*(1-bf/100):NaN, put=v=>{d.a=(isFinite(v)&&v>0)?String(+v.toFixed(2)):'';};
+ if(t.kind==='rel'){
+  if(d.w===undefined&&d.a!==undefined&&d.a!=='') d.w=d.a;
+  const w=n(d.w), r=n(d.rp); put(w*((r>1&&r<=10)?1+r/30:1));
+ }
+ else if(t.id==='ho') put(['h1','h2','h3','h4'].reduce((s,k)=>s+n(d[k]),0));
+ else if(t.id==='pr') put(n(d.g)/bw);
+ else if(t.id==='ea'){const f=n(d.ffm)>0?n(d.ffm):lbm; put((n(d.in)-(n(d.ex)||0))/f);}
+ else if(t.id==='msn'||t.id==='mcj'){const o=n(d.ok),k=n(d.tot); put(k>0&&o>=0?Math.min(o,k)/k*100:NaN); if(d.a==='' && k>0&&o===0) d.a='0';}
+ else if(t.id==='ffmi') put(tb>0?lbm/(tb*tb)+6.1*(1.8-tb):NaN);
+ else if(t.id==='lbmr'){const s=n((V.sn||{}).a),c=n((V.cj||{}).a); put((s+c)/lbm);}
+}
+const _ev=evalTest; evalTest=function(t){ if(t.kind==='rel'||DER.includes(t.id)) derive(t); const r=_ev(t); if(t.id==='ho'&&r.txt) r.txt=r.txt.replace(/ 4–28$/,' (skala 4–28)'); return r; };
+const _if=inputsFor; inputsFor=function(t){
+ const d=STATE.tests.v[t.id]||{}, v=k=>esc(d[k]==null?'':d[k]);
+ const nm=(k,ph)=>`<input type="number" step="any" placeholder="${ph}" value="${v(k)}" oninput="setT('${t.id}','${k}',this.value)" aria-label="${esc(t.name)} ${ph}">`;
+ if(t.kind==='rel') return nm('w','Beban (kg)')+nm('rp','Repetisi (opsional 2–10 → estimasi 1RM Epley)');
+ if(t.id==='ho') return nm('h1','Tidur 1–7 (1 = sangat baik, 7 = sangat buruk)')+nm('h2','Stres 1–7 (1 = sangat rendah)')+nm('h3','Kelelahan 1–7 (1 = sangat rendah)')+nm('h4','Nyeri otot 1–7 (1 = sangat rendah)');
+ if(t.id==='pr') return nm('g','Total protein (gram/hari)');
+ if(t.id==='ea') return nm('in','Asupan (kkal/hari)')+nm('ex','Energi latihan (kkal/hari)')+nm('ffm','FFM kg (kosong = pakai LBM)');
+ if(t.id==='msn'||t.id==='mcj') return nm('ok','Percobaan berhasil')+nm('tot','Total percobaan');
+ if(DER.includes(t.id)) return '<span class="small">Dihitung otomatis — lengkapi BB, % lemak, tinggi badan'+(t.id==='lbmr'?', Snatch &amp; C&amp;J':'')+'.</span>';
+ return _if(t);
+};
+/* kalkulator % lemak */
+function calcBF(){
+ const V=STATE.tests.v, c=V.bfc||{}, n=x=>parseFloat(x), g=gk(), tb=n((V.anth||{}).tb), age=n(c.age), L=Math.log10, o={};
+ if(g==='m'&&n(c.wa)>n(c.ne)&&tb>0) o.navy=495/(1.0324-0.19077*L(n(c.wa)-n(c.ne))+0.15456*L(tb))-450;
+ if(g==='f'&&n(c.wa)+n(c.hi)>n(c.ne)&&n(c.ne)>0&&tb>0) o.navy=495/(1.29579-0.35004*L(n(c.wa)+n(c.hi)-n(c.ne))+0.221*L(tb))-450;
+ const S=g==='m'?n(c.s1)+n(c.s2)+n(c.s3):n(c.s4)+n(c.s5)+n(c.s3);
+ if(age>0&&S>0&&(g==='m'?c.s1&&c.s2&&c.s3:c.s4&&c.s5&&c.s3)){
+  const bd=g==='m'?1.10938-0.0008267*S+0.0000016*S*S-0.0002574*age:1.099421-0.0009929*S+0.0000023*S*S-0.0001392*age;
+  o.jp=495/bd-450;}
+ return o;
+}
+function bfIn(k,l){const c=STATE.tests.v.bfc||{};return `<div><label>${l}</label><input type="number" step="any" value="${esc(c[k]==null?'':c[k])}" oninput="setBfc('${k}',this.value)"></div>`;}
+function setBfc(k,val){const V=STATE.tests.v; (V.bfc=V.bfc||{})[k]=val; saveState(); showBfc();}
+function showBfc(){
+ const el=document.getElementById('bfcRes'); if(!el) return; const o=calcBF(), bw=getBW(), ok=x=>x!==undefined&&isFinite(x)&&x>2&&x<60;
+ const row=(k,nm)=>ok(o[k])?`<div style="margin-top:6px"><b>${nm}: ${o[k].toFixed(1)}%</b>${bw>0?` · LBM ≈ ${(bw*(1-o[k]/100)).toFixed(1)} kg`:''} <button class="btn btn-outline" style="padding:4px 10px" onclick="useBF(${o[k].toFixed(1)})">Pakai sebagai % lemak</button></div>`:'';
+ el.innerHTML=(row('navy','US Navy (lingkar)')+row('jp','Jackson–Pollock 3 titik (lipatan kulit)'))||'<span class="small">Pilih jenis kelamin &amp; isi tinggi badan serta pengukuran untuk melihat hasil.</span>';
+}
+function useBF(v){const V=STATE.tests.v; (V.bf=V.bf||{}).a=String(v); saveState(); renderTests(); showBfc();}
+const _rt=renderTests; renderTests=function(){
+ _rt(); const tgt=document.getElementById('tc_bf'); if(!tgt) return; const g=gk(), V=STATE.tests.v, tb=(V.anth||{}).tb;
+ const d=document.createElement('div'); d.className='checklist-item';
+ d.innerHTML=`<b style="font-size:14.5px">🧮 Kalkulator % Lemak Tubuh</b><p class="small" style="margin:5px 0 0">Dua metode lapangan (estimasi; DEXA/BIA tetap lebih akurat). <b>US Navy</b>: lingkar leher &amp; pinggang${g==='f'?' &amp; pinggul':' (wanita + pinggul)'} (cm) dan tinggi badan. <b>Jackson–Pollock 3 titik</b> + persamaan Siri: lipatan kulit (mm) — pria: dada, perut, paha; wanita: triseps, suprailiaka, paha. Pengukuran lipatan kulit dilakukan di sisi kanan tubuh, 2–3 kali lalu dirata-rata.</p>
+ <div class="tg">${bfIn('age','Usia (tahun)')}<div><label>Tinggi badan (cm)</label><input type="number" step="any" value="${esc(tb==null?'':tb)}" oninput="setT('anth','tb',this.value);showBfc()"></div>${bfIn('ne','Lingkar leher (cm)')}${bfIn('wa','Lingkar pinggang (cm, setinggi pusar)')}${g==='f'?bfIn('hi','Lingkar pinggul (cm)'):''}</div>
+ <div class="tg">${g==='f'?bfIn('s4','Triseps (mm)')+bfIn('s5','Suprailiaka (mm)'):bfIn('s1','Dada (mm)')+bfIn('s2','Perut (mm)')}${bfIn('s3','Paha (mm)')}</div><div id="bfcRes" style="margin-top:8px"></div>`;
+ tgt.parentNode.insertBefore(d,tgt); showBfc();
+};
+/* dasar penilaian di Checklist */
+const _rc=renderChecklist; renderChecklist=function(){
+ _rc();
+ CHECKLIST.forEach((it,idx)=>{
+  const el=document.getElementById('ci_'+idx); if(!el) return; const ids=new Set();
+  const ts=TESTS.filter(t=>it.related.some(no=>t.f.includes(no))&&(t.n||t.kind==='bi'));
+  const rows=ts.map(t=>{const r=evalTest(t); return `<div class="small" style="margin-top:3px">• <b>${t.name}</b>: ${r.st?esc(r.txt)+' '+badge(r.st):'<i>belum diisi</i>'}<br>&nbsp;&nbsp;<span style="color:#667085">${normText(t)}</span></div>`;}).join('');
+  if(!rows) return;
+  const b=document.createElement('div'); b.className='rec-box'; b.style.cssText='background:#f4f8ff;border-color:#cfe0ff';
+  b.innerHTML='<b>📏 Dasar penilaian (hasil Baterai Tes &amp; batas angkanya)</b>'+rows+'<div class="small" style="margin-top:6px">Isi angka di tab <b>Baterai Tes</b>; status di atas akan terisi otomatis bila “Sinkron otomatis” aktif.</div>';
+  el.insertBefore(b,el.querySelector('.rec-box'));
+ });
+};
+HOWTO.push('Kalkulator: Baterai Tes kini menghitung otomatis estimasi 1RM dari repetisi, % lemak (US Navy / Jackson–Pollock), LBM, FFMI, total ÷ LBM, indeks Hooper, protein g/kgBB, energy availability, dan make-rate. Checklist menampilkan angka dasar penilaian tiap faktor.');
+
+/* ===== SUMBER NORMA ===== */
+const NSRC={sn:'Sesuai rerata atlet nasional/kolegiat: pria ±1,11, wanita ±0,96 × BB (Travis 2018)',cj:'Sesuai rerata atlet nasional/kolegiat: pria ±1,42, wanita ±1,21 × BB (Travis 2018)',
+cmj:'Rerata atlet angkat besi nasional/kolegiat: pria 38,4±7,0 cm, wanita 27,0±4,6 cm (Travis 2018, Sports 6:46). Baik = rerata, Perlu = −1 SD',
+sj:'Rerata: pria 33,0±6,8 cm, wanita 24,9±4,3 cm (Travis 2018). Squat jump korelat terkuat performa angkat besi',
+ank:'<10 cm dianggap terbatas (Human Kinetics/NSCA); atlet bertubuh tinggi bisa terlalu optimistis karena tibia panjang',
+bf:'Atlet elite ±13,6% pria & ±22,3% wanita; angkat besi kelas ringan 5–10%, kelas berat >17%, wanita bisa 2× pria. Longgarkan untuk kelas berat',
+ea:'IOC RED-S: <30 kkal/kgFFM = rendah, ~45 = optimal. IOC 2023: EA sulit diukur akurat di lapangan, pakai sebagai skrining bukan diagnosis',
+pr:'Rentang umum atlet 1,2–2,0 g/kgBB/hari (konsensus gizi olahraga)',
+ac:'Rentang 0,8–1,3 diusulkan Gabbett, tetapi sebagian studi tidak menemukan “sweet spot” — gunakan sebagai sinyal, bukan prediksi cedera',
+gr:'Indikatif: atlet angkat besi memiliki grip lebih rendah dibanding atlet olahraga genggam; rerata lifter rekreasi pria ±47 kg'};
+const _nt=normText; normText=function(t){ if(!t.n) return _nt(t); return _nt(t)+` <i style="color:#667085">[${NSRC[t.id]||'Indikatif — belum terverifikasi literatur baku'}]</i>`; };
+
+Object.assign(NSRC,{gr:'Indikatif: rerata lifter pria rekreasi ±47 kg (Jamar); grip atlet angkat besi lebih rendah daripada atlet olahraga genggam (Huebner 2023). Batas Baik pria diturunkan ke 50 kg',
+ho:'Hooper & Mackinnon 1995: 4 item skala 1–7 (tidur: 1 = sangat baik). Tidak ada cutoff absolut baku — batas 12/17 indikatif; bandingkan dengan baseline atlet sendiri',
+shf:'Rentang normal klinis fleksi bahu 180°; batas ini indikatif untuk kebutuhan posisi overhead',
+slr:'Rentang normal klinis SLR 70–90°',
+tsr:'Rentang klinis rotasi thoracic ±30–50° per sisi; batas ini indikatif'});
+
+/* ===== NORMA UNTUK TES YANG SEBELUMNYA TANPA NORMA ===== */
+(function(){
+ const N={cl:{m:[1.1,1.5],f:[.9,1.25]},jk:{m:[1.15,1.6],f:[.95,1.3]},ps:{m:[.7,.94],f:[.55,.78]},pc:{m:[.88,1.2],f:[.72,1.0]},spl:{m:[.95,1.26],f:[.74,1.05]},cpl:{m:[1.16,1.58],f:[.95,1.31]}};
+ Object.keys(N).forEach(id=>{const t=TESTS.find(x=>x.id===id); if(t){t.n=N[id]; t.s=1;}});
+ Object.assign(NSRC,{
+  cl:'Diturunkan: Clean ≈ C&J (dibatasi angkatan terlemah antara clean dan jerk), × BB. Indikatif',
+  jk:'Diturunkan: Jerk rak ≈ 1,05 × norma C&J (rasio jerk ÷ clean ideal 100–110%). Indikatif',
+  ps:'Diturunkan: Power snatch ≈ 0,78 × norma snatch (batas bawah rasio ideal 78%). Indikatif',
+  pc:'Diturunkan: Power clean ≈ 0,80 × norma clean (batas bawah rasio ideal 80%). Indikatif',
+  spl:'Diturunkan: Snatch pull ≈ 1,05 × norma snatch (rasio ideal ≥100%). Indikatif',
+  cpl:'Diturunkan: Clean pull ≈ 1,05 × norma clean (rasio ideal ≥105%). Indikatif'});
+ const _n2=normText; normText=function(t){ if(!t.n&&t.kind==='bi') return 'Dinilai dari asimetri kiri–kanan: Baik ≤10% · Perlu Perbaikan ≤15% · Lemah >15% (setara Limb Symmetry Index ≥90% yang lazim dipakai sebagai kriteria simetri)'; return _n2(t); };
+})();
+
+const _ra=renderAnth; renderAnth=function(){ _ra(); const el=document.getElementById('tAnth'); if(!el||!el.querySelector('b')) return;
+ el.insertAdjacentHTML('beforeend','<div class="rec-box" style="background:#f4f8ff;border-color:#cfe0ff;margin-top:8px"><b>ℹ️ Cara membaca indeks proporsi</b><span class="small">Tidak ada norma baik/lemah yang baku: indeks tungkai–lengan berbeda menurut asal populasi dan garis lintang. Indeks dari titik ukur luar tubuh juga hanya cukup berkorelasi dengan panjang tulang aslinya (R² ≈ 0,6), jadi pakai penguji dan titik ukur yang sama setiap kali. Gunakan angka ini untuk menyesuaikan teknik (lebar stance, tinggi tumit, variasi squat/pull) dan memantau perubahan pada atlet yang sama, bukan untuk menilai kelemahan.</span></div>');
+};
+
+/* ===== KONEKSI HASIL TES KE SEMUA MODUL ===== */
+function snapEval(h){
+ const o=[STATE.tests,STATE.athlete], t=h.tests||{}; let res=[];
+ STATE.tests={bw:t.bw||'',lvl:['pemula','nasional','elite'].includes(t.lvl)?t.lvl:'nasional',auto:false,v:JSON.parse(JSON.stringify(t.v||{}))}; STATE.athlete=h.athlete||{};
+ try{ res=TESTS.map(x=>({t:x,r:evalTest(x)})).filter(x=>x.r.st||(x.r.txt&&!/pilih jenis kelamin|Isi Berat/.test(x.r.txt))); }finally{STATE.tests=o[0];STATE.athlete=o[1];}
+ return res;
+}
+const chkOf=t=>CHECKLIST.filter(it=>it.related.some(no=>t.f.includes(no))).map(it=>it.factor);
+const _rd=renderDashboard; renderDashboard=function(){ _rd();
+ let el=document.getElementById('dashTestTable'); if(!el){ const p=document.getElementById('dashTests'); if(!p) return; el=document.createElement('div'); el.id='dashTestTable'; p.parentNode.insertBefore(el,p.nextSibling); }
+ const ev=snapEval({tests:STATE.tests,athlete:STATE.athlete}), td='style="padding:6px 8px;border-top:1px solid var(--line);vertical-align:top"';
+ el.innerHTML=ev.length?`<h3 style="margin-top:22px">📋 Rekap Nilai Setiap Tes → Faktor Checklist</h3><p class="small">Semua hasil Baterai Tes ditampilkan di sini beserta faktor Checklist yang terhubung (status faktor dihitung dari rata-rata tes terkait).</p><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13.5px"><tr><th style="text-align:left;padding:6px 8px">Tes</th><th style="text-align:left;padding:6px 8px">Hasil</th><th style="text-align:left;padding:6px 8px">Status</th><th style="text-align:left;padding:6px 8px">Terhubung ke faktor</th></tr>${ev.map(({t,r})=>`<tr><td ${td}><b>${esc(t.name.split(' (')[0].split(' — ')[0])}</b><div class="small">${esc(TCATS[t.c])}</div></td><td ${td}>${esc(r.txt)}</td><td ${td}>${r.st?badge(r.st):'<span class="small">info</span>'}</td><td ${td} class="small">${esc(chkOf(t).join('; ')||'—')}</td></tr>`).join('')}</table></div>`:'';
+};
+const _ra2=renderAthletes; renderAthletes=function(){ _ra2();
+ const groups=athleteGroups(), td='style="padding:4px 8px;border-top:1px solid var(--line)"';
+ document.querySelectorAll('#atlList .hist-item').forEach(el=>{
+  const b=el.querySelector('b'); if(!b||el.querySelector('details.atlT')) return; const nm=b.textContent.trim();
+  const g=groups.find(x=>(x.name||'(Tanpa nama)')===nm); if(!g) return;
+  const ev=snapEval(g.list[0]); if(!ev.length) return;
+  const w=ev.filter(x=>x.r.st==='Lemah'||x.r.st==='Perlu Perbaikan');
+  const d=document.createElement('details'); d.className='atlT'; d.style.cssText='width:100%;margin-top:8px';
+  d.innerHTML=`<summary class="small" style="cursor:pointer;font-weight:700">🧪 Nilai tes terakhir (${ev.length} tes, ${w.length} perlu perhatian)</summary><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px">${ev.map(({t,r})=>`<tr><td ${td}>${esc(t.name.split(' (')[0].split(' — ')[0])}</td><td ${td}>${esc(r.txt)}</td><td ${td}>${r.st?badge(r.st):'<span class="small">info</span>'}</td></tr>`).join('')}</table></div>`;
+  el.appendChild(d);
+ });
+};
+const _rcmp=runCompare; runCompare=function(){ _rcmp();
+ const out=document.getElementById('cmpResult'); if(!out||!out.querySelector('table')) return;
+ const A=getSnap(document.getElementById('cmpA').value), B=getSnap(document.getElementById('cmpB').value); if(!A||!B) return;
+ const ea=snapEval(A), eb=snapEval(B), td='style="padding:6px 8px;border-top:1px solid var(--line)"';
+ const rows=eb.map(({t,r})=>{const p=ea.find(x=>x.t.id===t.id); return p?`<tr><td ${td}>${esc(t.name.split(' (')[0].split(' — ')[0])}</td><td ${td}>${esc(p.r.txt)} ${p.r.st?badge(p.r.st):''}</td><td ${td}>${esc(r.txt)} ${r.st?badge(r.st):''}</td></tr>`:'';}).join('');
+ if(rows) out.insertAdjacentHTML('beforeend',`<h3 style="margin-top:22px">🧪 Perubahan Nilai Setiap Tes</h3><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13.5px"><tr><th style="text-align:left;padding:6px 8px">Tes</th><th style="text-align:left;padding:6px 8px">A</th><th style="text-align:left;padding:6px 8px">B</th></tr>${rows}</table></div>`);
+};
+HOWTO.push('Koneksi data: nilai setiap tes otomatis terbaca di Checklist (status faktor), Dashboard (rekap per tes, profil, radar), Rencana Perbaikan, Target & Tes Ulang, Riwayat, Daftar Atlet (nilai tes terakhir per atlet), Bandingkan Evaluasi (perubahan tiap tes), dan Ekspor CSV.');
+
+/* ===== NORMA MENYESUAIKAN BERAT BADAN / KELAS ===== */
+let CW=true; try{ CW=localStorage.getItem('evalAtletAngkatBesi_cw')!=='0'; }catch(e){}
+const CWREF={m:90,f:66.5};
+function cwFactor(t){
+ const bw=getBW(), g=gk(); if(!CW||!(bw>0)||!g) return null;
+ if(t.kind==='rel'&&t.dir==='hi'&&t.s&&Array.isArray(t.n)===false){ return Math.min(1.3,Math.max(.8,Math.pow(bw/CWREF[g],-1/3))); }
+ return null;
+}
+function cwDelta(t){ const bw=getBW(), g=gk(); if(!CW||t.id!=='bf'||!(bw>0)||!g) return 0; return Math.max(-4,Math.min(5,(bw-(g==='m'?90:63))*.12)); }
+const _gn=getNorm; getNorm=function(t){ let n=_gn(t); if(!n) return n; const k=cwFactor(t); if(k) n=n.map(x=>x*k); const d=cwDelta(t); if(d) n=n.map(x=>x+d); return n; };
+const _nt3=normText; normText=function(t){ let s=_nt3(t); const k=cwFactor(t), d=cwDelta(t);
+ if(k&&Math.abs(k-1)>.005) s+=` <b>[disesuaikan BB ${getBW()} kg: ×${k.toFixed(2)}]</b>`; if(d) s+=` <b>[disesuaikan BB ${getBW()} kg: ${d>0?'+':''}${d.toFixed(1)} poin %]</b>`; return s; };
+const _rt3=renderTests; renderTests=function(){ _rt3();
+ if(document.getElementById('cwChk')) return; const a=document.getElementById('tAuto'); if(!a||!a.parentNode) return;
+ const l=document.createElement('label'); l.style.cssText='display:flex;gap:6px;align-items:center;font-weight:600;font-size:13.5px';
+ l.innerHTML=`<input type="checkbox" id="cwChk" style="width:auto" ${CW?'checked':''}> Sesuaikan norma dengan berat badan / kelas (angkatan ×BB &amp; % lemak)`;
+ a.parentNode.parentNode.insertBefore(l,a.parentNode.nextSibling);
+ l.querySelector('input').onchange=function(){ CW=this.checked; try{localStorage.setItem('evalAtletAngkatBesi_cw',CW?'1':'0');}catch(e){} renderTests(); };
+};
+HOWTO.push('Norma menyesuaikan berat badan: kekuatan relatif turun seiring naiknya berat badan (skala alometrik ∝ BB^−1/3, acuan pria 90 kg & wanita 66,5 kg), dan batas % lemak bergeser +0,12 poin per kg di atas acuan (pria 90 kg, wanita 63 kg; indikatif). Dapat dimatikan di tab Baterai Tes.');
+
+/* ===== GRAFIK TREN PER TES ===== */
+function withSnap(h,fn){ const o=[STATE.tests,STATE.athlete], t=h.tests||{};
+ STATE.tests={bw:t.bw||'',lvl:['pemula','nasional','elite'].includes(t.lvl)?t.lvl:'nasional',auto:false,v:JSON.parse(JSON.stringify(t.v||{}))}; STATE.athlete=h.athlete||{};
+ try{ return fn(); }finally{ STATE.tests=o[0]; STATE.athlete=o[1]; } }
+function tval(t){ const r=evalTest(t); if(!r.st&&!r.txt) return null; const d=STATE.tests.v[t.id]||{}, bw=getBW(), a=parseFloat(d.a), b=parseFloat(d.b);
+ const v=t.kind==='rel'?a/bw:t.kind==='acwr'?a/b:t.kind==='bi'?(a+b)/2:a; return isFinite(v)?{v,st:r.st,n:t.n?getNorm(t):null,dir:t.dir}:null; }
+let TR={a:'',t:''};
+function trendPoints(){
+ const cur=STATE.athlete||{}, curName=String(cur.name||'').trim(), groups=athleteGroups(), pts=[];
+ const g=groups.find(x=>(x.name||'')===TR.a); const list=g?g.list.slice().reverse():[];
+ list.forEach(h=>pts.push({lbl:(h.athlete&&h.athlete.date)||String(h.savedAt).slice(0,10),h}));
+ const cnt={}; pts.forEach(p=>cnt[p.lbl]=(cnt[p.lbl]||0)+1); pts.forEach(p=>{ if(cnt[p.lbl]>1) p.lbl+=' '+String(p.h.savedAt).slice(11,16); });
+ if(TR.a===curName||(!g&&!TR.a)) pts.push({lbl:'Sekarang',h:{tests:STATE.tests,athlete:STATE.athlete}});
+ return pts;
+}
+function renderTrend(){
+ const box=document.getElementById('trendBox'); if(!box) return;
+ const groups=athleteGroups(), curName=String((STATE.athlete||{}).name||'').trim(), names=groups.map(g=>g.name);
+ if(curName&&!names.includes(curName)) names.push(curName);
+ if(!names.length) names.push('');
+ if(!names.includes(TR.a)) TR.a=names.includes(curName)?curName:names[0];
+ const pts=trendPoints(), vals=pts.map(p=>withSnap(p.h,()=>Object.fromEntries(TESTS.map(t=>[t.id,tval(t)]))));
+ const avail=TESTS.filter(t=>vals.some(v=>v[t.id])); if(!avail.some(t=>t.id===TR.t)) TR.t=avail.length?avail[0].id:'';
+ const sel=`<div class="grid2" style="margin:10px 0"><div><label>Atlet</label><select onchange="TR.a=this.value;renderTrend()">${names.map(n=>`<option value="${esc(n)}" ${n===TR.a?'selected':''}>${esc(n)||'(Tanpa nama)'}</option>`).join('')}</select></div><div><label>Tes</label><select onchange="TR.t=this.value;renderTrend()">${avail.length?avail.map(t=>`<option value="${t.id}" ${t.id===TR.t?'selected':''}>${esc(t.name.split(' (')[0].split(' — ')[0])}</option>`).join(''):'<option>— belum ada data tes —</option>'}</select></div></div>`;
+ let body='<p class="small">Isi Baterai Tes dan simpan evaluasi ke Riwayat (minimal 2 titik) untuk melihat tren.</p>';
+ const t=TESTS.find(x=>x.id===TR.t);
+ if(t){
+  const P=pts.map((p,i)=>({lbl:p.lbl,x:vals[i][t.id]})).filter(p=>p.x);
+  if(P.length){
+   const nn=P.find(p=>p.x.n);
+   const ys=P.map(p=>p.x.v).concat(P.flatMap(p=>(p.x.n&&t.dir!=='rg')?p.x.n.slice(0,2):[]));
+   let lo=Math.min(...ys), hi=Math.max(...ys); const pad=(hi-lo)*.15||Math.abs(hi)*.1||1; lo-=pad; hi+=pad;
+   const W=560,H=250,L=48,R=16,T0=16,B=44, X=i=>P.length===1?(L+W-R)/2:L+i*(W-L-R)/(P.length-1), Y=v=>T0+(H-T0-B)*(1-(v-lo)/(hi-lo));
+   let svg=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:640px;display:block" role="img" aria-label="Grafik tren ${esc(t.name)}">`;
+   for(let k=0;k<=4;k++){ const v=lo+(hi-lo)*k/4, y=Y(v); svg+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="#dce3ec"/><text x="${L-6}" y="${y+4}" font-size="11" text-anchor="end" fill="#667085">${+v.toFixed(2)}</text>`; }
+   if(nn&&t.dir!=='rg'){ const [a,b]=nn.x.n; [[a,'#e0a800','Perlu'],[b,'#0b7a5c','Baik']].forEach(([v,c,l])=>{ if(v>lo&&v<hi) svg+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${c}" stroke-dasharray="5 4"/><text x="${W-R}" y="${Y(v)-3}" font-size="10" text-anchor="end" fill="${c}">${l} ${t.dir==='lo'?'≤':'≥'} ${+v.toFixed(2)}</text>`; }); }
+   svg+=`<polyline fill="none" stroke="#155eef" stroke-width="2.5" points="${P.map((p,i)=>X(i)+','+Y(p.x.v)).join(' ')}"/>`;
+   const col={Baik:'#0b7a5c','Perlu Perbaikan':'#e0a800',Lemah:'#b42318'};
+   P.forEach((p,i)=>{ svg+=`<circle cx="${X(i)}" cy="${Y(p.x.v)}" r="5" fill="${col[p.x.st]||'#155eef'}" stroke="#fff" stroke-width="1.5"/><text x="${X(i)}" y="${Y(p.x.v)-9}" font-size="11" font-weight="700" text-anchor="middle" fill="currentColor">${+p.x.v.toFixed(2)}</text><text x="${X(i)}" y="${H-24}" font-size="10.5" text-anchor="middle" fill="#667085">${esc(p.lbl)}</text>`; });
+   svg+='</svg>';
+   const f=P[0].x.v, l=P[P.length-1].x.v, d=l-f, better=t.dir==='lo'?d<0:d>0;
+   body=svg+(P.length>1?`<p class="small">Perubahan dari awal ke terbaru: <b style="color:${d===0?'#667085':better?'#0b7a5c':'#b42318'}">${d>0?'+':''}${+d.toFixed(2)} ${t.kind==='rel'?'× BB':esc(t.unit||'')}</b> (${d===0?'tetap':better?'membaik':'memburuk'}). Titik berwarna menunjukkan status penilaian saat itu; garis putus-putus adalah batas Perlu Perbaikan dan Baik.</p>`:'<p class="small">Baru satu titik data. Simpan evaluasi berikutnya ke Riwayat untuk melihat garis tren.</p>');
+  }
+ }
+ box.innerHTML=`<h3 style="margin-top:26px">📈 Grafik Tren per Tes</h3>`+sel+body;
+}
+const _rd2=renderDashboard; renderDashboard=function(){ _rd2();
+ let el=document.getElementById('trendBox'); if(!el){ const p=document.getElementById('dashTestTable')||document.getElementById('dashTests'); if(!p) return; el=document.createElement('div'); el.id='trendBox'; p.parentNode.insertBefore(el,p.nextSibling); }
+ renderTrend(); };
+HOWTO.push('Grafik Tren: di Dashboard pilih atlet dan tes untuk melihat garis perkembangan nilai antar-evaluasi, lengkap dengan batas Perlu Perbaikan dan Baik. Titik data berasal dari Riwayat ditambah isian saat ini.');
+</script>
+</body>
+</html>
