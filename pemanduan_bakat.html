@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pemanduan Bakat Cabang Angkat Besi · Form Tes + Norma V4</title>
+<style>
+/* V4: tanpa CDN (Tailwind / Font Awesome / Google Fonts) supaya bisa dipakai offline di lapangan */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:3.5rem}
+html,body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:#f1f5f9;color:#1e293b;line-height:1.5;font-size:16px}
+h1,h2,h3,h4,p,ul{margin:0}
+ul{padding-left:1.1rem}
+small,.xs{font-size:.75rem}
+.mut{color:#64748b}
+.wrap{max-width:64rem;margin:0 auto;padding:0 1rem}
+.noprint{}
+
+/* Cover */
+#cover{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0f172a 0%,#1e293b 40%,#0e7490 100%);transition:opacity .4s ease,visibility .4s ease}
+#cover.hidden{opacity:0;visibility:hidden;pointer-events:none}
+#cover.gone{display:none!important}
+.cover-content{text-align:center;color:#fff;padding:2rem;max-width:640px}
+.cover-icon{width:96px;height:96px;margin:0 auto 1.5rem;background:linear-gradient(135deg,#22d3ee,#06b6d4);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 0 40px rgba(34,211,238,.4)}
+.cover-kicker{color:#67e8f9;font-size:.85rem;font-weight:600;letter-spacing:.3em;margin-bottom:.75rem}
+.cover-content h1{font-size:clamp(1.65rem,5vw,2.45rem);font-weight:800;line-height:1.15;margin-bottom:1rem}
+.cover-content h1 span{color:#67e8f9}
+.cover-rule{width:5rem;height:4px;background:#22d3ee;margin:0 auto 1.5rem;border-radius:9999px}
+.cover-sub{color:#cbd5e1;font-size:1.05rem}
+.cover-by{color:#a5f3fc;font-weight:700;font-size:1.1rem;letter-spacing:.15em;margin-top:1.5rem}
+.cover-btn{margin-top:2.25rem;padding:.9rem 2.5rem;background:linear-gradient(90deg,#06b6d4,#0891b2);color:#fff;font:inherit;font-weight:700;border:0;border-radius:9999px;cursor:pointer;box-shadow:0 4px 20px rgba(6,182,212,.4)}
+.cover-btn:hover{box-shadow:0 6px 28px rgba(6,182,212,.55)}
+
+/* Language selector */
+.lang-box{position:fixed;top:1rem;right:1rem;z-index:120;display:flex;align-items:center;gap:.35rem;background:rgba(15,23,42,.92);padding:.35rem .5rem;border:1px solid rgba(255,255,255,.18);border-radius:.6rem;box-shadow:0 4px 16px rgba(0,0,0,.22)}
+.lang-box label{color:#fff;font-size:.72rem;font-weight:600}
+.lang-box select{font:inherit;font-size:.78rem;padding:.25rem .4rem;border-radius:.4rem;border:1px solid #94a3b8;background:#fff;color:#0f172a}
+@media print{.lang-box{display:none!important}}
+
+/* Header + nav */
+.hero{background:linear-gradient(135deg,#0f172a,#1e293b 50%,#164e63);color:#fff;text-align:center;padding:2.5rem 1rem}
+.hero h1{font-size:clamp(1.75rem,5vw,2.25rem);font-weight:800;margin-bottom:.35rem}
+.hero .sub{color:#67e8f9;font-size:1.1rem;font-weight:600}
+.hero .how{color:#cbd5e1;font-size:.9rem;margin-top:.5rem}
+.hero .by{color:#67e8f9;font-weight:700;letter-spacing:.12em;margin-top:1rem}
+nav.top{position:sticky;top:0;z-index:50;background:#0f172a;box-shadow:0 1px 4px rgba(0,0,0,.3);overscroll-behavior:contain}
+nav.top .wrap{display:flex;gap:.25rem;overflow-x:auto;justify-content:center;padding:.5rem}
+nav.top a{color:#fff;text-decoration:none;white-space:nowrap;font-size:.85rem;padding:.5rem .75rem;border-radius:.5rem}
+nav.top a:hover,nav.top a:focus-visible{background:#0891b2;outline:none}
+
+/* Layout */
+main.wrap{padding-top:2rem;padding-bottom:2rem}
+main section{margin-bottom:2rem}
+.sh{font-size:1.5rem;font-weight:700;margin-bottom:1rem;display:flex;align-items:center;gap:.5rem}
+.num{background:#0891b2;color:#fff;width:2rem;height:2rem;border-radius:9999px;display:inline-flex;align-items:center;justify-content:center;font-size:.9rem;flex:none}
+.num.rose{background:#e11d48}.num.amber{background:#d97706}.num.teal{background:#0d9488}.num.cyan{background:#0891b2}.num.slate{background:#475569}
+.grp{font-size:1rem;font-weight:700;margin:1.5rem 0 .5rem;padding-left:.6rem;border-left:4px solid #0891b2}
+.grp.indigo{border-color:#4f46e5}.grp.violet{border-color:#7c3aed}.grp.slate{border-color:#475569}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:1rem;padding:1.25rem;margin-bottom:1rem}
+.card h3{font-size:.95rem;font-weight:700;margin-bottom:.75rem}
+.card h3.rose{color:#be123c}.card h3.teal{color:#0f766e}
+.hint{font-size:.75rem;color:#64748b;margin-bottom:.75rem}
+.g{display:grid;gap:.75rem}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.gauto{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}.gauto>div{display:flex;flex-direction:column}.gauto .inp{margin-top:auto}
+.end{align-items:end}
+@media(max-width:900px){.gauto{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.g2,.g3,.g4,.gauto{grid-template-columns:1fr}}
+.lbl{display:block;font-size:.75rem;font-weight:500;margin-bottom:.15rem}
+
+/* Test cards */
+.tc{background:#fff;border:1px solid #e2e8f0;border-radius:.75rem;overflow:hidden;margin-bottom:1rem}
+.tc .th{color:#fff;font-weight:700;font-size:.85rem;padding:.5rem 1rem}
+.tc .tb{padding:1rem}
+.b-cyan{background:#0891b2}.b-indigo{background:#4f46e5}.b-violet{background:#7c3aed}.b-slate{background:#334155}
+.b-cyan7{background:#0e7490}.b-indigo7{background:#4338ca}.b-violet7{background:#6d28d9}.b-teal7{background:#0f766e}.b-amber7{background:#b45309}.b-rose7{background:#be123c}.b-slate7{background:#334155}
+
+/* Inputs */
+.inp{width:100%;font:inherit;font-size:.9rem;padding:.5rem .75rem;border-radius:.5rem;background:#fef08a;color:#1e40af;border:2px solid #facc15;font-weight:600}
+.inp:focus{outline:none;box-shadow:0 0 0 3px rgba(250,204,21,.4)}
+.inp::placeholder{color:#a8a29e;font-weight:400}
+.chk{display:flex;gap:.6rem;align-items:flex-start;font-size:.85rem;padding:.35rem 0}
+.chk input{width:1.1rem;height:1.1rem;margin-top:.15rem;flex:none;accent-color:#0891b2}
+
+/* Result boxes */
+.res{min-height:2.5rem;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:.85rem;border-radius:.5rem;border:3px solid;padding:.25rem .5rem}
+.res.sm{min-height:0;font-size:.75rem;padding:.15rem .75rem}
+.res.big{font-size:1rem;padding:.5rem 1rem;min-height:0}
+.elite{background:#86efac;color:#14532d;border-color:#16a34a}
+.excellent{background:#bbf7d0;color:#166534;border-color:#22c55e}
+.good{background:#e0f2fe;color:#075985;border-color:#0ea5e9}
+.average{background:#f1f5f9;color:#334155;border-color:#94a3b8}
+.below{background:#fed7aa;color:#9a3412;border-color:#f97316}
+.poor{background:#fecaca;color:#991b1b;border-color:#ef4444}
+.empty{background:#f8fafc;color:#94a3b8;border-color:#e2e8f0}
+.info{background:#f0f9ff;color:#0c4a6e;border-color:#7dd3fc}
+.rr{display:flex;justify-content:space-between;align-items:center;gap:.5rem;border:1px solid #e2e8f0;border-radius:.75rem;padding:.6rem .75rem;font-size:.9rem}
+.rr .v{display:flex;align-items:center;gap:.5rem}
+.rr .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700}
+
+/* Callouts */
+.note{background:#fffbeb;border:1px solid #fde68a;border-radius:.75rem;padding:1rem;font-size:.75rem;color:#78350f;line-height:1.6}
+.warn{color:#c2410c;font-weight:600}
+.okc{color:#15803d;font-weight:600}
+details.proto{font-size:.8rem;color:#475569;background:#fff;border:1px dashed #cbd5e1;border-radius:.75rem;padding:.5rem .9rem;margin-bottom:1rem}
+details.proto summary{cursor:pointer;font-weight:600;color:#0e7490}
+details.proto p{margin-top:.5rem}
+
+/* Summary */
+.total{border:2px solid #06b6d4;border-radius:.75rem;padding:1rem;background:linear-gradient(90deg,#ecfeff,#ecfdf5);margin-bottom:1rem}
+.total .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem}
+.total .cap{font-size:.75rem;font-weight:500;color:#64748b}
+.total .bigno{display:flex;align-items:baseline;gap:.5rem}
+.total #total-score{font-size:2.5rem;font-weight:800;color:#0e7490;line-height:1.1}
+.total .of{font-size:1.1rem;color:#64748b}
+.total .right{text-align:right}
+.track{background:#e2e8f0;border-radius:9999px;height:.75rem;overflow:hidden}
+.track.thin{height:.5rem}
+.fill{height:100%;border-radius:9999px;background:#06b6d4;transition:width .4s}
+.fill.elite{background:#10b981}.fill.excellent{background:#34d399}.fill.good{background:#0ea5e9}.fill.average{background:#94a3b8}.fill.below{background:#fb923c}.fill.poor{background:#f87171}
+.dom{display:grid;grid-template-columns:minmax(8rem,12rem) 1fr 3.5rem;gap:.6rem;align-items:center;font-size:.85rem;margin:.35rem 0}
+.dom b{text-align:right}
+#summary{font-size:.9rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:.75rem;padding:1rem;color:#475569}
+#summary .head{font-weight:600;color:#1e293b;margin-bottom:.5rem}
+#summary ul{list-style:none;padding:0;margin:.5rem 0 0}
+#summary li{margin:.15rem 0}
+.btns{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.btn{font:inherit;font-weight:600;font-size:.85rem;padding:.55rem 1.1rem;border-radius:.5rem;border:1px solid #0891b2;background:#0891b2;color:#fff;cursor:pointer}
+.btn:hover{background:#0e7490}
+.btn.alt{background:#fff;color:#0e7490}
+.btn.alt:hover{background:#ecfeff}
+.btn.dng{background:#fff;color:#b91c1c;border-color:#fca5a5}
+.btn.dng:hover{background:#fef2f2}
+#save-msg{font-size:.8rem;margin-top:.5rem;min-height:1.1rem}
+
+/* Norma */
+.ov{overflow-x:auto}
+.nt{width:100%;border-collapse:collapse;font-size:.75rem}
+.nt th,.nt td{padding:.4rem .5rem;text-align:center;vertical-align:middle;border-bottom:1px solid #e2e8f0}
+.nt th{background:#f1f5f9;font-weight:600;color:#334155;white-space:nowrap}
+.nt td:first-child,.nt th:first-child{text-align:left;font-weight:500}
+.nt tr:nth-child(even) td{background:#f8fafc}
+.nt .top{font-weight:700;color:#15803d}
+.nsub{font-weight:700;margin:.75rem 0 .35rem;font-size:.8rem}
+.nnote{color:#64748b;margin-top:.6rem;font-size:.72rem;line-height:1.45}
+.ncard{background:#fff;border:1px solid #e2e8f0;border-radius:.75rem;overflow:hidden;margin-bottom:1rem}
+.ncard .th{color:#fff;font-weight:700;font-size:.85rem;padding:.5rem 1rem}
+.ncard .nb{padding:1rem;font-size:.78rem}
+.cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.5rem}
+.cell{border:1px solid #e2e8f0;border-radius:.5rem;padding:.6rem .7rem;line-height:1.5}
+.cell b{display:block;margin-bottom:.15rem}
+.c-em{background:#ecfdf5}.c-gr{background:#f0fdf4}.c-sk{background:#f0f9ff}.c-sl{background:#f8fafc}.c-or{background:#fff7ed}.c-vi{background:#f5f3ff}.c-am{background:#fffbeb}.c-ro{background:#fff1f2}.c-in{background:#eef2ff}.c-cy{background:#ecfeff}
+
+footer{background:#0f172a;color:#94a3b8;text-align:center;padding:1.5rem 1rem;font-size:.85rem}
+footer .by{color:#67e8f9;font-weight:700;letter-spacing:.1em}
+footer p+p{margin-top:.25rem;font-size:.75rem}
+
+:focus-visible{outline:2px solid #0891b2;outline-offset:2px}
+
+@media print{
+  #cover,nav.top,.noprint,details.proto{display:none!important}
+  body{background:#fff}
+  .hero{padding:.75rem 1rem}
+  .card,.tc,.total,.ncard{break-inside:avoid}
+  body.print-sum main>section:not(#ringkasan){display:none}
+  body.print-sum .hero{display:none}
+  .inp{background:#fff!important;border-color:#94a3b8!important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<style>
+.mode-pplp{display:none!important}
+body.pplp-mode .mode-pplp{display:block!important}
+body.pplp-mode a.mode-pplp.nav-pplp{display:inline!important}
+</style>
+</head>
+<body>
+<noscript><p style="padding:1rem;background:#fecaca;color:#7f1d1d;margin:0">Halaman ini membutuhkan JavaScript agar nilai dan norma terhitung otomatis. · This page requires JavaScript for automatic scoring and norms.</p></noscript>
+
+<!-- ========== HALAMAN PEMBUKA ========== -->
+<div id="cover">
+  <div class="cover-content">
+    <div class="cover-icon">
+      <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg>
+    </div>
+    <p class="cover-kicker">SISTEM TES ANGKAT BESI · V4</p>
+    <h1>PEMANDUAN BAKAT &amp; SELEKSI<br><span>CABANG ANGKAT BESI</span></h1>
+    <div class="cover-rule"></div>
+    <p class="cover-sub">PEMANDUAN BAKAT · SELEKSI SEKOLAH ANGKAT BESI</p>
+    <p class="cover-by">BY : HARI SETIAWAN</p>
+    <button class="cover-btn" id="btn-start" type="button">Mulai Tes</button>
+  </div>
+</div>
+
+<header class="hero">
+  <h1>FORM TES + NORMA</h1>
+  <p class="sub">Pemanduan Bakat Cabang Angkat Besi</p>
+  <p class="how">Isi kolom kuning → nilai otomatis. Norma dan cara hitung skor total ada di bagian 6.</p>
+  <p class="by">BY : HARI SETIAWAN</p>
+</header>
+
+<!-- ========== PILIH BAHASA & MODE TES ========== -->
+<section id="selection-panel" class="wrap noprint" style="padding-top:1.25rem">
+  <div class="card" style="border:2px solid #cbd5e1;background:linear-gradient(180deg,#ffffff,#f8fafc)">
+    <div style="text-align:center;margin-bottom:1rem">
+      <h2 style="font-size:1.25rem;color:#0f172a;margin-bottom:.25rem">PILIH BAHASA &amp; MODE TES</h2>
+      <p class="hint" style="margin-bottom:0">Pilih bahasa terlebih dahulu, kemudian pilih jenis tes yang akan digunakan.</p>
+    </div>
+    <div class="g g2" style="max-width:760px;margin:0 auto">
+      <div>
+        <label class="lbl" for="language-select">Bahasa</label>
+        <select id="language-select" aria-label="Language selection" class="inp" style="background:#fff;color:#0f172a;border-color:#cbd5e1">
+          <option value="id">Bahasa Indonesia</option><option value="en">English</option>
+        </select>
+      </div>
+      <div>
+        <label class="lbl" for="test-mode">Mode Tes</label>
+        <select id="test-mode" aria-label="Mode Tes" class="inp" style="background:#fff;color:#0f172a;border-color:#cbd5e1">
+          <option value="talent">Pemanduan Bakat</option>
+          <option value="pplp">Seleksi Sekolah Angkat Besi</option>
+        </select>
+      </div>
+    </div>
+    <div id="mode-description" class="hint" style="max-width:760px;margin:.9rem auto 0;text-align:center">Mode Pemanduan Bakat · untuk anak yang belum mengenal angkat besi.</div>
+  </div>
+</section>
+
+<nav class="top" aria-label="Navigasi bagian">
+  <div class="wrap">
+    <a href="#form">1 Form Tes</a>
+    <a href="#pplp" class="mode-pplp nav-pplp">PPLP / Sekolah</a>
+    <a href="#mobilitas">2 Mobility</a>
+    <a href="#somato">3 Somatotipe</a>
+    <a href="#antro">4 Anthropometry</a>
+    <a href="#ringkasan">5 Ringkasan</a>
+    <a href="#norma">6 Norma</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ========== 1. FORM TES ========== -->
+<section id="form">
+  <h2 class="sh"><span class="num">1</span>Form Tes Interaktif</h2>
+
+  <div class="card">
+    <h3>Data Diri Atlet</h3>
+    <div class="g gauto">
+      <div><label class="lbl" for="nama">Nama</label><input type="text" id="nama" class="inp" placeholder="Nama lengkap" autocomplete="off"></div>
+      <div><label class="lbl" for="asal">Asal (sekolah / klub)</label><input type="text" id="asal" class="inp" placeholder="Sekolah / klub / daerah" autocomplete="off"></div>
+      <div><label class="lbl" for="tgl-lahir">Tanggal lahir</label><input type="date" id="tgl-lahir" class="inp"></div>
+      <div><label class="lbl" for="tgl">Tanggal tes</label><input type="date" id="tgl" class="inp"></div>
+      <div><label class="lbl" for="usia">Usia (th, otomatis bila tanggal lahir diisi)</label><input type="number" id="usia" class="inp" min="10" max="18" placeholder="12"></div>
+      <div><label class="lbl" for="jk">Jenis kelamin</label>
+        <select id="jk" class="inp"><option value="Putra">Putra</option><option value="Putri">Putri</option></select></div>
+      <div><label class="lbl" for="tinggi">Tinggi badan (cm)</label><input type="number" id="tinggi" class="inp" step="0.1" min="0" placeholder="150"></div>
+      <div><label class="lbl" for="berat">Berat badan (kg)</label><input type="number" id="berat" class="inp" step="0.1" min="0" placeholder="45"></div>
+      <div><label class="lbl" for="tangan">Tangan dominan</label>
+        <select id="tangan" class="inp"><option value="Kanan">Kanan</option><option value="Kiri">Kiri</option></select></div>
+    </div>
+    <p id="usia-note" class="hint" style="margin:.6rem 0 0"></p>
+  </div>
+
+  <div class="card">
+    <h3>Skrining Kesiapan Tes (ringkas)</h3>
+    <p class="hint">Centang sebelum tes beban. Ini pemeriksaan awal di lapangan, bukan pengganti pemeriksaan medis.</p>
+    <label class="chk"><input type="checkbox" id="scr1"><span>Tidak ada nyeri dada, sesak, atau pingsan saat/sesudah olahraga.</span></label>
+    <label class="chk"><input type="checkbox" id="scr2"><span>Tidak ada cedera aktif atau nyeri (punggung, lutut, bahu, pergelangan) hari ini.</span></label>
+    <label class="chk"><input type="checkbox" id="scr3"><span>Sudah ada izin orang tua/wali atau pihak sekolah/klub.</span></label>
+    <label class="chk"><input type="checkbox" id="scr4"><span>Pemanasan standar sudah dilakukan dan ada pengawas di area tes.</span></label>
+    <p id="scr-status" class="xs" style="margin-top:.5rem"></p>
+    <div style="margin-top:.6rem"><label class="lbl" for="catatan">Catatan cedera / kondisi khusus (opsional)</label><input type="text" id="catatan" class="inp" placeholder="Contoh: nyeri lutut kanan ringan"></div>
+  </div>
+
+  <h3 class="grp">Power</h3>
+  <details class="proto"><summary>Saran protokol</summary>
+    <p>Pemanasan 5–10 menit, lalu 2–3 percobaan dan catat yang terbaik. Samakan cara tes (alat ukur, ayunan lengan, jenis lemparan) dengan sumber norma yang dipakai. Vertical jump: countermovement jump, ukur dengan jump mat/Vertec/aplikasi terkalibrasi. Standing long jump: tolakan dua kaki, ukur dari garis tolak ke tumit terdekat. Medicine ball 2 kg: catat jenis lemparan (misalnya overhead ke belakang) dan pakai jenis yang sama di setiap sesi.</p>
+  </details>
+  <div class="tc"><div class="th b-cyan">Vertical Jump / CMJ (cm)</div>
+    <div class="tb g g2 end">
+      <div><label class="lbl" for="vj">Tinggi lompatan (cm)</label><input type="number" id="vj" class="inp" step="0.1" min="0" placeholder="35"></div>
+      <div><span class="lbl">Nilai</span><div id="vj-result" class="res empty">—</div></div>
+    </div></div>
+  <div class="tc"><div class="th b-cyan">Standing Long Jump (cm)</div>
+    <div class="tb g g2 end">
+      <div><label class="lbl" for="slj">Jarak (cm)</label><input type="number" id="slj" class="inp" step="0.1" min="0" placeholder="170"></div>
+      <div><span class="lbl">Nilai</span><div id="slj-result" class="res empty">—</div></div>
+    </div></div>
+  <div class="tc"><div class="th b-cyan">Medicine Ball 2 kg (meter)</div>
+    <div class="tb g g2 end">
+      <div><label class="lbl" for="mb">Jarak (m)</label><input type="number" id="mb" class="inp" step="0.1" min="0" placeholder="5.0"></div>
+      <div><span class="lbl">Nilai</span><div id="mb-result" class="res empty">—</div></div>
+    </div></div>
+
+  <h3 class="grp indigo">Strength</h3>
+  <details class="proto"><summary>Saran protokol</summary>
+    <p>Isi beban terberat yang bisa diangkat dengan teknik baik dan Reps = 1 (1RM). Untuk athlete muda atau yang belum siap 1RM, isi beban dan jumlah repetisi (misalnya 3–5RM, maksimal 10): 1RM diperkirakan dengan rumus Epley (beban × (1 + reps/30)) dan nilai ×BW dihitung dari perkiraan itu. Lakukan hanya bila skrining kesiapan terpenuhi.</p>
+  </details>
+  <div class="tc"><div class="th b-indigo">Back Squat</div>
+    <div class="tb g g4 end">
+      <div><label class="lbl" for="bsq">Beban (kg)</label><input type="number" id="bsq" class="inp" step="0.5" min="0" placeholder="50"></div>
+      <div><label class="lbl" for="bsq-reps">Reps (1 = 1RM)</label><input type="number" id="bsq-reps" class="inp" min="1" max="10" step="1" placeholder="1"></div>
+      <div><span class="lbl">× BW <small id="bsq-est" class="mut"></small></span><div id="bsq-rel" class="res empty">—</div></div>
+      <div><span class="lbl">Nilai</span><div id="bsq-result" class="res empty">—</div></div>
+    </div></div>
+  <div class="tc"><div class="th b-indigo">Front Squat</div>
+    <div class="tb g g4 end">
+      <div><label class="lbl" for="fsq">Beban (kg)</label><input type="number" id="fsq" class="inp" step="0.5" min="0" placeholder="45"></div>
+      <div><label class="lbl" for="fsq-reps">Reps (1 = 1RM)</label><input type="number" id="fsq-reps" class="inp" min="1" max="10" step="1" placeholder="1"></div>
+      <div><span class="lbl">× BW <small id="fsq-est" class="mut"></small></span><div id="fsq-rel" class="res empty">—</div></div>
+      <div><span class="lbl">Nilai</span><div id="fsq-result" class="res empty">—</div></div>
+    </div></div>
+
+  <h3 class="grp violet">Teknik</h3>
+  <details class="proto"><summary>Saran protokol</summary>
+    <p>Skor dinilai oleh coach yang sama untuk semua athlete, skala 1–10 (boleh 0,5). Acuan assessment ada di bagian Norma.</p>
+  </details>
+  <div class="tc"><div class="th b-violet">Snatch Squat / Overhead Squat Quality (1–10)</div>
+    <div class="tb g g2 end">
+      <div><label class="lbl" for="ssq">Skor observasi</label><input type="number" id="ssq" class="inp" min="1" max="10" step="0.5" placeholder="8"></div>
+      <div><span class="lbl">Nilai</span><div id="ssq-result" class="res empty">—</div></div>
+    </div></div>
+  <div class="tc"><div class="th b-violet">Front Squat Position Quality (1–10)</div>
+    <div class="tb g g2 end">
+      <div><label class="lbl" for="fsp">Skor observasi</label><input type="number" id="fsp" class="inp" min="1" max="10" step="0.5" placeholder="7"></div>
+      <div><span class="lbl">Nilai</span><div id="fsp-result" class="res empty">—</div></div>
+    </div></div>
+
+  <h3 class="grp slate">Kecepatan &amp; Grip</h3>
+  <details class="proto"><summary>Saran protokol</summary>
+    <p>Sprint 20 m: start berdiri (kaki depan di belakang garis); catat alat ukurnya, timing gate lebih akurat daripada stopwatch. Handgrip: tangan dominan, siku lurus di sisi tubuh, terbaik dari 2–3 percobaan, dinamometer terkalibrasi. Nilai ini dibandingkan dengan norma per usia dan jenis kelamin.</p>
+  </details>
+  <div class="tc"><div class="th b-slate">Sprint 20 m (detik)</div>
+    <div class="tb g g2 end">
+      <div><label class="lbl" for="sp20">Waktu (dtk)</label><input type="number" id="sp20" class="inp" step="0.01" min="0" placeholder="3.50"></div>
+      <div><span class="lbl">Nilai</span><div id="sp20-result" class="res empty">—</div></div>
+    </div></div>
+  <div class="tc"><div class="th b-slate">Handgrip Strength (kg)</div>
+    <div class="tb g g2 end">
+      <div><label class="lbl" for="hg">Kekuatan tangan dominan (kg)</label><input type="number" id="hg" class="inp" step="0.1" min="0" placeholder="22"></div>
+      <div><span class="lbl">Nilai</span><div id="hg-result" class="res empty">—</div></div>
+    </div></div>
+</section>
+
+<!-- ========== SEKOLAH ANGKAT BESI SELECTION ========== -->
+<section id="pplp" class="mode-pplp">
+  <h2 class="sh"><span class="num teal">P</span>Sekolah Angkat Besi — Atlet yang sudah berlatih</h2>
+  <div class="card"><h3 class="teal">Riwayat latihan &amp; performa</h3><div class="g gauto">
+  <div><label class="lbl">Lama latihan (bulan)</label><input type="number" id="pplp-months" class="inp" min="0" step="1"></div>
+  <div><label class="lbl">Sesi latihan / minggu</label><input type="number" id="pplp-sessions" class="inp" min="0" step="1"></div>
+  <div><label class="lbl">Jumlah pertandingan</label><input type="number" id="pplp-meets" class="inp" min="0" step="1"></div>
+  <div><label class="lbl">Snatch terbaik sebelumnya (kg)</label><input type="number" id="pplp-prev-snatch" class="inp" min="0" step="0.1"></div>
+  <div><label class="lbl">Clean &amp; Jerk terbaik sebelumnya (kg)</label><input type="number" id="pplp-prev-cj" class="inp" min="0" step="0.1"></div>
+  <div><label class="lbl">Snatch terbaik saat tes (kg)</label><input type="number" id="pplp-snatch" class="inp" min="0" step="0.1"></div>
+  <div><label class="lbl">Clean &amp; Jerk terbaik saat tes (kg)</label><input type="number" id="pplp-cj" class="inp" min="0" step="0.1"></div>
+  <div><label class="lbl">Target Snatch seleksi (kg)</label><input type="number" id="pplp-target-snatch" class="inp" min="0" step="0.1"></div>
+  <div><label class="lbl">Target Clean &amp; Jerk seleksi (kg)</label><input type="number" id="pplp-target-cj" class="inp" min="0" step="0.1"></div></div>
+  <div class="g g2" style="margin-top:.8rem"><div class="rr"><span>Olympic Lift Performance</span><div class="v"><span id="pplp-performance" class="mono">—</span><div id="pplp-performance-result" class="res sm empty">—</div></div></div><div class="rr"><span>Progression Index</span><div class="v"><span id="pplp-progress" class="mono">—</span><div id="pplp-progress-result" class="res sm empty">—</div></div></div></div>
+  <p class="hint">Target seleksi diisi tim coach sesuai kelompok usia, jenis kelamin, kelas, dan kebijakan seleksi. Target ini bukan norma nasional bawaan aplikasi.</p></div>
+  <div class="card"><h3 class="teal">Weightlifting Technical Assessment</h3><p class="hint">Scores from 1–5 are assigned by the coach/assessor after observing the athlete's technique using an appropriate training load.</p><div class="g gauto">
+  <div><label class="lbl">Snatch — start position &amp; pull</label><input type="number" id="ptech1" class="inp" min="1" max="5" step="1"></div>
+  <div><label class="lbl">Snatch — extension, pull-under &amp; catch</label><input type="number" id="ptech2" class="inp" min="1" max="5" step="1"></div>
+  <div><label class="lbl">Snatch — stability &amp; recovery</label><input type="number" id="ptech3" class="inp" min="1" max="5" step="1"></div>
+  <div><label class="lbl">Clean — pull, turnover &amp; catch</label><input type="number" id="ptech4" class="inp" min="1" max="5" step="1"></div>
+  <div><label class="lbl">Jerk — dip, drive &amp; receiving</label><input type="number" id="ptech5" class="inp" min="1" max="5" step="1"></div>
+  <div><label class="lbl">Jerk — lockout, balance &amp; recovery</label><input type="number" id="ptech6" class="inp" min="1" max="5" step="1"></div></div>
+  <div class="rr" style="margin-top:.8rem"><span>Technical Skill Score</span><div class="v"><span id="pplp-tech" class="mono">—</span><div id="pplp-tech-result" class="res sm empty">—</div></div></div></div>
+  <div class="card"><h3 class="teal">Athlete Development Assessment</h3><p class="hint">Used to monitor athlete development over time and compare with previous performances; it does not replace current test results.</p><div class="rr"><span>Development / Training Profile</span><div class="v"><span id="pplp-development" class="mono">—</span><div id="pplp-development-result" class="res sm empty">—</div></div></div></div>
+</section>
+
+<!-- ========== 2. MOBILITAS ========== -->
+<section id="mobilitas">
+  <h2 class="sh"><span class="num rose">2</span>Fleksibilitas, Mobility &amp; Teknik</h2>
+
+  <div class="card">
+    <h3 class="rose">Ankle Dorsiflexion — Knee-to-Wall / Weight Bearing Lunge (cm)</h3>
+    <p class="hint">Jarak jari kaki ke dinding saat lutut menyentuh dinding, heel tetap flat. Sekitar 10–12 cm dibutuhkan untuk deep squat.</p>
+    <div class="g g4 end">
+      <div><label class="lbl" for="ankleR">Right Ankle (cm)</label><input type="number" id="ankleR" class="inp" step="0.5" min="0" placeholder="11"></div>
+      <div><label class="lbl" for="ankleL">Left Ankle (cm)</label><input type="number" id="ankleL" class="inp" step="0.5" min="0" placeholder="11"></div>
+      <div><span class="lbl">Right Score</span><div id="ankleR-result" class="res sm empty">—</div></div>
+      <div><span class="lbl">Left Score</span><div id="ankleL-result" class="res sm empty">—</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 class="rose">Shoulder Flexion / Overhead Position (skor 1–5)</h3>
+    <p class="hint">Bisa angkat lengan lurus overhead menyentuh dinding tanpa arch punggung berlebih?</p>
+    <div class="g g2 end">
+      <div><label class="lbl" for="shoulder">Skor (1–5)</label><input type="number" id="shoulder" class="inp" min="1" max="5" step="1" placeholder="4"></div>
+      <div><span class="lbl">Nilai</span><div id="shoulder-result" class="res sm empty">—</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 class="rose">Hip Mobility / Deep Squat Stance (skor 1–5)</h3>
+    <p class="hint">Bisa deep squat dengan kaki flat, lutut searah jari kaki, tanpa butt-wink berat?</p>
+    <div class="g g2 end">
+      <div><label class="lbl" for="hip">Skor (1–5)</label><input type="number" id="hip" class="inp" min="1" max="5" step="1" placeholder="4"></div>
+      <div><span class="lbl">Nilai</span><div id="hip-result" class="res sm empty">—</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 class="rose">Front Rack / Wrist &amp; Elbow Position (skor 1–5)</h3>
+    <p class="hint">Bisa posisi front rack nyaman (siku tinggi, bar di bahu, ekstensi pergelangan cukup)?</p>
+    <div class="g g2 end">
+      <div><label class="lbl" for="frontrack">Skor (1–5)</label><input type="number" id="frontrack" class="inp" min="1" max="5" step="1" placeholder="3"></div>
+      <div><span class="lbl">Nilai</span><div id="frontrack-result" class="res sm empty">—</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 class="rose">Thoracic Extension (skor 1–5)</h3>
+    <p class="hint">Bisa menjaga torso tegak di deep squat + bar overhead tanpa ekstensi lumbal berlebih?</p>
+    <div class="g g2 end">
+      <div><label class="lbl" for="thoracic">Skor (1–5)</label><input type="number" id="thoracic" class="inp" min="1" max="5" step="1" placeholder="4"></div>
+      <div><span class="lbl">Nilai</span><div id="thoracic-result" class="res sm empty">—</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 3. SOMATOTIPE ========== -->
+<section id="somato">
+  <h2 class="sh"><span class="num amber">3</span>Somatotipe (estimasi visual)</h2>
+  <div class="card">
+    <p class="hint">Isi tiap komponen 1–7 (1 = sangat rendah, 7 = sangat tinggi) dengan estimasi visual dan proporsi tubuh. Ini assessment subjektif dengan keandalan rendah, sehingga weightnya di skor total kecil. Untuk hasil yang sahih gunakan metode Heath-Carter lengkap (skinfold, lebar tulang, lingkar otot).</p>
+    <div class="g g3" style="margin-bottom:1rem">
+      <div><label class="lbl" for="endo">Endomorphy (lemak / kebulatan)</label><input type="number" id="endo" class="inp" min="1" max="7" step="0.5" placeholder="2.5"><p class="xs mut">1–2 rendah · 3–4 sedang · 5–7 tinggi</p></div>
+      <div><label class="lbl" for="meso">Mesomorphy (otot / kekokohan rangka)</label><input type="number" id="meso" class="inp" min="1" max="7" step="0.5" placeholder="5.5"><p class="xs mut">Ideal angkat besi: ≥5,5 dan dominan</p></div>
+      <div><label class="lbl" for="ecto">Ectomorphy (kelangsingan / linearitas)</label><input type="number" id="ecto" class="inp" min="1" max="7" step="0.5" placeholder="2"><p class="xs mut">1–2 rendah · 3–4 sedang · 5–7 tinggi</p></div>
+    </div>
+    <div class="g g2">
+      <div><span class="lbl">Klasifikasi somatotipe</span><div id="somato-class" class="res empty">—</div></div>
+      <div><span class="lbl">Penilaian untuk angkat besi</span><div id="somato-result" class="res empty">—</div></div>
+    </div>
+  </div>
+  <div class="note">
+    <b>Cara estimasi cepat (tanpa skinfold caliper):</b><br>
+    • <b>Mesomorph tinggi</b>: bahu lebar, otot terlihat, rangka kokoh, pinggang relatif sempit<br>
+    • <b>Endomorph tinggi</b>: cenderung berlemak, bentuk bulat<br>
+    • <b>Ectomorph tinggi</b>: sangat kurus, lengan/kaki panjang, sulit menambah massa<br>
+    • Ideal angkat besi: <b>mesomorph dominant</b> (contoh 2–5,5–2 atau 3–6–1,5). Kelas ringan sering Meso-Ecto, kelas berat Meso-Endo.
+  </div>
+</section>
+
+<!-- ========== 4. ANTROPOMETRI ========== -->
+<section id="antro">
+  <h2 class="sh"><span class="num teal">4</span>Anthropometry</h2>
+
+  <div class="card">
+    <h3 class="teal">Body Segment Measurements (cm)</h3>
+    <p class="hint">Height is taken from Athlete Information. All ratios are calculated relative to body height.</p>
+    <div class="g gauto">
+      <div><label class="lbl" for="sitH">Sitting Height (cm)</label><input type="number" id="sitH" class="inp" step="0.1" min="0" placeholder="78"><p class="xs mut">Duduk tegak di bangku, dasar bangku sampai puncak kepala</p></div>
+      <div><label class="lbl" for="armSpan">Rentang lengan / arm span (cm)</label><input type="number" id="armSpan" class="inp" step="0.1" min="0" placeholder="150"><p class="xs mut">Ujung jari tengah kiri ke kanan, lengan lurus ke samping</p></div>
+      <div><label class="lbl" for="armLen">Arm Length (cm)</label><input type="number" id="armLen" class="inp" step="0.1" min="0" placeholder="66"><p class="xs mut">Akromion (puncak bahu) sampai ujung jari tengah</p></div>
+      <div><label class="lbl" for="forearm">Forearm Length (cm)</label><input type="number" id="forearm" class="inp" step="0.1" min="0" placeholder="22"><p class="xs mut">Siku (radiale) sampai pergelangan (stylion)</p></div>
+      <div><label class="lbl" for="hand">Hand Length (cm)</label><input type="number" id="hand" class="inp" step="0.1" min="0" placeholder="16.5"><p class="xs mut">Lipatan pergelangan sampai ujung jari tengah (sudah termasuk jari)</p></div>
+      <div><label class="lbl" for="shoulderWidth">Biacromial Shoulder Breadth (cm)</label><input type="number" id="shoulderWidth" class="inp" step="0.1" min="0" placeholder="33"><p class="xs mut">Jarak antar akromion kiri-kanan (bukan lebar otot deltoid)</p></div>
+      <div><label class="lbl" for="wrist">Wrist Circumference (cm)</label><input type="number" id="wrist" class="inp" step="0.1" min="0" placeholder="15"><p class="xs mut">Tepat di atas tonjolan tulang stylion</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 class="teal">Rasio &amp; assessment otomatis</h3>
+    <div class="g g2">
+      <div class="rr"><span>Tinggi duduk / tinggi badan</span><div class="v"><span id="ratio-sit" class="mono">—</span><div id="sit-result" class="res sm empty">—</div></div></div>
+      <div class="rr"><span>Rentang lengan / tinggi badan</span><div class="v"><span id="ratio-span" class="mono">—</span><div id="span-result" class="res sm empty">—</div></div></div>
+      <div class="rr"><span>Panjang lengan / tinggi (%)</span><div class="v"><span id="ratio-arm" class="mono">—</span><div id="arm-result" class="res sm empty">—</div></div></div>
+      <div class="rr"><span>Lengan bawah / tinggi (%)</span><div class="v"><span id="ratio-forearm" class="mono">—</span><div id="forearm-result" class="res sm empty">—</div></div></div>
+      <div class="rr"><span>Panjang tangan / tinggi (%)</span><div class="v"><span id="ratio-hand" class="mono">—</span><div id="hand-result" class="res sm empty">—</div></div></div>
+      <div class="rr"><span>Lebar bahu / tinggi (%)</span><div class="v"><span id="ratio-shoulder" class="mono">—</span><div id="shoulderW-result" class="res sm empty">—</div></div></div>
+      <div class="rr"><span>Lingkar pergelangan / tinggi (%)</span><div class="v"><span id="ratio-wrist" class="mono">—</span><div id="wrist-result" class="res sm empty">—</div></div></div>
+    </div>
+    <p class="hint" style="margin-top:.75rem">Preferensi angkat besi: torso relatif panjang, lengan relatif pendek, bahu relatif lebar, tangan dan pergelangan besar. Ambang lengkap dan status validasinya ada di bagian Norma.</p>
+  </div>
+
+  <div class="card">
+    <h3 class="teal">Estimasi maturasi biologis (informasi, tidak masuk skor)</h3>
+    <p class="hint">Dihitung dari usia, tinggi badan, berat badan, dan tinggi duduk dengan persamaan Mirwald (2002). Selisih terhadap puncak kecepatan tinggi badan (PHV) memiliki galat sekitar ±0,6 tahun, jadi pakai sebagai gambaran kasar. Isi tanggal lahir agar usia desimal akurat; tanpa itu usia dianggap usia bulat + 0,5.</p>
+    <div class="g g3">
+      <div><span class="lbl">Selisih terhadap PHV</span><div id="mat-offset" class="res sm empty">—</div></div>
+      <div><span class="lbl">Perkiraan usia PHV</span><div id="mat-phv" class="res sm empty">—</div></div>
+      <div><span class="lbl">Status</span><div id="mat-status" class="res sm empty">—</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 5. RINGKASAN ========== -->
+<section id="ringkasan">
+  <h2 class="sh"><span class="num cyan">5</span>Ringkasan Hasil Otomatis</h2>
+  <div class="card">
+    <div class="total">
+      <div class="row">
+        <div>
+          <p class="cap" id="total-cap">Total nilai talent ID</p>
+          <div class="bigno"><span id="total-score">—</span><span class="of">/ 100</span></div>
+        </div>
+        <div class="right">
+          <div id="total-label" class="res big empty">—</div>
+          <p id="total-detail" class="xs mut" style="margin-top:.25rem">Isi data tes untuk melihat skor.</p>
+        </div>
+      </div>
+      <div class="track" style="margin-top:.75rem"><div id="total-bar" class="fill" style="width:0%"></div></div>
+    </div>
+
+    <div id="domains"></div>
+    <div id="summary" style="margin-top:1rem">Isi data di atas untuk melihat ringkasan.</div>
+
+    <div class="btns noprint">
+      <button type="button" class="btn" id="btn-print-sum">Cetak ringkasan</button>
+      <button type="button" class="btn alt" id="btn-print-all">Cetak halaman penuh</button>
+      <button type="button" class="btn alt" id="btn-save">Simpan ke daftar</button>
+      <button type="button" class="btn alt" id="btn-csv">Unduh CSV</button>
+      <button type="button" class="btn dng" id="btn-clear-list">Hapus daftar tersimpan</button>
+      <button type="button" class="btn dng" id="btn-reset">Atlet baru (kosongkan isian)</button>
+    </div>
+    <p id="save-msg" class="noprint" role="status"></p>
+    <p class="xs mut noprint">Daftar tersimpan berada di browser perangkat ini saja. Unduh CSV secara berkala sebagai cadangan (dibuka di Excel dengan pemisah titik koma).</p>
+  </div>
+</section>
+
+<!-- ========== 6. NORMA ========== -->
+<section id="norma">
+  <h2 class="sh"><span class="num amber">6</span>Norma &amp; Penjelasan (cek ulang hasil)</h2>
+
+  <div class="ncard"><div class="th b-slate7">Cara hitung skor total</div><div class="nb" id="norma-skor"></div></div>
+
+  <div class="ncard mode-pplp"><div class="th b-teal7">Cara Hitung Skor Mode Sekolah Angkat Besi (PPLP)</div><div class="nb">
+    <p style="margin-bottom:.75rem" class="warn">Catatan: rumus di bawah ini adalah skala buatan internal aplikasi (belum dikutip dari sumber/penelitian eksternal seperti norma di Mode Pemanduan Bakat). Ambang dan pembagian poinnya bisa disesuaikan di bagian KONFIGURASI pada skrip sesuai kebijakan pelatih/klub.</p>
+    <div class="cells">
+      <div class="cell c-em"><b>Olympic Lift Performance</b>Skor = ((Snatch tes ÷ Target Snatch) + (Clean&amp;Jerk tes ÷ Target C&amp;J)) × 50, dibatasi maksimal 100.<br><span class="mut">Mengukur seberapa dekat performa atlet saat tes terhadap target seleksi. Skor 100 berarti tepat mencapai kedua target.</span></div>
+      <div class="cell c-sk"><b>Progression Index</b>Skor = 50 + rata-rata persentase kenaikan Snatch dan Clean&amp;Jerk dibanding catatan terbaik sebelumnya, dibatasi 0–100.<br><span class="mut">50 = tidak ada perubahan (baseline). Di atas 50 = ada peningkatan, di bawah 50 = penurunan performa.</span></div>
+      <div class="cell c-vi"><b>Technical Skill Score</b>Skor = rata-rata 6 komponen teknik (dinilai coach, skala 1–5), tiap komponen dikonversi ke skala 0–100 (nilai × 20).<br><span class="mut">Butuh keenam komponen terisi agar skor muncul.</span></div>
+      <div class="cell c-ro"><b>Development / Training Profile</b>Skor = (bulan latihan ÷ 24 × 60) + (sesi latihan/minggu ÷ 6 × 25) + (jumlah pertandingan × 3, maksimal 15 poin), dibatasi maksimal 100.<br><span class="mut">Ambang 24 bulan, 6 sesi/minggu, dan 5 pertandingan dipakai sebagai patokan "berkembang penuh" (skor 100); bukan norma nasional baku.</span></div>
+    </div></div></div>
+
+  <div class="ncard"><div class="th b-cyan7">Power — Vertical Jump (cm)</div><div class="nb"><div class="ov" id="norma-vj"></div>
+    <p class="nnote">Sumber: Taylor et al. (English schoolchildren) + adaptasi junior. Angka desimal jatuh ke kelompok di bawahnya (misalnya 22,5 cm termasuk kelompok 20–22).</p></div></div>
+  <div class="ncard"><div class="th b-cyan7">Power — Standing Long Jump (cm)</div><div class="nb"><div class="ov" id="norma-slj"></div>
+    <p class="nnote">Norma ini hanya punya 5 kategori: kategori teratas menggabungkan Excellent dan Elite, dan dihitung 92 poin (di antara Excellent 85 dan Elite 100).</p></div></div>
+  <div class="ncard"><div class="th b-cyan7">Power — Medicine Ball 2 kg (m)</div><div class="nb"><div class="ov" id="norma-mb"></div>
+    <p class="nnote">Kategori teratas menggabungkan Excellent dan Elite (92 poin). Kelompok usia MB memang hanya dua: ≤13 dan ≥14.</p></div></div>
+
+  <div class="ncard"><div class="th b-indigo7">Strength — Back Squat &amp; Front Squat (× Body Weight) per usia</div><div class="nb">
+    <p style="margin-bottom:.5rem">Norma relatif disesuaikan usia karena athlete muda masih dalam fase teknik dan maturasi. Nilai ×BW dihitung dari 1RM atau perkiraan 1RM (Epley).</p>
+    <p class="nsub" style="color:#3730a3">Back Squat</p><div class="ov" id="norma-bsq"></div>
+    <p class="nsub" style="color:#5b21b6">Front Squat</p><div class="ov" id="norma-fsq"></div>
+    <p class="nnote">Front Squat kira-kira 80–92% kapasitas Back Squat; norma di atas sudah disesuaikan.</p></div></div>
+
+  <div class="ncard"><div class="th b-slate7">Kecepatan — Sprint 20 m (detik, makin kecil makin baik)</div><div class="nb"><div class="ov" id="norma-sp20"></div>
+    <p class="nnote">Kategori Below dibatasi 0,30 dtk di atas batas Average; lebih lambat dari itu = Poor.</p></div></div>
+  <div class="ncard"><div class="th b-slate7">Grip — Handgrip, tangan dominan (kg)</div><div class="nb"><div class="ov" id="norma-hg"></div>
+    <p class="nnote warn">Perlu verifikasi sumber: norma usia 13 dan 14 identik, dan naik tajam dari usia 12 ke 13 (batas Average 25 → 35 kg). Bila ada data pembanding, periksa baris ini.</p></div></div>
+
+  <div class="ncard"><div class="th b-violet7">Teknik — Snatch Squat / Overhead Squat &amp; Front Position (skor 1–10)</div><div class="nb">
+    <div class="cells">
+      <div class="cell c-em"><b>9–10 Elite</b>Deep squat penuh, torso tegak, bar stabil overhead, kaki flat.</div>
+      <div class="cell c-gr"><b>7–8 Excellent</b>Depth baik, kontrol bagus, sedikit goyangan.</div>
+      <div class="cell c-sk"><b>5–6 Good</b>Parallel atau sedikit di bawah, masih stabil.</div>
+      <div class="cell c-sl"><b>3–4 Average</b>Depth terbatas / torso condong / tumit naik.</div>
+      <div class="cell c-or"><b>1–2 Poor</b>Tidak mampu mencapai posisi aman.</div>
+    </div></div></div>
+
+  <div class="ncard"><div class="th b-teal7">Anthropometry — Preferensi untuk Angkat Besi</div><div class="nb">
+    <div class="cells">
+      <div class="cell c-em"><b>Tinggi duduk / tinggi</b>Torso relatif panjang menguntungkan posisi tegak di squat dan receiving.<br><b style="display:inline">Penilaian:</b> ≥0,54 sangat baik · 0,52–0,539 baik · 0,50–0,519 rata-rata · &lt;0,50 kurang ideal.</div>
+      <div class="cell c-sk"><b>Rentang lengan / tinggi</b>Lengan relatif pendek mengurangi perpindahan vertikal bar.<br><b style="display:inline">Penilaian:</b> ≤1,00 sangat baik · ≤1,02 baik · ≤1,05 rata-rata · &gt;1,05 kurang ideal.</div>
+      <div class="cell c-vi"><b>Panjang lengan / tinggi (%)</b>Lebih pendek menguntungkan lockout snatch.<br><b style="display:inline">Penilaian:</b> ≤44% baik · 44–46% rata-rata · &gt;46% panjang.</div>
+      <div class="cell c-ro"><b>Lengan bawah / tinggi (%)</b>Junior elite AS sekitar 16,4% (sumber V2).<br><b style="display:inline">Penilaian:</b> 15,5–17,5% baik · 14,5–18,5% rata-rata · di luar itu kurang ideal.</div>
+      <div class="cell c-am"><b>Panjang tangan / tinggi (%)</b>Tangan besar mendukung hook grip. <span class="warn">Ambang sementara.</span><br><b style="display:inline">Penilaian:</b> ≥11,0% besar (baik) · 10,0–10,9% rata-rata · &lt;10,0% kecil.</div>
+      <div class="cell c-in"><b>Lebar bahu biakromial / tinggi (%)</b>Bahu relatif lebar = indikator mesomorphy dan stabilitas overhead. <span class="warn">Ambang mengacu ukuran dewasa.</span><br><b style="display:inline">Penilaian:</b> Putra ≥24,0% baik, ≥22,5% rata-rata · Putri ≥23,0% baik, ≥21,5% rata-rata.</div>
+      <div class="cell c-cy"><b>Lingkar pergelangan / tinggi (%)</b>Berkorelasi positif dengan snatch dan C&amp;J (Pourrahim et al.); menandakan rangka lebih kokoh. Diturunkan dari ambang absolut V2 (Putra 17,5/16,0 cm; Putri 15,5/14,0 cm) dengan tinggi acuan dewasa 175/162 cm agar tidak merugikan athlete muda.<br><b style="display:inline">Penilaian:</b> Putra ≥10,0% besar, ≥9,1% rata-rata · Putri ≥9,6% besar, ≥8,6% rata-rata.</div>
+    </div>
+    <p class="nnote">Sumber: Fry et al., Pourrahim Ghouroghchi et al., data biakromial CDC, tinjauan Buñay-Ruilova, literatur somatotype weightlifters. Dalam skor total, rentang lengan, panjang lengan, lengan bawah, dan panjang tangan dirata-ratakan sebagai satu komponen "proporsi lengan" karena saling berkorelasi.</p></div></div>
+
+  <div class="ncard"><div class="th b-amber7">Somatotipe — Norma untuk Angkat Besi</div><div class="nb">
+    <div class="cells">
+      <div class="cell c-em" style="text-align:center"><b>Ideal</b>Mesomorph dominant<br>(contoh 2–5,5–2, 3–6–1,5). Kategori ELITE di form: Meso ≥5,5 dan tertinggi.</div>
+      <div class="cell c-sk" style="text-align:center"><b>Kelas ringan</b>Sering Meso-Ectomorph</div>
+      <div class="cell c-or" style="text-align:center"><b>Kelas berat</b>Sering Meso-Endomorph</div>
+    </div>
+    <p class="nnote">Sumber: literatur somatotype weightlifters (dominasi mesomorph konsisten di hampir semua studi junior dan elite). Metode Heath-Carter.</p></div></div>
+
+  <div class="ncard"><div class="th b-rose7">Fleksibilitas &amp; Mobility — Norma &amp; Cara Menilai</div><div class="nb">
+    <div class="cell c-ro" style="margin-bottom:.5rem"><b>Ankle Dorsiflexion (Knee-to-Wall)</b>≥12 cm Elite · 10–11,9 Excellent · 8–9,9 Good · 6–7,9 Average · 4–5,9 Below · &lt;4 Poor.<br><span class="mut">Sekitar 10,75 cm dibutuhkan untuk deep squat. Asimetri kanan-kiri ≥2 cm perlu perhatian. Dalam skor, kanan dan kiri dirata-ratakan.</span></div>
+    <p style="margin:.5rem 0;font-size:.75rem" class="mut">Skor 1–5 diubah menjadi nilai: 5 = Elite, 4 = Good, 3 = Average, 2 = Below, 1 = Poor.</p>
+    <div class="cells">
+      <div class="cell"><b>Shoulder Flexion / Overhead</b>5 = penuh, tanpa kompensasi · 4 = hampir penuh, kompensasi ringan · 3 = terbatas sedang, arch nyata · 2 = terbatas berat · 1 = tidak bisa overhead dengan aman.</div>
+      <div class="cell"><b>Hip Mobility / Deep Squat</b>5 = depth penuh, kaki flat, tanpa butt-wink · 4 = depth baik, butt-wink ringan · 3 = sebatas parallel · 2 = di atas parallel atau tumit naik · 1 = tidak bisa squat dalam.</div>
+      <div class="cell"><b>Front Rack Position</b>5 = siku tinggi, bar nyaman · 4 = nyaman, siku sedikit turun · 3 = bisa tapi siku turun jelas · 2 = bar tertahan tidak nyaman · 1 = tidak bisa/tidak aman.</div>
+      <div class="cell"><b>Thoracic Extension</b>5 = torso tegak, bar overhead stabil · 4 = sedikit condong · 3 = condong sedang · 2 = condong jelas + kompensasi lumbal · 1 = kompensasi berat.</div>
+    </div>
+    <p class="nnote">Referensi: Barbell Physio, literatur Weight Bearing Lunge Test, Quinn Henoch, kriteria overhead squat NASM.</p></div></div>
+
+  <div class="note">
+    <b>Catatan penting:</b> norma antropometri dan mobilitas adalah preferensi biomekanik, bukan batas mutlak. Atlet dengan proporsi atau mobilitas "kurang ideal" tetap bisa menjadi elite bila power, teknik, dan kerja kerasnya unggul; gunakan sebagai salah satu faktor screening.<br><br>
+    <b>Status validasi:</b> sumber norma SLJ, Medicine Ball, Sprint, dan Handgrip belum tercatat di file ini dan umumnya berasal dari populasi luar negeri. Ambang antropometri yang bertanda "sementara" (tinggi duduk, panjang tangan, lebar bahu) belum divalidasi untuk athlete Indonesia usia 11–15. Kalau sudah punya data tes cukup banyak, bangun norma lokal (persentil) dan gantikan angka di bagian konfigurasi skrip.
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p class="by">BY : HARI SETIAWAN</p>
+  <p>Pemanduan Bakat Cabang Angkat Besi · Form Tes + Norma V4 · Power · Strength · Technique · Anthropometry · Mobility</p>
+</footer>
+
+<script>
+(function(){
+'use strict';
+
+/* =====================================================================
+   KONFIGURASI — semua angka yang mempengaruhi nilai ada di bagian ini
+   ===================================================================== */
+
+// Weight domain untuk skor total (jumlah = 100). "units" = komponen; komponen
+// berisi beberapa kunci dirata-ratakan dulu supaya ukuran yang saling
+// berkorelasi tidak terhitung ganda.
+var MIN_COVERAGE = 100;  // skor total final hanya tampil bila seluruh domain terisi lengkap
+var TEST_MODE = 'talent';
+var PPLP_IDS = ['pplp-months','pplp-sessions','pplp-meets','pplp-prev-snatch','pplp-prev-cj','pplp-snatch','pplp-cj','pplp-target-snatch','pplp-target-cj','ptech1','ptech2','ptech3','ptech4','ptech5','ptech6'];
+function nval(id){var e=$(id);if(!e)return null;var v=parseFloat(e.value);return isFinite(v)?v:null;}
+var PPLP_NUM = {}; // skor numerik 0-100 untuk domain PPLP (tidak lewat level RES)
+function setPResult(id,score){
+  var e=$(id+'-result'),v=$(id);
+  if(!e||!v)return;
+  CLS.forEach(function(c){e.classList.remove(c)});
+  if(score===null){
+    v.textContent='—'; e.textContent='—'; e.classList.add('empty');
+    delete PPLP_NUM[id];
+    return;
+  }
+  score=Math.max(0,Math.min(100,Math.round(score)));
+  v.textContent=score;
+  var lab=scoreLevel(score);
+  e.textContent=lab[0];
+  e.classList.add(lab[1]);
+  PPLP_NUM[id]=score;
+}
+function calcPPLP(){if(TEST_MODE!=='pplp')return;var sn=nval('pplp-snatch'),cj=nval('pplp-cj'),ts=nval('pplp-target-snatch'),tc=nval('pplp-target-cj');var perf=(sn!==null&&cj!==null&&ts>0&&tc>0)?Math.min(100,((sn/ts)+(cj/tc))*50):null;setPResult('pplp-performance',perf);var ps=nval('pplp-prev-snatch'),pc=nval('pplp-prev-cj'),vals=[];if(ps>0&&sn!==null)vals.push(sn/ps*100);if(pc>0&&cj!==null)vals.push(cj/pc*100);setPResult('pplp-progress',vals.length?Math.max(0,Math.min(100,50+avg(vals)-100)):null);var tech=[];for(var i=1;i<=6;i++){var x=nval('ptech'+i);if(x!==null)tech.push(Math.max(1,Math.min(5,x))*20);}setPResult('pplp-tech',tech.length===6?avg(tech):null);var mo=nval('pplp-months'),se=nval('pplp-sessions'),me=nval('pplp-meets');setPResult('pplp-development',mo!==null&&se!==null?Math.round(Math.min(100,mo/24*60+se/6*25+(me===null?0:Math.min(15,me*3)))):null);}
+function setTestMode(mode){
+  TEST_MODE = mode==='pplp' ? 'pplp' : 'talent';
+  document.body.classList.toggle('pplp-mode', TEST_MODE==='pplp');
+  var d = $('mode-description');
+  if (d){
+    d.textContent = TEST_MODE==='pplp'
+      ? (LANG==='en' ? 'Weightlifting School Selection · for athletes who already know and train in weightlifting.' : 'Seleksi Sekolah Angkat Besi · untuk atlet yang sudah mengenal dan berlatih angkat besi.')
+      : (LANG==='en' ? 'Talent Identification · for children who are not yet familiar with weightlifting.' : 'Pemanduan Bakat · untuk anak yang belum mengenal angkat besi.');
+  }
+  if (typeof renderNorma === 'function') renderNorma();
+  updateAll();
+}
+
+var DOMAINS = [
+  {k:'power',    n:'Power',               n_en:'Power',              w:25, units:[['vj'],['slj'],['mb']]},
+  {k:'strength', n:'Kekuatan Relatif',    n_en:'Relative Strength',  w:15, units:[['bsq'],['fsq']]},
+  {k:'teknik',   n:'Teknik',              n_en:'Technique',          w:20, units:[['ssq'],['fsp']]},
+  {k:'speedgrip',n:'Kecepatan & Grip',    n_en:'Speed & Grip',       w:8,  units:[['sp20'],['hg']]},
+  {k:'mobil',    n:'Mobility',            n_en:'Mobility',           w:15, units:[['ankleR','ankleL'],['shoulder'],['hip'],['frontrack'],['thoracic']]},
+  {k:'antro',    n:'Anthropometry',       n_en:'Anthropometry',      w:12, units:[['sit'],['span','arm','forearm','hand'],['shoulderW'],['wrist']]},
+  {k:'somato',   n:'Somatotipe',          n_en:'Somatotype',         w:5,  units:[['somato']]}
+];
+function domainName(d){ return (LANG==='en' && d.n_en) ? d.n_en : d.n; }
+
+// Kategori -> teks & poin
+var LV = {
+  elite:    {t:'ELITE',           s:100, c:'elite',     short:'Elite'},
+  topmix:   {t:'EXCELLENT/ELITE', s:92,  c:'elite',     short:'Excellent/Elite'},
+  excellent:{t:'EXCELLENT',       s:85,  c:'excellent', short:'Excellent'},
+  good:     {t:'GOOD',            s:70,  c:'good',      short:'Good'},
+  average:  {t:'AVERAGE',         s:50,  c:'average',   short:'Avg'},
+  below:    {t:'BELOW',           s:30,  c:'below',     short:'Below'},
+  poor:     {t:'POOR',            s:15,  c:'poor',      short:'Poor'}
+};
+var L6  = ['poor','below','average','good','excellent','elite'];
+var L5  = ['poor','below','average','good','topmix'];
+var LDN = ['elite','excellent','good','average','below','poor']; // untuk tes waktu (makin kecil makin baik)
+
+// '11-12' = berlaku untuk usia 11 sampai 12. Usia <11 memakai baris 11, usia >15 memakai baris 15.
+function byAge(map){
+  var o = {};
+  Object.keys(map).forEach(function(k){
+    var p = k.split('-').map(Number), a = p[0], b = p.length > 1 ? p[1] : p[0];
+    for (var x = a; x <= b; x++) o[x] = map[k];
+  });
+  return o;
+}
+
+// Batas bawah tiap kategori (naik) — tes "up": nilai >= batas masuk kategori di atasnya.
+// Tes "down" (sprint): nilai <= batas masuk kategori itu.
+var NORMS = {
+  vj:  {dec:0, dir:'up', levels:L6, data:byAge({
+        '11':{Putra:[20,23,30,34,36],Putri:[19,21,28,32,33]},
+        '12':{Putra:[23,26,33,37,39],Putri:[21,24,29,33,36]},
+        '13':{Putra:[23,28,37,40,43],Putri:[21,24,29,34,36]},
+        '14':{Putra:[26,30,39,44,49],Putri:[21,23,30,34,36]},
+        '15':{Putra:[29,34,42,44,47],Putri:[21,23,30,34,36]}})},
+  slj: {dec:0, dir:'up', levels:L5, data:byAge({
+        '11':{Putra:[108,129,170,190],Putri:[101,120,160,180]},
+        '12':{Putra:[115,138,181,202],Putri:[106,127,169,191]},
+        '13':{Putra:[125,150,196,218],Putri:[110,132,176,198]},
+        '14':{Putra:[135,162,211,234],Putri:[112,135,180,202]},
+        '15':{Putra:[144,172,221,245],Putri:[112,135,180,202]}})},
+  mb:  {dec:1, dir:'up', levels:L5, data:byAge({
+        '11-13':{Putra:[3.3,3.9,4.6,5.2],Putri:[2.6,3.1,3.6,4.0]},
+        '14-15':{Putra:[3.8,4.6,5.5,6.3],Putri:[2.9,3.4,3.9,4.4]}})},
+  bsq: {dec:2, dir:'up', levels:L6, data:byAge({
+        '11-12':{Putra:[0.70,0.90,1.15,1.40,1.60],Putri:[0.55,0.70,0.90,1.10,1.25]},
+        '13-14':{Putra:[0.80,1.00,1.30,1.55,1.80],Putri:[0.60,0.80,1.00,1.20,1.40]},
+        '15':   {Putra:[0.90,1.10,1.40,1.70,2.00],Putri:[0.70,0.90,1.10,1.30,1.50]}})},
+  fsq: {dec:2, dir:'up', levels:L6, data:byAge({
+        '11-12':{Putra:[0.60,0.75,0.95,1.20,1.40],Putri:[0.50,0.60,0.80,1.00,1.15]},
+        '13-14':{Putra:[0.70,0.90,1.10,1.35,1.55],Putri:[0.55,0.70,0.90,1.10,1.25]},
+        '15':   {Putra:[0.75,0.95,1.20,1.45,1.70],Putri:[0.60,0.75,0.95,1.15,1.30]}})},
+  sp20:{dec:2, dir:'down', levels:LDN, data:byAge({
+        '11-12':{Putra:[3.24,3.39,3.59,3.94,4.24],Putri:[3.39,3.54,3.79,4.09,4.39]},
+        '13-14':{Putra:[3.04,3.19,3.39,3.69,3.99],Putri:[3.29,3.44,3.64,3.94,4.24]},
+        '15':   {Putra:[2.89,3.04,3.24,3.54,3.84],Putri:[3.19,3.34,3.54,3.84,4.14]}})},
+  hg:  {dec:0, dir:'up', levels:L6, data:byAge({
+        '11':   {Putra:[13,16,22,26,28],Putri:[11,14,20,24,26]},
+        '12':   {Putra:[15,19,25,30,32],Putri:[13,16,22,27,29]},
+        '13-14':{Putra:[20,26,35,40,45],Putri:[16,20,27,31,34]},
+        '15':   {Putra:[25,32,42,48,53],Putri:[18,22,30,35,37]}})}
+};
+
+// Ambang antropometri (rasio terhadap tinggi badan)
+var ANTRO = {
+  sit:     {elite:0.54, good:0.52, avg:0.50},           // rasio
+  span:    {elite:1.00, good:1.02, avg:1.05},           // rasio (makin kecil makin baik)
+  arm:     {good:44.0, avg:46.0},                       // % (makin kecil makin baik)
+  forearm: {goodLo:15.5, goodHi:17.5, avgLo:14.5, avgHi:18.5},
+  hand:    {good:11.0, avg:10.0},                       // % sementara
+  shoulder:{Putra:{good:24.0, avg:22.5}, Putri:{good:23.0, avg:21.5}},
+  wrist:   {Putra:{good:10.0, avg:9.1},  Putri:{good:9.6,  avg:8.6}}
+};
+
+/* =====================================================================
+   UTILITAS
+   ===================================================================== */
+var $ = function(id){ return document.getElementById(id); };
+var num = function(id){ var el = $(id); if (!el) return null; var v = parseFloat(el.value); return isNaN(v) ? null : v; };
+var fmt = function(x, d){ return Number(x).toFixed(d || 0).replace('.', ','); };
+var esc = function(s){ return String(s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); };
+var avg = function(a){ return a.reduce(function(s,x){ return s + x; }, 0) / a.length; };
+var rnd = function(x, d){ var m = Math.pow(10, d); return Math.round(x * m) / m; };
+
+var RES = {};   // kunci hasil -> kategori (sumber tunggal untuk skor)
+var CLS = ['elite','excellent','good','average','below','poor','empty','info'];
+
+function setR(key, level, text){
+  var el = $(key + '-result');
+  if (!el) return;
+  CLS.forEach(function(c){ el.classList.remove(c); });
+  if (!level){
+    el.textContent = text || '—';
+    el.classList.add('empty');
+    delete RES[key];
+    return;
+  }
+  el.classList.add(LV[level].c);
+  el.textContent = text || LV[level].t;
+  RES[key] = level;
+}
+
+function ctx(){
+  var a = parseInt($('usia').value, 10);
+  return { age: isNaN(a) ? null : a,
+           key: (isNaN(a) || a < 11 || a > 15) ? null : a,
+           jk: $('jk').value };
+}
+function screenComplete(){
+  return [1,2,3,4].every(function(i){ return $('scr' + i).checked; });
+}
+
+function classifyUp(v, cuts, levels){
+  var i = 0; while (i < cuts.length && v >= cuts[i]) i++;
+  return levels[i];
+}
+function classifyDown(v, cuts, levels){
+  var i = 0; while (i < cuts.length && v > cuts[i]) i++;
+  return levels[i];
+}
+function classify(k, v){
+  var c = ctx(); if (c.key === null) return null;
+  var N = NORMS[k], cuts = N.data[c.key][c.jk];
+  return N.dir === 'down' ? classifyDown(v, cuts, N.levels) : classifyUp(v, cuts, N.levels);
+}
+
+/* =====================================================================
+   PERHITUNGAN
+   ===================================================================== */
+function calcNormTest(k, v){
+  if (v === null || v < 0){ setR(k); return; }
+  var c = ctx();
+  if (c.age === null){ setR(k, null, LANG==='en' ? 'Enter age' : 'Isi usia'); return; }
+  if (c.age < 11 || c.age > 15){ setR(k, null, LANG==='en' ? 'Outside norm range 11–15 yr' : 'Di luar rentang norma 11–15 th'); return; }
+  var lv = classify(k, v);
+  if (lv === null){ setR(k, null, LANG==='en' ? 'Norm not available' : 'Norma tidak tersedia'); return; }
+  setR(k, lv);
+}
+function calcVJ(){ calcNormTest('vj', num('vj')); }
+function calcSLJ(){ calcNormTest('slj', num('slj')); }
+function calcMB(){ calcNormTest('mb', num('mb')); }
+function calcSP20(){ calcNormTest('sp20', num('sp20')); }
+function calcHG(){ calcNormTest('hg', num('hg')); }
+
+function calcSquat(k){
+  var load = num(k), bw = num('berat'), reps = num(k + '-reps');
+  var relEl = $(k + '-rel'), estEl = $(k + '-est');
+  CLS.forEach(function(c){ relEl.classList.remove(c); });
+  if (!screenComplete()) {
+    relEl.textContent = '—'; relEl.classList.add('empty'); estEl.textContent = '';
+    setR(k, null, LANG==='en' ? 'Screening incomplete' : 'Skrining belum lengkap'); return;
+  }
+  if (load === null || load <= 0 || bw === null || bw <= 0){
+    relEl.textContent = '—'; relEl.classList.add('empty'); estEl.textContent = ''; setR(k); return;
+  }
+  var r = Math.min(10, Math.max(1, Math.round(reps || 1)));
+  var e1 = r > 1 ? load * (1 + r / 30) : load;   // Epley bila bukan 1RM
+  var rel = e1 / bw;
+  relEl.textContent = fmt(rel, 2) + '×'; relEl.classList.add('info');
+  estEl.textContent = r > 1 ? '(est. 1RM ' + fmt(e1, 1) + ' kg)' : '';
+  calcNormTest(k, rel);
+}
+function calcBSQ(){ calcSquat('bsq'); }
+function calcFSQ(){ calcSquat('fsq'); }
+
+function calcTech(k){
+  var v = num(k);
+  if (v === null){ setR(k); return; }
+  if (v < 1 || v > 10){ setR(k, null, 'Skor 1–10'); return; }
+  var lv = v >= 9 ? 'elite' : v >= 7 ? 'excellent' : v >= 5 ? 'good' : v >= 3 ? 'average' : 'poor';
+  setR(k, lv, LV[lv].t + ' (' + fmt(v, v % 1 ? 1 : 0) + '/10)');
+}
+
+function calcMobility(){
+  ['ankleR','ankleL'].forEach(function(k){
+    var v = num(k);
+    if (v === null || v < 0){ setR(k); return; }
+    var lv = v >= 12 ? 'elite' : v >= 10 ? 'excellent' : v >= 8 ? 'good' : v >= 6 ? 'average' : v >= 4 ? 'below' : 'poor';
+    setR(k, lv, LV[lv].t + ' (' + fmt(v, 1) + ' cm)');
+  });
+  var map5 = ['poor','below','average','good','elite'];   // skor 1..5
+  ['shoulder','hip','frontrack','thoracic'].forEach(function(k){
+    var v = num(k);
+    if (v === null){ setR(k); return; }
+    if (v < 1 || v > 5){ setR(k, null, 'Skor 1–5'); return; }
+    var r = Math.round(v), lv = map5[r - 1];
+    setR(k, lv, LV[lv].t + ' (' + r + '/5)');
+  });
+}
+
+function calcSomato(){
+  var endo = num('endo'), meso = num('meso'), ecto = num('ecto');
+  var cEl = $('somato-class');
+  CLS.forEach(function(c){ cEl.classList.remove(c); });
+  if (endo === null || meso === null || ecto === null){
+    cEl.textContent = '—'; cEl.classList.add('empty'); setR('somato'); return;
+  }
+  var arr = [['Endo',endo],['Meso',meso],['Ecto',ecto]].sort(function(a,b){ return b[1] - a[1]; });
+  var d1 = arr[0], d2 = arr[1], d3 = arr[2], cls;
+  if (d1[1] - d2[1] >= 1.5) cls = d1[0] + 'morph dominant';
+  else if (d1[1] - d2[1] < 1 && d2[1] - d3[1] < 1) cls = 'Central / Balanced';
+  else cls = d1[0] + '-' + d2[0];
+  cEl.textContent = cls + ' (' + fmt(endo,1) + '-' + fmt(meso,1) + '-' + fmt(ecto,1) + ')';
+  cEl.classList.add('average');
+
+  // Estimasi visual tidak diberi label ELITE karena reliabilitasnya rendah.
+  // Skor somatotipe dipakai sebagai profil pendukung, bukan penentu bakat utama.
+  if (meso >= 5.5 && meso >= endo && meso >= ecto)
+    setR('somato','excellent', LANG==='en' ? 'SUPPORTIVE PROFILE (Meso dominant)' : 'PROFIL MENDUKUNG (Meso dominan)');
+  else if (meso >= 4.5 && meso >= endo - 0.5)
+    setR('somato','good', LANG==='en' ? 'GOOD / SUPPORTIVE PROFILE' : 'PROFIL BAIK / MENDUKUNG');
+  else if (meso >= 3.5)
+    setR('somato','average', LANG==='en' ? 'AVERAGE / NEUTRAL PROFILE' : 'AVERAGE / PROFIL NETRAL');
+  else if (ecto >= 5)
+    setR('somato','below', LANG==='en' ? 'NEEDS EVALUATION (High Ecto)' : 'PROFIL PERLU EVALUASI (Ecto tinggi)');
+  else
+    setR('somato','below', LANG==='en' ? 'NEEDS EVALUATION' : 'PROFIL PERLU EVALUASI');
+}
+
+function calcAntro(){
+  var h = num('tinggi'), jk = $('jk').value;
+  var ok = h !== null && h > 0;
+  function show(key, rid, val, txt, lv, lt){
+    if (val === null || !ok){ $(rid).textContent = '—'; setR(key); return; }
+    $(rid).textContent = txt(val);
+    setR(key, lv(val), lt ? lt(val) : null);
+  }
+  var sit = num('sitH'), span = num('armSpan'), arm = num('armLen'), fa = num('forearm'),
+      hand = num('hand'), sw = num('shoulderWidth'), wr = num('wrist');
+  var pos = function(x){ return x !== null && x > 0 ? x : null; };
+  sit = pos(sit); span = pos(span); arm = pos(arm); fa = pos(fa); hand = pos(hand); sw = pos(sw); wr = pos(wr);
+
+  show('sit','ratio-sit', sit === null || !ok ? null : sit / h, function(r){ return fmt(r,3); },
+    function(r){ return r >= ANTRO.sit.elite ? 'elite' : r >= ANTRO.sit.good ? 'good' : r >= ANTRO.sit.avg ? 'average' : 'below'; },
+    function(r){
+      if (LANG==='en') return r >= ANTRO.sit.elite ? 'VERY GOOD' : r >= ANTRO.sit.good ? 'GOOD' : r >= ANTRO.sit.avg ? 'AVERAGE' : 'LESS IDEAL';
+      return r >= ANTRO.sit.elite ? 'SANGAT BAIK' : r >= ANTRO.sit.good ? 'BAIK' : r >= ANTRO.sit.avg ? 'RATA-RATA' : 'KURANG IDEAL';
+    });
+
+  show('span','ratio-span', span === null || !ok ? null : span / h, function(r){ return fmt(r,3); },
+    function(r){ return r <= ANTRO.span.elite ? 'elite' : r <= ANTRO.span.good ? 'good' : r <= ANTRO.span.avg ? 'average' : 'below'; },
+    function(r){
+      if (LANG==='en') return r <= ANTRO.span.elite ? 'VERY GOOD' : r <= ANTRO.span.good ? 'GOOD' : r <= ANTRO.span.avg ? 'AVERAGE' : 'LESS IDEAL';
+      return r <= ANTRO.span.elite ? 'SANGAT BAIK' : r <= ANTRO.span.good ? 'BAIK' : r <= ANTRO.span.avg ? 'RATA-RATA' : 'KURANG IDEAL';
+    });
+
+  show('arm','ratio-arm', arm === null || !ok ? null : arm / h * 100, function(r){ return fmt(r,1) + '%'; },
+    function(r){ return r <= ANTRO.arm.good ? 'good' : r <= ANTRO.arm.avg ? 'average' : 'below'; },
+    function(r){
+      if (LANG==='en') return r <= ANTRO.arm.good ? 'GOOD (short)' : r <= ANTRO.arm.avg ? 'AVERAGE' : 'LONG';
+      return r <= ANTRO.arm.good ? 'BAIK (pendek)' : r <= ANTRO.arm.avg ? 'RATA-RATA' : 'PANJANG';
+    });
+
+  var F = ANTRO.forearm;
+  show('forearm','ratio-forearm', fa === null || !ok ? null : fa / h * 100, function(r){ return fmt(r,1) + '%'; },
+    function(r){ return (r >= F.goodLo && r <= F.goodHi) ? 'good' : (r >= F.avgLo && r <= F.avgHi) ? 'average' : 'below'; },
+    function(r){
+      if (LANG==='en') return (r >= F.goodLo && r <= F.goodHi) ? 'GOOD (ideal)' : (r >= F.avgLo && r <= F.avgHi) ? 'AVERAGE' : 'LESS IDEAL';
+      return (r >= F.goodLo && r <= F.goodHi) ? 'BAIK (ideal)' : (r >= F.avgLo && r <= F.avgHi) ? 'RATA-RATA' : 'KURANG IDEAL';
+    });
+
+  show('hand','ratio-hand', hand === null || !ok ? null : hand / h * 100, function(r){ return fmt(r,1) + '%'; },
+    function(r){ return r >= ANTRO.hand.good ? 'good' : r >= ANTRO.hand.avg ? 'average' : 'below'; },
+    function(r){
+      if (LANG==='en') return r >= ANTRO.hand.good ? 'LARGE (good)' : r >= ANTRO.hand.avg ? 'AVERAGE' : 'SMALL';
+      return r >= ANTRO.hand.good ? 'BESAR (baik)' : r >= ANTRO.hand.avg ? 'RATA-RATA' : 'KECIL';
+    });
+
+  var S = ANTRO.shoulder[jk];
+  show('shoulderW','ratio-shoulder', sw === null || !ok ? null : sw / h * 100, function(r){ return fmt(r,1) + '%'; },
+    function(r){ return r >= S.good ? 'good' : r >= S.avg ? 'average' : 'below'; },
+    function(r){
+      if (LANG==='en') return r >= S.good ? 'GOOD (broad)' : r >= S.avg ? 'AVERAGE' : 'LESS IDEAL';
+      return r >= S.good ? 'BAIK (lebar)' : r >= S.avg ? 'RATA-RATA' : 'KURANG IDEAL';
+    });
+
+  var W = ANTRO.wrist[jk];
+  show('wrist','ratio-wrist', wr === null || !ok ? null : wr / h * 100, function(r){ return fmt(r,1) + '%'; },
+    function(r){ return r >= W.good ? 'good' : r >= W.avg ? 'average' : 'below'; },
+    function(r){
+      if (LANG==='en') return r >= W.good ? 'LARGE (good)' : r >= W.avg ? 'AVERAGE' : 'SMALL';
+      return r >= W.good ? 'BESAR (baik)' : r >= W.avg ? 'RATA-RATA' : 'KECIL';
+    });
+}
+
+function decAge(){
+  var dob = $('tgl-lahir').value, td = $('tgl').value;
+  if (dob && td){
+    var d = (new Date(td) - new Date(dob)) / (365.25 * 86400000);
+    if (d > 0 && d < 40) return d;
+  }
+  var a = parseInt($('usia').value, 10);
+  return isNaN(a) ? null : a + 0.5;
+}
+
+function calcMaturity(){
+  var h = num('tinggi'), sh = num('sitH'), bw = num('berat'), ad = decAge(), jk = $('jk').value;
+  ['mat-offset','mat-phv','mat-status'].forEach(function(id){
+    var el = $(id); CLS.forEach(function(c){ el.classList.remove(c); }); el.classList.add('empty'); el.textContent = '—';
+  });
+  if (h === null || sh === null || bw === null || ad === null || h <= 0 || sh <= 0 || sh >= h) return;
+  var ll = h - sh, mo;
+  if (jk === 'Putra')
+    mo = -9.236 + 0.0002708 * (ll * sh) - 0.001663 * (ad * ll) + 0.007216 * (ad * sh) + 0.02292 * (bw / h * 100);
+  else
+    mo = -9.376 + 0.0001882 * (ll * sh) + 0.0022 * (ad * ll) + 0.005841 * (ad * sh) - 0.002658 * (ad * bw) + 0.07693 * (bw / h * 100);
+  var st = mo < -1
+    ? (LANG==='en' ? 'Pre-PHV' : 'Pra-PHV')
+    : mo <= 1
+      ? (LANG==='en' ? 'Around PHV' : 'Sekitar PHV')
+      : (LANG==='en' ? 'Post-PHV' : 'Pasca-PHV');
+  var yr = LANG==='en' ? ' yr' : ' th';
+  var set = function(id, t){ var el = $(id); el.classList.remove('empty'); el.classList.add('info'); el.textContent = t; };
+  set('mat-offset', (mo >= 0 ? '+' : '') + fmt(mo, 1) + yr);
+  set('mat-phv', fmt(ad - mo, 1) + yr);
+  set('mat-status', st);
+}
+
+function calcScreen(){
+  var n = 0; [1,2,3,4].forEach(function(i){ if ($('scr' + i).checked) n++; });
+  var el = $('scr-status');
+  var locked = n !== 4;
+  ['bsq','bsq-reps','fsq','fsq-reps'].forEach(function(id){ $(id).disabled = locked; });
+  if (n === 4){
+    el.className = 'xs okc';
+    el.textContent = LANG==='en'
+      ? 'Screening complete: Back/Front Squat load testing is unlocked.'
+      : 'Skrining lengkap: tes beban Back/Front Squat terbuka.';
+  } else {
+    el.className = 'xs warn';
+    el.textContent = LANG==='en'
+      ? (4 - n) + ' item(s) not checked: Back/Front Squat is locked until screening is complete.'
+      : (4 - n) + ' butir belum dicentang: Back/Front Squat dikunci sampai skrining lengkap.';
+  }
+  return n;
+}
+
+function ageNote(){
+  var c = ctx(), el = $('usia-note');
+  if (c.age === null)
+    el.textContent = LANG==='en' ? 'Enter age (or date of birth) so norm assessment can run.' : 'Isi usia (atau tanggal lahir) agar assessment norma berjalan.';
+  else if (c.age < 11)
+    el.textContent = LANG==='en' ? ('Age ' + c.age + ' yr: outside norm range. Norm scores not calculated (range 11–15 yr).') : ('Usia ' + c.age + ' th: di luar rentang norma. Skor norma tidak dihitung (rentang 11–15 th).');
+  else if (c.age > 15)
+    el.textContent = LANG==='en' ? ('Age ' + c.age + ' yr: outside norm range. Norm scores not calculated (range 11–15 yr).') : ('Usia ' + c.age + ' th: di luar rentang norma. Skor norma tidak dihitung (rentang 11–15 th).');
+  else el.textContent = '';
+}
+
+function syncAge(){
+  var dob = $('tgl-lahir').value, td = $('tgl').value;
+  if (dob && td){
+    var b = new Date(dob), t = new Date(td);
+    var a = t.getFullYear() - b.getFullYear(), m = t.getMonth() - b.getMonth();
+    if (m < 0 || (m === 0 && t.getDate() < b.getDate())) a--;
+    if (a >= 0 && a < 100) $('usia').value = a;
+  }
+  updateAll();
+}
+
+/* =====================================================================
+   SKOR TOTAL & RINGKASAN
+   ===================================================================== */
+var NAMES = {vj:'Vertical Jump',slj:'Standing Long Jump',mb:'Medicine Ball 2 kg',bsq:'Back Squat',fsq:'Front Squat',
+  ssq:'Snatch/Overhead Squat',fsp:'Front Squat Position',sp20:'Sprint 20 m',hg:'Handgrip',
+  ankleR:'Right Ankle',ankleL:'Left Ankle',shoulder:'Shoulder',hip:'Hip / Deep squat',frontrack:'Front Rack',thoracic:'Thoracic',
+  somato:'Somatotipe',sit:'Sitting Height/Height',span:'Arm Span/Height',arm:'Arm Length/Height',forearm:'Forearm/Height',
+  hand:'Hand Length/Height',shoulderW:'Shoulder Width/Height',wrist:'Wrist Circumference/Height',
+  'pplp-performance':'Olympic Lift Performance','pplp-progress':'Progression Index',
+  'pplp-tech':'Technical Skill Score','pplp-development':'Development / Training Profile'};
+
+function lvScore(k){
+  if (PPLP_NUM[k] !== undefined) return PPLP_NUM[k];
+  return RES[k] ? LV[RES[k]].s : null;
+}
+var PPLP_DOMAINS=[
+  {k:'olympic',n:'Performa Olympic Lift',n_en:'Olympic Lift Performance',w:25,units:[['pplp-performance']]},
+  {k:'ptech',n:'Keterampilan Teknik',n_en:'Technical Skill',w:20,units:[['pplp-tech']]},
+  {k:'strength',n:'Kekuatan Relatif',n_en:'Relative Strength',w:15,units:[['bsq'],['fsq']]},
+  {k:'power',n:'Power',n_en:'Power',w:12,units:[['vj'],['slj'],['mb']]},
+  {k:'mobil',n:'Mobility',n_en:'Mobility',w:8,units:[['ankleR','ankleL'],['shoulder'],['hip'],['frontrack'],['thoracic']]},
+  {k:'speedgrip',n:'Kecepatan & Grip',n_en:'Speed & Grip',w:5,units:[['sp20'],['hg']]},
+  {k:'antro',n:'Anthropometry',n_en:'Anthropometry',w:5,units:[['sit'],['span','arm','forearm','hand'],['shoulderW'],['wrist']]},
+  {k:'development',n:'Profil Latihan / Pengembangan',n_en:'Development / Training Profile',w:10,units:[['pplp-development']]}
+];
+function domainScores(){
+  var active=TEST_MODE==='pplp'?PPLP_DOMAINS:DOMAINS;
+  return active.map(function(d){
+    var sc = [];
+    d.units.forEach(function(u){
+      var v = u.map(lvScore).filter(function(x){ return x !== null; });
+      if (v.length) sc.push(avg(v));
+    });
+    return { k:d.k, n:domainName(d), w:d.w, score: sc.length ? avg(sc) : null, filled: sc.length, of: d.units.length };
+  });
+}
+function scoreLevel(s){
+  if (LANG==='en'){
+    return s >= 90 ? ['ELITE / HIGH TALENT','elite'] : s >= 75 ? ['EXCELLENT','excellent'] : s >= 60 ? ['GOOD / POTENTIAL','good']
+         : s >= 45 ? ['AVERAGE','average'] : s >= 30 ? ['BELOW AVERAGE','below'] : ['POOR / NEEDS DEVELOPMENT','poor'];
+  }
+  return s >= 90 ? ['ELITE / TALENT UNGGUL','elite'] : s >= 75 ? ['EXCELLENT','excellent'] : s >= 60 ? ['GOOD / BERPOTENSI','good']
+       : s >= 45 ? ['AVERAGE','average'] : s >= 30 ? ['BELOW AVERAGE','below'] : ['POOR / PERLU PENGEMBANGAN','poor'];
+}
+function totalInfo(ds){
+  var totW = ds.reduce(function(s,d){ return s + d.w; }, 0);
+  var fil = ds.filter(function(d){ return d.score !== null; });
+  var covW = fil.reduce(function(s,d){ return s + d.w; }, 0);
+  var coverage = Math.round(covW / totW * 100);
+  var missing = ds.filter(function(d){ return d.score === null; }).map(function(d){ return d.n; });
+  var complete = fil.length === ds.length && ds.every(function(d){ return d.filled === d.of; });
+  var score = null;
+  if (complete && coverage >= MIN_COVERAGE && covW > 0)
+    score = Math.round(fil.reduce(function(s,d){ return s + d.score * d.w; }, 0) / covW);
+  return { score:score, coverage:coverage, missing:missing, complete:complete };
+}
+
+function updateSum(){
+  var g = function(id){ return $(id).value; };
+  var ds = domainScores(), tot = totalInfo(ds);
+  var capEl = $('total-cap');
+  if (capEl){
+    capEl.textContent = TEST_MODE==='pplp'
+      ? (LANG==='en' ? 'Total selection score' : 'Total nilai seleksi')
+      : (LANG==='en' ? 'Total talent ID score' : 'Total nilai talent ID');
+  }
+
+  // baris domain
+  var dh = ds.map(function(d){
+    if (d.score === null)
+      return '<div class="dom"><span>' + esc(d.n) + ' <small class="mut">' + d.w + '%</small></span><div class="track thin"></div><b class="mut">—</b></div>';
+    var s = Math.round(d.score), cl = scoreLevel(s)[1];
+    return '<div class="dom"><span>' + esc(d.n) + ' <small class="mut">' + d.w + '% · ' + d.filled + '/' + d.of + '</small></span>' +
+           '<div class="track thin"><div class="fill ' + cl + '" style="width:' + Math.min(100, s) + '%"></div></div><b>' + s + '</b></div>';
+  }).join('');
+  $('domains').innerHTML = dh;
+
+  // daftar hasil
+  var jkLabel = g('jk');
+  if (LANG==='en') jkLabel = jkLabel === 'Putra' ? 'Boys' : jkLabel === 'Putri' ? 'Girls' : jkLabel;
+  var head = esc(g('nama') || '—') + ' · ' + jkLabel + ' · ' + (g('usia') || '—') + (LANG==='en'?' yr':' th') +
+             ' · ' + (LANG==='en'?'Ht ':'TB ') + (g('tinggi') || '—') + ' cm · ' + (LANG==='en'?'BW ':'BB ') + (g('berat') || '—') + ' kg' +
+             (g('asal') ? ' · ' + esc(g('asal')) : '') + (g('tgl') ? (LANG==='en'?' · test ':' · tes ') + esc(g('tgl')) : '');
+  var html = '<p class="head">' + head + '</p><ul>';
+  var n = 0;
+  Object.keys(NAMES).forEach(function(k){
+    if (RES[k]){ html += '<li>• <b>' + NAMES[k] + ':</b> ' + esc($(k + '-result').textContent) + '</li>'; n++; }
+    else if (PPLP_NUM[k] !== undefined){
+      var el = $(k + '-result');
+      html += '<li>• <b>' + NAMES[k] + ':</b> ' + esc(el ? el.textContent : String(PPLP_NUM[k])) + '</li>'; n++;
+    }
+  });
+  var ar = num('ankleR'), al = num('ankleL');
+  if (ar !== null && al !== null && Math.abs(ar - al) >= 2)
+    html += '<li class="warn">⚠ ' + (LANG==='en' ? ('Ankle asymmetry: ' + fmt(Math.abs(ar - al), 1) + ' cm (needs attention)') : ('Asimetri ankle: ' + fmt(Math.abs(ar - al), 1) + ' cm (perlu perhatian)')) + '</li>';
+  var ms = $('mat-status').textContent;
+  if (ms !== '—') html += '<li>• <b>' + (LANG==='en'?'Maturity (estimate):':'Maturasi (estimasi):') + '</b> ' + ms + ', ' + $('mat-offset').textContent + (LANG==='en'?' from PHV':' dari PHV') + '</li>';
+  var scr = calcScreen();
+  if (scr < 4) html += '<li class="warn">⚠ ' + (LANG==='en' ? ('Test readiness screening incomplete (' + scr + '/4)') : ('Skrining kesiapan belum lengkap (' + scr + '/4)')) + '</li>';
+  if (g('catatan')) html += '<li>• <b>' + (LANG==='en'?'Notes:':'Catatan:') + '</b> ' + esc(g('catatan')) + '</li>';
+  html += '</ul>';
+  $('summary').innerHTML = n ? html : (LANG==='en' ? 'Enter the data above to view the summary.' : 'Isi data di atas untuk melihat ringkasan.');
+
+  // total
+  var sEl = $('total-score'), lEl = $('total-label'), dEl = $('total-detail'), bEl = $('total-bar');
+  CLS.forEach(function(c){ lEl.classList.remove(c); });
+  if (tot.score === null){
+    sEl.textContent = '—'; lEl.textContent = '—'; lEl.classList.add('empty');
+    bEl.style.width = '0%'; bEl.className = 'fill';
+    dEl.textContent = n === 0
+      ? (LANG==='en' ? 'Enter test data to view the score.' : 'Isi data tes untuk melihat skor.')
+      : (LANG==='en'
+          ? ('Data incomplete for final score: ' + tot.coverage + '% of weight filled. All domains and required components must be complete.')
+          : ('Data belum lengkap untuk skor final: ' + tot.coverage + '% weight terisi. Semua domain dan komponen wajib harus lengkap.'));
+    return;
+  }
+  var lab = scoreLevel(tot.score);
+  sEl.textContent = tot.score; lEl.textContent = lab[0]; lEl.classList.add(lab[1]);
+  bEl.style.width = Math.min(100, tot.score) + '%'; bEl.className = 'fill ' + lab[1];
+  dEl.textContent = LANG==='en'
+    ? (tot.coverage + '% of weight filled' + (tot.missing.length ? ' · provisional; missing: ' + tot.missing.join(', ') : ' · complete'))
+    : (tot.coverage + '% weight terisi' + (tot.missing.length ? ' · skor sementara, belum diisi: ' + tot.missing.join(', ') : ' · lengkap'));
+}
+
+function updateAll(){
+  ageNote();
+  calcVJ(); calcSLJ(); calcMB(); calcBSQ(); calcFSQ();
+  calcTech('ssq'); calcTech('fsp');
+  calcSP20(); calcHG();
+  calcMobility(); calcSomato(); calcAntro(); calcMaturity();
+  calcPPLP();
+  updateSum();
+  // Jangan re-translate setiap input — hanya saat ganti bahasa (applyLanguage)
+}
+
+/* =====================================================================
+   NORMA (tabel dibuat dari data yang sama dengan perhitungan)
+   ===================================================================== */
+
+function bandTexts(N, cuts){
+  var d = N.dec, step = Math.pow(10, -d), f = function(x){ return fmt(x, d); }, n = cuts.length, out = [], i;
+  if (N.dir === 'down'){
+    for (i = 0; i <= n; i++){
+      if (i === 0) out.push('≤' + f(cuts[0]));
+      else if (i === n) out.push('>' + f(cuts[n - 1]));
+      else out.push(f(rnd(cuts[i - 1] + step, d)) + '–' + f(cuts[i]));
+    }
+    return out.reverse();                       // urut Poor -> Elite
+  }
+  for (i = 0; i <= n; i++){
+    if (i === 0) out.push('<' + f(cuts[0]));
+    else if (i === n) out.push('≥' + f(cuts[n - 1]));
+    else {
+      var lo = cuts[i - 1], hi = rnd(cuts[i] - step, d);
+      out.push(lo === hi ? f(lo) : f(lo) + '–' + f(hi));
+    }
+  }
+  return out;
+}
+function normaTable(N){
+  var levels = N.dir === 'down' ? N.levels.slice().reverse() : N.levels;
+  var html = '';
+  ['Putra','Putri'].forEach(function(jk){
+    var groups = [], a;
+    for (a = 11; a <= 15; a++){
+      var cuts = N.data[a][jk], key = JSON.stringify(cuts), last = groups[groups.length - 1];
+      if (last && last.key === key) last.to = a; else groups.push({from:a, to:a, key:key, cuts:cuts});
+    }
+    var jkDisplay = LANG==='en' ? (jk === 'Putra' ? 'Boys' : 'Girls') : jk;
+    html += '<p class="nsub">' + jkDisplay + '</p><table class="nt"><thead><tr><th style="width:14%">' + (LANG==='en'?'Age':'Usia') + '</th>' +
+      levels.map(function(l){ return '<th>' + LV[l].short + '</th>'; }).join('') + '</tr></thead><tbody>';
+    groups.forEach(function(g, i){
+      var label = groups.length === 1 ? (LANG==='en'?'all':'semua') : i === 0 ? '≤' + g.to : i === groups.length - 1 ? '≥' + g.from : (g.from === g.to ? String(g.from) : g.from + '–' + g.to);
+      var t = bandTexts(N, g.cuts);
+      html += '<tr><td>' + label + '</td>' + t.map(function(x, j){
+        return '<td' + (j === t.length - 1 ? ' class="top"' : '') + '>' + x + '</td>';
+      }).join('') + '</tr>';
+    });
+    html += '</tbody></table>';
+  });
+  return html;
+}
+function skorHtml(){
+  var active = TEST_MODE==='pplp' ? PPLP_DOMAINS : DOMAINS;
+  var totW = active.reduce(function(s,d){ return s + d.w; }, 0);
+  var intro = LANG==='en'
+    ? 'Each result is converted to points, points are averaged per domain, then domains are combined by weight. The final total score appears only when all domains and required components are complete (100% coverage). Domains remain visible to make data checking easier.'
+    : 'Setiap hasil diubah menjadi poin, poin dirata-ratakan per domain, lalu domain digabung menurut weight. Skor total final hanya muncul bila seluruh domain dan seluruh komponen wajib terisi (cakupan 100%). Domain tetap ditampilkan agar pemeriksaan data lebih mudah.';
+  var h = '<p style="margin-bottom:.5rem">' + intro + '</p>' +
+          '<div class="ov"><table class="nt"><thead><tr><th>Domain</th><th>Weight</th><th>' + (LANG==='en'?'Components':'Komponen') + '</th></tr></thead><tbody>';
+  active.forEach(function(d){
+    h += '<tr><td>' + esc(domainName(d)) + '</td><td>' + Math.round(d.w / totW * 100) + '%</td><td style="text-align:left">' +
+      d.units.map(function(u){
+        var nm = u.map(function(k){ return NAMES[k] || k; }).join(' + ');
+        return u.length > 1 ? '(' + nm + ')' : nm;
+      }).join('; ') + '</td></tr>';
+  });
+  h += '</tbody></table></div>';
+  h += '<p class="nsub">' + (LANG==='en'?'Points per category':'Poin per kategori') + '</p><div class="ov"><table class="nt"><thead><tr>' +
+    ['elite','topmix','excellent','good','average','below','poor'].map(function(l){ return '<th>' + LV[l].short + '</th>'; }).join('') + '</tr></thead><tbody><tr>' +
+    ['elite','topmix','excellent','good','average','below','poor'].map(function(l){ return '<td>' + LV[l].s + '</td>'; }).join('') + '</tr></tbody></table></div>';
+  h += '<p class="nnote">' + (LANG==='en'
+    ? 'Total categories: ≥90 Elite / High talent · 75–89 Excellent · 60–74 Good / Potential · 45–59 Average · 30–44 Below Average · &lt;30 Poor. Correlated components (e.g. right and left ankle; arm span, arm length, forearm, and hand) are averaged into one component. Weights and points can be changed in the CONFIGURATION section of the script.'
+    : 'Kategori total: ≥90 Elite / Talent unggul · 75–89 Excellent · 60–74 Good / Berpotensi · 45–59 Average · 30–44 Below Average · &lt;30 Poor. Komponen yang saling berkorelasi (mis. ankle kanan dan kiri; rentang lengan, panjang lengan, lengan bawah, dan tangan) dirata-ratakan menjadi satu komponen. Weight dan poin dapat diubah di bagian KONFIGURASI pada skrip.') + '</p>';
+  return h;
+}
+function renderNorma(){
+  ['vj','slj','mb','bsq','fsq','sp20','hg'].forEach(function(k){ $('norma-' + k).innerHTML = normaTable(NORMS[k]); });
+  $('norma-skor').innerHTML = skorHtml();
+}
+
+/* =====================================================================
+   SIMPAN / EKSPOR / RESET / CETAK
+   ===================================================================== */
+var SK = 'pb_ab_v3_daftar';
+var IN_IDS = ['nama','asal','jk','tgl-lahir','tgl','usia','tinggi','berat','tangan','vj','slj','mb','bsq','bsq-reps','fsq','fsq-reps','ssq','fsp','sp20','hg',
+  'ankleR','ankleL','shoulder','hip','frontrack','thoracic','endo','meso','ecto','sitH','armSpan','armLen','forearm','hand','shoulderWidth','wrist','catatan'];
+var IN_LBL = {nama:'Nama',asal:'Asal',jk:'JK','tgl-lahir':'Tgl lahir',tgl:'Tgl tes',usia:'Usia',tinggi:'TB (cm)',berat:'BB (kg)',tangan:'Tangan dominan',
+  vj:'VJ (cm)',slj:'SLJ (cm)',mb:'MB 2kg (m)',bsq:'Back Squat (kg)','bsq-reps':'BSQ reps',fsq:'Front Squat (kg)','fsq-reps':'FSQ reps',ssq:'Snatch squat (1-10)',fsp:'Front pos (1-10)',
+  sp20:'Sprint 20m (dtk)',hg:'Handgrip (kg)',ankleR:'Right Ankle (cm)',ankleL:'Left Ankle (cm)',shoulder:'Shoulder (1-5)',hip:'Hip (1-5)',frontrack:'Front rack (1-5)',thoracic:'Thoracic (1-5)',
+  endo:'Endo',meso:'Meso',ecto:'Ecto',sitH:'Sitting Height (cm)',armSpan:'Arm span (cm)',armLen:'Arm Length (cm)',forearm:'Lengan bawah (cm)',hand:'Hand Length (cm)',
+  shoulderWidth:'Lebar bahu (cm)',wrist:'Lingkar pergelangan (cm)',catatan:'Catatan'};
+
+function loadList(){ try { return JSON.parse(localStorage.getItem(SK) || '[]'); } catch (e) { return []; } }
+function saveList(a){ try { localStorage.setItem(SK, JSON.stringify(a)); return true; } catch (e) { return false; } }
+function msg(t, bad){ var el = $('save-msg'); el.textContent = t; el.className = bad ? 'warn noprint' : 'okc noprint'; }
+
+function currentRecord(){
+  var ds = domainScores(), tot = totalInfo(ds), row = [];
+  row.push(['Mode Tes', TEST_MODE==='pplp'?'Seleksi Sekolah Angkat Besi':'Talent Identification']);
+  IN_IDS.forEach(function(id){ row.push([IN_LBL[id], $(id).value]); });
+  if(TEST_MODE==='pplp'){ PPLP_IDS.forEach(function(id){ var e=$(id); if(e) row.push([id,e.value]); }); }
+  Object.keys(NAMES).forEach(function(k){ row.push(['Hasil ' + NAMES[k], RES[k] ? $(k + '-result').textContent : '']); });
+  ds.forEach(function(d){ row.push(['Skor ' + d.n, d.score === null ? '' : Math.round(d.score)]); });
+  row.push(['Skor total', tot.score === null ? '' : tot.score]);
+  row.push(['Kategori total', tot.score === null ? '' : scoreLevel(tot.score)[0]]);
+  row.push(['Weight terisi (%)', tot.coverage]);
+  row.push(['Skrining (dari 4)', calcScreen()]);
+  row.push(['Status maturasi', $('mat-status').textContent === '—' ? '' : $('mat-status').textContent]);
+  row.push(['Selisih PHV (th)', $('mat-offset').textContent === '—' ? '' : $('mat-offset').textContent]);
+  return row;
+}
+function csvCell(v){
+  var s = String(v === null || v === undefined ? '' : v);
+  if (/^-?\d+\.\d+$/.test(s)) s = s.replace('.', ',');     // desimal koma untuk Excel Indonesia
+  return '"' + s.replace(/"/g, '""') + '"';
+}
+function buildCSV(rows){
+  var head = rows[0].map(function(c){ return csvCell(c[0]); }).join(';');
+  var body = rows.map(function(r){ return r.map(function(c){ return csvCell(c[1]); }).join(';'); });
+  return 'sep=;\r\n' + head + '\r\n' + body.join('\r\n');
+}
+function todayStr(){
+  var d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function fieldVal(row, label){
+  for (var i = 0; i < row.length; i++){ if (row[i][0] === label) return row[i][1]; }
+  return undefined;
+}
+function simpan(){
+  if (!$('nama').value.trim()){
+    msg(LANG==='en' ? 'Enter the athlete name before saving.' : 'Isi nama athlete dulu sebelum menyimpan.', true);
+    return;
+  }
+  var list = loadList(), rec = currentRecord(), nm = $('nama').value.trim().toLowerCase(), tg = $('tgl').value, idx = -1;
+  list.forEach(function(r, i){ if (String(fieldVal(r,'Nama') || '').trim().toLowerCase() === nm && fieldVal(r,'Tgl tes') === tg) idx = i; });
+  if (idx >= 0) list[idx] = rec; else list.push(rec);
+  if (saveList(list)){
+    msg(LANG==='en'
+      ? ((idx >= 0 ? 'Data updated. ' : 'Saved. ') + 'Total ' + list.length + ' athlete(s) in the list.')
+      : ((idx >= 0 ? 'Data diperbarui. ' : 'Tersimpan. ') + 'Total ' + list.length + ' athlete di daftar.'));
+  } else {
+    msg(LANG==='en' ? 'The browser rejected storage. Use Download CSV for this athlete.' : 'Browser menolak penyimpanan. Gunakan Unduh CSV untuk athlete ini.', true);
+  }
+}
+function unduh(){
+  var list = loadList(), rows = list.length ? list : [currentRecord()];
+  var blob = new Blob(['\uFEFF' + buildCSV(rows)], {type:'text/csv;charset=utf-8'});
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'hasil_pemanduan_bakat_AB_' + todayStr() + '.csv';
+  document.body.appendChild(a); a.click(); a.remove();
+  msg(LANG==='en'
+    ? ('CSV downloaded (' + rows.length + ' athlete(s)' + (list.length ? '' : ', current form only') + ').')
+    : ('CSV diunduh (' + rows.length + ' athlete' + (list.length ? '' : ', hanya isian saat ini') + ').'));
+}
+function hapusDaftar(){
+  if (!loadList().length){
+    msg(LANG==='en' ? 'The saved list is already empty.' : 'Daftar tersimpan sudah kosong.');
+    return;
+  }
+  var ok = confirm(LANG==='en'
+    ? 'Delete ALL athletes saved in this browser? Download the CSV first if needed.'
+    : 'Hapus SEMUA athlete yang tersimpan di browser ini? Unduh CSV dulu bila perlu.');
+  if (ok){ saveList([]); msg(LANG==='en' ? 'List deleted.' : 'Daftar dihapus.'); }
+}
+function reset(){
+  var ok = confirm(LANG==='en'
+    ? 'Clear all entries for this athlete? (The saved list will not be deleted)'
+    : 'Kosongkan semua isian athlete ini? (Daftar tersimpan tidak terhapus)');
+  if (!ok) return;
+  IN_IDS.forEach(function(id){ var el = $(id); if (id === 'jk') el.value = 'Putra'; else if (id === 'tangan') el.value = 'Kanan'; else if (id !== 'tgl') el.value = ''; });
+  ['endo','meso','ecto'].forEach(function(id){ $(id).value = ''; });
+  PPLP_IDS.forEach(function(id){var e=$(id);if(e)e.value='';});
+  [1,2,3,4].forEach(function(i){ $('scr' + i).checked = false; });
+  PPLP_NUM = {};
+  msg('');
+  updateAll();
+  window.scrollTo(0, 0);
+}
+function cetak(summaryOnly){
+  document.body.classList.toggle('print-sum', !!summaryOnly);
+  window.print();
+}
+
+/* =====================================================================
+   INISIALISASI
+   ===================================================================== */
+
+/* ===== V4 BILINGUAL LANGUAGE LAYER — COMPLETE ===== */
+var LANG='id';
+var EN={
+/* ===== VERIFIED ENGLISH TERMINOLOGY / ATHLETE INFORMATION ===== */
+'Informasi Data Diri':'ATHLETE PERSONAL INFORMATION','Data Diri':'ATHLETE PERSONAL INFORMATION','Data Diri Atlet':'ATHLETE PERSONAL INFORMATION',
+'Nama':'Name','Nama lengkap':'Full name','Asal':'Origin','Asal (sekolah / klub)':'Origin (school / club)',
+'Tanggal lahir':'Date of birth','Tgl lahir':'Date of birth','Tanggal tes':'Test date','Tgl tes':'Test date',
+'Usia':'Age','usia':'age','Usia (th, otomatis bila tanggal lahir diisi)':'Age (years; automatically calculated from date of birth)',
+'Jenis kelamin':'Sex','JK':'Sex','Putra':'Boys','Putri':'Girls','Laki-laki':'Male','Perempuan':'Female',
+'Tinggi badan':'Height','Tinggi badan (cm)':'Height (cm)','TB (cm)':'Height (cm)',
+'Berat badan':'Body weight','Berat badan (kg)':'Body weight (kg)','BB (kg)':'Body weight (kg)',
+'Tangan dominan':'Dominant hand','Tangan':'Hand','Kanan':'Right','Kiri':'Left',
+'Sekolah':'School','Klub':'Club','Daerah':'Region','Nomor':'Number','Kode athlete':'Athlete ID',
+'Strengyr':'Strength','Strenght':'Strength','Strength':'Strength','strength':'strength',
+'Anyrropometry':'Anthropometry','Antropometry':'Anthropometry','Anthropometri':'Anthropometry','antropometri':'anthropometry',
+'Teknik':'Technique','Mobility':'Mobility','Power':'Power','Kecepatan':'Speed','Grip':'Grip',
+'Informasi':'Information','Kategori':'Category','Hasil':'Result','Skor':'Score','Nilai':'Value',
+
+'Usia':'Age','usia':'age','Anthropometry':'Anthropometry','antropometri':'anthropometry','Strength':'Strength','strength':'strength','Teknik':'Technique','Mobility':'Mobility','Jenis kelamin':'Sex','Putra':'Boys','Putri':'Girls','Kategori':'Category','Laki-laki':'Male','Perempuan':'Female',
+'Pemanduan Bakat Cabang Angkat Besi · Form Tes + Norma V4':'Weightlifting Talent Identification · Test Form + Norms V4',
+'FORM TES + NORMA · V4':'TEST FORM + NORMS · V4','PEMANDUAN BAKAT':'TALENT IDENTIFICATION','CABANG ANGKAT BESI':'WEIGHTLIFTING','Power · Strength · Technique · Anthropometry · Mobility':'Power · Strength · Technique · Anthropometry · Mobility','BY : HARI SETIAWAN':'BY : HARI SETIAWAN',
+'Mulai Tes':'Start Test','FORM TES + NORMA':'TEST FORM + NORMS','Pemanduan Bakat Cabang Angkat Besi':'Weightlifting Talent Identification','PILIH BAHASA & MODE TES':'LANGUAGE & TEST MODE','Pilih bahasa terlebih dahulu, kemudian pilih jenis tes yang akan digunakan.':'Select the language first, then choose the test mode.','Bahasa':'Language','Mode Tes':'Test Mode','Pemanduan Bakat':'Talent Identification','Seleksi Sekolah Angkat Besi':'Weightlifting School Selection','Isi kolom kuning → nilai otomatis. Norma dan cara hitung skor total ada di bagian 6.':'Fill in the yellow fields → values are calculated automatically. Norms and total-score calculation are in section 6.',
+'Navigasi bagian':'Section Navigation','Form Tes':'Test Form','Mobility':'Mobility','Somatotipe':'Somatotype','Anthropometry':'Anthropometry','Ringkasan':'Summary','Norma':'Norms',
+'Form Tes Interaktif':'Interactive Test Form','Data Diri Atlet':'ATHLETE PERSONAL INFORMATION','Nama':'Name','Asal (sekolah / klub)':'Origin (school / club)','Tanggal lahir':'Date of birth','Tanggal tes':'Test date','Usia (th, otomatis bila tanggal lahir diisi)':'Age (years, automatic when date of birth is entered)','Jenis kelamin':'Sex','Putra':'Boys','Putri':'Girls','Tinggi badan (cm)':'Height (cm)','Berat badan (kg)':'Body weight (kg)','Tangan dominan':'Dominant hand','Kanan':'Right','Kiri':'Left',
+'Skrining Kesiapan Tes (ringkas)':'Test Readiness Screening (Brief)','Centang sebelum tes beban. Ini pemeriksaan awal di lapangan, bukan pengganti pemeriksaan medis.':'Check before load testing. This is an initial field screening, not a substitute for medical examination.','Tidak ada nyeri dada, sesak, atau pingsan saat/sesudah olahraga.':'No chest pain, shortness of breath, or fainting during/after exercise.','Tidak ada cedera aktif atau nyeri (punggung, lutut, bahu, pergelangan) hari ini.':'No active injury or pain (back, knee, shoulder, wrist) today.','Sudah ada izin orang tua/wali atau pihak sekolah/klub.':'Parent/guardian or school/club permission has been obtained.','Pemanasan standar sudah dilakukan dan ada pengawas di area tes.':'Standard warm-up has been completed and a supervisor is present in the testing area.','Catatan cedera / kondisi khusus (opsional)':'Injury notes / special conditions (optional)',
+'Power':'Power','Saran protokol':'Protocol guidance','Pemanasan 5–10 menit, lalu 2–3 percobaan dan catat yang terbaik. Samakan cara tes (alat ukur, ayunan lengan, jenis lemparan) dengan sumber norma yang dipakai. Vertical jump: countermovement jump, ukur dengan jump mat/Vertec/aplikasi terkalibrasi. Standing long jump: tolakan dua kaki, ukur dari garis tolak ke tumit terdekat. Medicine ball 2 kg: catat jenis lemparan (misalnya overhead ke belakang) dan pakai jenis yang sama di setiap sesi.':'Warm up for 5–10 minutes, then perform 2–3 trials and record the best result. Standardize the test method (measuring device, arm swing, throwing technique) to match the norm source. Vertical jump: countermovement jump, measured with a jump mat/Vertec/calibrated app. Standing long jump: two-foot take-off, measure from the take-off line to the nearest heel. 2 kg medicine ball: record the throwing technique (for example, overhead backward throw) and use the same technique in every session.',
+'Vertical Jump / CMJ (cm)':'Vertical Jump / CMJ (cm)','Tinggi lompatan (cm)':'Jump height (cm)','Nilai':'Value','Standing Long Jump (cm)':'Standing Long Jump (cm)','Jarak (cm)':'Distance (cm)','Medicine Ball 2 kg (meter)':'2 kg Medicine Ball (meters)','Jarak (m)':'Distance (m)',
+'Strength':'Strength','Isi beban terberat yang bisa diangkat dengan teknik baik dan Reps = 1 (1RM). Untuk athlete muda atau yang belum siap 1RM, isi beban dan jumlah repetisi (misalnya 3–5RM, maksimal 10): 1RM diperkirakan dengan rumus Epley (beban × (1 + reps/30)) dan nilai ×BW dihitung dari perkiraan itu. Lakukan hanya bila skrining kesiapan terpenuhi.':'Enter the heaviest load that can be lifted with good technique and Reps = 1 (1RM). For young athletes or athletes not ready for 1RM testing, enter the load and repetitions (for example, 3–5RM, maximum 10): 1RM is estimated using the Epley formula (load × (1 + reps/30)), and the ×BW value is calculated from that estimate. Perform this only when the readiness screening is complete.',
+'Back Squat':'Back Squat','Front Squat':'Front Squat','Beban (kg)':'Load (kg)','Reps (1 = 1RM)':'Reps (1 = 1RM)','× BW':'× BW',
+'Teknik':'Technique','Skor dinilai oleh coach yang sama untuk semua athlete, skala 1–10 (boleh 0,5). Acuan assessment ada di bagian Norma.':'The same coach should rate all athletes on a 1–10 scale (0.5 increments allowed). Rating criteria are provided in the Norms section.','Snatch Squat / Overhead Squat Quality (1–10)':'Snatch Squat / Overhead Squat Quality (1–10)','Skor observasi':'Observation score','Front Squat Position Quality (1–10)':'Front Squat Position Quality (1–10)',
+'Speed & Grip':'Speed & Grip','Sprint 20 m: start berdiri (kaki depan di belakang garis); catat alat ukurnya, timing gate lebih akurat daripada stopwatch. Handgrip: tangan dominan, siku lurus di sisi tubuh, terbaik dari 2–3 percobaan, dinamometer terkalibrasi. Nilai ini dibandingkan dengan norma per usia dan jenis kelamin.':'20 m sprint: standing start (front foot behind the line); record the timing device, as timing gates are more accurate than a stopwatch. Handgrip: dominant hand, elbow straight at the side, best of 2–3 trials, calibrated dynamometer. The result is compared with age- and sex-specific norms.','Sprint 20 m (detik)':'20 m Sprint (seconds)','Waktu (dtk)':'Time (sec)','Handgrip Strength (kg)':'Handgrip Strength (kg)','Kekuatan tangan dominan (kg)':'Dominant-hand grip strength (kg)',
+'Fleksibilitas, Mobility & Teknik':'Flexibility, Mobility & Technique','Ankle Dorsiflexion — Knee-to-Wall / Weight Bearing Lunge (cm)':'Ankle Dorsiflexion — Knee-to-Wall / Weight Bearing Lunge (cm)','Jarak jari kaki ke dinding saat lutut menyentuh dinding, heel tetap flat. Sekitar 10–12 cm dibutuhkan untuk deep squat.':'Distance from the toes to the wall when the knee touches the wall, with the heel flat. About 10–12 cm is needed for a deep squat.','Right Ankle (cm)':'Right leg (cm)','Left Ankle (cm)':'Left leg (cm)','Right Score':'Right value','Left Score':'Left value',
+'Shoulder Flexion / Overhead Position (skor 1–5)':'Shoulder Flexion / Overhead Position (score 1–5)','Bisa angkat lengan lurus overhead menyentuh dinding tanpa arch punggung berlebih?':'Can you raise the arms straight overhead to touch the wall without excessive back arching?','Skor (1–5)':'Score (1–5)','Hip Mobility / Deep Squat Stance (skor 1–5)':'Hip Mobility / Deep Squat Stance (score 1–5)','Bisa deep squat dengan kaki flat, lutut searah jari kaki, tanpa butt-wink berat?':'Can you perform a deep squat with feet flat, knees aligned with the toes, without a pronounced butt-wink?','Front Rack / Wrist & Elbow Position (skor 1–5)':'Front Rack / Wrist & Elbow Position (score 1–5)','Bisa posisi front rack nyaman (siku tinggi, bar di bahu, ekstensi pergelangan cukup)?':'Can you maintain a comfortable front rack position (high elbows, bar on the shoulders, sufficient wrist extension)?','Thoracic Extension (skor 1–5)':'Thoracic Extension (score 1–5)','Bisa menjaga torso tegak di deep squat + bar overhead tanpa ekstensi lumbal berlebih?':'Can you keep the torso upright in a deep squat with the bar overhead without excessive lumbar extension?',
+'Somatotipe (estimasi visual)':'Somatotype (visual estimate)','Isi tiap komponen 1–7 (1 = sangat rendah, 7 = sangat tinggi) dengan estimasi visual dan proporsi tubuh. Ini assessment subjektif dengan keandalan rendah, sehingga weightnya di skor total kecil. Untuk hasil yang sahih gunakan metode Heath-Carter lengkap (skinfold, lebar tulang, lingkar otot).':'Enter each component from 1–7 (1 = very low, 7 = very high) using visual estimation and body proportions. This is a subjective assessment with low reliability, so its weight in the total score is small. For a more valid result, use the complete Heath-Carter method (skinfolds, bone breadths, and muscle girths).','Endomorphy (lemak / kebulatan)':'Endomorphy (fatness / roundness)','1–2 rendah · 3–4 sedang · 5–7 tinggi':'1–2 low · 3–4 moderate · 5–7 high','Mesomorphy (otot / kekokohan rangka)':'Mesomorphy (muscularity / skeletal robustness)','Ideal angkat besi: ≥5,5 dan dominan':'Weightlifting ideal: ≥5.5 and dominant','Ectomorphy (kelangsingan / linearitas)':'Ectomorphy (leanness / linearity)','Klasifikasi somatotipe':'Somatotype classification','Penilaian untuk angkat besi':'Weightlifting assessment','Cara estimasi cepat (tanpa skinfold caliper):':'Quick estimation method (without a skinfold caliper):','Mesomorph tinggi':'High mesomorphy','Endomorph tinggi':'High endomorphy','Ectomorph tinggi':'High ectomorphy','bahu lebar, otot terlihat, rangka kokoh, pinggang relatif sempit':'broad shoulders, visible musculature, robust frame, relatively narrow waist','cenderung berlemak, bentuk bulat':'tends to carry more fat, rounded shape','sangat kurus, lengan/kaki panjang, sulit menambah massa':'very lean, long arms/legs, difficult to gain mass','Ideal angkat besi:':'Weightlifting ideal:','mesomorph dominant':'mesomorph dominant','Kelas ringan sering Meso-Ecto, kelas berat Meso-Endo.':'Lightweight classes are often Meso-Ecto; heavyweight classes are often Meso-Endo.',
+'Anthropometry':'Anthropometry','Body Segment Measurements (cm)':'Body-segment measurements (cm)','Height is taken from Athlete Information. All ratios are calculated relative to body height.':'Height is taken from Athlete Personal Information. All ratios are calculated relative to height.','Sitting Height (cm)':'Sitting height (cm)','Duduk tegak di bangku, dasar bangku sampai puncak kepala':'Sit upright on a bench, measuring from the bench surface to the top of the head','Rentang lengan / arm span (cm)':'Arm span (cm)','Ujung jari tengah kiri ke kanan, lengan lurus ke samping':'From the tip of the left middle finger to the right middle finger, with arms extended sideways','Arm Length (cm)':'Arm length (cm)','Akromion (puncak bahu) sampai ujung jari tengah':'From the acromion (top of the shoulder) to the tip of the middle finger','Forearm Length (cm)':'Forearm length (cm)','Siku (radiale) sampai pergelangan (stylion)':'From the elbow (radiale) to the wrist (stylion)','Hand Length (cm)':'Hand length (cm)','Lipatan pergelangan sampai ujung jari tengah (sudah termasuk jari)':'From the wrist crease to the tip of the middle finger (including the finger)','Biacromial Shoulder Breadth (cm)':'Biacromial shoulder breadth (cm)','Jarak antar akromion kiri-kanan (bukan lebar otot deltoid)':'Distance between the left and right acromia (not deltoid muscle breadth)','Wrist Circumference (cm)':'Wrist circumference (cm)','Tepat di atas tonjolan tulang stylion':'Immediately above the stylion bony prominence','Rasio & assessment otomatis':'Ratios & automatic assessment','Tinggi duduk / tinggi badan':'Sitting height / height','Rentang lengan / tinggi badan':'Arm span / height','Panjang lengan / tinggi (%)':'Arm length / height (%)','Lengan bawah / tinggi (%)':'Forearm / height (%)','Panjang tangan / tinggi (%)':'Hand length / height (%)','Lebar bahu / tinggi (%)':'Shoulder breadth / height (%)','Lingkar pergelangan / tinggi (%)':'Wrist circumference / height (%)','Preferensi angkat besi: torso relatif panjang, lengan relatif pendek, bahu relatif lebar, tangan dan pergelangan besar. Ambang lengkap dan status validasinya ada di bagian Norma.':'Weightlifting preference: relatively long torso, relatively short arms, relatively broad shoulders, large hands and wrists. Full thresholds and validation status are provided in the Norms section.','Estimasi maturasi biologis (informasi, tidak masuk skor)':'Biological maturity estimate (informational; not scored)','Dihitung dari usia, tinggi badan, berat badan, dan tinggi duduk dengan persamaan Mirwald (2002). Selisih terhadap puncak kecepatan tinggi badan (PHV) memiliki galat sekitar ±0,6 tahun, jadi pakai sebagai gambaran kasar. Isi tanggal lahir agar usia desimal akurat; tanpa itu usia dianggap usia bulat + 0,5.':'Calculated from age, height, body weight, and sitting height using the Mirwald (2002) equation. The difference from peak height velocity (PHV) has an error of about ±0.6 years, so use it only as a rough estimate. Enter date of birth for accurate decimal age; otherwise age is treated as whole age + 0.5.','Selisih terhadap PHV':'Difference from PHV','Perkiraan usia PHV':'Estimated PHV age','Status':'Status',
+'Ringkasan Hasil Otomatis':'Automatic Results Summary','Total nilai talent ID':'Total Talent ID Score','/ 100':'/ 100','Isi data tes untuk melihat skor.':'Enter test data to view the score.','Isi data di atas untuk melihat ringkasan.':'Enter the data above to view the summary.','Cetak ringkasan':'Print Summary','Cetak halaman penuh':'Print Full Page','Simpan ke daftar':'Save to List','Unduh CSV':'Download CSV','Hapus daftar tersimpan':'Clear Saved List','Atlet baru (kosongkan isian)':'New Athlete (Clear Form)','Daftar tersimpan berada di browser perangkat ini saja. Unduh CSV secara berkala sebagai cadangan (dibuka di Excel dengan pemisah titik koma).':'The saved list is stored only in this device browser. Download the CSV regularly as a backup (open it in Excel using semicolon separators).',
+'Norma & Penjelasan (cek ulang hasil)':'Norms & Explanation (Review Results)','Cara hitung skor total':'Total Score Calculation','Skor total hanya dihitung bila data minimum terpenuhi.':'The total score is calculated only when the minimum data requirement is met.','Power — Vertical Jump (cm)':'Power — Vertical Jump (cm)','Sumber: Taylor et al. (English schoolchildren) + adaptasi junior. Angka desimal jatuh ke kelompok di bawahnya (misalnya 22,5 cm termasuk kelompok 20–22).':'Source: Taylor et al. (English schoolchildren) + junior adaptation. Decimal values fall into the lower group (for example, 22.5 cm belongs to the 20–22 group).','Power — Standing Long Jump (cm)':'Power — Standing Long Jump (cm)','Norma ini hanya punya 5 kategori: kategori teratas menggabungkan Excellent dan Elite, dan dihitung 92 poin (di antara Excellent 85 dan Elite 100).':'This norm has only 5 categories: the top category combines Excellent and Elite and is scored as 92 points (between Excellent 85 and Elite 100).','Power — Medicine Ball 2 kg (m)':'Power — 2 kg Medicine Ball (m)','Kategori teratas menggabungkan Excellent dan Elite (92 poin). Kelompok usia MB memang hanya dua: ≤13 dan ≥14.':'The top category combines Excellent and Elite (92 points). The medicine-ball age groups are only two: ≤13 and ≥14.','Strength — Back Squat & Front Squat (× Body Weight) per usia':'Strength — Back Squat & Front Squat (× Body Weight) by age','Norma relatif disesuaikan usia karena athlete muda masih dalam fase teknik dan maturasi. Nilai ×BW dihitung dari 1RM atau perkiraan 1RM (Epley).':'Relative norms are adjusted by age because young athletes are still developing technique and maturation. The ×BW value is calculated from 1RM or estimated 1RM (Epley).','Front Squat kira-kira 80–92% kapasitas Back Squat; norma di atas sudah disesuaikan.':'Front Squat is approximately 80–92% of Back Squat capacity; the norms above have already been adjusted.','Kecepatan — Sprint 20 m (detik, makin kecil makin baik)':'Speed — 20 m Sprint (seconds; lower is better)','Kategori Below dibatasi 0,30 dtk di atas batas Average; lebih lambat dari itu = Poor.':'The Below category is limited to 0.30 seconds above the Average threshold; slower than that = Poor.','Grip — Handgrip, tangan dominan (kg)':'Grip — Dominant-hand Handgrip (kg)','Perlu verifikasi sumber: norma usia 13 dan 14 identik, dan naik tajam dari usia 12 ke 13 (batas Average 25 → 35 kg). Bila ada data pembanding, periksa baris ini.':'Source verification is needed: the age-13 and age-14 norms are identical, with a sharp increase from age 12 to 13 (Average threshold 25 → 35 kg). If comparison data are available, review this row.','Teknik — Snatch Squat / Overhead Squat & Front Position (skor 1–10)':'Technique — Snatch Squat / Overhead Squat & Front Position (score 1–10)','9–10 Elite':'9–10 Elite','Deep squat penuh, torso tegak, bar stabil overhead, kaki flat.':'Full-depth squat, upright torso, stable bar overhead, feet flat.','7–8 Excellent':'7–8 Excellent','Depth baik, kontrol bagus, sedikit goyangan.':'Good depth, good control, slight wobble.','5–6 Good':'5–6 Good','Parallel atau sedikit di bawah, masih stabil.':'Parallel or slightly below, still stable.','3–4 Average':'3–4 Average','Depth terbatas / torso condong / tumit naik.':'Limited depth / leaning torso / heels rising.','1–2 Poor':'1–2 Poor','Tidak mampu mencapai posisi aman.':'Unable to reach a safe position.',
+'Anthropometry — Preferensi untuk Angkat Besi':'Anthropometry — Weightlifting Preferences','Tinggi duduk / tinggi':'Sitting height / height','Torso relatif panjang menguntungkan posisi tegak di squat dan receiving.':'A relatively long torso can support an upright squat and receiving position.','Penilaian:':'Assessment:','≥0,54 sangat baik · 0,52–0,539 baik · 0,50–0,519 rata-rata · <0,50 kurang ideal.':'≥0.54 very good · 0.52–0.539 good · 0.50–0.519 average · <0.50 less ideal.','Rentang lengan / tinggi':'Arm span / height','Lengan relatif pendek mengurangi perpindahan vertikal bar.':'Relatively short arms reduce the barbell travel distance.','≤1,00 sangat baik · ≤1,02 baik · ≤1,05 rata-rata · >1,05 kurang ideal.':'≤1.00 very good · ≤1.02 good · ≤1.05 average · >1.05 less ideal.','Panjang lengan / tinggi (%)':'Arm length / height (%)','Lebih pendek menguntungkan lockout snatch.':'Shorter arms may be advantageous for the snatch lockout.','≤44% baik · 44–46% rata-rata · >46% panjang.':'≤44% good · 44–46% average · >46% long.','Lengan bawah / tinggi (%)':'Forearm / height (%)','Junior elite AS sekitar 16,4% (sumber V2).':'U.S. junior elite approximately 16.4% (V2 source).','15,5–17,5% baik · 14,5–18,5% rata-rata · di luar itu kurang ideal.':'15.5–17.5% good · 14.5–18.5% average · outside this range less ideal.','Panjang tangan / tinggi (%)':'Hand length / height (%)','Tangan besar mendukung hook grip.':'Larger hands may support the hook grip.','Ambang sementara.':'Provisional threshold.','≥11,0% besar (baik) · 10,0–10,9% rata-rata · <10,0% kecil.':'≥11.0% large (good) · 10.0–10.9% average · <10.0% small.','Lebar bahu biakromial / tinggi (%)':'Biacromial shoulder breadth / height (%)','Bahu relatif lebar = indikator mesomorphy dan stabilitas overhead.':'Relatively broad shoulders are an indicator of mesomorphy and overhead stability.','Putra ≥24,0% baik, ≥22,5% rata-rata · Putri ≥23,0% baik, ≥21,5% rata-rata.':'Boys ≥24.0% good, ≥22.5% average · Girls ≥23.0% good, ≥21.5% average.','Lingkar pergelangan / tinggi (%)':'Wrist circumference / height (%)','Berkorelasi positif dengan snatch dan C&J (Pourrahim et al.); menandakan rangka lebih kokoh. Diturunkan dari ambang absolut V2 (Putra 17,5/16,0 cm; Putri 15,5/14,0 cm) dengan tinggi acuan dewasa 175/162 cm agar tidak merugikan athlete muda.':'Positively correlated with snatch and C&J (Pourrahim et al.); may indicate a more robust frame. Derived from V2 absolute thresholds (Boys 17.5/16.0 cm; Girls 15.5/14.0 cm) using adult reference heights of 175/162 cm to avoid disadvantaging young athletes.','Putra ≥10,0% besar, ≥9,1% rata-rata · Putri ≥9,6% besar, ≥8,6% rata-rata.':'Boys ≥10.0% large, ≥9.1% average · Girls ≥9.6% large, ≥8.6% average.','Sumber: Fry et al., Pourrahim Ghouroghchi et al., data biakromial CDC, tinjauan Buñay-Ruilova, literatur somatotype weightlifters. Dalam skor total, rentang lengan, panjang lengan, lengan bawah, dan panjang tangan dirata-ratakan sebagai satu komponen "proporsi lengan" karena saling berkorelasi.':'Sources: Fry et al., Pourrahim Ghouroghchi et al., CDC biacromial data, Buñay-Ruilova review, and weightlifter somatotype literature. In the total score, arm span, arm length, forearm length, and hand length are averaged as one "arm proportion" component because they are correlated.',
+'Somatotipe — Norma untuk Angkat Besi':'Somatotype — Weightlifting Norms','Ideal':'Ideal','Mesomorph dominant':'Mesomorph dominant','(contoh 2–5,5–2, 3–6–1,5). Kategori ELITE di form: Meso ≥5,5 dan tertinggi.':'(examples 2–5.5–2, 3–6–1.5). The ELITE category in the form: Meso ≥5.5 and highest.','Kelas ringan':'Lightweight classes','Sering Meso-Ectomorph':'Often Meso-Ectomorph','Kelas berat':'Heavyweight classes','Sering Meso-Endomorph':'Often Meso-Endomorph','Sumber: literatur somatotype weightlifters (dominasi mesomorph konsisten di hampir semua studi junior dan elite). Metode Heath-Carter.':'Source: weightlifter somatotype literature (mesomorph dominance is consistent across most junior and elite studies). Heath-Carter method.',
+'Flexibility & Mobility — Standards & Evaluation':'Flexibility & Mobility — Norms & Assessment','Ankle Dorsiflexion (Knee-to-Wall)':'Ankle Dorsiflexion (Knee-to-Wall)','≥12 cm Elite · 10–11,9 Excellent · 8–9,9 Good · 6–7,9 Average · 4–5,9 Below · <4 Poor.':'≥12 cm Elite · 10–11.9 Excellent · 8–9.9 Good · 6–7.9 Average · 4–5.9 Below · <4 Poor.','Sekitar 10,75 cm dibutuhkan untuk deep squat. Asimetri kanan-kiri ≥2 cm perlu perhatian. Dalam skor, kanan dan kiri dirata-ratakan.':'About 10.75 cm is needed for a deep squat. Right-left asymmetry ≥2 cm requires attention. In scoring, right and left are averaged.','Skor 1–5 diubah menjadi nilai: 5 = Elite, 4 = Good, 3 = Average, 2 = Below, 1 = Poor.':'Scores 1–5 are converted to ratings: 5 = Elite, 4 = Good, 3 = Average, 2 = Below, 1 = Poor.','Shoulder Flexion / Overhead':'Shoulder Flexion / Overhead','5 = penuh, tanpa kompensasi · 4 = hampir penuh, kompensasi ringan · 3 = terbatas sedang, arch nyata · 2 = terbatas berat · 1 = tidak bisa overhead dengan aman.':'5 = full, no compensation · 4 = nearly full, mild compensation · 3 = moderately limited, clear arch · 2 = severely limited · 1 = cannot overhead safely.','Hip Mobility / Deep Squat':'Hip Mobility / Deep Squat','5 = depth penuh, kaki flat, tanpa butt-wink · 4 = depth baik, butt-wink ringan · 3 = sebatas parallel · 2 = di atas parallel atau tumit naik · 1 = tidak bisa squat dalam.':'5 = full depth, feet flat, no butt-wink · 4 = good depth, mild butt-wink · 3 = parallel depth · 2 = above parallel or heels rise · 1 = cannot deep squat.','Front Rack Position':'Front Rack Position','5 = siku tinggi, bar nyaman · 4 = nyaman, siku sedikit turun · 3 = bisa tapi siku turun jelas · 2 = bar tertahan tidak nyaman · 1 = tidak bisa/tidak aman.':'5 = high elbows, bar comfortable · 4 = comfortable, elbows slightly lower · 3 = possible but elbows clearly lower · 2 = bar held uncomfortably · 1 = cannot / unsafe.','Thoracic Extension':'Thoracic Extension','5 = torso tegak, bar overhead stabil · 4 = sedikit condong · 3 = condong sedang · 2 = condong jelas + kompensasi lumbal · 1 = kompensasi berat.':'5 = upright torso, stable bar overhead · 4 = slight lean · 3 = moderate lean · 2 = clear lean + lumbar compensation · 1 = severe compensation.','Referensi: Barbell Physio, literatur Weight Bearing Lunge Test, Quinn Henoch, kriteria overhead squat NASM.':'References: Barbell Physio, Weight Bearing Lunge Test literature, Quinn Henoch, and NASM overhead squat criteria.','Catatan penting:':'Important note:','norma antropometri dan mobilitas adalah preferensi biomekanik, bukan batas mutlak. Atlet dengan proporsi atau mobilitas "kurang ideal" tetap bisa menjadi elite bila power, teknik, dan kerja kerasnya unggul; gunakan sebagai salah satu faktor screening.':'anthropometric and mobility norms are biomechanical preferences, not absolute limits. An athlete with "less ideal" proportions or mobility can still become elite if power, technique, and training are excellent; use these as one screening factor.','Status validasi:':'Validation status:','sumber norma SLJ, Medicine Ball, Sprint, dan Handgrip belum tercatat di file ini dan umumnya berasal dari populasi luar negeri. Ambang antropometri yang bertanda "sementara" (tinggi duduk, panjang tangan, lebar bahu) belum divalidasi untuk athlete Indonesia usia 11–15. Kalau sudah punya data tes cukup banyak, bangun norma lokal (persentil) dan gantikan angka di bagian konfigurasi skrip.':'Sources for the SLJ, Medicine Ball, Sprint, and Handgrip norms are not recorded in this file and generally come from non-Indonesian populations. Anthropometric thresholds marked "provisional" (sitting height, hand length, shoulder breadth) have not been validated for Indonesian athletes aged 11–15. When enough test data are available, develop local percentile norms and replace the values in the script configuration.',
+'ELITE / TALENT UNGGUL':'ELITE / HIGH TALENT','GOOD / BERPOTENSI':'GOOD / POTENTIAL','POOR / PERLU PENGEMBANGAN':'POOR / NEEDS DEVELOPMENT','KURANG IDEAL (Ecto tinggi)':'LESS IDEAL (High Ectomorphy)','BELOW / PERLU EVALUASI':'BELOW / NEEDS EVALUATION','Skrining lengkap':'Screening complete','belum lengkap':'not complete','data belum lengkap':'data incomplete','lengkapi data':'complete the data','Tanggal lahir belum diisi':'Date of birth not entered','Usia diisi manual':'Age entered manually','Norma usia menggunakan rentang terdekat':'Age norm uses the nearest available range','Catatan':'Notes','Catatan lapangan':'Field notes','Tidak dinilai':'Not scored','Isi data':'Enter data','Belum ada data':'No data yet','Profil Atlet':'Athlete Profile','Maturity':'Maturity','Kematangan biologis':'Biological maturity','Pra-PHV':'Pre-PHV','Sekitar PHV':'Around PHV','Pasca-PHV':'Post-PHV','dominan':'dominant','seimbang':'balanced','perlu evaluasi':'needs evaluation',
+'Nama lengkap':'Full name','Isi usia':'Enter age','Isi usia (atau tanggal lahir) agar assessment norma berjalan.':'Enter age (or date of birth) so norm assessment can be performed.','Skrining lengkap: tes beban Back/Front Squat terbuka.':'Screening complete: Back/Front Squat load testing is unlocked.',' butir belum dicentang: Back/Front Squat dikunci sampai skrining lengkap.':' item(s) not checked: Back/Front Squat is locked until screening is complete.','⚠ Skrining kesiapan belum lengkap (':'⚠ Test readiness screening incomplete (','Data belum lengkap untuk skor final: ':'Data incomplete for the final score: ','% weight terisi. Semua domain dan komponen wajib harus lengkap.':'% of weighted data completed. All domains and required components must be complete.','% weight terisi':'% of weighted data completed',' · skor sementara, belum diisi: ':' · provisional score; missing: ','Setiap hasil diubah menjadi poin, poin dirata-ratakan per domain, lalu domain digabung menurut weight. ':'Each result is converted to points, points are averaged by domain, and domains are combined according to their weights. ','Skor total final hanya muncul bila seluruh domain dan seluruh komponen wajib terisi (cakupan 100%). Domain tetap ditampilkan agar pemeriksaan data lebih mudah.':'The final total score appears only when all domains and required components are complete (100% coverage). Domains remain visible to make data checking easier.','Weight terisi (%)':'Weighted data completed (%)','Isi nama athlete dulu sebelum menyimpan.':'Enter the athlete name before saving.','Total ':'Total ',' athlete di daftar.':' athlete(s) in the list.','Browser menolak penyimpanan. Gunakan Unduh CSV untuk athlete ini.':'The browser rejected storage. Use Download CSV for this athlete.',' athlete':' athlete(s)','Daftar tersimpan sudah kosong.':'The saved list is already empty.','Hapus SEMUA athlete yang tersimpan di browser ini? Unduh CSV dulu bila perlu.':'Delete ALL athletes saved in this browser? Download the CSV first if needed.','Daftar dihapus.':'List deleted.','Kosongkan semua isian athlete ini? (Daftar tersimpan tidak terhapus)':'Clear all entries for this athlete? (The saved list will not be deleted)','Isi data tes untuk melihat skor.':'Enter test data to view the score.','Data belum cukup: ':'Insufficient data: ','minimal ':'minimum ','Belum diisi: ':'Missing: ',' lengkap':' complete','Tanggal lahir belum diisi':'Date of birth not entered','usia':'age','tes ':'test ','Skrining (dari 4)':'Screening (4 items)','Status maturasi':'Maturity status','Selisih PHV (th)':'PHV difference (yr)','Hasil ':'Result: ','Skor ':'Score: ','Mode Tes':'Test Mode','Pemanduan Bakat':'Talent Identification','Seleksi Sekolah Angkat Besi':'Weightlifting School Selection','SEKOLAH ANGKAT BESI — ATLET YANG SUDAH BERLATIH':'WEIGHTLIFTING SCHOOL — TRAINED ATHLETES','Sekolah Angkat Besi — Atlet yang sudah berlatih':'Weightlifting School — Trained Athletes','Target seleksi diisi tim coach sesuai kelompok usia, jenis kelamin, kelas, dan kebijakan seleksi. Target ini bukan norma nasional bawaan aplikasi.':'Selection targets are set by the coaching staff according to age group, sex, weight class, and selection policy. These targets are not a built-in national norm.','(contoh 2–5,5–2 atau 3–6–1,5)':'(examples 2–5.5–2 or 3–6–1.5)','Cara Hitung Skor Mode Sekolah Angkat Besi (PPLP)':'How Scores Are Calculated — Weightlifting School Mode (PPLP)','Catatan: rumus di bawah ini adalah skala buatan internal aplikasi (belum dikutip dari sumber/penelitian eksternal seperti norma di Mode Pemanduan Bakat). Ambang dan pembagian poinnya bisa disesuaikan di bagian KONFIGURASI pada skrip sesuai kebijakan pelatih/klub.':'Note: the formulas below are internal scales built for this app (not cited from an external source/study, unlike the norms in Talent Identification mode). The thresholds and point breakdown can be adjusted in the CONFIGURATION section of the script according to coach/club policy.',
+'Olympic Lift Performance':'Olympic Lift Performance','Skor = ((Snatch tes ÷ Target Snatch) + (Clean&Jerk tes ÷ Target C&J)) × 50, dibatasi maksimal 100.':'Score = ((Test-day Snatch ÷ Target Snatch) + (Test-day Clean&Jerk ÷ Target C&J)) × 50, capped at 100.','Mengukur seberapa dekat performa atlet saat tes terhadap target seleksi. Skor 100 berarti tepat mencapai kedua target.':'Measures how close the athlete test-day performance is to the selection targets. A score of 100 means both targets were exactly met.',
+'Progression Index':'Progression Index','Skor = 50 + rata-rata persentase kenaikan Snatch dan Clean&Jerk dibanding catatan terbaik sebelumnya, dibatasi 0–100.':'Score = 50 + the average percentage increase in Snatch and Clean&Jerk compared with the previous best, capped at 0–100.','50 = tidak ada perubahan (baseline). Di atas 50 = ada peningkatan, di bawah 50 = penurunan performa.':'50 = no change (baseline). Above 50 = improvement, below 50 = a decline in performance.',
+'Technical Skill Score':'Technical Skill Score','Skor = rata-rata 6 komponen teknik (dinilai coach, skala 1–5), tiap komponen dikonversi ke skala 0–100 (nilai × 20).':'Score = the average of 6 technique components (rated by the coach, 1–5 scale), each converted to a 0–100 scale (rating × 20).','Butuh keenam komponen terisi agar skor muncul.':'All six components must be filled in for the score to appear.',
+'Development / Training Profile':'Development / Training Profile','Skor = (bulan latihan ÷ 24 × 60) + (sesi latihan/minggu ÷ 6 × 25) + (jumlah pertandingan × 3, maksimal 15 poin), dibatasi maksimal 100.':'Score = (training months ÷ 24 × 60) + (training sessions/week ÷ 6 × 25) + (number of competitions × 3, capped at 15 points), capped at 100.','Ambang 24 bulan, 6 sesi/minggu, dan 5 pertandingan dipakai sebagai patokan "berkembang penuh" (skor 100); bukan norma nasional baku.':'The 24-month, 6-session/week, and 5-competition thresholds are used as the benchmark for "fully developed" (score 100); they are not a formal national norm.',
+'Mode Pemanduan Bakat · untuk anak yang belum mengenal angkat besi.':'Talent Identification mode · for children who are not yet familiar with weightlifting.','Riwayat latihan & performa':'Training history & performance','Lama latihan (bulan)':'Training duration (months)','Sesi latihan / minggu':'Training sessions / week','Jumlah pertandingan':'Number of competitions','Snatch terbaik sebelumnya (kg)':'Previous best Snatch (kg)','Clean & Jerk terbaik sebelumnya (kg)':'Previous best Clean & Jerk (kg)','Snatch terbaik saat tes (kg)':'Test-day best Snatch (kg)','Clean & Jerk terbaik saat tes (kg)':'Test-day best Clean & Jerk (kg)','Target Snatch seleksi (kg)':'Selection target Snatch (kg)','Target Clean & Jerk seleksi (kg)':'Selection target Clean & Jerk (kg)','Snatch — posisi awal & pull':'Snatch — start position & pull','Snatch — posisi awal &amp; pull':'Snatch — start position & pull','Snatch — stabilitas & recovery':'Snatch — stability & recovery','Snatch — stabilitas &amp; recovery':'Snatch — stability & recovery','Snatch — start position & pull':'Snatch — start position & pull','Snatch — start position &amp; pull':'Snatch — start position & pull','Olympic Lift Performance':'Olympic Lift Performance','Progression Index':'Progression Index','Weightlifting Technical Assessment':'Weightlifting technical assessment','Athlete Development Assessment':'Athlete development assessment','Technical Skill Score':'Technical Skill Score','Development / Training Profile':'Development / Training Profile','Mode PPLP':'Weightlifting School','Kategori total':'Overall category','Cakupan Data':'Data Coverage','Simpan Data':'Save Data','Hapus Daftar':'Clear List','Reset Form':'Reset Form','Cetak Ringkasan':'Print Summary','Cetak Semua':'Print All','Language':'Language','Bahasa':'Language'
+};
+function translateText(t){
+  var keys=Object.keys(EN).sort(function(a,b){return b.length-a.length});
+  for(var i=0;i<keys.length;i++){var k=keys[i];if(t.indexOf(k)>=0)t=t.split(k).join(EN[k]);}
+  /* Final terminology guard: prevent malformed English labels from surviving. */
+  var fixes={
+    'ATHLETE':'ATHLETE','Athlete':'Athlete','athlete':'athlete','ATHLETE PERSONAL INFORMATION':'ATHLETE PERSONAL INFORMATION','Athlete Personal Information':'Athlete Personal Information',
+    'Strengyr':'Strength','Strenght':'Strength','Strengh':'Strength','Anyrropometry':'Anthropometry','Antropometry':'Anthropometry',
+    'Data Diri Atlet':'ATHLETE PERSONAL INFORMATION','Data Diri':'ATHLETE PERSONAL INFORMATION','Informasi Data Diri':'ATHLETE PERSONAL INFORMATION',
+    'Usia':'Age','usia':'age','Tgl lahir':'Date of birth','Tgl tes':'Test date','Jenis kelamin':'Sex',
+    'Tinggi badan':'Height','Berat badan':'Body weight','Tangan dominan':'Dominant hand',
+    'Putra':'Boys','Putri':'Girls','Laki-laki':'Male','Perempuan':'Female',
+    'Nama lengkap':'Full name','Nama':'Name','Asal (sekolah / klub)':'Origin (school / club)',
+    'Strength':'Strength','Anthropometry':'Anthropometry','Technique':'Technique','Mobility':'Mobility'
+  };
+  Object.keys(fixes).forEach(function(k){if(t.indexOf(k)>=0)t=t.split(k).join(fixes[k]);});
+  return t;
+}
+function translateNode(node){if(node.nodeType===3){node.nodeValue=translateText(node.nodeValue);}else if(node.nodeType===1){['placeholder','title','aria-label'].forEach(function(a){if(node.hasAttribute(a))node.setAttribute(a,translateText(node.getAttribute(a)));});for(var c=node.firstChild;c;c=c.nextSibling)translateNode(c);}}
+/* updateAll no longer re-translates on every input */
+var _origTexts = null; // snapshot teks asli (ID) agar bisa bolak-balik bahasa tanpa reload
+function snapshotTexts(node, map){
+  if(!map) map = new Map();
+  if(node.nodeType===3){
+    var t = node.nodeValue;
+    if(t && t.trim()) map.set(node, t);
+  } else if(node.nodeType===1){
+    ['placeholder','title','aria-label'].forEach(function(a){
+      if(node.hasAttribute(a)) map.set(node.getAttributeNode(a), node.getAttribute(a));
+    });
+    if(node.tagName==='OPTION' && node.textContent) map.set(node, node.textContent);
+    for(var c=node.firstChild;c;c=c.nextSibling) snapshotTexts(c, map);
+  }
+  return map;
+}
+function restoreTexts(map){
+  map.forEach(function(val, key){
+    if(key.nodeType===3) key.nodeValue = val;
+    else if(key.nodeType===2) key.value = val; // Attr
+    else if(key.tagName==='OPTION') key.textContent = val;
+  });
+}
+function applyLanguage(){
+  if(!_origTexts) _origTexts = snapshotTexts(document.body);
+  if(LANG==='id'){
+    document.documentElement.lang = 'id';
+    restoreTexts(_origTexts);
+    document.title = 'Pemanduan Bakat Cabang Angkat Besi · Form Tes + Norma V4';
+    var ls=$('language-select'); if(ls) ls.value='id';
+    var ms=$('test-mode');
+    if(ms){
+      var t=ms.querySelector('option[value="talent"]'), p=ms.querySelector('option[value="pplp"]');
+      if(t) t.textContent='Pemanduan Bakat';
+      if(p) p.textContent='Seleksi Sekolah Angkat Besi';
+    }
+  } else {
+    document.documentElement.lang = 'en';
+    // restore first so we translate from original ID, not from already-translated EN
+    restoreTexts(_origTexts);
+    translateNode(document.body);
+    document.title = 'Weightlifting Talent Identification · Test Form + Norms V4';
+    var ls=$('language-select'); if(ls) ls.value='en';
+    var ms=$('test-mode');
+    if(ms){
+      var t=ms.querySelector('option[value="talent"]'), p=ms.querySelector('option[value="pplp"]');
+      if(t) t.textContent='Talent Identification';
+      if(p) p.textContent='Weightlifting School Selection';
+    }
+  }
+  setTestMode(TEST_MODE);
+  renderNorma(); // refresh norma tables with current language labels where applicable
+  updateAll(); // recompute every dynamic result/summary box directly in the new language,
+               // instead of relying on substring translation/restoration of already-rendered
+               // (and possibly rebuilt/detached) DOM nodes — this is what previously left
+               // stale English text behind when switching to Indonesian, and vice versa.
+}
+
+function init(){
+  $('tgl').value = todayStr();
+  renderNorma();
+  document.addEventListener('input', function(e){
+    if (e.target && (e.target.id === 'tgl-lahir' || e.target.id === 'tgl')) syncAge(); else updateAll();
+  });
+  document.addEventListener('change', function(e){
+    if (e.target && (e.target.id === 'tgl-lahir' || e.target.id === 'tgl')) syncAge(); else updateAll();
+  });
+  window.addEventListener('afterprint', function(){ document.body.classList.remove('print-sum'); });
+  $('btn-start').addEventListener('click', function(){
+    var c = $('cover');
+    c.classList.add('hidden');
+    setTimeout(function(){ c.classList.add('gone'); }, 450);
+  });
+  $('btn-print-sum').addEventListener('click', function(){ cetak(true); });
+  $('btn-print-all').addEventListener('click', function(){ cetak(false); });
+  $('btn-save').addEventListener('click', simpan);
+  $('btn-csv').addEventListener('click', unduh);
+  $('btn-clear-list').addEventListener('click', hapusDaftar);
+  $('btn-reset').addEventListener('click', reset);
+  $('language-select').addEventListener('change', function(){ LANG=this.value; applyLanguage(); });
+  $('test-mode').addEventListener('change', function(){ setTestMode(this.value); });
+  PPLP_IDS.forEach(function(id){var e=$(id);if(e)e.addEventListener('input',function(){calcPPLP();updateSum();});});
+  var n = loadList().length;
+  if (n) msg(n + (LANG==='en' ? ' athlete(s) saved in this browser list.' : ' athlete tersimpan di daftar browser ini.'));
+  updateAll();
+}
+
+window.PB = { init:init, updateAll:updateAll, RES:RES, NORMS:NORMS, DOMAINS:DOMAINS, normaTable:normaTable, skorHtml:skorHtml, totalInfo:totalInfo,
+              domainScores:domainScores, currentRecord:currentRecord, buildCSV:buildCSV, decAge:decAge, syncAge:syncAge, LV:LV };
+init();
+})();
+</script>
+<style id="hsGuardCss">
+#hsFooterCredit{display:block!important;visibility:visible!important;opacity:1!important;position:static!important;pointer-events:none!important;user-select:none!important;-webkit-user-select:none!important;margin:14px auto 4px!important;text-align:center!important}
+[data-hs-lock]{-webkit-user-select:none!important;user-select:none!important}
+</style>
+<script id="hsGuardJs">
+(function(){
+ 'use strict';
+ var N=String.fromCharCode(72,65,82,73,32,83,69,84,73,65,87,65,78); // HARI SETIAWAN
+ var HOSTCSS='display:block;visibility:visible;opacity:1;position:static;pointer-events:none;user-select:none;margin:14px auto 4px;text-align:center';
+ var host=null,busy=false,foot=null,footStyle=null,locked=[];
+ function build(){
+  var h=document.createElement('div');
+  h.id='hsFooterCredit';h.setAttribute('data-hs-lock','1');h.setAttribute('style',HOSTCSS);
+  var r=h.attachShadow({mode:'closed'});
+  r.innerHTML='<style>:host{all:initial}.w{display:flex;justify-content:center}.b{display:inline-flex;flex-direction:column;align-items:center;gap:6px;padding:14px 30px;border-radius:14px;background:linear-gradient(135deg,#115e59,#0e7490);border:2px solid #67e8f9;border-bottom:4px solid #0f766e;box-shadow:0 6px 18px rgba(0,0,0,.35);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;-webkit-user-select:none;user-select:none;max-width:92%;-webkit-print-color-adjust:exact;print-color-adjust:exact}.s{font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#a5f3fc}.n{font-size:26px;font-weight:900;letter-spacing:2.5px;color:#ffffff;line-height:1.15;text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.45)}@media(max-width:600px){.n{font-size:20px;letter-spacing:1.5px}.b{padding:12px 20px}}</style><div class="w"><div class="b"><span class="s">\uD83C\uDFC3 BY</span><span class="n">'+N+'</span></div></div>';
+  return h;
+ }
+ function register(el){
+  if(!el||el.__hs)return;
+  el.__hs=1;el.setAttribute('data-hs-lock','1');el.setAttribute('contenteditable','false');
+  locked.push({el:el,html:el.innerHTML,parent:el.parentNode,next:el.nextSibling});
+ }
+ function check(){
+  if(busy)return;busy=true;
+  try{
+   if(!foot||!foot.isConnected){
+    foot=document.querySelector('body > footer');
+    if(!foot){foot=document.createElement('footer');document.body.appendChild(foot);}
+    footStyle=foot.getAttribute('style');
+   }
+   if(foot.getAttribute('style')!==footStyle){if(footStyle===null)foot.removeAttribute('style');else foot.setAttribute('style',footStyle);}
+   if(foot.hasAttribute('hidden'))foot.removeAttribute('hidden');
+   if(!host)host=build();
+   if(host.parentNode!==foot||foot.lastElementChild!==host||host.getAttribute('style')!==HOSTCSS||host.id!=='hsFooterCredit'||host.hasAttribute('hidden')||host.hasAttribute('class')){
+    host.remove();host=build();foot.appendChild(host);
+   }
+   locked.forEach(function(o){
+    if(!o.el.isConnected&&o.parent&&o.parent.isConnected){o.parent.insertBefore(o.el,(o.next&&o.next.parentNode===o.parent)?o.next:null);}
+    if(o.el.textContent.indexOf(N)<0){o.el.innerHTML=o.html;}
+    if(o.el.getAttribute('contenteditable')!=='false')o.el.setAttribute('contenteditable','false');
+   });
+  }catch(e){}
+  busy=false;
+ }
+ function init(){
+  register(document.querySelector('.cover-by'));
+  register(document.querySelector('header.hero .by'));
+  register(document.querySelector('body > footer .by'));
+  check();
+  var q=false;
+  var mo=new MutationObserver(function(){if(q)return;q=true;(window.requestAnimationFrame||setTimeout)(function(){q=false;check();});});
+  mo.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class','hidden','id','contenteditable'],characterData:true});
+  setInterval(check,1000);
+  document.addEventListener('visibilitychange',check);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+
+</body>
+</html>
