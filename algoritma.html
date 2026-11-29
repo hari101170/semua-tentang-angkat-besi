@@ -1,0 +1,2358 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Algoritma Angkatbesi by Hari Setiawan | Weightlifting Algorithm</title>
+<meta name="theme-color" content="#5B2C6F">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Angkatbesi">
+<link rel="manifest" href="data:application/manifest+json,{&quot;name&quot;:&quot;Algoritma Angkatbesi&quot;,&quot;short_name&quot;:&quot;Angkatbesi&quot;,&quot;start_url&quot;:&quot;.&quot;,&quot;display&quot;:&quot;standalone&quot;,&quot;background_color&quot;:&quot;#FDF6E3&quot;,&quot;theme_color&quot;:&quot;#5B2C6F&quot;,&quot;description&quot;:&quot;Weightlifting Algorithm by Hari Setiawan&quot;,&quot;lang&quot;:&quot;id&quot;}">
+<style>
+  .profile-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin: 12px 0;
+  }
+  .profile-grid label { font-weight: 700; display: block; margin-bottom: 4px; color: var(--purple); font-size: 0.82rem; }
+  .profile-grid input, .profile-grid select, .profile-grid textarea {
+    width: 100%; padding: 10px 12px; border: 2px solid var(--border); border-radius: 10px;
+    font-size: 0.95rem; background: white; color: var(--text);
+  }
+  .profile-grid textarea { min-height: 70px; resize: vertical; }
+  .save-status {
+    display: inline-block; margin-left: 8px; font-size: 0.8rem; color: var(--success); font-weight: 600;
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .save-status.show { opacity: 1; }
+  .history-list { list-style: none; margin: 10px 0; }
+  .history-list li {
+    padding: 8px 12px; background: var(--cream-light); border-radius: 8px; margin-bottom: 6px;
+    display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 0.88rem;
+  }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+  .btn-action {
+    background: var(--purple); color: white; border: none; padding: 10px 16px; border-radius: 50px;
+    font-weight: 700; cursor: pointer; font-size: 0.85rem;
+  }
+  .btn-action.secondary { background: white; color: var(--purple); border: 2px solid var(--purple); }
+  .btn-action.orange { background: var(--orange); }
+  .btn-action:hover { opacity: 0.9; transform: scale(1.02); }
+  .taper-card {
+    background: var(--cream-light); border-left: 5px solid var(--orange); padding: 14px; border-radius: 0 10px 10px 0; margin: 10px 0;
+  }
+  .taper-card h4 { color: var(--purple); margin-bottom: 4px; }
+  .vid-link {
+    display: inline-block; margin-top: 4px; font-size: 0.75rem; color: var(--orange); font-weight: 700;
+    text-decoration: none;
+  }
+  .vid-link:hover { text-decoration: underline; }
+  .install-banner {
+    display: none; background: var(--purple-soft); border: 2px solid var(--purple); border-radius: 12px;
+    padding: 12px 16px; margin-bottom: 14px; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  .install-banner.show { display: flex; }
+  #pwaStatus { font-size: 0.8rem; color: var(--muted); margin-top: 6px; }
+
+  :root {
+    --cream: #FDF6E3;
+    --cream-dark: #F5E6C8;
+    --cream-light: #FFFBF0;
+    --purple: #5B2C6F;
+    --purple-light: #7D3C98;
+    --purple-soft: #E8DAEF;
+    --orange: #E67E22;
+    --orange-light: #F5B041;
+    --orange-soft: #FDEBD0;
+    --text: #2C1A3A;
+    --muted: #6B4E71;
+    --white: #FFFFFF;
+    --border: #E8D5B7;
+    --success: #27AE60;
+    --danger: #C0392B;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* ===== SPLASH ===== */
+  #splash {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(145deg, var(--purple) 0%, var(--purple-light) 50%, var(--orange) 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+  }
+  #splash.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  #splash h1 {
+    font-size: clamp(2rem, 6vw, 3.2rem);
+    font-weight: 800;
+    color: white;
+    letter-spacing: 2px;
+    text-align: center;
+    text-shadow: 0 4px 24px rgba(0,0,0,0.25);
+    margin-bottom: 12px;
+  }
+  #splash .byline {
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    color: rgba(255,255,255,0.92);
+    font-weight: 600;
+    margin-bottom: 36px;
+    letter-spacing: 1px;
+  }
+  #splash .enter-hint {
+    color: rgba(255,255,255,0.85);
+    font-size: 0.95rem;
+    animation: pulse 1.8s ease-in-out infinite;
+  }
+  #splash .enter-btn {
+    margin-top: 18px;
+    background: white;
+    color: var(--purple);
+    border: none;
+    padding: 14px 36px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.2);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  #splash .enter-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 28px rgba(0,0,0,0.28);
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 0.7; }
+    50% { opacity: 1; }
+  }
+
+  .container { max-width: 1180px; margin: 0 auto; padding: 20px; }
+
+  header {
+    background: linear-gradient(145deg, var(--purple) 0%, var(--purple-light) 55%, var(--orange) 100%);
+    color: white;
+    padding: 28px 24px;
+    text-align: center;
+    border-radius: 0 0 20px 20px;
+    margin-bottom: 22px;
+    box-shadow: 0 8px 32px rgba(91,44,111,0.3);
+    position: relative;
+  }
+  header h1 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+  }
+  header .byline {
+    font-size: 0.95rem;
+    font-weight: 600;
+    opacity: 0.9;
+    margin-top: 4px;
+  }
+
+  /* Language selector */
+  .lang-switch {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .lang-switch select {
+    background: white;
+    color: var(--purple);
+    border: none;
+    padding: 8px 14px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+  }
+  .lang-switch select:focus { outline: 2px solid var(--orange); }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 24px;
+    position: sticky;
+    top: 0;
+    background: var(--cream);
+    padding: 12px 0;
+    z-index: 100;
+    border-bottom: 2px solid var(--cream-dark);
+  }
+  nav button {
+    background: var(--white);
+    border: 2px solid var(--border);
+    padding: 10px 14px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.84rem;
+    transition: all 0.2s;
+    color: var(--purple);
+  }
+  nav button:hover, nav button.active {
+    background: var(--purple);
+    color: white;
+    border-color: var(--purple);
+  }
+
+  section { display: none; animation: fadeIn 0.3s ease; }
+  section.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  .card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 18px;
+    box-shadow: 0 3px 16px rgba(91,44,111,0.08);
+    border: 1px solid var(--border);
+  }
+  .card h2 {
+    color: var(--purple);
+    font-size: 1.25rem;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid var(--orange);
+  }
+  .card h3 {
+    color: var(--orange);
+    font-size: 1.05rem;
+    margin: 16px 0 10px;
+  }
+
+  table { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin: 12px 0; }
+  th {
+    background: var(--purple);
+    color: white;
+    padding: 10px 8px;
+    text-align: left;
+    font-weight: 600;
+  }
+  td {
+    padding: 8px;
+    border-bottom: 1px solid var(--cream-dark);
+    vertical-align: top;
+  }
+  tr:nth-child(even) { background: var(--cream-light); }
+  tr:hover { background: var(--orange-soft); }
+
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: white;
+  }
+  .badge-snatch { background: var(--orange); }
+  .badge-clean { background: var(--purple); }
+  .badge-squat { background: var(--purple-light); }
+  .badge-acc { background: var(--orange-light); color: var(--text); }
+  .badge-add { background: #8E44AD; }
+
+  .rule-box { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; }
+  @media (max-width: 700px) { .rule-box { grid-template-columns: 1fr; } }
+  .rule {
+    padding: 14px 16px;
+    border-radius: 12px;
+    border-left: 5px solid;
+  }
+  .rule.success { background: #E8F8F0; border-color: var(--success); }
+  .rule.warning { background: var(--orange-soft); border-color: var(--orange); }
+  .rule.danger { background: #FDEDEC; border-color: var(--danger); }
+  .rule.info { background: var(--purple-soft); border-color: var(--purple); }
+  .rule strong { display: block; margin-bottom: 4px; }
+
+  .phase { display: flex; gap: 12px; flex-wrap: wrap; margin: 14px 0; }
+  .phase-card {
+    flex: 1; min-width: 180px; padding: 14px; border-radius: 12px; color: white;
+  }
+  .phase-card h4 { margin-bottom: 6px; font-size: 0.95rem; }
+  .phase-card p { font-size: 0.8rem; opacity: 0.95; }
+  .p1 { background: linear-gradient(135deg, var(--orange), var(--orange-light)); }
+  .p2 { background: linear-gradient(135deg, var(--purple-light), var(--purple)); }
+  .p3 { background: linear-gradient(135deg, #A04000, var(--orange)); }
+  .p4 { background: linear-gradient(135deg, #6C3483, var(--purple-light)); }
+
+  .session-step {
+    display: flex; gap: 14px; align-items: flex-start;
+    margin: 10px 0; padding: 12px; background: var(--cream-light); border-radius: 10px;
+  }
+  .step-num {
+    background: var(--purple); color: white; width: 30px; height: 30px;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-weight: 700; flex-shrink: 0; font-size: 0.9rem;
+  }
+
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .filter-bar button {
+    padding: 8px 14px; border-radius: 8px; border: 2px solid var(--border);
+    background: white; cursor: pointer; font-weight: 600; font-size: 0.84rem; color: var(--purple);
+  }
+  .filter-bar button.active { color: white; }
+  .filter-bar .f-all.active { background: var(--purple); border-color: var(--purple); }
+  .filter-bar .f-snatch.active { background: var(--orange); border-color: var(--orange); }
+  .filter-bar .f-clean.active { background: var(--purple); border-color: var(--purple); }
+  .filter-bar .f-squat.active { background: var(--purple-light); border-color: var(--purple-light); }
+  .filter-bar .f-acc.active { background: var(--orange-light); border-color: var(--orange-light); color: var(--text); }
+  .filter-bar .f-add.active { background: #8E44AD; border-color: #8E44AD; }
+
+  .week-tabs {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;
+  }
+  .week-tabs button {
+    padding: 10px 18px; border-radius: 10px; border: 2px solid var(--border);
+    background: white; cursor: pointer; font-weight: 700; font-size: 0.9rem; color: var(--purple);
+  }
+  .week-tabs button.active {
+    background: var(--purple); color: white; border-color: var(--purple);
+  }
+  .week-tabs button.deload-btn.active {
+    background: var(--orange); border-color: var(--orange); color: white;
+  }
+  .week-content { display: none; }
+  .week-content.active { display: block; }
+
+  .calc-box {
+    background: linear-gradient(135deg, var(--cream-light), var(--orange-soft));
+    border: 2px solid var(--orange);
+    border-radius: 14px;
+    padding: 22px;
+    margin: 14px 0;
+  }
+  .calc-group-title {
+    font-weight: 800;
+    color: var(--purple);
+    font-size: 0.9rem;
+    margin: 14px 0 8px;
+    padding-bottom: 4px;
+    border-bottom: 2px solid var(--orange);
+  }
+  .calc-group-title:first-child { margin-top: 0; }
+  .calc-inputs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px 14px;
+    margin-bottom: 8px;
+  }
+  @media (max-width: 900px) {
+    .calc-inputs { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 500px) {
+    .calc-inputs { grid-template-columns: 1fr; }
+  }
+  .calc-inputs label { font-weight: 700; display: block; margin-bottom: 4px; color: var(--purple); font-size: 0.82rem; }
+  .calc-inputs input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid var(--orange);
+    border-radius: 10px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    background: white;
+    color: var(--text);
+    text-align: center;
+  }
+  .calc-result {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 8px;
+  }
+  @media (max-width: 900px) {
+    .calc-result { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 500px) {
+    .calc-result { grid-template-columns: 1fr; }
+  }
+  .calc-item {
+    background: white;
+    padding: 12px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--cream-dark);
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  }
+  .calc-item .name { font-size: 0.78rem; color: var(--muted); font-weight: 600; margin-bottom: 2px; }
+  .calc-item .load { font-size: 1.25rem; font-weight: 800; color: var(--purple); }
+  .calc-item .sets { font-size: 0.78rem; color: var(--orange); font-weight: 600; margin-top: 2px; }
+  .calc-item .updown { font-size: 0.72rem; margin-top: 6px; line-height: 1.4; }
+  .log-table th { white-space: nowrap; font-size: 0.82rem; }
+  .log-table td { min-width: 70px; }
+  .log-table td:nth-child(1) { min-width: 90px; }
+  .log-table td:nth-child(2) { min-width: 70px; }
+  .log-table td:nth-child(3) { min-width: 120px; }
+  .log-table td:nth-child(8) { min-width: 100px; }
+  .log-table [contenteditable]:focus {
+    outline: 2px solid var(--orange);
+    background: var(--cream-light);
+  }
+
+  .weak-card {
+    border-left: 5px solid var(--orange);
+    background: var(--orange-soft);
+    padding: 14px;
+    border-radius: 0 10px 10px 0;
+    margin: 10px 0;
+  }
+  .weak-card h4 { color: var(--purple); margin-bottom: 4px; }
+  .weak-card .latihan { color: var(--orange); font-weight: 600; }
+
+  .day-badge {
+    display: inline-block;
+    background: var(--purple);
+    color: white;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-right: 4px;
+  }
+
+  footer {
+    text-align: center;
+    padding: 24px;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  .print-btn {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--orange);
+    color: white;
+    border: none;
+    padding: 14px 22px;
+    border-radius: 50px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(230,126,34,0.4);
+    z-index: 200;
+  }
+  .print-btn:hover { background: var(--orange-light); color: var(--text); }
+  .table-wrap { overflow-x: auto; }
+
+  .deload-note {
+    background: var(--orange-soft);
+    border: 2px solid var(--orange);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 14px;
+    font-weight: 600;
+    color: var(--purple);
+  }
+
+  /* Language content toggle - BULLETPROOF (uses html lang attribute) */
+  /* Indonesian mode (default) */
+  html[lang="id"] .lang-en,
+  html[lang="id"] .lang-en-inline { display: none !important; }
+  html[lang="id"] .lang-id-inline { display: inline !important; }
+
+  /* English mode */
+  html[lang="en"] .lang-id,
+  html[lang="en"] .lang-id-inline { display: none !important; }
+  html[lang="en"] .lang-en-inline { display: inline !important; }
+  html[lang="en"] .lang-en { display: block !important; }
+  html[lang="en"] span.lang-en,
+  html[lang="en"] strong.lang-en,
+  html[lang="en"] b.lang-en,
+  html[lang="en"] a.lang-en { display: inline !important; }
+  html[lang="en"] th .lang-en,
+  html[lang="en"] td .lang-en { display: inline !important; }
+  html[lang="en"] h1.lang-en,
+  html[lang="en"] h2.lang-en,
+  html[lang="en"] h3.lang-en,
+  html[lang="en"] h4.lang-en,
+  html[lang="en"] p.lang-en,
+  html[lang="en"] div.lang-en,
+  html[lang="en"] ul.lang-en,
+  html[lang="en"] li.lang-en { display: block !important; }
+
+  /* Fallback if no lang attr */
+  html:not([lang]) .lang-en,
+  html:not([lang]) .lang-en-inline { display: none !important; }
+
+  @media print {
+    #splash, nav, .print-btn, .filter-bar, .week-tabs, .lang-switch { display: none !important; }
+    section { display: block !important; page-break-inside: avoid; }
+    .card { box-shadow: none; border: 1px solid #ccc; }
+    .week-content { display: block !important; }
+  }
+</style>
+</head>
+<body class="lang-id">
+
+<!-- ===== SPLASH ===== -->
+<div id="splash">
+  <h1 class="lang-id">ALGORITMA ANGKATBESI</h1>
+  <h1 class="lang-en">WEIGHTLIFTING ALGORITHM</h1>
+  <div class="byline">BY HARI SETIAWAN</div>
+  <div class="enter-hint lang-id">Tekan ENTER atau klik tombol di bawah</div>
+  <div class="enter-hint lang-en">Press ENTER or click the button below</div>
+  <button class="enter-btn" onclick="enterApp()">
+    <span class="lang-id-inline">MASUK</span>
+    <span class="lang-en-inline">ENTER</span>
+  </button>
+</div>
+
+<header>
+  <div class="lang-switch">
+    <select id="langSelect" onchange="setLanguage(this.value)">
+      <option value="id">🇮🇩 Indonesia</option>
+      <option value="en">🇬🇧 English</option>
+    </select>
+  </div>
+  <h1 class="lang-id">ALGORITMA ANGKATBESI</h1>
+  <h1 class="lang-en">WEIGHTLIFTING ALGORITHM</h1>
+  <div class="byline">BY HARI SETIAWAN</div>
+</header>
+
+<nav>
+  <button class="active" onclick="showSection('algoritma', this)" data-nav="algoritma">
+    <span class="lang-id-inline">1. Algoritma Utama</span>
+    <span class="lang-en-inline">1. Main Algorithm</span>
+  </button>
+  <button onclick="showSection('profil', this)" data-nav="profil">
+    <span class="lang-id-inline">2. Profil Atlet</span>
+    <span class="lang-en-inline">2. Athlete Profile</span>
+  </button>
+  <button onclick="showSection('latihan', this)" data-nav="latihan">
+    <span class="lang-id-inline">3. MASTER 160 JENIS LATIHAN</span>
+    <span class="lang-en-inline">3. MASTER 160 EXERCISES</span>
+  </button>
+  <button onclick="showSection('kelemahan', this)" data-nav="kelemahan">
+    <span class="lang-id-inline">4. Decision Tree Kelemahan</span>
+    <span class="lang-en-inline">4. Weakness Decision Tree</span>
+  </button>
+  <button onclick="showSection('kalkulator', this)" data-nav="kalkulator">
+    <span class="lang-id-inline">5. Kalkulator & Log</span>
+    <span class="lang-en-inline">5. Calculator & Log</span>
+  </button>
+  <button onclick="showSection('template', this)" data-nav="template">
+    <span class="lang-id-inline">6. Template 4 Minggu</span>
+    <span class="lang-en-inline">6. 4-Week Template</span>
+  </button>
+  <button onclick="showSection('peaking', this)" data-nav="peaking">
+    <span class="lang-id-inline">7. Peaking / Taper</span>
+    <span class="lang-en-inline">7. Peaking / Taper</span>
+  </button>
+  <button onclick="showSection('ringkasan', this)" data-nav="ringkasan">
+    <span class="lang-id-inline">8. Ringkasan Cepat</span>
+    <span class="lang-en-inline">8. Quick Summary</span>
+  </button>
+</nav>
+
+<div class="container">
+
+<!-- ==================== 1. ALGORITMA UTAMA ==================== -->
+<section id="algoritma" class="active">
+  <div class="card">
+    <h2 class="lang-id">A. Prinsip Dasar Algoritma</h2>
+    <h2 class="lang-en">A. Core Algorithm Principles</h2>
+    <div class="rule-box">
+      <div class="rule info">
+        <strong class="lang-id">1. Spesifisitas</strong>
+        <strong class="lang-en">1. Specificity</strong>
+        <span class="lang-id">Latihan utama (Snatch, Clean & Jerk) selalu prioritas. Aksesoris mendukung kelemahan spesifik.</span>
+        <span class="lang-en">Main lifts (Snatch, Clean & Jerk) always take priority. Accessories support specific weaknesses.</span>
+      </div>
+      <div class="rule info">
+        <strong class="lang-id">2. Progresif Overload</strong>
+        <strong class="lang-en">2. Progressive Overload</strong>
+        <span class="lang-id">Naikkan beban/volume hanya jika teknik bersih. Evaluasi setiap sesi.</span>
+        <span class="lang-en">Increase load/volume only when technique is clean. Evaluate every session.</span>
+      </div>
+      <div class="rule info">
+        <strong class="lang-id">3. Individualisasi</strong>
+        <strong class="lang-en">3. Individualization</strong>
+        <span class="lang-id">Pilih variasi berdasarkan kelemahan atlet (posisi lemah, mobilitas, kekuatan relatif).</span>
+        <span class="lang-en">Choose variations based on the athlete’s weaknesses (weak positions, mobility, relative strength).</span>
+      </div>
+      <div class="rule info">
+        <strong class="lang-id">4. Periodisasi</strong>
+        <strong class="lang-en">4. Periodization</strong>
+        <span class="lang-id">Accumulation → Intensification → Realization → Deload.</span>
+        <span class="lang-en">Accumulation → Intensification → Realization → Deload.</span>
+      </div>
+      <div class="rule info">
+        <strong class="lang-id">5. Recovery First</strong>
+        <strong class="lang-en">5. Recovery First</strong>
+        <span class="lang-id">Jika performa turun 2 sesi beruntun → Deload atau ganti ke variasi ringan.</span>
+        <span class="lang-en">If performance drops for 2 consecutive sessions → Deload or switch to lighter variations.</span>
+      </div>
+      <div class="rule info">
+        <strong class="lang-id">6. Teknik > Beban</strong>
+        <strong class="lang-en">6. Technique > Load</strong>
+        <span class="lang-id">Miss teknis = prioritaskan teknik. Gagal total = turunkan 5%.</span>
+        <span class="lang-en">Technical miss = prioritize technique. Total failure = drop 5%.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 class="lang-id">B. Algoritma Evaluasi Setiap Set</h2>
+    <h2 class="lang-en">B. Per-Set Evaluation Algorithm</h2>
+    <div class="rule success">
+      <strong class="lang-id">✅ Teknik 100% bersih + kecepatan tinggi</strong>
+      <strong class="lang-en">✅ 100% clean technique + high speed</strong>
+      <span class="lang-id">Naikkan beban <b>+2.5%</b> (atau +2.5 kg) • Pertahankan reps • Lanjut set berikutnya</span>
+      <span class="lang-en">Increase load <b>+2.5%</b> (or +2.5 kg) • Keep reps • Continue to next set</span>
+    </div>
+    <div class="rule warning">
+      <strong class="lang-id">⚠️ Teknik bersih tapi lambat / goyah ringan</strong>
+      <strong class="lang-en">⚠️ Clean but slow / slight wobble</strong>
+      <span class="lang-id">Pertahankan beban • Boleh kurangi 1 rep • Fokus bar path & timing • Jangan naikkan</span>
+      <span class="lang-en">Hold load • May reduce 1 rep • Focus on bar path & timing • Do not increase</span>
+    </div>
+    <div class="rule warning">
+      <strong class="lang-id">⚠️ Miss 1–2 reps / goyah signifikan</strong>
+      <strong class="lang-en">⚠️ Miss 1–2 reps / significant wobble</strong>
+      <span class="lang-id">Pertahankan atau turun <b>−2.5%</b> • Kurangi 1–2 reps • Video review + koreksi</span>
+      <span class="lang-en">Hold or drop <b>−2.5%</b> • Reduce 1–2 reps • Video review + correction</span>
+    </div>
+    <div class="rule danger">
+      <strong class="lang-id">❌ Gagal total / 3+ miss</strong>
+      <strong class="lang-en">❌ Total failure / 3+ misses</strong>
+      <span class="lang-id">Turunkan <b>−5%</b> • Kurangi volume 20–30% • Ganti ke variasi lebih mudah (Hang/Block)</span>
+      <span class="lang-en">Drop <b>−5%</b> • Reduce volume 20–30% • Switch to easier variation (Hang/Block)</span>
+    </div>
+    <div class="rule danger">
+      <strong class="lang-id">❌ Nyeri sendi / nyeri akut</strong>
+      <strong class="lang-en">❌ Joint pain / acute pain</strong>
+      <span class="lang-id">STOP latihan tersebut • Ganti ke alternatif aman • Mobilitas + rehab ringan</span>
+      <span class="lang-en">STOP that exercise • Switch to a safe alternative • Mobility + light rehab</span>
+    </div>
+    <div class="rule info">
+      <strong class="lang-id">📉 Performa turun 2 sesi beruntun</strong>
+      <strong class="lang-en">📉 Performance drop for 2 consecutive sessions</strong>
+      <span class="lang-id">Deload 40–60% volume • Kurangi frekuensi 1 sesi • Cek tidur, nutrisi, recovery</span>
+      <span class="lang-en">Deload 40–60% volume • Reduce frequency by 1 session • Check sleep, nutrition, recovery</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 class="lang-id">Contoh Praktis: Cara Pakai Algoritma di Sesi Latihan</h2>
+    <h2 class="lang-en">Practical Example: Using the Algorithm in a Training Session</h2>
+    <p style="color:var(--muted);margin-bottom:12px;">
+      <span class="lang-id">Misal atlet punya Snatch 1RM = <b>100 kg</b>. Target Snatch hari ini: 4×2 @80% = <b>80 kg</b>.</span>
+      <span class="lang-en">Example: athlete has Snatch 1RM = <b>100 kg</b>. Today’s Snatch target: 4×2 @80% = <b>80 kg</b>.</span>
+    </p>
+    <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Set</th>
+          <th><span class="lang-id">Beban</span><span class="lang-en">Load</span></th>
+          <th><span class="lang-id">Hasil</span><span class="lang-en">Result</span></th>
+          <th><span class="lang-id">Keputusan Algoritma</span><span class="lang-en">Algorithm Decision</span></th>
+          <th><span class="lang-id">Beban Set Berikutnya</span><span class="lang-en">Next Set Load</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>Set 1</b></td>
+          <td>80 kg × 2</td>
+          <td><span class="lang-id">✅ Teknik bersih + cepat</span><span class="lang-en">✅ Clean technique + fast</span></td>
+          <td><span class="lang-id">Naik +2.5%</span><span class="lang-en">Increase +2.5%</span></td>
+          <td><b>82.5 kg</b></td>
+        </tr>
+        <tr>
+          <td><b>Set 2</b></td>
+          <td>82.5 kg × 2</td>
+          <td><span class="lang-id">⚠️ Bersih tapi lambat / goyah ringan</span><span class="lang-en">⚠️ Clean but slow / slight wobble</span></td>
+          <td><span class="lang-id">Pertahankan beban</span><span class="lang-en">Hold load</span></td>
+          <td><b>82.5 kg</b></td>
+        </tr>
+        <tr>
+          <td><b>Set 3</b></td>
+          <td>82.5 kg × 2</td>
+          <td><span class="lang-id">⚠️ Miss 1 rep (rep ke-2 gagal)</span><span class="lang-en">⚠️ Miss 1 rep (2nd rep failed)</span></td>
+          <td><span class="lang-id">Pertahankan atau turun −2.5%</span><span class="lang-en">Hold or drop −2.5%</span></td>
+          <td><b>80 kg</b> <span class="lang-id">(turun)</span><span class="lang-en">(drop)</span></td>
+        </tr>
+        <tr>
+          <td><b>Set 4</b></td>
+          <td>80 kg × 2</td>
+          <td><span class="lang-id">✅ Teknik bersih</span><span class="lang-en">✅ Clean technique</span></td>
+          <td><span class="lang-id">Selesai sesi / catat di Log</span><span class="lang-en">End session / log it</span></td>
+          <td><span class="lang-id">Minggu depan mulai dari 80–82.5 kg</span><span class="lang-en">Next week start from 80–82.5 kg</span></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="rule success" style="margin-top:14px;">
+      <strong class="lang-id">Ringkas:</strong>
+      <strong class="lang-en">Summary:</strong>
+      <span class="lang-id">Bersih + cepat → naik &nbsp;|&nbsp; Bersih tapi goyah → tahan &nbsp;|&nbsp; Miss → tahan/turun &nbsp;|&nbsp; Gagal total → turun −5% &amp; ganti variasi lebih mudah</span>
+      <span class="lang-en">Clean + fast → increase &nbsp;|&nbsp; Clean but wobbly → hold &nbsp;|&nbsp; Miss → hold/drop &nbsp;|&nbsp; Total fail → drop −5% &amp; switch to easier variation</span>
+    </div>
+    <p style="margin-top:12px;font-size:0.9rem;color:var(--muted);">
+      <span class="lang-id">Isi 1RM di menu <b>Kalkulator &amp; Log</b> → buka <b>Template 4 Minggu</b> → semua beban sudah tampil dalam <b>kg</b> (bukan persen).</span>
+      <span class="lang-en">Enter 1RM in the <b>Calculator &amp; Log</b> menu → open <b>4-Week Template</b> → all loads are shown in <b>kg</b> (not percentages).</span>
+    </p>
+  </div>
+
+  <div class="card">
+    <h2 class="lang-id">C. Zona Intensitas Berdasarkan Kelompok</h2>
+    <h2 class="lang-en">C. Intensity Zones by Category</h2>
+    <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th><span class="lang-id">Kelompok</span><span class="lang-en">Category</span></th>
+          <th>% 1RM / RPE</th>
+          <th><span class="lang-id">Tujuan Utama</span><span class="lang-en">Main Goal</span></th>
+          <th><span class="lang-id">Frekuensi/Minggu</span><span class="lang-en">Freq/Week</span></th>
+          <th><span class="lang-id">Contoh Latihan</span><span class="lang-en">Example Exercises</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b class="lang-id">Kelompok Utama (Competition)</b><b class="lang-en">Main (Competition)</b></td>
+          <td>70–92% (RPE 7–9.5)</td>
+          <td><span class="lang-id">Teknik kompetisi + peaking</span><span class="lang-en">Competition technique + peaking</span></td>
+          <td>3–5x</td>
+          <td>Snatch, C&J, Full Clean, Split Jerk</td>
+        </tr>
+        <tr>
+          <td><b class="lang-id">Variasi Teknik Spesifik</b><b class="lang-en">Specific Technique Variations</b></td>
+          <td>60–85%</td>
+          <td><span class="lang-id">Koreksi posisi lemah</span><span class="lang-en">Correct weak positions</span></td>
+          <td>2–4x</td>
+          <td>Hang, Block, Paused, Deficit, Tall</td>
+        </tr>
+        <tr>
+          <td><b class="lang-id">Kekuatan Pendukung</b><b class="lang-en">Support Strength</b></td>
+          <td>75–95%</td>
+          <td><span class="lang-id">Fondasi kekuatan</span><span class="lang-en">Strength foundation</span></td>
+          <td>2–3x</td>
+          <td>Snatch/Clean Pull, Back/Front Squat, Deadlift Snatch/Clean</td>
+        </tr>
+        <tr>
+          <td><b class="lang-id">Aksesoris Hipertrofi & Stabilitas</b><b class="lang-en">Hypertrophy & Stability Accessories</b></td>
+          <td>40–75% / RPE 6–8</td>
+          <td><span class="lang-id">Keseimbangan otot & pencegahan cedera</span><span class="lang-en">Muscle balance & injury prevention</span></td>
+          <td>2–4x</td>
+          <td>RDL, Rows, Face Pulls, Core, Bench Press</td>
+        </tr>
+        <tr>
+          <td><b class="lang-id">Mobilitas, Pliometrik, Rehab</b><b class="lang-en">Mobility, Plyometrics, Rehab</b></td>
+          <td>BW / 30–50% / RPE 5–7</td>
+          <td><span class="lang-id">Mobilitas, daya ledak, recovery</span><span class="lang-en">Mobility, explosiveness, recovery</span></td>
+          <td>3–6x</td>
+          <td>Box Jump, Cossack, Turkish Get-Up, YTWL</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 class="lang-id">D. Siklus 4 Minggu (Minggu 4 = Deload)</h2>
+    <h2 class="lang-en">D. 4-Week Cycle (Week 4 = Deload)</h2>
+    <div class="phase">
+      <div class="phase-card p1">
+        <h4 class="lang-id">Minggu 1 — Accumulation</h4>
+        <h4 class="lang-en">Week 1 — Accumulation</h4>
+        <p class="lang-id">Volume tinggi<br>Intensitas 65–78%<br>Teknik + volume<br><b>Bangun kapasitas</b></p>
+        <p class="lang-en">High volume<br>Intensity 65–78%<br>Technique + volume<br><b>Build capacity</b></p>
+      </div>
+      <div class="phase-card p2">
+        <h4 class="lang-id">Minggu 2 — Build</h4>
+        <h4 class="lang-en">Week 2 — Build</h4>
+        <p class="lang-id">Volume sedang–tinggi<br>Intensitas 72–85%<br>Variasi + kekuatan<br><b>Naikkan beban</b></p>
+        <p class="lang-en">Moderate–high volume<br>Intensity 72–85%<br>Variations + strength<br><b>Increase load</b></p>
+      </div>
+      <div class="phase-card p3">
+        <h4 class="lang-id">Minggu 3 — Peak</h4>
+        <h4 class="lang-en">Week 3 — Peak</h4>
+        <p class="lang-id">Volume sedang<br>Intensitas 78–90%<br>Competition lifts<br><b>Intensitas maksimal</b></p>
+        <p class="lang-en">Moderate volume<br>Intensity 78–90%<br>Competition lifts<br><b>Max intensity</b></p>
+      </div>
+      <div class="phase-card p4">
+        <h4 class="lang-id">Minggu 4 — Deload</h4>
+        <h4 class="lang-en">Week 4 — Deload</h4>
+        <p class="lang-id">Volume −40–50%<br>Intensitas 50–70%<br>Teknik ringan + recovery<br><b>Pemulihan penuh</b></p>
+        <p class="lang-en">Volume −40–50%<br>Intensity 50–70%<br>Light technique + recovery<br><b>Full recovery</b></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 class="lang-id">E. Struktur Sesi Latihan Standar (90–120 menit)</h2>
+    <h2 class="lang-en">E. Standard Session Structure (90–120 min)</h2>
+    <div class="session-step"><div class="step-num">1</div><div>
+      <b class="lang-id">Warm-up Umum + Mobilitas</b>
+      <b class="lang-en">General Warm-up + Mobility</b>
+      <span class="lang-id"> (10–15 mnt)<br>Ankle drills, Hip openers, Band pull-aparts, Light PVC work</span>
+      <span class="lang-en"> (10–15 min)<br>Ankle drills, Hip openers, Band pull-aparts, Light PVC work</span>
+    </div></div>
+    <div class="session-step"><div class="step-num">2</div><div>
+      <b class="lang-id">Activation + Pliometrik Ringan</b>
+      <b class="lang-en">Activation + Light Plyometrics</b>
+      <span class="lang-id"> (5–8 mnt)<br>Box jumps rendah, Med ball throws, Face pulls</span>
+      <span class="lang-en"> (5–8 min)<br>Low box jumps, Med ball throws, Face pulls</span>
+    </div></div>
+    <div class="session-step"><div class="step-num">3</div><div>
+      <b class="lang-id">Teknik Utama (Snatch atau C&J)</b>
+      <b class="lang-en">Main Technique (Snatch or C&J)</b>
+      <span class="lang-id"> (25–40 mnt)<br>Snatch / C&J + 1–2 variasi (Hang/Block/Paused) — <b>Prioritas tertinggi</b></span>
+      <span class="lang-en"> (25–40 min)<br>Snatch / C&J + 1–2 variations (Hang/Block/Paused) — <b>Highest priority</b></span>
+    </div></div>
+    <div class="session-step"><div class="step-num">4</div><div>
+      <b class="lang-id">Kekuatan Pendukung</b>
+      <b class="lang-en">Support Strength</b>
+      <span class="lang-id"> (15–25 mnt)<br>Pulls / Squats / Deadlift Snatch-Clean / Overhead / Bench — sesuai fase</span>
+      <span class="lang-en"> (15–25 min)<br>Pulls / Squats / Deadlift Snatch-Clean / Overhead / Bench — according to phase</span>
+    </div></div>
+    <div class="session-step"><div class="step-num">5</div><div>
+      <b class="lang-id">Aksesoris & Core</b>
+      <b class="lang-en">Accessories & Core</b>
+      <span class="lang-id"> (10–15 mnt)<br>RDL, Rows, Core anti-rotation, Shoulder health — pilih 2–3 gerakan</span>
+      <span class="lang-en"> (10–15 min)<br>RDL, Rows, Anti-rotation core, Shoulder health — choose 2–3 movements</span>
+    </div></div>
+    <div class="session-step"><div class="step-num">6</div><div>
+      <b class="lang-id">Mobilitas / Cool-down</b>
+      <b class="lang-en">Mobility / Cool-down</b>
+      <span class="lang-id"> (5–10 mnt)<br>Jefferson Curl, Stretching, Breathing</span>
+      <span class="lang-en"> (5–10 min)<br>Jefferson Curl, Stretching, Breathing</span>
+    </div></div>
+  </div>
+
+  <div class="card">
+    <h2 class="lang-id">F. Hari Latihan</h2>
+    <h2 class="lang-en">F. Training Days</h2>
+    <p style="margin-bottom:8px;">
+      <span class="day-badge lang-id">Senin</span><span class="day-badge lang-en">Mon</span>
+      <span class="day-badge lang-id">Selasa</span><span class="day-badge lang-en">Tue</span>
+      <span class="day-badge lang-id">Rabu</span><span class="day-badge lang-en">Wed</span>
+      <span class="day-badge lang-id">Jumat</span><span class="day-badge lang-en">Fri</span>
+      <span class="day-badge lang-id">Sabtu</span><span class="day-badge lang-en">Sat</span>
+    </p>
+    <p style="color:var(--muted);font-size:0.9rem;">
+      <span class="lang-id">Kamis & Minggu = istirahat penuh / recovery aktif ringan (mobility saja).</span>
+      <span class="lang-en">Thursday & Sunday = full rest / light active recovery (mobility only).</span>
+    </p>
+  </div>
+</section>
+
+<!-- ==================== 2. MASTER 160 JENIS LATIHAN ==================== -->
+<section id="latihan">
+  <div class="card">
+    <h2 class="lang-id">MASTER 160 JENIS LATIHAN</h2>
+    <h2 class="lang-en">MASTER 160 EXERCISES</h2>
+    <p style="margin-bottom:12px;color:var(--muted)">
+      <span class="lang-id">Filter berdasarkan kategori:</span>
+      <span class="lang-en">Filter by category:</span>
+    </p>
+    <div class="filter-bar">
+      <button class="f-all active" onclick="filterEx('all')">
+        <span class="lang-id-inline">Semua</span><span class="lang-en-inline">All</span>
+      </button>
+      <button class="f-snatch" onclick="filterEx('snatch')">Snatch</button>
+      <button class="f-clean" onclick="filterEx('clean')">Clean & Jerk</button>
+      <button class="f-squat" onclick="filterEx('squat')">
+        <span class="lang-id-inline">Squat & Fondasi</span><span class="lang-en-inline">Squat & Foundation</span>
+      </button>
+      <button class="f-acc" onclick="filterEx('acc')">
+        <span class="lang-id-inline">Aksesoris</span><span class="lang-en-inline">Accessories</span>
+      </button>
+      <button class="f-add" onclick="filterEx('add')">
+        <span class="lang-id-inline">Tambahan</span><span class="lang-en-inline">Additional</span>
+      </button>
+    </div>
+    <div class="table-wrap">
+    <table id="exTable">
+      <thead>
+        <tr>
+          <th>No</th>
+          <th><span class="lang-id">Kategori</span><span class="lang-en">Category</span></th>
+          <th><span class="lang-id">Nama Latihan</span><span class="lang-en">Exercise Name</span></th>
+          <th><span class="lang-id">Fokus Utama</span><span class="lang-en">Main Focus</span></th>
+          <th>% 1RM</th>
+          <th>Set × Rep</th>
+          <th><span class="lang-id">Aturan Algoritma</span><span class="lang-en">Algorithm Rule</span></th>
+        </tr>
+      </thead>
+      <tbody id="exBody"></tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 3. TEMPLATE 4 MINGGU ==================== -->
+<section id="template">
+  <div class="card">
+    <h2 class="lang-id">Template Program 4 Minggu (Minggu 4 = Deload)</h2>
+    <h2 class="lang-en">4-Week Program Template (Week 4 = Deload)</h2>
+    <p style="color:var(--muted);margin-bottom:8px;">
+      <span class="lang-id">Hari: Senin • Selasa • Rabu • Jumat • Sabtu</span>
+      <span class="lang-en">Days: Mon • Tue • Wed • Fri • Sat</span>
+    </p>
+    <div class="deload-note" style="margin-bottom:14px;">
+      <span class="lang-id">💡 Beban di bawah dihitung otomatis dari 1RM di menu <b>Kalkulator &amp; Log</b>. Ubah 1RM → kembali ke sini → angka kg ikut berubah.</span>
+      <span class="lang-en">💡 Loads below are calculated automatically from 1RM in the <b>Calculator &amp; Log</b> menu. Change 1RM → return here → kg numbers update.</span>
+    </div>
+    <div class="week-tabs">
+      <button class="active" onclick="showWeek(1, this)">
+        <span class="lang-id-inline">Minggu 1</span><span class="lang-en-inline">Week 1</span>
+      </button>
+      <button onclick="showWeek(2, this)">
+        <span class="lang-id-inline">Minggu 2</span><span class="lang-en-inline">Week 2</span>
+      </button>
+      <button onclick="showWeek(3, this)">
+        <span class="lang-id-inline">Minggu 3</span><span class="lang-en-inline">Week 3</span>
+      </button>
+      <button class="deload-btn" onclick="showWeek(4, this)">
+        <span class="lang-id-inline">Minggu 4 (Deload)</span><span class="lang-en-inline">Week 4 (Deload)</span>
+      </button>
+    </div>
+
+    <div class="week-content active" id="week1">
+      <h3 class="lang-id">Minggu 1 — Accumulation (Volume Tinggi, Intensitas 65–78%)</h3>
+      <h3 class="lang-en">Week 1 — Accumulation (High Volume, Intensity 65–78%)</h3>
+      <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th><span class="lang-id">Hari</span><span class="lang-en">Day</span></th>
+            <th><span class="lang-id">Fokus</span><span class="lang-en">Focus</span></th>
+            <th><span class="lang-id">Latihan Utama</span><span class="lang-en">Main Lift</span></th>
+            <th><span class="lang-id">Set × Rep + Beban</span><span class="lang-en">Sets × Reps + Load</span></th>
+            <th><span class="lang-id">Variasi / Pendukung</span><span class="lang-en">Variation / Support</span></th>
+            <th><span class="lang-id">Aksesoris</span><span class="lang-en">Accessories</span></th>
+          </tr>
+        </thead>
+        <tbody id="week1Body"></tbody>
+      </table>
+      </div>
+    </div>
+
+    <div class="week-content" id="week2">
+      <h3 class="lang-id">Minggu 2 — Build (Volume Sedang–Tinggi, Intensitas 72–85%)</h3>
+      <h3 class="lang-en">Week 2 — Build (Moderate–High Volume, Intensity 72–85%)</h3>
+      <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th><span class="lang-id">Hari</span><span class="lang-en">Day</span></th>
+            <th><span class="lang-id">Fokus</span><span class="lang-en">Focus</span></th>
+            <th><span class="lang-id">Latihan Utama</span><span class="lang-en">Main Lift</span></th>
+            <th><span class="lang-id">Set × Rep + Beban</span><span class="lang-en">Sets × Reps + Load</span></th>
+            <th><span class="lang-id">Variasi / Pendukung</span><span class="lang-en">Variation / Support</span></th>
+            <th><span class="lang-id">Aksesoris</span><span class="lang-en">Accessories</span></th>
+          </tr>
+        </thead>
+        <tbody id="week2Body"></tbody>
+      </table>
+      </div>
+    </div>
+
+    <div class="week-content" id="week3">
+      <h3 class="lang-id">Minggu 3 — Peak (Volume Sedang, Intensitas 78–90%)</h3>
+      <h3 class="lang-en">Week 3 — Peak (Moderate Volume, Intensity 78–90%)</h3>
+      <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th><span class="lang-id">Hari</span><span class="lang-en">Day</span></th>
+            <th><span class="lang-id">Fokus</span><span class="lang-en">Focus</span></th>
+            <th><span class="lang-id">Latihan Utama</span><span class="lang-en">Main Lift</span></th>
+            <th><span class="lang-id">Set × Rep + Beban</span><span class="lang-en">Sets × Reps + Load</span></th>
+            <th><span class="lang-id">Variasi / Pendukung</span><span class="lang-en">Variation / Support</span></th>
+            <th><span class="lang-id">Aksesoris</span><span class="lang-en">Accessories</span></th>
+          </tr>
+        </thead>
+        <tbody id="week3Body"></tbody>
+      </table>
+      </div>
+    </div>
+
+    <div class="week-content" id="week4">
+      <div class="deload-note">
+        <span class="lang-id">⚠️ MINGGU 4 — DELOAD: Volume turun 40–50%, intensitas 50–70%. Fokus teknik bersih, recovery, dan mobilitas. Jangan kejar PR.</span>
+        <span class="lang-en">⚠️ WEEK 4 — DELOAD: Volume down 40–50%, intensity 50–70%. Focus on clean technique, recovery, and mobility. Do not chase PRs.</span>
+      </div>
+      <h3 class="lang-id">Minggu 4 — Deload (Recovery & Teknik Ringan)</h3>
+      <h3 class="lang-en">Week 4 — Deload (Recovery & Light Technique)</h3>
+      <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th><span class="lang-id">Hari</span><span class="lang-en">Day</span></th>
+            <th><span class="lang-id">Fokus</span><span class="lang-en">Focus</span></th>
+            <th><span class="lang-id">Latihan Utama</span><span class="lang-en">Main Lift</span></th>
+            <th><span class="lang-id">Set × Rep + Beban</span><span class="lang-en">Sets × Reps + Load</span></th>
+            <th><span class="lang-id">Variasi / Pendukung</span><span class="lang-en">Variation / Support</span></th>
+            <th><span class="lang-id">Aksesoris</span><span class="lang-en">Accessories</span></th>
+          </tr>
+        </thead>
+        <tbody id="week4Body"></tbody>
+      </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 4. DECISION TREE KELEMAHAN ==================== -->
+<section id="kelemahan">
+  <div class="card">
+    <h2 class="lang-id">Decision Tree Kelemahan</h2>
+    <h2 class="lang-en">Weakness Decision Tree</h2>
+    <p style="color:var(--muted);margin-bottom:16px">
+      <span class="lang-id">26 kelemahan umum angkatbesi → Pilih 2–4 variasi prioritas untuk 2–4 minggu → Evaluasi ulang</span>
+      <span class="lang-en">26 common weightlifting weaknesses → Choose 2–4 priority variations for 2–4 weeks → Re-evaluate</span>
+    </p>
+
+    <div id="weakBody"></div>
+  </div>
+</section>
+
+<!-- ==================== 5. KALKULATOR & LOG ==================== -->
+<section id="kalkulator">
+  <div class="card">
+    <h2 class="lang-id">Kalkulator Target Beban Otomatis</h2>
+    <h2 class="lang-en">Automatic Target Load Calculator</h2>
+    <p style="color:var(--muted);margin-bottom:12px">
+      <span class="lang-id">Masukkan 1RM → target beban otomatis (dibulatkan ke 2.5 kg). Termasuk Deadlift Snatch, Deadlift Clean, Military Press & Bench Press.</span>
+      <span class="lang-en">Enter 1RM → automatic target loads (rounded to 2.5 kg). Includes Deadlift Snatch, Deadlift Clean, Military Press & Bench Press.</span>
+    </p>
+    <div class="calc-box">
+      <div class="calc-group-title lang-id">COMPETITION LIFTS</div>
+      <div class="calc-group-title lang-en">COMPETITION LIFTS</div>
+      <div class="calc-inputs">
+        <div>
+          <label>Snatch 1RM (kg)</label>
+          <input type="number" id="snatch1rm" value="100" min="20" max="250" step="0.5" oninput="calcLoads(); saveRMs()">
+        </div>
+        <div>
+          <label>Clean &amp; Jerk 1RM (kg)</label>
+          <input type="number" id="cj1rm" value="130" min="20" max="300" step="0.5" oninput="calcLoads(); saveRMs()">
+        </div>
+        <div>
+          <label>Back Squat 1RM (kg)</label>
+          <input type="number" id="bs1rm" value="160" min="40" max="400" step="0.5" oninput="calcLoads(); saveRMs()">
+        </div>
+        <div>
+          <label>Front Squat 1RM (kg)</label>
+          <input type="number" id="fs1rm" value="140" min="30" max="350" step="0.5" oninput="calcLoads(); saveRMs()">
+        </div>
+      </div>
+      <div class="calc-group-title lang-id">PULLS &amp; PRESS</div>
+      <div class="calc-group-title lang-en">PULLS &amp; PRESS</div>
+      <div class="calc-inputs">
+        <div>
+          <label>Deadlift Snatch 1RM (kg)</label>
+          <input type="number" id="dlSnatch1rm" value="120" min="30" max="300" step="0.5" oninput="calcLoads(); saveRMs()">
+        </div>
+        <div>
+          <label>Deadlift Clean 1RM (kg)</label>
+          <input type="number" id="dlClean1rm" value="150" min="40" max="350" step="0.5" oninput="calcLoads(); saveRMs()">
+        </div>
+        <div>
+          <label>Military Press 1RM (kg)</label>
+          <input type="number" id="mp1rm" value="70" min="20" max="200" step="0.5" oninput="calcLoads(); saveRMs()">
+        </div>
+        <div>
+          <label>Bench Press 1RM (kg)</label>
+          <input type="number" id="bp1rm" value="100" min="20" max="250" step="0.5" oninput="calcLoads(); saveRMs()">
+        </div>
+      </div>
+      <div class="calc-group-title lang-id">TARGET BEBAN (otomatis)</div>
+      <div class="calc-group-title lang-en">TARGET LOADS (automatic)</div>
+      <div class="calc-result" id="calcResult"></div>
+    </div>
+    <h3 class="lang-id">Aturan Update Setelah Sesi</h3>
+    <h3 class="lang-en">Post-Session Update Rules</h3>
+    <div class="rule-box">
+      <div class="rule success">
+        <strong class="lang-id">Teknik bersih</strong>
+        <strong class="lang-en">Clean technique</strong>
+        <span class="lang-id">→ Gunakan nilai ↑ (+2.5%)</span>
+        <span class="lang-en">→ Use ↑ value (+2.5%)</span>
+      </div>
+      <div class="rule warning">
+        <strong class="lang-id">Miss / goyah</strong>
+        <strong class="lang-en">Miss / wobble</strong>
+        <span class="lang-id">→ Pertahankan beban saat ini</span>
+        <span class="lang-en">→ Hold current load</span>
+      </div>
+      <div class="rule danger">
+        <strong class="lang-id">Gagal total</strong>
+        <strong class="lang-en">Total failure</strong>
+        <span class="lang-id">→ Gunakan nilai ↓ (−5%)</span>
+        <span class="lang-en">→ Use ↓ value (−5%)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 class="lang-id">Log Evaluasi Sesi</h2>
+    <h2 class="lang-en">Session Evaluation Log</h2>
+    <p style="color:var(--muted);margin-bottom:10px;">
+      <span class="lang-id">Hari: Senin / Selasa / Rabu / Jumat / Sabtu — klik sel untuk mengisi</span>
+      <span class="lang-en">Days: Mon / Tue / Wed / Fri / Sat — click cells to edit</span>
+    </p>
+    <div class="table-wrap">
+    <table class="log-table" id="logTable">
+      <thead>
+        <tr>
+          <th style="width:11%"><span class="lang-id">Tanggal</span><span class="lang-en">Date</span></th>
+          <th style="width:9%"><span class="lang-id">Hari</span><span class="lang-en">Day</span></th>
+          <th style="width:16%"><span class="lang-id">Latihan</span><span class="lang-en">Exercise</span></th>
+          <th style="width:10%"><span class="lang-id">Beban (kg)</span><span class="lang-en">Load (kg)</span></th>
+          <th style="width:11%">Set × Rep</th>
+          <th style="width:12%"><span class="lang-id">Hasil</span><span class="lang-en">Result</span></th>
+          <th style="width:14%"><span class="lang-id">Keputusan</span><span class="lang-en">Decision</span></th>
+          <th style="width:17%"><span class="lang-id">Catatan Teknik</span><span class="lang-en">Technique Notes</span></th>
+        </tr>
+      </thead>
+      <tbody id="logBody">
+        <tr>
+          <td contenteditable="true"></td>
+          <td contenteditable="true"><span class="lang-id">Senin</span><span class="lang-en">Mon</span></td>
+          <td contenteditable="true"></td>
+          <td contenteditable="true"></td>
+          <td contenteditable="true"></td>
+          <td contenteditable="true"></td>
+          <td contenteditable="true"></td>
+          <td contenteditable="true"></td>
+        </tr>
+        <tr>
+          <td contenteditable="true"></td>
+          <td contenteditable="true"><span class="lang-id">Selasa</span><span class="lang-en">Tue</span></td>
+          <td contenteditable="true"></td>
+          <td contenteditable="true"></td>
+          <td contenteditable="true"></td>
+          <td contenteditable="true"></td>
+          <td contenteditable="true"></td>
+          <td contenteditable="true"></td>
+        </tr>
+        <tr>
+          <td contenteditable="true"></td>
+          <td contenteditable="true"><span class="lang-id">Rabu</span><span class="lang-en">Wed</span></td>
+          <td contenteditable="true"></td>
+          <td contenteditable="true"></td>
+          <td contenteditable="true"></td>
+          <td contenteditable="true"></td>
+          <td contenteditable="true"></td>
+          <td contenteditable="true"></td>
+        </tr>
+        <tr>
+          <td contenteditable="true"></td>
+          <td contenteditable="true"><span class="lang-id">Jumat</span><span class="lang-en">Fri</span></td>
+          <td contenteditable="true"></td>
+          <td contenteditable="true"></td>
+          <td contenteditable="true"></td>
+          <td contenteditable="true"></td>
+          <td contenteditable="true"></td>
+          <td contenteditable="true"></td>
+        </tr>
+        <tr>
+          <td contenteditable="true"></td>
+          <td contenteditable="true"><span class="lang-id">Sabtu</span><span class="lang-en">Sat</span></td>
+          <td contenteditable="true"></td>
+          <td contenteditable="true"></td>
+          <td contenteditable="true"></td>
+          <td contenteditable="true"></td>
+          <td contenteditable="true"></td>
+          <td contenteditable="true"></td>
+        </tr>
+        <tr>
+          <td contenteditable="true"></td>
+          <td contenteditable="true"></td>
+          <td contenteditable="true"></td>
+          <td contenteditable="true"></td>
+          <td contenteditable="true"></td>
+          <td contenteditable="true"></td>
+          <td contenteditable="true"></td>
+          <td contenteditable="true"></td>
+        </tr>
+        <tr>
+          <td contenteditable="true"></td>
+          <td contenteditable="true"></td>
+          <td contenteditable="true"></td>
+          <td contenteditable="true"></td>
+          <td contenteditable="true"></td>
+          <td contenteditable="true"></td>
+          <td contenteditable="true"></td>
+          <td contenteditable="true"></td>
+        </tr>
+        <tr>
+          <td contenteditable="true"></td>
+          <td contenteditable="true"></td>
+          <td contenteditable="true"></td>
+          <td contenteditable="true"></td>
+          <td contenteditable="true"></td>
+          <td contenteditable="true"></td>
+          <td contenteditable="true"></td>
+          <td contenteditable="true"></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p style="font-size:0.8rem;color:var(--muted);margin-top:10px;">
+      <span class="lang-id">Hasil: Bersih / Miss / Gagal &nbsp;|&nbsp; Keputusan: Naik +2.5% / Pertahankan / Turun −5%</span>
+      <span class="lang-en">Result: Clean / Miss / Fail &nbsp;|&nbsp; Decision: Increase +2.5% / Hold / Drop −5%</span>
+    </p>
+  </div>
+</section>
+
+<!-- ==================== 6. RINGKASAN ==================== -->
+<section id="ringkasan">
+  <div class="card">
+    <h2 class="lang-id">Ringkasan Cepat</h2>
+    <h2 class="lang-en">Quick Summary</h2>
+    <h3 class="lang-id">1. Sebelum Latihan</h3>
+    <h3 class="lang-en">1. Before Training</h3>
+    <ul style="margin-left:20px;margin-bottom:14px;" class="lang-id">
+      <li>Tentukan 1RM terkini (Snatch, C&J, Squat, Deadlift Snatch/Clean, Military Press, Bench Press)</li>
+      <li>Pilih 1–2 kelemahan utama (lihat Decision Tree Kelemahan)</li>
+      <li>Warm-up lengkap: ankle → hip → thoracic → shoulder → activation</li>
+    </ul>
+    <ul style="margin-left:20px;margin-bottom:14px;" class="lang-en">
+      <li>Determine current 1RMs (Snatch, C&J, Squat, Deadlift Snatch/Clean, Military Press, Bench Press)</li>
+      <li>Choose 1–2 main weaknesses (see Weakness Decision Tree)</li>
+      <li>Full warm-up: ankle → hip → thoracic → shoulder → activation</li>
+    </ul>
+    <h3 class="lang-id">2. Aturan Evaluasi Set</h3>
+    <h3 class="lang-en">2. Set Evaluation Rules</h3>
+    <div class="rule success">
+      <strong class="lang-id">Teknik 100% bersih + cepat</strong>
+      <strong class="lang-en">100% clean technique + fast</strong>
+      <span class="lang-id">→ Naikkan +2.5%</span>
+      <span class="lang-en">→ Increase +2.5%</span>
+    </div>
+    <div class="rule warning">
+      <strong class="lang-id">Teknik bersih tapi lambat / goyah</strong>
+      <strong class="lang-en">Clean but slow / wobbly</strong>
+      <span class="lang-id">→ Pertahankan beban</span>
+      <span class="lang-en">→ Hold load</span>
+    </div>
+    <div class="rule warning">
+      <strong class="lang-id">Miss 1–2 reps</strong>
+      <strong class="lang-en">Miss 1–2 reps</strong>
+      <span class="lang-id">→ Pertahankan atau turun −2.5%</span>
+      <span class="lang-en">→ Hold or drop −2.5%</span>
+    </div>
+    <div class="rule danger">
+      <strong class="lang-id">Gagal total / 3+ miss</strong>
+      <strong class="lang-en">Total failure / 3+ misses</strong>
+      <span class="lang-id">→ Turunkan −5%</span>
+      <span class="lang-en">→ Drop −5%</span>
+    </div>
+    <div class="rule danger">
+      <strong class="lang-id">Nyeri akut</strong>
+      <strong class="lang-en">Acute pain</strong>
+      <span class="lang-id">→ STOP</span>
+      <span class="lang-en">→ STOP</span>
+    </div>
+    <h3 class="lang-id">3. Setelah Latihan</h3>
+    <h3 class="lang-en">3. After Training</h3>
+    <ul style="margin-left:20px;margin-bottom:14px;" class="lang-id">
+      <li>Catat di Log (Senin / Selasa / Rabu / Jumat / Sabtu)</li>
+      <li>2 sesi beruntun turun → Deload</li>
+      <li>Update 1RM hanya jika teknik bersih 2–3 sesi</li>
+    </ul>
+    <ul style="margin-left:20px;margin-bottom:14px;" class="lang-en">
+      <li>Log it (Mon / Tue / Wed / Fri / Sat)</li>
+      <li>2 consecutive sessions down → Deload</li>
+      <li>Update 1RM only if technique is clean for 2–3 sessions</li>
+    </ul>
+    <h3 class="lang-id">4. Hari Latihan</h3>
+    <h3 class="lang-en">4. Training Days</h3>
+    <p>
+      <span class="day-badge lang-id">Senin</span><span class="day-badge lang-en">Mon</span>
+      <span class="day-badge lang-id">Selasa</span><span class="day-badge lang-en">Tue</span>
+      <span class="day-badge lang-id">Rabu</span><span class="day-badge lang-en">Wed</span>
+      <span class="day-badge lang-id">Jumat</span><span class="day-badge lang-en">Fri</span>
+      <span class="day-badge lang-id">Sabtu</span><span class="day-badge lang-en">Sat</span>
+    </p>
+    <h3 class="lang-id">5. Siklus 4 Minggu</h3>
+    <h3 class="lang-en">5. 4-Week Cycle</h3>
+    <p class="lang-id">Minggu 1 Accumulation → Minggu 2 Build → Minggu 3 Peak → <b>Minggu 4 Deload</b></p>
+    <p class="lang-en">Week 1 Accumulation → Week 2 Build → Week 3 Peak → <b>Week 4 Deload</b></p>
+  </div>
+</section>
+
+<!-- ==================== 7. PROFIL ATLET ==================== -->
+<section id="profil">
+  <div class="card">
+    <h2 class="lang-id">Profil Atlet</h2>
+    <h2 class="lang-en">Athlete Profile</h2>
+    <p style="color:var(--muted);margin-bottom:12px">
+      <span class="lang-id">Data tersimpan otomatis di perangkat ini (localStorage).</span>
+      <span class="lang-en">Data is saved automatically on this device (localStorage).</span>
+      <span class="save-status" id="profileSaveStatus">✓ Saved</span>
+    </p>
+    <div class="profile-grid">
+      <div>
+        <label class="lang-id">Nama</label>
+        <label class="lang-en">Name</label>
+        <input type="text" id="athName" placeholder="Nama atlet" oninput="saveProfile()">
+      </div>
+      <div>
+        <label class="lang-id">Berat Badan (kg)</label>
+        <label class="lang-en">Bodyweight (kg)</label>
+        <input type="number" id="athBW" min="30" max="200" step="0.1" oninput="saveProfile()">
+      </div>
+      <div>
+        <label class="lang-id">Kategori / Kelas</label>
+        <label class="lang-en">Category / Class</label>
+        <input type="text" id="athClass" placeholder="e.g. 81 kg / 73 kg" oninput="saveProfile()">
+      </div>
+      <div>
+        <label class="lang-id">Target Kompetisi</label>
+        <label class="lang-en">Competition Target</label>
+        <input type="text" id="athComp" placeholder="Nama kejuaraan" oninput="saveProfile()">
+      </div>
+      <div>
+        <label class="lang-id">Tanggal Kompetisi</label>
+        <label class="lang-en">Competition Date</label>
+        <input type="date" id="athCompDate" oninput="saveProfile(); updateTaper()">
+      </div>
+      <div>
+        <label class="lang-id">Catatan</label>
+        <label class="lang-en">Notes</label>
+        <textarea id="athNotes" oninput="saveProfile()"></textarea>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-action" onclick="snapshot1RM()">
+        <span class="lang-id-inline">📸 Simpan 1RM ke Riwayat</span>
+        <span class="lang-en-inline">📸 Save 1RM to History</span>
+      </button>
+      <button class="btn-action secondary" onclick="exportData()">
+        <span class="lang-id-inline">⬇ Export Data JSON</span>
+        <span class="lang-en-inline">⬇ Export Data JSON</span>
+      </button>
+      <button class="btn-action secondary" onclick="document.getElementById('importFile').click()">
+        <span class="lang-id-inline">⬆ Import Data</span>
+        <span class="lang-en-inline">⬆ Import Data</span>
+      </button>
+      <input type="file" id="importFile" accept="application/json,.json" style="display:none" onchange="importData(event)">
+      <button class="btn-action orange" onclick="if(confirm(currentLang==='id'?'Hapus semua data tersimpan?':'Clear all saved data?')) clearAllData()">
+        <span class="lang-id-inline">🗑 Reset Data</span>
+        <span class="lang-en-inline">🗑 Reset Data</span>
+      </button>
+    </div>
+    <h3 class="lang-id">Riwayat 1RM</h3>
+    <h3 class="lang-en">1RM History</h3>
+    <ul class="history-list" id="rmHistory"></ul>
+    <p id="rmHistoryEmpty" style="color:var(--muted);font-size:0.9rem">
+      <span class="lang-id">Belum ada riwayat. Isi 1RM di Kalkulator lalu klik "Simpan 1RM ke Riwayat".</span>
+      <span class="lang-en">No history yet. Fill 1RMs in Calculator then click "Save 1RM to History".</span>
+    </p>
+  </div>
+
+  <div class="card">
+    <h2 class="lang-id">PWA / Install Aplikasi</h2>
+    <h2 class="lang-en">PWA / Install App</h2>
+    <div class="install-banner" id="installBanner">
+      <div>
+        <b class="lang-id">Pasang di HP / desktop</b>
+        <b class="lang-en">Install on phone / desktop</b>
+        <div style="font-size:0.85rem;color:var(--muted)">
+          <span class="lang-id">Bisa dipakai seperti aplikasi, termasuk offline (setelah dibuka sekali via HTTPS/localhost).</span>
+          <span class="lang-en">Works like an app, including offline (after opened once via HTTPS/localhost).</span>
+        </div>
+      </div>
+      <button class="btn-action" id="installBtn" onclick="promptInstall()">
+        <span class="lang-id-inline">Install</span>
+        <span class="lang-en-inline">Install</span>
+      </button>
+    </div>
+    <p id="pwaStatus">
+      <span class="lang-id">Status: buka file lewat server lokal atau hosting HTTPS agar Install & offline aktif penuh.</span>
+      <span class="lang-en">Status: open via local server or HTTPS hosting for full Install & offline support.</span>
+    </p>
+    <div class="rule info" style="margin-top:10px">
+      <strong class="lang-id">Cara PWA</strong>
+      <strong class="lang-en">How to use PWA</strong>
+      <span class="lang-id">1) Host file ini (Netlify / GitHub Pages / localhost). 2) Buka di Chrome/Edge/Safari. 3) Menu browser → "Install app" / "Add to Home Screen". Data tetap di localStorage perangkat.</span>
+      <span class="lang-en">1) Host this file (Netlify / GitHub Pages / localhost). 2) Open in Chrome/Edge/Safari. 3) Browser menu → "Install app" / "Add to Home Screen". Data stays in device localStorage.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 8. PEAKING / TAPER ==================== -->
+<section id="peaking">
+  <div class="card">
+    <h2 class="lang-id">Peaking / Taper Calculator</h2>
+    <h2 class="lang-en">Peaking / Taper Calculator</h2>
+    <p style="color:var(--muted);margin-bottom:12px">
+      <span class="lang-id">Masukkan tanggal kompetisi → rekomendasi fase 6 minggu menuju peak.</span>
+      <span class="lang-en">Enter competition date → 6-week peak phase recommendations.</span>
+    </p>
+    <div class="profile-grid">
+      <div>
+        <label class="lang-id">Tanggal Kompetisi</label>
+        <label class="lang-en">Competition Date</label>
+        <input type="date" id="peakDate" oninput="syncPeakDate(); updateTaper()">
+      </div>
+      <div>
+        <label class="lang-id">Hari sampai kompetisi</label>
+        <label class="lang-en">Days until competition</label>
+        <input type="text" id="daysOut" readonly style="font-weight:800;color:var(--purple)">
+      </div>
+    </div>
+    <div id="taperResult"></div>
+    <div class="deload-note" style="margin-top:14px">
+      <span class="lang-id">💡 Sinkron dengan Profil Atlet: ubah tanggal di Profil → peaking ikut update. Gunakan bersama Template 4 Minggu (Minggu 3 Peak, Minggu 4 Deload) saat mendekati kompetisi.</span>
+      <span class="lang-en">💡 Synced with Athlete Profile: change date in Profile → peaking updates. Use with 4-Week Template (Week 3 Peak, Week 4 Deload) as competition approaches.</span>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <b>ALGORITMA ANGKATBESI BY HARI SETIAWAN</b> | WEIGHTLIFTING ALGORITHM
+</footer>
+
+<button class="print-btn" onclick="window.print()">
+  <span class="lang-id-inline">🖨 Cetak</span>
+  <span class="lang-en-inline">🖨 Print</span>
+</button>
+
+<script>
+// ===== LANGUAGE =====
+let currentLang = 'id';
+
+function setLanguage(lang) {
+  currentLang = lang;
+  // Set html lang attribute (drives CSS)
+  document.documentElement.setAttribute('lang', lang);
+  document.documentElement.lang = lang;
+  // Also keep body class for any leftover rules
+  document.body.classList.remove('lang-id', 'lang-en');
+  document.body.classList.add('lang-' + lang);
+  var sel = document.getElementById('langSelect');
+  if (sel) sel.value = lang;
+  // Re-render all dynamic content
+  renderTable(currentFilter);
+  calcLoads();
+  renderWeaknesses();
+}
+
+// ===== EXERCISES (ID + EN) =====
+// Format: [no, cat, catNameID, catNameEN, nameID, nameEN, focusID, focusEN, pct, sets, ruleID, ruleEN]
+const exercises = [
+  [1,"snatch","1. Snatch & Penunjang","1. Snatch & Support","Snatch","Snatch","Kecepatan & daya ledak maksimal ke posisi squat","Max speed & power into the squat","80%","3×2","Teknik bersih → Naik 2.5%","Clean technique → Increase 2.5%"],
+  [2,"snatch","1. Snatch & Penunjang","1. Snatch & Support","Power Snatch","Power Snatch","Eksplosivitas snatch tanpa squat penuh","Snatch explosiveness without full squat","75%","4×2","Pertahankan atau naikkan kecepatan","Hold or increase speed"],
+  [3,"snatch","1. Snatch & Penunjang","1. Snatch & Support","Hang Snatch (Above Knee)","Hang Snatch (Above Knee)","Ekstensi pinggul dan kecepatan tarik","Hip extension and pull speed","75%","4×2","Teknik bersih → Naik 2.5%","Clean technique → Increase 2.5%"],
+  [4,"snatch","1. Snatch & Penunjang","1. Snatch & Support","Hang Snatch (Below Knee)","Hang Snatch (Below Knee)","Posisi transisi bawah lutut","Below-knee transition position","72%","4×2","Jaga punggung lurus","Keep back flat"],
+  [5,"snatch","1. Snatch & Penunjang","1. Snatch & Support","Block Snatch","Block Snatch","Tarikan dari ketinggian balok","Pull from block height","80%","3×2","Naikkan jika lompatan eksplosif","Increase if jump is explosive"],
+  [6,"snatch","1. Snatch & Penunjang","1. Snatch & Support","Paused Snatch (2s at knee)","Paused Snatch (2s at knee)","Kontrol bar path di lutut","Bar path control at the knee","75%","3×2","Koreksi jalur barbel","Correct bar path"],
+  [7,"snatch","1. Snatch & Penunjang","1. Snatch & Support","No-Foot Snatch","No-Foot Snatch","Stabilitas tapak kaki penuh","Full foot stability","70%","4×3","Stabilitas kaki","Foot stability"],
+  [8,"snatch","1. Snatch & Penunjang","1. Snatch & Support","Muscle Snatch","Muscle Snatch","Kekuatan bahu atas & rotasi","Upper shoulder strength & rotation","65%","4×3","Rotasi lengan cepat","Fast arm turnover"],
+  [9,"snatch","1. Snatch & Penunjang","1. Snatch & Support","Tall Snatch","Tall Snatch","Kecepatan mekanis tubuh atas","Upper-body mechanical speed","60%","4×3","Tanpa tarikan bawah","No lower-body pull"],
+  [10,"snatch","1. Snatch & Penunjang","1. Snatch & Support","Deficit Snatch","Deficit Snatch","Jarak tempuh tarikan lebih panjang","Longer pull distance","78%","3×2","Kekuatan dari lantai","Strength off the floor"],
+  [11,"snatch","1. Snatch & Penunjang","1. Snatch & Support","Snatch Balance","Snatch Balance","Kecepatan kaki masuk ke bawah","Speed of feet under the bar","68%","4×3","Respons tangkapan","Catch response"],
+  [12,"snatch","1. Snatch & Penunjang","1. Snatch & Support","Drop Snatch","Drop Snatch","Refleks gerak turun","Drop reflex","65%","4×3","Kecepatan turun","Drop speed"],
+  [13,"snatch","1. Snatch & Penunjang","1. Snatch & Support","Overhead Squat","Overhead Squat","Stabilitas jongkok overhead","Overhead squat stability","65%","4×3","Keseimbangan & postur","Balance & posture"],
+  [14,"snatch","1. Snatch & Penunjang","1. Snatch & Support","Sots Press","Sots Press","Fleksibilitas & kekuatan dari deep OHS","Flexibility & strength from deep OHS","50%","3×5","Mobilitas total","Total mobility"],
+  [15,"snatch","1. Snatch & Penunjang","1. Snatch & Support","Snatch Grip Push Press","Snatch Grip Push Press","Kekuatan bahu grip lebar","Wide-grip shoulder strength","70%","4×5","Stabilitas pergelangan","Wrist stability"],
+  [16,"snatch","1. Snatch & Penunjang","1. Snatch & Support","Snatch Pull","Snatch Pull","Kekuatan punggung & trapesium","Back & trap strength","90%","4×3","Beban di atas 1RM Snatch","Load above Snatch 1RM"],
+  [17,"snatch","1. Snatch & Penunjang","1. Snatch & Support","High Snatch Pull","High Snatch Pull","Tinggi siku maksimal","Max elbow height","80%","4×3","Tinggi siku = kualitas","Elbow height = quality"],
+  [18,"snatch","1. Snatch & Penunjang","1. Snatch & Support","Deficit Snatch Pull","Deficit Snatch Pull","Jarak tempuh tarikan lebih panjang","Longer pull distance","85%","3×3","Kekuatan kaki bawah","Lower-body strength"],
+  [19,"snatch","1. Snatch & Penunjang","1. Snatch & Support","Block Snatch Pull","Block Snatch Pull","Daya ledak panggul atas","Upper-hip power","92%","3×3","Eksplosif murni","Pure explosiveness"],
+  [20,"snatch","1. Snatch & Penunjang","1. Snatch & Support","Snatch Deadlift / Deadlift Snatch","Snatch Deadlift / Deadlift Snatch","Kekuatan punggung bawah & pinggul (grip snatch)","Low back & hip strength (snatch grip)","88%","4×3","Posisi snatch grip","Snatch grip position"],
+  [21,"clean","2. Clean & Jerk","2. Clean & Jerk","Clean & Jerk","Clean & Jerk","Kombinasi angkatan bersih + dorongan","Clean + jerk combination","82%","3×(1+1)","Teknik bersih → Naik 2.5%","Clean technique → Increase 2.5%"],
+  [22,"clean","2. Clean & Jerk","2. Clean & Jerk","Power Clean","Power Clean","Daya ledak tarikan pinggul ke dada","Hip-to-chest explosive pull","78%","4×2","Pertahankan jika stabil","Hold if stable"],
+  [23,"clean","2. Clean & Jerk","2. Clean & Jerk","Full Clean (Squat Clean)","Full Clean (Squat Clean)","Tangkapan bawah solid","Solid bottom catch","82%","3×2","Catch bawah solid","Solid bottom catch"],
+  [24,"clean","2. Clean & Jerk","2. Clean & Jerk","Hang Clean (Above Knee)","Hang Clean (Above Knee)","Ekstensi pinggul tanpa lantai","Hip extension without floor","75%","4×2","Kecepatan masuk bawah","Speed under the bar"],
+  [25,"clean","2. Clean & Jerk","2. Clean & Jerk","Hang Clean (Below Knee)","Hang Clean (Below Knee)","Transisi krusial bawah lutut","Critical below-knee transition","72%","4×2","Sudut punggung konstan","Constant back angle"],
+  [26,"clean","2. Clean & Jerk","2. Clean & Jerk","Block Clean (Mid-Thigh)","Block Clean (Mid-Thigh)","Daya ledak langsung","Direct explosiveness","80%","3×2","Eksplosif langsung","Direct explosiveness"],
+  [27,"clean","2. Clean & Jerk","2. Clean & Jerk","Block Clean (Knee Level)","Block Clean (Knee Level)","Kontrol posisi lutut","Knee position control","78%","3×2","Lutut tidak melebar","Knees do not flare"],
+  [28,"clean","2. Clean & Jerk","2. Clean & Jerk","Paused Clean (2s at knee)","Paused Clean (2s at knee)","Bar path dekat tubuh","Bar path close to body","75%","3×2","Koreksi jalur barbel","Correct bar path"],
+  [29,"clean","2. Clean & Jerk","2. Clean & Jerk","Paused Clean (2s in bottom)","Paused Clean (2s in bottom)","Stabilitas front rack","Front rack stability","75%","3×2","Stabilitas dasar","Base stability"],
+  [30,"clean","2. Clean & Jerk","2. Clean & Jerk","No-Foot Clean","No-Foot Clean","Keseimbangan telapak kaki","Full foot balance","70%","4×3","Keseimbangan total","Total balance"],
+  [31,"clean","2. Clean & Jerk","2. Clean & Jerk","Muscle Clean","Muscle Clean","Punggung atas & rotasi siku","Upper back & elbow rotation","65%","4×3","Tanpa drop","No drop"],
+  [32,"clean","2. Clean & Jerk","2. Clean & Jerk","Deficit Clean","Deficit Clean","Kekuatan tarikan awal","Initial pull strength","80%","3×2","Dari platform","From the platform"],
+  [33,"clean","2. Clean & Jerk","2. Clean & Jerk","Tall Clean","Tall Clean","Kecepatan tangan menarik badan","Speed of hands pulling body under","60%","4×3","Dari jinjit","From toes"],
+  [34,"clean","2. Clean & Jerk","2. Clean & Jerk","Drop Clean","Drop Clean","Reaksi tangkapan siku","Elbow catch reaction","65%","4×3","Kecepatan turun","Drop speed"],
+  [35,"clean","2. Clean & Jerk","2. Clean & Jerk","Clean High Pull","Clean High Pull","Tinggi siku ke luar","High elbow pull","85%","4×3","Tinggi siku","Elbow height"],
+  [36,"clean","2. Clean & Jerk","2. Clean & Jerk","Hang Clean Pull","Hang Clean Pull","Daya ledak panggul murni","Pure hip power","82%","4×3","Dari gantung","From hang"],
+  [37,"clean","2. Clean & Jerk","2. Clean & Jerk","Clean Deadlift to Shrug / Deadlift Clean","Clean Deadlift to Shrug / Deadlift Clean","Rantai posterior & trap (grip clean)","Posterior chain & trap (clean grip)","90%","4×3","Shrug maksimal","Max shrug"],
+  [38,"clean","2. Clean & Jerk","2. Clean & Jerk","Power Clean & Push Jerk","Power Clean & Push Jerk","Transisi tenaga ke bahu","Power transfer to shoulders","75%","3×2","Kecepatan lockout","Lockout speed"],
+  [39,"clean","2. Clean & Jerk","2. Clean & Jerk","Push Press","Push Press","Dorongan bahu + kaki","Shoulder + leg drive","75%","4×3","Naik jika lockout stabil","Increase if lockout stable"],
+  [40,"clean","2. Clean & Jerk","2. Clean & Jerk","Split Jerk (from blocks)","Split Jerk (from blocks)","Presisi kaki split","Split foot precision","80%","4×2","Jarak kaki","Foot spacing"],
+  [41,"clean","2. Clean & Jerk","2. Clean & Jerk","Power Jerk","Power Jerk","Ekstensi kaki sejajar","Parallel leg extension","78%","3×2","Kecepatan ekstensi","Extension speed"],
+  [42,"clean","2. Clean & Jerk","2. Clean & Jerk","Squat Jerk","Squat Jerk","Stabilitas ekstrem overhead","Extreme overhead stability","70%","3×2","Mobilitas & stabilitas","Mobility & stability"],
+  [43,"clean","2. Clean & Jerk","2. Clean & Jerk","Strict Press / Military Press","Strict Press / Military Press","Kekuatan murni bahu","Pure shoulder strength","65%","4×6","Naik jika stabil","Increase if stable"],
+  [44,"clean","2. Clean & Jerk","2. Clean & Jerk","Behind-the-Neck Press","Behind-the-Neck Press","Mobilitas bahu & trap","Shoulder & trap mobility","60%","4×6","Beban terkontrol","Controlled load"],
+  [45,"clean","2. Clean & Jerk","2. Clean & Jerk","Z Press","Z Press","Strict press tanpa kaki","Strict press without legs","55%","3×6","Core maksimal","Max core"],
+  [46,"clean","2. Clean & Jerk","2. Clean & Jerk","Push Jerk with Pause (2s)","Push Jerk with Pause (2s)","Stabilitas lockout","Lockout stability","75%","3×2","Tahan 2 detik","Hold 2 seconds"],
+  [47,"clean","2. Clean & Jerk","2. Clean & Jerk","Jerk Balance","Jerk Balance","Koordinasi kaki split","Split foot coordination","70%","4×3","Kaki depan-belakang","Front-back feet"],
+  [48,"clean","2. Clean & Jerk","2. Clean & Jerk","Pin Press (Anderson)","Pin Press (Anderson)","Kekuatan dari dead stop","Strength from dead stop","75%","3×5","Dari posisi berhenti","From stopped position"],
+  [49,"clean","2. Clean & Jerk","2. Clean & Jerk","Clean Pull","Clean Pull","Fase akhir tarikan clean","Final phase of clean pull","92%","4×3","Kecepatan barbel","Bar speed"],
+  [50,"clean","2. Clean & Jerk","2. Clean & Jerk","Block Clean Pull","Block Clean Pull","Trap & punggung maksimal","Max trap & back","95%","3×3","Dari balok","From blocks"],
+  [51,"squat","3. Squat & Fondasi","3. Squat & Foundation","Back Squat","Back Squat","Fondasi kekuatan kaki","Lower-body strength foundation","80%","5×3","Naik 2.5–5kg jika penuh","Increase 2.5–5kg if full depth"],
+  [52,"squat","3. Squat & Fondasi","3. Squat & Foundation","Front Squat","Front Squat","Paha depan untuk clean catch","Quads for clean catch","78%","4×3","Dada tegak","Chest up"],
+  [53,"squat","3. Squat & Fondasi","3. Squat & Foundation","Paused Front Squat","Paused Front Squat","Daya ledak dari bawah tanpa pantulan","Power from bottom without bounce","75%","3×2","Tahan 2 detik","Hold 2 seconds"],
+  [54,"squat","3. Squat & Fondasi","3. Squat & Foundation","Pause Back Squat","Pause Back Squat","Kekuatan keluar dari hole","Strength out of the hole","78%","3×3","Tahan 2 detik bawah","Hold 2 seconds at bottom"],
+  [55,"squat","3. Squat & Fondasi","3. Squat & Foundation","Bulgarian Split Squat","Bulgarian Split Squat","Unilateral & stabilitas pinggul","Unilateral & hip stability","60%","3×8","Keseimbangan & peregangan","Balance & stretch"],
+  [56,"squat","3. Squat & Fondasi","3. Squat & Foundation","Safety Bar / Box Squat","Safety Bar / Box Squat","Tenaga eksplosif dari box","Explosive power from the box","75%","4×4","Kontrol duduk","Controlled sit"],
+  [57,"squat","3. Squat & Fondasi","3. Squat & Foundation","Zercher Squat","Zercher Squat","Punggung atas & core","Upper back & core","70%","3×5","Ketahanan lengan & inti","Arm & core endurance"],
+  [58,"squat","3. Squat & Fondasi","3. Squat & Foundation","Goblet Squat","Goblet Squat","Koreksi postur & mobilitas","Posture correction & mobility","55%","3×10","Kedalaman & tegak","Depth & upright"],
+  [59,"squat","3. Squat & Fondasi","3. Squat & Foundation","Bench Press (Low/High Bar)","Bench Press (Low/High Bar)","Dada, trisep, stabilitas","Chest, triceps, stability","75%","4×6","Naik 2.5kg jika penuh","Increase 2.5kg if full ROM"],
+  [60,"squat","3. Squat & Fondasi","3. Squat & Foundation","Incline Bench Press","Incline Bench Press","Dada atas & deltoid depan","Upper chest & front delts","70%","4×8","Sudut 30–45°","30–45° angle"],
+  [61,"squat","3. Squat & Fondasi","3. Squat & Foundation","Seated DB/BB Press","Seated DB/BB Press","Isolasi bahu anterior","Anterior shoulder isolation","65%","4×8","Sandaran tegak","Upright back"],
+  [62,"squat","3. Squat & Fondasi","3. Squat & Foundation","Dumbbell Overhead Press","Dumbbell Overhead Press","Stabilitas independen","Independent stability","60%","3×8","Seimbang kiri-kanan","Left-right balance"],
+  [63,"squat","3. Squat & Fondasi","3. Squat & Foundation","Viking / Log Press","Viking / Log Press","Dorongan fungsional total","Total functional drive","70%","3×5","Koordinasi tubuh atas","Upper-body coordination"],
+  [64,"squat","3. Squat & Fondasi","3. Squat & Foundation","Deficit Clean Pull","Deficit Clean Pull","Dorongan awal clean","Initial clean drive","88%","3×3","Posisi bahu","Shoulder position"],
+  [65,"squat","3. Squat & Fondasi","3. Squat & Foundation","High Clean Pull","High Clean Pull","Tarikan siku tinggi clean","High-elbow clean pull","85%","4×3","Tarikan vertikal","Vertical pull"],
+  [66,"acc","4. Aksesoris & Penunjang","4. Accessories & Support","Romanian Deadlift (RDL)","Romanian Deadlift (RDL)","Hamstring & punggung bawah","Hamstrings & lower back","70%","4×6","Peregangan belakang","Posterior stretch"],
+  [67,"acc","4. Aksesoris & Penunjang","4. Accessories & Support","Good Mornings","Good Mornings","Erektor spina & pinggul","Erectors & hips","55%","3×8","Beban ringan terkontrol","Light controlled load"],
+  [68,"acc","4. Aksesoris & Penunjang","4. Accessories & Support","Bent-Over Barbell Row","Bent-Over Barbell Row","Punggung & penarikan","Back & pulling","70%","4×8","Kontrol turun","Controlled eccentric"],
+  [69,"acc","4. Aksesoris & Penunjang","4. Accessories & Support","Barbell Shrugs","Barbell Shrugs","Trapesium","Traps","80%","3×8","Tahan 1 detik atas","Hold 1 sec at top"],
+  [70,"acc","4. Aksesoris & Penunjang","4. Accessories & Support","Weighted Dips / Pull-ups","Weighted Dips / Pull-ups","Tubuh atas komprehensif","Comprehensive upper body","70%","3×8","ROM penuh","Full ROM"],
+  [71,"acc","4. Aksesoris & Penunjang","4. Accessories & Support","Roman Chair / Back Extensions","Roman Chair / Back Extensions","Erektor punggung bawah","Lower back erectors","50%","3×12","Kontrol naik-turun","Controlled up-down"],
+  [72,"acc","4. Aksesoris & Penunjang","4. Accessories & Support","Hanging Leg / Knee Raises","Hanging Leg / Knee Raises","Core anti-fleksi","Anti-flexion core","50%","3×12","Hindari ayunan","Avoid swinging"],
+  [73,"acc","4. Aksesoris & Penunjang","4. Accessories & Support","Farmer's Walk / Heavy Carries","Farmer's Walk / Heavy Carries","Grip & core total","Total grip & core","75%","3×30m","Postur tegak","Upright posture"],
+  [74,"acc","4. Aksesoris & Penunjang","4. Accessories & Support","Plank / Abdominal Rollouts","Plank / Abdominal Rollouts","Core stability","Core stability","50%","3×1 menit","Garis lurus tubuh","Straight body line"],
+  [75,"acc","4. Aksesoris & Penunjang","4. Accessories & Support","Face Pulls / Band Pull-Aparts","Face Pulls / Band Pull-Aparts","Shoulder posterior & rotator","Posterior shoulder & rotator cuff","40%","3×15","Kontrol kontraksi","Controlled contraction"],
+  [76,"acc","4. Aksesoris & Penunjang","4. Accessories & Support","Triceps Pushdowns / Extensions","Triceps Pushdowns / Extensions","Trisep lockout jerk","Triceps for jerk lockout","60%","3×10","Kontrol siku","Elbow control"],
+  [77,"acc","4. Aksesoris & Penunjang","4. Accessories & Support","Bicep Barbell Curls","Bicep Barbell Curls","Keseimbangan lengan & pencegahan","Arm balance & prevention","60%","3×10","Hindari ayunan","Avoid swinging"],
+  [78,"acc","4. Aksesoris & Penunjang","4. Accessories & Support","Wrist Curls & Reverse Curls","Wrist Curls & Reverse Curls","Pergelangan & grip","Wrist & grip","50%","3×12","Mobilitas grip","Grip mobility"],
+  [79,"acc","4. Aksesoris & Penunjang","4. Accessories & Support","Calf Raises","Calf Raises","Betis tolakan eksplosif","Explosive calf drive","65%","3×15","ROM penuh","Full ROM"],
+  [80,"acc","4. Aksesoris & Penunjang","4. Accessories & Support","Box Jumps / Depth Jumps","Box Jumps / Depth Jumps","Daya ledak reaktif (plyo)","Reactive power (plyo)","BW/50%","3×5","Pendaratan empuk","Soft landing"],
+  [81,"acc","4. Aksesoris & Penunjang","4. Accessories & Support","Kazatsky / Cossack Squat","Kazatsky / Cossack Squat","Mobilitas pangkal paha & ankle","Hip & ankle mobility","40%","3×8","Kedalaman & fleksibilitas","Depth & flexibility"],
+  [82,"acc","4. Aksesoris & Penunjang","4. Accessories & Support","Pistol Squat","Pistol Squat","Unilateral ekstrem & balance","Extreme unilateral & balance","45%","3×5","Kontrol tanpa goyah","Control without wobble"],
+  [83,"acc","4. Aksesoris & Penunjang","4. Accessories & Support","Jefferson Curl","Jefferson Curl","Fleksibilitas tulang belakang","Spinal flexibility","35%","3×8","Bulatkan perlahan ringan","Slow controlled rounding"],
+  [84,"acc","4. Aksesoris & Penunjang","4. Accessories & Support","Nordic Hamstring Curls","Nordic Hamstring Curls","Eksentrik hamstring (cedera lutut)","Eccentric hamstring (knee injury prevention)","40%","3×6","Tahan selama mungkin","Hold as long as possible"],
+  [85,"acc","4. Aksesoris & Penunjang","4. Accessories & Support","Reverse Hyperextensions","Reverse Hyperextensions","Decompression & glutes","Decompression & glutes","45%","3×12","Ayunan terkontrol","Controlled swing"],
+  [86,"acc","4. Aksesoris & Penunjang","4. Accessories & Support","Pallof Press","Pallof Press","Anti-rotasi core & oblik","Anti-rotation core & obliques","40%","3×10","Tahan 2 detik","Hold 2 seconds"],
+  [87,"acc","4. Aksesoris & Penunjang","4. Accessories & Support","Turkish Get-Up","Turkish Get-Up","Stabilitas bahu total & koordinasi","Total shoulder stability & coordination","35%","3×3","Transisi stabil","Stable transitions"],
+  [88,"acc","4. Aksesoris & Penunjang","4. Accessories & Support","YTWL Raises (Prone)","YTWL Raises (Prone)","Stabilitas skapula & pencegahan","Scapular stability & prevention","30%","3×10","Kontrol Y-T-W-L","Controlled Y-T-W-L"],
+  [89,"acc","4. Aksesoris & Penunjang","4. Accessories & Support","Ankle Mobility Drills","Ankle Mobility Drills","Dorsifleksi pergelangan kaki","Ankle dorsiflexion","BW/30%","3×15","Lutut melewati jari kaki","Knee past toes"],
+  [90,"acc","4. Aksesoris & Penunjang","4. Accessories & Support","Sled Push / Sled Pull","Sled Push / Sled Pull","Kondisioning anaerobik","Anaerobic conditioning","70%","3×40m","Dorong/tarik konstan","Constant push/pull"],
+  [91,"add","5. Tambahan Spesifik","5. Specific Additional","Snatch from Blocks (High)","Snatch from Blocks (High)","Daya ledak dari posisi tinggi murni","Pure power from high position","85%","3×2","Fokus ekstensi maksimal","Focus max extension"],
+  [92,"add","5. Tambahan Spesifik","5. Specific Additional","Clean from Blocks (High)","Clean from Blocks (High)","Eksplosivitas clean tanpa floor pull","Clean explosiveness without floor pull","85%","3×2","Timing catch cepat","Fast catch timing"],
+  [93,"add","5. Tambahan Spesifik","5. Specific Additional","Snatch Grip RDL","Snatch Grip RDL","Hamstring + posisi snatch grip","Hamstrings + snatch grip position","65%","4×6","Punggung netral","Neutral back"],
+  [94,"add","5. Tambahan Spesifik","5. Specific Additional","Front Rack Hold / Walk","Front Rack Hold / Walk","Stabilitas front rack & core","Front rack & core stability","70–80%","3×20–40s","Dada tegak, siku tinggi","Chest up, elbows high"],
+  [95,"add","5. Tambahan Spesifik","5. Specific Additional","Overhead Carry (Snatch Grip)","Overhead Carry (Snatch Grip)","Stabilitas overhead dinamis","Dynamic overhead stability","50–60%","3×20–30m","Bahu terkunci","Shoulders locked"],
+  [96,"add","5. Tambahan Spesifik","5. Specific Additional","Single Leg RDL","Single Leg RDL","Unilateral posterior chain","Unilateral posterior chain","40–50%","3×6/sisi","Keseimbangan & hamstring","Balance & hamstrings"],
+  [97,"add","5. Tambahan Spesifik","5. Specific Additional","Banded Hip Thrust / Glute Bridge","Banded Hip Thrust / Glute Bridge","Aktivasi glutes maksimal","Max glute activation","RPE 7–8","3×10–12","Kontraksi puncak 1–2s","Peak contraction 1–2s"],
+  [98,"add","5. Tambahan Spesifik","5. Specific Additional","Landmine Press / Rotation","Landmine Press / Rotation","Kekuatan rotasi & press unilateral","Rotational strength & unilateral press","RPE 7","3×8/sisi","Kontrol core","Core control"],
+  [99,"add","5. Tambahan Spesifik","5. Specific Additional","Tempo Snatch / Clean (3-1-X-1)","Tempo Snatch / Clean (3-1-X-1)","Kontrol eksentrik & posisi","Eccentric control & position","60–70%","3×2","Tempo ketat","Strict tempo"],
+  [100,"add","5. Tambahan Spesifik","5. Specific Additional","Complex: PC + FS + Jerk","Complex: PC + FS + Jerk","Transfer tenaga kompleks","Complex power transfer","70–80%","3–4×1–2","Transisi mulus","Smooth transitions"],
+  [101,"add","5. Tambahan Spesifik","5. Specific Additional","Snatch / Clean High Hang + Drop","Snatch / Clean High Hang + Drop","Kecepatan drop dari posisi tinggi","Drop speed from high position","65%","4×3","Drop cepat","Fast drop"],
+  [102,"add","5. Tambahan Spesifik","5. Specific Additional","Isometric Holds (Pull / OH)","Isometric Holds (Pull / OH)","Kekuatan posisi spesifik","Specific position strength","70–85%","3×5–8s","Tahan posisi kritis","Hold critical positions"],
+  [103,"add","5. Tambahan Spesifik","5. Specific Additional","Med Ball Rotational Throws","Med Ball Rotational Throws","Daya ledak rotasi core","Rotational core power","BW","3×5/sisi","Eksplosif","Explosive"],
+  [104,"add","5. Tambahan Spesifik","5. Specific Additional","Band Distraction / Shoulder Dislocates","Band Distraction / Shoulder Dislocates","Mobilitas bahu & recovery","Shoulder mobility & recovery","Band ringan","2–3×10–15","Kontrol ROM","Controlled ROM"],
+  [105,"add","5. Tambahan Spesifik","5. Specific Additional","Competition Simulation (Singles)","Competition Simulation (Singles)","Simulasi kompetisi & mental","Competition simulation & mental","90–100%+","6–10 singles","Istirahat penuh antar lift","Full rest between lifts"],
+  [106,"snatch","1. Snatch & Penunjang","1. Snatch & Support","Hang Power Snatch","Hang Power Snatch","Eksplosif dari gantung tanpa full squat","Explosive from hang without full squat","70%","4×2","Pertahankan kecepatan catch","Maintain catch speed"],
+  [107,"snatch","1. Snatch & Penunjang","1. Snatch & Support","Snatch from Hip / High Hang","Snatch from Hip / High Hang","Isolasi ekstensi panggul murni","Pure hip extension isolation","72%","4×2","Fokus hip drive maksimal","Focus max hip drive"],
+  [108,"snatch","1. Snatch & Penunjang","1. Snatch & Support","Slow-Pull Snatch","Slow-Pull Snatch","Kontrol bar path & timing tarikan","Bar path control & pull timing","65%","3×2","Tarikan lambat lalu eksplosif","Slow pull then explosive"],
+  [109,"snatch","1. Snatch & Penunjang","1. Snatch & Support","Snatch with Pause at Hip","Snatch with Pause at Hip","Stabilitas di posisi power","Stability in power position","68%","3×2","Tahan 1–2 detik di hip","Hold 1–2 sec at hip"],
+  [110,"snatch","1. Snatch & Penunjang","1. Snatch & Support","No-Hook Snatch","No-Hook Snatch","Kekuatan grip + teknik tanpa hook","Grip strength + technique without hook","62%","4×2","Grip kuat, teknik tetap bersih","Strong grip, clean technique"],
+  [111,"snatch","1. Snatch & Penunjang","1. Snatch & Support","Muscle Snatch from Hang","Muscle Snatch from Hang","Rotasi bahu + kekuatan atas dari gantung","Shoulder rotation + upper strength from hang","60%","4×3","Rotasi cepat tanpa drop","Fast rotation without drop"],
+  [112,"snatch","1. Snatch & Penunjang","1. Snatch & Support","Snatch High Pull + Drop","Snatch High Pull + Drop","Tinggi siku + kecepatan turun","Elbow height + drop speed","70%","3×3","Pull tinggi lalu drop cepat","High pull then fast drop"],
+  [113,"snatch","1. Snatch & Penunjang","1. Snatch & Support","Snatch from Blocks (High)","Snatch from Blocks (High)","Daya ledak dari posisi tinggi","Power from high position","85%","3×2","Ekstensi maksimal","Max extension"],
+  [114,"clean","2. Clean & Jerk","2. Clean & Jerk","Hang Power Clean","Hang Power Clean","Daya ledak dari gantung tanpa full squat","Power from hang without full squat","72%","4×2","Catch stabil di power","Stable power catch"],
+  [115,"clean","2. Clean & Jerk","2. Clean & Jerk","Clean from Hip","Clean from Hip","Hip drive murni tanpa floor pull","Pure hip drive without floor pull","75%","4×2","Eksplosif dari hip","Explosive from hip"],
+  [116,"clean","2. Clean & Jerk","2. Clean & Jerk","Clean Grip RDL","Clean Grip RDL","Posterior chain + posisi clean grip","Posterior chain + clean grip position","65%","4×6","Punggung netral","Neutral back"],
+  [117,"clean","2. Clean & Jerk","2. Clean & Jerk","Front Squat from Pins / Blocks","Front Squat from Pins / Blocks","Kekuatan keluar dari bottom","Strength out of the bottom","75%","3×3","Dorong dari dead stop","Drive from dead stop"],
+  [118,"clean","2. Clean & Jerk","2. Clean & Jerk","Jerk Dip Balance","Jerk Dip Balance","Stabilitas dip sebelum drive","Dip stability before drive","65%","4×3","Dip lurus, tidak condong","Straight dip, no lean"],
+  [119,"clean","2. Clean & Jerk","2. Clean & Jerk","Behind-the-Neck Jerk","Behind-the-Neck Jerk","Mobilitas + jalur overhead dari belakang","Mobility + overhead path from behind","65%","3×2","Kontrol jalur barbel","Control bar path"],
+  [120,"clean","2. Clean & Jerk","2. Clean & Jerk","Split Jerk Recovery Walk","Split Jerk Recovery Walk","Stabilitas kaki depan-belakang","Front-back foot stability","60%","3×3","Recovery jalan stabil","Stable recovery walk"],
+  [121,"clean","2. Clean & Jerk","2. Clean & Jerk","Clean + Front Squat + Jerk","Clean + Front Squat + Jerk","Transfer tenaga kompetisi (complex)","Competition power transfer (complex)","70–80%","3–4×1","Transisi mulus antar gerakan","Smooth transitions between movements"],
+  [122,"clean","2. Clean & Jerk","2. Clean & Jerk","Power Clean + Power Jerk","Power Clean + Power Jerk","Kecepatan total tanpa split/squat","Total speed without split/squat","72%","3×2","Kecepatan lockout","Lockout speed"],
+  [123,"squat","3. Squat & Fondasi","3. Squat & Foundation","Snatch Grip Romanian Deadlift","Snatch Grip Romanian Deadlift","Hamstring + grip snatch","Hamstrings + snatch grip","65%","4×6","Punggung netral, stretch hamstring","Neutral back, hamstring stretch"],
+  [124,"squat","3. Squat & Fondasi","3. Squat & Foundation","Clean Grip Deficit Deadlift","Clean Grip Deficit Deadlift","Kekuatan tarikan awal dari rendah","Initial pull strength from low","85%","3×3","Posisi bahu di atas barbel","Shoulders over the bar"],
+  [125,"squat","3. Squat & Fondasi","3. Squat & Foundation","Pause Pull (at Knee)","Pause Pull (at Knee)","Kontrol posisi transisi lutut","Knee transition position control","80%","3×3","Tahan 2 detik di lutut","Hold 2 sec at knee"],
+  [126,"squat","3. Squat & Fondasi","3. Squat & Foundation","Banded Snatch / Clean Pull","Banded Snatch / Clean Pull","Akselerasi fase atas tarikan","Upper-phase pull acceleration","RPE 7–8","4×3","Band kencang di atas","Band tight at top"],
+  [127,"acc","4. Aksesoris & Penunjang","4. Accessories & Support","Overhead Squat Walk / March","Overhead Squat Walk / March","Stabilitas dinamis overhead","Dynamic overhead stability","50%","3×10 langkah","Bahu terkunci, langkah kecil","Shoulders locked, small steps"],
+  [128,"acc","4. Aksesoris & Penunjang","4. Accessories & Support","Bottoms-Up Kettlebell Press","Bottoms-Up Kettlebell Press","Stabilitas bahu ekstrem","Extreme shoulder stability","RPE 6–7","3×6/sisi","KB terbalik, kontrol penuh","Inverted KB, full control"],
+  [129,"acc","4. Aksesoris & Penunjang","4. Accessories & Support","Wall-Facing Overhead Squat","Wall-Facing Overhead Squat","Koreksi postur & ankle","Posture & ankle correction","BW / ringan","3×8","Dada ke dinding, deep squat","Chest to wall, deep squat"],
+  [130,"acc","4. Aksesoris & Penunjang","4. Accessories & Support","Copenhagen Plank","Copenhagen Plank","Adductor + stabilitas pinggul","Adductor + hip stability","BW","3×20–30s/sisi","Pinggul sejajar, tahan","Hips level, hold"],
+  [131,"snatch","1. Snatch & Penunjang","1. Snatch & Support","Hang Snatch Below Knee + Pause","Hang Snatch Below Knee + Pause","Kontrol posisi bawah lutut","Below-knee position control","68%","3×2","Tahan 1–2 detik di bawah lutut","Hold 1–2 sec below knee"],
+  [132,"snatch","1. Snatch & Penunjang","1. Snatch & Support","Snatch from Mid-Thigh Blocks","Snatch from Mid-Thigh Blocks","Power dari double knee bend","Power from double knee bend","80%","3×2","Eksplosif dari mid-thigh","Explosive from mid-thigh"],
+  [133,"snatch","1. Snatch & Penunjang","1. Snatch & Support","Strap Snatch","Strap Snatch","Isolasi tarikan tanpa limit grip","Pull isolation without grip limit","75%","3×2","Fokus bar path & timing","Focus bar path & timing"],
+  [134,"snatch","1. Snatch & Penunjang","1. Snatch & Support","Drop Snatch from High Hang","Drop Snatch from High Hang","Kecepatan drop murni","Pure drop speed","60%","4×3","Drop cepat tanpa pull besar","Fast drop without big pull"],
+  [135,"snatch","1. Snatch & Penunjang","1. Snatch & Support","Snatch Balance + OHS Complex","Snatch Balance + OHS Complex","Stabilitas setelah masuk bawah","Stability after getting under","65%","3×2+3","Balance lalu OHS","Balance then OHS"],
+  [136,"snatch","1. Snatch & Penunjang","1. Snatch & Support","Tempo Snatch (3s Eccentric)","Tempo Snatch (3s Eccentric)","Kontrol turun + posisi","Eccentric control + position","60%","3×2","Turun 3 detik terkontrol","3-sec controlled descent"],
+  [137,"clean","2. Clean & Jerk","2. Clean & Jerk","Hang Clean Below Knee + Pause","Hang Clean Below Knee + Pause","Transisi & bar path clean","Clean transition & bar path","68%","3×2","Tahan di bawah lutut","Hold below knee"],
+  [138,"clean","2. Clean & Jerk","2. Clean & Jerk","Clean from Mid-Thigh Blocks","Clean from Mid-Thigh Blocks","Hip drive dari posisi kritis","Hip drive from critical position","80%","3×2","Eksplosif mid-thigh","Explosive mid-thigh"],
+  [139,"clean","2. Clean & Jerk","2. Clean & Jerk","Clean Pull + Power Clean","Clean Pull + Power Clean","Transfer kekuatan ke catch","Strength transfer to catch","78%","3×2","Pull lalu power clean","Pull then power clean"],
+  [140,"clean","2. Clean & Jerk","2. Clean & Jerk","Jerk from Rack","Jerk from Rack","Isolasi teknik jerk (tanpa clean)","Jerk technique isolation (no clean)","80%","4×2","Fokus dip-drive-split","Focus dip-drive-split"],
+  [141,"clean","2. Clean & Jerk","2. Clean & Jerk","Push Press + Push Jerk Complex","Push Press + Push Jerk Complex","Progressi overhead","Overhead progression","70%","3×2+2","Push press lalu push jerk","Push press then push jerk"],
+  [142,"clean","2. Clean & Jerk","2. Clean & Jerk","Split Jerk with Pause in Split","Split Jerk with Pause in Split","Stabilitas posisi terima","Receive position stability","70%","3×2","Tahan 2 detik di split","Hold 2 sec in split"],
+  [143,"clean","2. Clean & Jerk","2. Clean & Jerk","Clean + 2 Front Squats + Jerk","Clean + 2 Front Squats + Jerk","Volume catch + jerk","Catch + jerk volume","70–75%","3×1","Clean, 2 FS, lalu jerk","Clean, 2 FS, then jerk"],
+  [144,"squat","3. Squat & Fondasi","3. Squat & Foundation","Snatch Grip Shrug from Blocks","Snatch Grip Shrug from Blocks","Trap & akhir tarikan snatch","Trap & end of snatch pull","85%","4×5","Shrug maksimal dari blocks","Max shrug from blocks"],
+  [145,"squat","3. Squat & Fondasi","3. Squat & Foundation","Clean Grip Shrug from Hang","Clean Grip Shrug from Hang","Eksplosif trap clean","Explosive clean trap","82%","4×5","Dari hang, shrug cepat","From hang, fast shrug"],
+  [146,"squat","3. Squat & Fondasi","3. Squat & Foundation","Segmented Deadlift (3 Pause)","Segmented Deadlift (3 Pause)","Kontrol setiap segmen tarikan","Control every pull segment","75%","3×3","Pause di bawah lutut, lutut, hip","Pause below knee, at knee, at hip"],
+  [147,"squat","3. Squat & Fondasi","3. Squat & Foundation","Wide-Stance Snatch Deadlift","Wide-Stance Snatch Deadlift","Kekuatan kaki & posisi snatch","Leg strength & snatch position","80%","3×4","Stance lebar snatch","Wide snatch stance"],
+  [148,"squat","3. Squat & Fondasi","3. Squat & Foundation","Romanian Deadlift + Shrug","Romanian Deadlift + Shrug","Posterior chain + trap","Posterior chain + trap","70%","3×6","RDL lalu shrug di atas","RDL then shrug at top"],
+  [149,"acc","4. Aksesoris & Penunjang","4. Accessories & Support","Single-Arm Overhead Carry","Single-Arm Overhead Carry","Stabilitas unilateral bahu","Unilateral shoulder stability","RPE 6–7","3×20m/sisi","Bahu terkunci satu sisi","One shoulder locked"],
+  [150,"acc","4. Aksesoris & Penunjang","4. Accessories & Support","Bottoms-Up KB Clean / Snatch","Bottoms-Up KB Clean / Snatch","Koordinasi & stabilitas ekstrem","Coordination & extreme stability","RPE 6","3×5/sisi","KB terbalik, kontrol","Inverted KB, control"],
+  [151,"acc","4. Aksesoris & Penunjang","4. Accessories & Support","Deep Goblet Squat Hold","Deep Goblet Squat Hold","Mobilitas + bracing","Mobility + bracing","RPE 6","3×20–30s","Tahan di bottom squat","Hold at bottom of squat"],
+  [152,"acc","4. Aksesoris & Penunjang","4. Accessories & Support","90/90 Hip Switch","90/90 Hip Switch","Rotasi internal/eksternal pinggul","Internal/external hip rotation","BW","3×8/sisi","Kontrol rotasi pinggul","Control hip rotation"],
+  [153,"acc","4. Aksesoris & Penunjang","4. Accessories & Support","Banded Face Pull + External Rotation","Banded Face Pull + External Rotation","Rotator cuff kesehatan bahu","Rotator cuff shoulder health","Band","3×12","Tarik lalu rotasi luar","Pull then external rotation"],
+  [154,"acc","4. Aksesoris & Penunjang","4. Accessories & Support","Seated Good Morning","Seated Good Morning","Erektor dengan beban terkontrol","Erectors with controlled load","45%","3×8","Duduk, hinge terkontrol","Seated, controlled hinge"],
+  [155,"acc","4. Aksesoris & Penunjang","4. Accessories & Support","Reverse Nordic","Reverse Nordic","Quadriceps eksentrik","Eccentric quadriceps","BW","3×5","Turun lambat, kontrol","Slow controlled descent"],
+  [156,"add","5. Tambahan Spesifik","5. Specific Additional","Power Snatch + Hang Snatch + OHS","Power Snatch + Hang Snatch + OHS","Volume teknik snatch satu bar","Snatch technique volume one bar","60–70%","3×1+1+2","Kompleks teknik snatch","Snatch technique complex"],
+  [157,"add","5. Tambahan Spesifik","5. Specific Additional","Power Clean + Hang Clean + Jerk","Power Clean + Hang Clean + Jerk","Volume clean + jerk","Clean + jerk volume","65–75%","3×1+1+1","Kompleks clean & jerk","Clean & jerk complex"],
+  [158,"add","5. Tambahan Spesifik","5. Specific Additional","Snatch High Pull + Muscle Snatch","Snatch High Pull + Muscle Snatch","Tinggi siku + rotasi bahu","Elbow height + shoulder rotation","65%","3×3","Pull tinggi lalu muscle","High pull then muscle"],
+  [159,"add","5. Tambahan Spesifik","5. Specific Additional","Clean High Pull + Muscle Clean","Clean High Pull + Muscle Clean","Tinggi siku + rotasi clean","Elbow height + clean rotation","65%","3×3","Pull tinggi lalu muscle clean","High pull then muscle clean"],
+  [160,"add","5. Tambahan Spesifik","5. Specific Additional","Snatch + OHS Complex","Snatch + OHS Complex","Stabilitas setelah catch snatch","Stability after snatch catch","70%","3×1+2","Snatch lalu OHS","Snatch then OHS"],
+];
+
+const badgeMap = { snatch: 'badge-snatch', clean: 'badge-clean', squat: 'badge-squat', acc: 'badge-acc', add: 'badge-add' };
+let currentFilter = 'all';
+
+function renderTable(filter = 'all') {
+  currentFilter = filter;
+  const tbody = document.getElementById('exBody');
+  if (!tbody) return;
+  tbody.innerHTML = '';
+  exercises.filter(e => filter === 'all' || e[1] === filter).forEach(e => {
+    const tr = document.createElement('tr');
+    const catName = currentLang === 'id' ? e[2] : e[3];
+    const name = currentLang === 'id' ? e[4] : e[5];
+    const focus = currentLang === 'id' ? e[6] : e[7];
+    const rule = currentLang === 'id' ? e[10] : e[11];
+    const q = encodeURIComponent('olympic weightlifting ' + e[5] + ' technique tutorial');
+    const vidLabel = currentLang === 'id' ? '▶ Video teknik' : '▶ Technique video';
+    tr.innerHTML = `
+      <td>${e[0]}</td>
+      <td><span class="badge ${badgeMap[e[1]]}">${catName}</span></td>
+      <td><b>${name}</b><br><a class="vid-link" href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">${vidLabel}</a></td>
+      <td>${focus}</td>
+      <td>${e[8]}</td>
+      <td>${e[9]}</td>
+      <td>${rule}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function filterEx(cat) {
+  document.querySelectorAll('.filter-bar button').forEach(b => b.classList.remove('active'));
+  document.querySelector('.f-' + cat).classList.add('active');
+  renderTable(cat);
+}
+
+function showSection(id, btn) {
+  document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showWeek(n, btn) {
+  document.querySelectorAll('.week-content').forEach(w => w.classList.remove('active'));
+  document.getElementById('week' + n).classList.add('active');
+  document.querySelectorAll('.week-tabs button').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+}
+
+function round25(n) {
+  return Math.round(n / 2.5) * 2.5;
+}
+
+function getRMs() {
+  return {
+    s: parseFloat(document.getElementById('snatch1rm').value) || 0,
+    c: parseFloat(document.getElementById('cj1rm').value) || 0,
+    b: parseFloat(document.getElementById('bs1rm').value) || 0,
+    f: parseFloat(document.getElementById('fs1rm').value) || 0,
+    dls: parseFloat(document.getElementById('dlSnatch1rm').value) || 0,
+    dlc: parseFloat(document.getElementById('dlClean1rm').value) || 0,
+    mp: parseFloat(document.getElementById('mp1rm').value) || 0,
+    bp: parseFloat(document.getElementById('bp1rm').value) || 0,
+  };
+}
+
+function kg(base, pct) {
+  return round25(base * pct);
+}
+
+function rangeKg(base, p1, p2) {
+  const a = kg(base, p1);
+  const b = kg(base, p2);
+  return a === b ? a + ' kg' : a + '–' + b + ' kg';
+}
+
+function calcLoads() {
+  const r = getRMs();
+  const lifts = [
+    { name: 'Snatch', pct: 0.80, sets: '3×2', base: r.s },
+    { name: 'Power Snatch', pct: 0.75, sets: '4×2', base: r.s },
+    { name: 'Hang Snatch', pct: 0.75, sets: '4×2', base: r.s },
+    { name: 'Snatch Pull', pct: 0.90, sets: '4×3', base: r.s },
+    { name: 'Deadlift Snatch', pct: 0.88, sets: '4×3', base: r.dls },
+    { name: 'Clean & Jerk', pct: 0.82, sets: '3×(1+1)', base: r.c },
+    { name: 'Power Clean', pct: 0.78, sets: '4×2', base: r.c },
+    { name: 'Full Clean', pct: 0.82, sets: '3×2', base: r.c },
+    { name: 'Clean Pull', pct: 0.92, sets: '4×3', base: r.c },
+    { name: 'Deadlift Clean', pct: 0.90, sets: '4×3', base: r.dlc },
+    { name: 'Push Press', pct: 0.75, sets: '4×3', base: r.c },
+    { name: 'Military Press', pct: 0.65, sets: '4×6', base: r.mp },
+    { name: 'Back Squat', pct: 0.80, sets: '5×3', base: r.b },
+    { name: 'Front Squat', pct: 0.78, sets: '4×3', base: r.f },
+    { name: 'Paused FS', pct: 0.75, sets: '3×2', base: r.f },
+    { name: 'Bench Press', pct: 0.75, sets: '4×6', base: r.bp },
+  ];
+
+  const el = document.getElementById('calcResult');
+  el.innerHTML = lifts.map(l => {
+    const load = round25(l.base * l.pct);
+    const up = round25(load * 1.025);
+    const down = round25(load * 0.95);
+    return `<div class="calc-item">
+      <div class="name">${l.name} (${Math.round(l.pct*100)}%)</div>
+      <div class="load">${load} kg</div>
+      <div class="sets">${l.sets}</div>
+      <div class="updown"><span style="color:#27AE60">↑ ${up}</span> &nbsp; <span style="color:#C0392B">↓ ${down}</span></div>
+    </div>`;
+  }).join('');
+
+  renderWeeks();
+}
+
+function renderWeeks() {
+  const r = getRMs();
+  const dayNames = currentLang === 'id'
+    ? ['Senin','Selasa','Rabu','Jumat','Sabtu']
+    : ['Mon','Tue','Wed','Fri','Sat'];
+
+  // Week 1
+  const w1 = [
+    [dayNames[0], currentLang==='id'?'Snatch Teknik':'Snatch Technique', 'Hang Snatch (above)', '5×3 @ '+rangeKg(r.s,0.68,0.75), 'Tall Snatch 3×4 @ '+kg(r.s,0.55)+' kg • Snatch Pull 4×4 @ '+kg(r.s,0.80)+' kg', currentLang==='id'?'OHS 3×6 • Face Pulls 3×15':'OHS 3×6 • Face Pulls 3×15'],
+    [dayNames[1], currentLang==='id'?'Clean Teknik':'Clean Technique', 'Hang Clean (above)', '5×3 @ '+rangeKg(r.c,0.68,0.75), 'Muscle Clean 3×4 @ '+kg(r.c,0.55)+' kg • Front Squat 4×5 @ '+kg(r.f,0.70)+' kg', currentLang==='id'?'Push Press 3×6 • Core':'Push Press 3×6 • Core'],
+    [dayNames[2], currentLang==='id'?'Kekuatan Dasar':'Base Strength', 'Power Snatch + Power Clean', '4×3 @ '+kg(r.s,0.70)+' / '+kg(r.c,0.70)+' kg', 'Back Squat 4×6 @ '+kg(r.b,0.72)+' kg • Military Press 4×6 @ '+kg(r.mp,0.65)+' kg', 'Bench Press 3×8 @ '+kg(r.bp,0.70)+' kg • Rows 3×10'],
+    [dayNames[3], 'Snatch + Pull', 'Power Snatch', '4×3 @ '+kg(r.s,0.72)+' kg', 'Block Snatch 3×2 @ '+kg(r.s,0.75)+' kg • Deadlift Snatch 4×4 @ '+kg(r.dls,0.80)+' kg', currentLang==='id'?'RDL 3×8 • Ankle drills':'RDL 3×8 • Ankle drills'],
+    [dayNames[4], 'Clean + Jerk', 'Power Clean', '4×3 @ '+kg(r.c,0.72)+' kg', 'Push Jerk 4×3 @ '+kg(r.c,0.70)+' kg • Deadlift Clean 4×4 @ '+kg(r.dlc,0.82)+' kg', currentLang==='id'?'Dips 3×8 • YTWL 3×10':'Dips 3×8 • YTWL 3×10'],
+  ];
+  // Week 2
+  const w2 = [
+    [dayNames[0], currentLang==='id'?'Snatch Heavy':'Snatch Heavy', 'Snatch', '4×2 @ '+rangeKg(r.s,0.75,0.82), 'Paused Snatch 3×2 @ '+kg(r.s,0.72)+' kg • Snatch Pull 4×3 @ '+kg(r.s,0.88)+' kg', currentLang==='id'?'OHS 3×5 • Face Pulls':'OHS 3×5 • Face Pulls'],
+    [dayNames[1], 'Clean & Jerk', 'Clean & Jerk', '4×(1+1) @ '+rangeKg(r.c,0.78,0.85), 'Hang Clean 3×2 @ '+kg(r.c,0.75)+' kg • Front Squat 4×4 @ '+kg(r.f,0.78)+' kg', currentLang==='id'?'Push Press 3×5 • Core':'Push Press 3×5 • Core'],
+    [dayNames[2], currentLang==='id'?'Teknik + Strength':'Technique + Strength', 'Block Snatch', '4×2 @ '+kg(r.s,0.78)+' kg', 'Block Clean 3×2 @ '+kg(r.c,0.80)+' kg • Back Squat 4×5 @ '+kg(r.b,0.78)+' kg', 'Military Press 4×5 @ '+kg(r.mp,0.70)+' kg • Bench 3×6 @ '+kg(r.bp,0.72)+' kg'],
+    [dayNames[3], currentLang==='id'?'Snatch Volume':'Snatch Volume', 'Snatch', '5×2 @ '+kg(r.s,0.78)+' kg', 'Snatch Balance 3×3 @ '+kg(r.s,0.68)+' kg • Deadlift Snatch 3×3 @ '+kg(r.dls,0.85)+' kg', currentLang==='id'?'RDL 3×6 • Nordic 3×5':'RDL 3×6 • Nordic 3×5'],
+    [dayNames[4], currentLang==='id'?'Clean Heavy':'Clean Heavy', 'Full Clean', '4×2 @ '+rangeKg(r.c,0.80,0.85), 'Split Jerk 4×2 @ '+kg(r.c,0.80)+' kg • Deadlift Clean 3×3 @ '+kg(r.dlc,0.88)+' kg', currentLang==='id'?'Pallof 3×10 • YTWL':'Pallof 3×10 • YTWL'],
+  ];
+  // Week 3
+  const w3 = [
+    [dayNames[0], currentLang==='id'?'Snatch Peak':'Snatch Peak', 'Snatch', '4×2 @ '+rangeKg(r.s,0.82,0.88), 'Paused Snatch 2×2 @ '+kg(r.s,0.78)+' kg • High Snatch Pull 3×3 @ '+kg(r.s,0.85)+' kg', currentLang==='id'?'OHS 3×4 • Face Pulls':'OHS 3×4 • Face Pulls'],
+    [dayNames[1], currentLang==='id'?'C&J Peak':'C&J Peak', 'Clean & Jerk', '4×(1+1) @ '+rangeKg(r.c,0.85,0.90), 'Hang Clean 2×2 @ '+kg(r.c,0.80)+' kg • Front Squat 3×3 @ '+kg(r.f,0.82)+' kg', 'Push Jerk 3×2 @ '+kg(r.c,0.85)+' kg • Core'],
+    [dayNames[2], currentLang==='id'?'Strength Peak':'Strength Peak', 'Power Snatch', '3×2 @ '+kg(r.s,0.80)+' kg', 'Power Clean 3×2 @ '+kg(r.c,0.82)+' kg • Back Squat 4×3 @ '+kg(r.b,0.85)+' kg', 'Military Press 3×5 @ '+kg(r.mp,0.72)+' kg • Bench 3×5 @ '+kg(r.bp,0.75)+' kg'],
+    [dayNames[3], currentLang==='id'?'Snatch Singles':'Snatch Singles', 'Snatch', '6–8 singles @ '+rangeKg(r.s,0.85,0.92), 'Block Snatch 2×2 @ '+kg(r.s,0.85)+' kg • Deadlift Snatch 3×2 @ '+kg(r.dls,0.90)+' kg', currentLang==='id'?'RDL 2×6 ringan':'RDL 2×6 light'],
+    [dayNames[4], currentLang==='id'?'C&J Singles':'C&J Singles', 'Clean & Jerk', '6–8 singles @ '+rangeKg(r.c,0.88,0.95), 'Split Jerk blocks 3×2 @ '+kg(r.c,0.85)+' kg • Deadlift Clean 3×2 @ '+kg(r.dlc,0.92)+' kg', currentLang==='id'?'YTWL • Mobility':'YTWL • Mobility'],
+  ];
+  // Week 4 Deload
+  const w4 = [
+    [dayNames[0], currentLang==='id'?'Snatch Ringan':'Light Snatch', 'Hang / Power Snatch', '3×3 @ '+rangeKg(r.s,0.55,0.65), 'Tall Snatch 2×4 @ '+kg(r.s,0.50)+' kg • OHS 2×6 @ '+kg(r.s,0.55)+' kg', currentLang==='id'?'Face Pulls 3×15 • Ankle drills':'Face Pulls 3×15 • Ankle drills'],
+    [dayNames[1], currentLang==='id'?'Clean Ringan':'Light Clean', 'Hang / Power Clean', '3×3 @ '+rangeKg(r.c,0.55,0.65), 'Muscle Clean 2×4 @ '+kg(r.c,0.50)+' kg • Front Squat 3×5 @ '+kg(r.f,0.60)+' kg', 'Push Press 2×6 @ '+kg(r.c,0.55)+' kg • Core'],
+    [dayNames[2], currentLang==='id'?'Mobility + Light':'Mobility + Light', 'Power Snatch ringan', '3×3 @ '+rangeKg(r.s,0.50,0.60), 'Back Squat 3×5 @ '+rangeKg(r.b,0.55,0.60)+' • Military Press 3×6 @ '+kg(r.mp,0.50)+' kg', 'Bench 2×8 @ '+kg(r.bp,0.55)+' kg • Rows 2×10'],
+    [dayNames[3], currentLang==='id'?'Teknik + Recovery':'Technique + Recovery', currentLang==='id'?'Snatch teknik':'Snatch technique', '3×2 @ '+rangeKg(r.s,0.60,0.68), 'Snatch Balance 2×3 @ '+kg(r.s,0.55)+' kg • Deadlift Snatch 2×4 @ '+kg(r.dls,0.60)+' kg', currentLang==='id'?'RDL 2×8 ringan • Stretching':'RDL 2×8 light • Stretching'],
+    [dayNames[4], currentLang==='id'?'Active Recovery':'Active Recovery', currentLang==='id'?'Clean teknik ringan':'Light Clean technique', '3×2 @ '+rangeKg(r.c,0.60,0.68), 'Push Jerk 2×3 @ '+kg(r.c,0.55)+' kg • Deadlift Clean 2×4 @ '+kg(r.dlc,0.60)+' kg', currentLang==='id'?'YTWL • Cossack • Jefferson Curl • Walk':'YTWL • Cossack • Jefferson Curl • Walk'],
+  ];
+
+  function fill(id, rows) {
+    const body = document.getElementById(id);
+    if (!body) return;
+    body.innerHTML = rows.map(row =>
+      '<tr><td><b>'+row[0]+'</b></td><td>'+row[1]+'</td><td>'+row[2]+'</td><td><b>'+row[3]+'</b></td><td>'+row[4]+'</td><td>'+row[5]+'</td></tr>'
+    ).join('');
+  }
+  fill('week1Body', w1);
+  fill('week2Body', w2);
+  fill('week3Body', w3);
+  fill('week4Body', w4);
+}
+
+// ===== WEAKNESSES =====
+const weaknesses = [
+  {
+    titleID: "Bar path menjauh di lutut (Snatch)",
+    titleEN: "Bar path drifts away at the knee (Snatch)",
+    symptomID: "Gejala: Barbel jauh dari tubuh saat melewati lutut",
+    symptomEN: "Symptom: Bar drifts away from the body as it passes the knee",
+    fixesID: "→ Paused Snatch (2s knee) • Hang Snatch (below knee) • Snatch Pull dengan pause",
+    fixesEN: "→ Paused Snatch (2s at knee) • Hang Snatch (below knee) • Snatch Pull with pause"
+  },
+  {
+    titleID: "Lemah di posisi bawah lutut",
+    titleEN: "Weak below the knee",
+    symptomID: "Gejala: Kehilangan posisi / round back di bawah lutut",
+    symptomEN: "Symptom: Loss of position / rounded back below the knee",
+    fixesID: "→ Deficit Snatch/Clean • Hang from below knee • Deadlift Snatch / Deadlift Clean",
+    fixesEN: "→ Deficit Snatch/Clean • Hang from below knee • Deadlift Snatch / Deadlift Clean"
+  },
+  {
+    titleID: "Lambat masuk ke bawah (catch)",
+    titleEN: "Slow under the bar (catch)",
+    symptomID: "Gejala: Terlambat drop, catch tinggi / goyah",
+    symptomEN: "Symptom: Late drop, high catch / wobble",
+    fixesID: "→ Drop Snatch / Drop Clean • Snatch Balance / Tall Snatch • No-Foot variations",
+    fixesEN: "→ Drop Snatch / Drop Clean • Snatch Balance / Tall Snatch • No-Foot variations"
+  },
+  {
+    titleID: "Lemah di ekstensi pinggul (hip drive)",
+    titleEN: "Weak hip extension (hip drive)",
+    symptomID: "Gejala: Tidak eksplosif di double knee bend",
+    symptomEN: "Symptom: Not explosive in the double knee bend",
+    fixesID: "→ Block Snatch/Clean (mid-thigh) • Hang above knee • High Pulls",
+    fixesEN: "→ Block Snatch/Clean (mid-thigh) • Hang above knee • High Pulls"
+  },
+  {
+    titleID: "Stabilitas overhead buruk",
+    titleEN: "Poor overhead stability",
+    symptomID: "Gejala: Goyah / loss di overhead squat atau jerk",
+    symptomEN: "Symptom: Wobble / loss in overhead squat or jerk",
+    fixesID: "→ Overhead Squat + Sots Press • Snatch Balance • Push Jerk with pause + Z Press / Military Press",
+    fixesEN: "→ Overhead Squat + Sots Press • Snatch Balance • Push Jerk with pause + Z Press / Military Press"
+  },
+  {
+    titleID: "Front rack tidak stabil / elbow drop",
+    titleEN: "Unstable front rack / elbow drop",
+    symptomID: "Gejala: Siku turun, dada collaps di clean",
+    symptomEN: "Symptom: Elbows drop, chest collapses in the clean",
+    fixesID: "→ Paused Clean (bottom) • Front Squat + Front Rack Hold • Muscle Clean",
+    fixesEN: "→ Paused Clean (bottom) • Front Squat + Front Rack Hold • Muscle Clean"
+  },
+  {
+    titleID: "Jerk kaki tidak presisi / goyah",
+    titleEN: "Imprecise / wobbly jerk feet",
+    symptomID: "Gejala: Split tidak seimbang, recovery sulit",
+    symptomEN: "Symptom: Unbalanced split, difficult recovery",
+    fixesID: "→ Jerk Balance • Split Jerk from blocks • Power Jerk",
+    fixesEN: "→ Jerk Balance • Split Jerk from blocks • Power Jerk"
+  },
+  {
+    titleID: "Lemah Squat (fondasi kaki rendah)",
+    titleEN: "Weak squat (poor leg foundation)",
+    symptomID: "Gejala: Gagal di hole, lambat keluar dari bawah, Front/Back Squat jauh di bawah Snatch & C&J",
+    symptomEN: "Symptom: Fail in the hole, slow out of the bottom, Front/Back Squat far below Snatch & C&J",
+    fixesID: "→ Back Squat • Front Squat • Paused Front/Back Squat • Box Squat • Bulgarian Split Squat • Goblet Squat • Safety Bar Squat",
+    fixesEN: "→ Back Squat • Front Squat • Paused Front/Back Squat • Box Squat • Bulgarian Split Squat • Goblet Squat • Safety Bar Squat"
+  },
+  {
+    titleID: "Posterior chain lemah (hamstring/glute)",
+    titleEN: "Weak posterior chain (hamstring/glute)",
+    symptomID: "Gejala: Round back, kurang hip extension power",
+    symptomEN: "Symptom: Rounded back, lack of hip extension power",
+    fixesID: "→ RDL + Nordic Hamstring • Good Morning + Reverse Hyper • Deadlift Snatch / Deadlift Clean",
+    fixesEN: "→ RDL + Nordic Hamstring • Good Morning + Reverse Hyper • Deadlift Snatch / Deadlift Clean"
+  },
+  {
+    titleID: "Mobilitas ankle / hip kurang",
+    titleEN: "Limited ankle / hip mobility",
+    symptomID: "Gejala: Tidak bisa deep squat dengan postur baik",
+    symptomEN: "Symptom: Cannot deep squat with good posture",
+    fixesID: "→ Ankle Mobility Drills • Cossack Squat + Goblet • Jefferson Curl + Sots Press",
+    fixesEN: "→ Ankle Mobility Drills • Cossack Squat + Goblet • Jefferson Curl + Sots Press"
+  },
+  {
+    titleID: "Lemah Press / Overhead Strength",
+    titleEN: "Weak Press / Overhead Strength",
+    symptomID: "Gejala: Lockout jerk/snatch goyah, Push Press & Military Press jauh di bawah C&J, sulit tahan overhead",
+    symptomEN: "Symptom: Wobbly jerk/snatch lockout, Push Press & Military Press far below C&J, hard to hold overhead",
+    fixesID: "→ Military Press (Strict) • Push Press • Z Press • Pin Press (Anderson) • Behind-the-Neck Press • Snatch Grip Push Press • Bench Press • Triceps Extensions",
+    fixesEN: "→ Military Press (Strict) • Push Press • Z Press • Pin Press (Anderson) • Behind-the-Neck Press • Snatch Grip Push Press • Bench Press • Triceps Extensions"
+  },
+  {
+    titleID: "Shoulder health / nyeri bahu",
+    titleEN: "Shoulder health / shoulder pain",
+    symptomID: "Gejala: Nyeri bahu, restricted overhead, impingement",
+    symptomEN: "Symptom: Shoulder pain, restricted overhead, impingement",
+    fixesID: "→ Face Pulls • YTWL • Band Dislocates + External Rotation • Turkish Get-Up ringan • Bottoms-Up KB Press",
+    fixesEN: "→ Face Pulls • YTWL • Band Dislocates + External Rotation • Light Turkish Get-Up • Bottoms-Up KB Press"
+  },
+  {
+    titleID: "Core anti-rotasi / bracing lemah",
+    titleEN: "Weak anti-rotation core / bracing",
+    symptomID: "Gejala: Goyah lateral, loss of tension",
+    symptomEN: "Symptom: Lateral wobble, loss of tension",
+    fixesID: "→ Pallof Press • Farmer Carry + Plank variations • Hanging Leg Raises",
+    fixesEN: "→ Pallof Press • Farmer Carry + Plank variations • Hanging Leg Raises"
+  },
+  {
+    titleID: "Mental / competition anxiety",
+    titleEN: "Mental / competition anxiety",
+    symptomID: "Gejala: Miss di attempt berat meski mampu di training",
+    symptomEN: "Symptom: Miss on heavy attempts despite being able to in training",
+    fixesID: "→ Competition Simulation Singles • Heavy singles with full rest • Complexes ringan + visualization",
+    fixesEN: "→ Competition Simulation Singles • Heavy singles with full rest • Light complexes + visualization"
+  },
+  {
+    titleID: "Early arm bend (tarikan pakai lengan dulu)",
+    titleEN: "Early arm bend (pulling with arms first)",
+    symptomID: "Gejala: Siku bengkok terlalu cepat, barbel menjauh dari tubuh",
+    symptomEN: "Symptom: Elbows bend too early, bar drifts away from body",
+    fixesID: "→ Slow-Pull Snatch/Clean • High Pull • Muscle Snatch/Clean • Paused Snatch/Clean di lutut",
+    fixesEN: "→ Slow-Pull Snatch/Clean • High Pull • Muscle Snatch/Clean • Paused Snatch/Clean at the knee"
+  },
+  {
+    titleID: "Looping bar path (barbel muter di atas)",
+    titleEN: "Looping bar path (bar loops overhead)",
+    symptomID: "Gejala: Barbel melengkung ke belakang saat receive / overhead",
+    symptomEN: "Symptom: Bar loops backward on the receive / overhead",
+    fixesID: "→ Tall Snatch/Clean • Muscle Snatch • Snatch Balance • Face Pulls • YTWL",
+    fixesEN: "→ Tall Snatch/Clean • Muscle Snatch • Snatch Balance • Face Pulls • YTWL"
+  },
+  {
+    titleID: "Soft elbows / incomplete lockout jerk",
+    titleEN: "Soft elbows / incomplete jerk lockout",
+    symptomID: "Gejala: Siku tidak terkunci penuh di posisi overhead",
+    symptomEN: "Symptom: Elbows do not fully lock out overhead",
+    fixesID: "→ Push Press + Pause • Pin Press • Z Press • Military Press • Triceps Extensions",
+    fixesEN: "→ Push Press + Pause • Pin Press • Z Press • Military Press • Triceps Extensions"
+  },
+  {
+    titleID: "Forward lean di dip jerk",
+    titleEN: "Forward lean in the jerk dip",
+    symptomID: "Gejala: Badan condong ke depan saat dip sebelum drive",
+    symptomEN: "Symptom: Body leans forward during the dip before the drive",
+    fixesID: "→ Jerk Dip Balance • Push Press • Front Squat • Core bracing (Pallof, Plank)",
+    fixesEN: "→ Jerk Dip Balance • Push Press • Front Squat • Core bracing (Pallof, Plank)"
+  },
+  {
+    titleID: "Feet jump terlalu lebar / tidak stabil",
+    titleEN: "Feet jump too wide / unstable",
+    symptomID: "Gejala: Kaki melebar berlebihan, goyah saat catch",
+    symptomEN: "Symptom: Feet jump excessively wide, wobble on the catch",
+    fixesID: "→ No-Foot Snatch/Clean • Tall Snatch/Clean • Snatch Balance • Drop Snatch/Clean",
+    fixesEN: "→ No-Foot Snatch/Clean • Tall Snatch/Clean • Snatch Balance • Drop Snatch/Clean"
+  },
+  {
+    titleID: "Weak upper back / rounded thoracic",
+    titleEN: "Weak upper back / rounded thoracic",
+    symptomID: "Gejala: Dada roboh, sulit jaga posisi front rack atau overhead",
+    symptomEN: "Symptom: Chest collapses, hard to maintain front rack or overhead position",
+    fixesID: "→ Face Pulls • YTWL • Bent-Over Row • Snatch Grip Push Press • Sots Press",
+    fixesEN: "→ Face Pulls • YTWL • Bent-Over Row • Snatch Grip Push Press • Sots Press"
+  },
+  {
+    titleID: "Slow second pull (hip extension lambat)",
+    titleEN: "Slow second pull (slow hip extension)",
+    symptomID: "Gejala: Tidak meledak di double knee bend / hip extension",
+    symptomEN: "Symptom: Not explosive in the double knee bend / hip extension",
+    fixesID: "→ Block lifts (mid-thigh) • Hang above knee • High Pulls • Banded Snatch/Clean Pull",
+    fixesEN: "→ Block lifts (mid-thigh) • Hang above knee • High Pulls • Banded Snatch/Clean Pull"
+  },
+  {
+    titleID: "Poor recovery dari split / bottom",
+    titleEN: "Poor recovery from split / bottom",
+    symptomID: "Gejala: Susah berdiri dari posisi split atau deep squat",
+    symptomEN: "Symptom: Difficulty standing from the split or deep squat",
+    fixesID: "→ Front Squat • Pause Squat • Split Jerk Recovery Walk • Bulgarian Split Squat",
+    fixesEN: "→ Front Squat • Pause Squat • Split Jerk Recovery Walk • Bulgarian Split Squat"
+  },
+  {
+    titleID: "Grip failure (genggaman lepas)",
+    titleEN: "Grip failure",
+    symptomID: "Gejala: Barbel lepas sebelum finish pull atau di overhead",
+    symptomEN: "Symptom: Bar slips before finish of the pull or overhead",
+    fixesID: "→ No-Hook Snatch/Clean • Farmer Carry • Dead Hang • Wrist Curls • Strap work terkontrol",
+    fixesEN: "→ No-Hook Snatch/Clean • Farmer Carry • Dead Hang • Wrist Curls • Controlled strap work"
+  },
+  {
+    titleID: "Asymmetry kiri–kanan",
+    titleEN: "Left–right asymmetry",
+    symptomID: "Gejala: Satu sisi lebih lemah, badan condong ke satu arah",
+    symptomEN: "Symptom: One side weaker, body leans to one side",
+    fixesID: "→ Single-Arm Overhead Carry • Bulgarian Split Squat • Single-Leg RDL • Unilateral Press",
+    fixesEN: "→ Single-Arm Overhead Carry • Bulgarian Split Squat • Single-Leg RDL • Unilateral Press"
+  },
+  {
+    titleID: "Breathing / bracing buruk",
+    titleEN: "Poor breathing / bracing",
+    symptomID: "Gejala: Hilang ketegangan core di catch, dip, atau lockout",
+    symptomEN: "Symptom: Loss of core tension on the catch, dip, or lockout",
+    fixesID: "→ Front Squat Hold • Pallof Press • Goblet Squat Hold • Farmer Carry • Dead Bug",
+    fixesEN: "→ Front Squat Hold • Pallof Press • Goblet Squat Hold • Farmer Carry • Dead Bug"
+  },
+  {
+    titleID: "Press-out di Snatch / Jerk (siku tekuk lalu didorong)",
+    titleEN: "Press-out in Snatch / Jerk (elbows bent then pressed)",
+    symptomID: "Gejala: Barbel diterima dengan siku masih tekuk, lalu “dipress” lurus — sering bikin Snatch & Jerk gagal (no-lift)",
+    symptomEN: "Symptom: Bar is received with elbows still bent, then “pressed” straight — often causes no-lift on Snatch & Jerk",
+    fixesID: "→ Drop Snatch / Drop Clean • Snatch Balance / Tall Snatch • Tall Clean + Jerk Balance • Push Jerk with 2s Pause di lockout • Military Press / Z Press / Pin Press • Sots Press • Snatch Grip Push Press + OHS • No-Foot Snatch / No-Foot Clean",
+    fixesEN: "→ Drop Snatch / Drop Clean • Snatch Balance / Tall Snatch • Tall Clean + Jerk Balance • Push Jerk with 2s Pause at lockout • Military Press / Z Press / Pin Press • Sots Press • Snatch Grip Push Press + OHS • No-Foot Snatch / No-Foot Clean"
+  }
+];
+
+function renderWeaknesses() {
+  const body = document.getElementById('weakBody');
+  if (!body) return;
+  body.innerHTML = weaknesses.map(w => `
+    <div class="weak-card">
+      <h4>${currentLang === 'id' ? w.titleID : w.titleEN}</h4>
+      <p>${currentLang === 'id' ? w.symptomID : w.symptomEN}</p>
+      <p class="latihan">${currentLang === 'id' ? w.fixesID : w.fixesEN}</p>
+    </div>
+  `).join('');
+}
+
+function enterApp() {
+  document.getElementById('splash').classList.add('hide');
+  try { localStorage.setItem('aa_entered', '1'); } catch(e) {}
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') {
+    const splash = document.getElementById('splash');
+    if (splash && !splash.classList.contains('hide')) enterApp();
+  }
+});
+
+// ========== LOCALSTORAGE / PROFILE / HISTORY ==========
+const STORAGE_KEY = 'algoritma_angkatbesi_v1';
+const RM_IDS = ['snatch1rm','cj1rm','bs1rm','fs1rm','dlSnatch1rm','dlClean1rm','mp1rm','bp1rm'];
+
+function flashSaved(id) {
+  const el = document.getElementById(id || 'profileSaveStatus');
+  if (!el) return;
+  el.classList.add('show');
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove('show'), 1200);
+}
+
+function getStored() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+  } catch(e) { return {}; }
+}
+
+function setStored(obj) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
+  } catch(e) { console.warn('storage', e); }
+}
+
+function saveRMs() {
+  const data = getStored();
+  data.rms = {};
+  RM_IDS.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) data.rms[id] = el.value;
+  });
+  data.lang = currentLang;
+  setStored(data);
+}
+
+function loadRMs() {
+  const data = getStored();
+  if (data.rms) {
+    RM_IDS.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && data.rms[id] != null && data.rms[id] !== '') el.value = data.rms[id];
+    });
+  }
+}
+
+function saveProfile() {
+  const data = getStored();
+  data.profile = {
+    name: (document.getElementById('athName') || {}).value || '',
+    bw: (document.getElementById('athBW') || {}).value || '',
+    cls: (document.getElementById('athClass') || {}).value || '',
+    comp: (document.getElementById('athComp') || {}).value || '',
+    compDate: (document.getElementById('athCompDate') || {}).value || '',
+    notes: (document.getElementById('athNotes') || {}).value || ''
+  };
+  setStored(data);
+  flashSaved('profileSaveStatus');
+  const pd = document.getElementById('peakDate');
+  if (pd && data.profile.compDate) pd.value = data.profile.compDate;
+}
+
+function loadProfile() {
+  const data = getStored();
+  const p = data.profile || {};
+  const map = { athName: 'name', athBW: 'bw', athClass: 'cls', athComp: 'comp', athCompDate: 'compDate', athNotes: 'notes' };
+  Object.keys(map).forEach(id => {
+    const el = document.getElementById(id);
+    if (el && p[map[id]] != null) el.value = p[map[id]];
+  });
+  const pd = document.getElementById('peakDate');
+  if (pd && p.compDate) pd.value = p.compDate;
+}
+
+function saveLog() {
+  const body = document.getElementById('logBody');
+  if (!body) return;
+  const rows = [];
+  body.querySelectorAll('tr').forEach(tr => {
+    const cells = [];
+    tr.querySelectorAll('td').forEach(td => cells.push(td.innerText.trim()));
+    rows.push(cells);
+  });
+  const data = getStored();
+  data.log = rows;
+  setStored(data);
+}
+
+function loadLog() {
+  const data = getStored();
+  if (!data.log || !data.log.length) return;
+  const body = document.getElementById('logBody');
+  if (!body) return;
+  const trs = body.querySelectorAll('tr');
+  data.log.forEach((row, i) => {
+    if (!trs[i]) return;
+    const tds = trs[i].querySelectorAll('td');
+    row.forEach((val, j) => {
+      if (tds[j]) tds[j].innerText = val;
+    });
+  });
+}
+
+function snapshot1RM() {
+  const data = getStored();
+  if (!data.history) data.history = [];
+  const entry = {
+    date: new Date().toISOString().slice(0, 10),
+    snatch: (document.getElementById('snatch1rm') || {}).value,
+    cj: (document.getElementById('cj1rm') || {}).value,
+    bs: (document.getElementById('bs1rm') || {}).value,
+    fs: (document.getElementById('fs1rm') || {}).value
+  };
+  data.history.unshift(entry);
+  data.history = data.history.slice(0, 30);
+  setStored(data);
+  renderHistory();
+  flashSaved('profileSaveStatus');
+  alert(currentLang === 'id' ? '1RM disimpan ke riwayat.' : '1RM saved to history.');
+}
+
+function renderHistory() {
+  const data = getStored();
+  const list = document.getElementById('rmHistory');
+  const empty = document.getElementById('rmHistoryEmpty');
+  if (!list) return;
+  const hist = data.history || [];
+  if (!hist.length) {
+    list.innerHTML = '';
+    if (empty) empty.style.display = 'block';
+    return;
+  }
+  if (empty) empty.style.display = 'none';
+  list.innerHTML = hist.map(h => {
+    return `<li><span><b>${h.date}</b></span>
+      <span>Sn ${h.snatch || '-'} · C&J ${h.cj || '-'} · BS ${h.bs || '-'} · FS ${h.fs || '-'}</span></li>`;
+  }).join('');
+}
+
+function exportData() {
+  const data = getStored();
+  data.exportedAt = new Date().toISOString();
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'algoritma-angkatbesi-data.json';
+  a.click();
+}
+
+function importData(ev) {
+  const file = ev.target.files && ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function() {
+    try {
+      const data = JSON.parse(reader.result);
+      setStored(data);
+      loadRMs(); loadProfile(); loadLog(); renderHistory();
+      calcLoads(); updateTaper();
+      if (data.lang) setLanguage(data.lang);
+      alert(currentLang === 'id' ? 'Data berhasil diimpor.' : 'Data imported successfully.');
+    } catch(e) {
+      alert('Invalid JSON');
+    }
+  };
+  reader.readAsText(file);
+  ev.target.value = '';
+}
+
+function clearAllData() {
+  localStorage.removeItem(STORAGE_KEY);
+  location.reload();
+}
+
+// ========== PEAKING / TAPER ==========
+function syncPeakDate() {
+  const pd = document.getElementById('peakDate');
+  const ac = document.getElementById('athCompDate');
+  if (pd && ac) ac.value = pd.value;
+  saveProfile();
+}
+
+function updateTaper() {
+  const pd = document.getElementById('peakDate') || document.getElementById('athCompDate');
+  const daysEl = document.getElementById('daysOut');
+  const box = document.getElementById('taperResult');
+  if (!box) return;
+  const val = pd ? pd.value : '';
+  if (!val) {
+    if (daysEl) daysEl.value = '—';
+    box.innerHTML = '<p style="color:var(--muted)">' + (currentLang==='id' ? 'Pilih tanggal kompetisi.' : 'Select a competition date.') + '</p>';
+    return;
+  }
+  const target = new Date(val + 'T00:00:00');
+  const today = new Date();
+  today.setHours(0,0,0,0);
+  const diff = Math.round((target - today) / 86400000);
+  if (daysEl) daysEl.value = diff + (currentLang==='id' ? ' hari' : ' days');
+
+  const id = currentLang === 'id';
+  let html = '';
+  if (diff < 0) {
+    html = '<div class="rule danger"><strong>' + (id ? 'Tanggal sudah lewat' : 'Date has passed') + '</strong></div>';
+  } else if (diff <= 3) {
+    html = `<div class="taper-card"><h4>${id ? 'Hari H / Kompetisi' : 'Competition day'}</h4>
+      <p>${id ? 'Istirahat, mobilisasi ringan, visualisasi. Tidak ada latihan berat.' : 'Rest, light mobility, visualization. No heavy training.'}</p></div>`;
+  } else if (diff <= 7) {
+    html = `<div class="taper-card"><h4>${id ? 'Minggu kompetisi (≤7 hari)' : 'Competition week (≤7 days)'}</h4>
+      <p>${id ? 'Volume sangat rendah. 2–3 sesi teknik ringan @50–70%. Singles terbuka di awal minggu jika perlu. Tidur & nutrisi prioritas.' : 'Very low volume. 2–3 light technique sessions @50–70%. Opener singles early in the week if needed. Sleep & nutrition priority.'}</p></div>`;
+  } else if (diff <= 14) {
+    html = `<div class="taper-card"><h4>${id ? 'Taper (8–14 hari)' : 'Taper (8–14 days)'}</h4>
+      <p>${id ? 'Turunkan volume 40–50%. Intensitas boleh 80–90% pada singles terbatas. Hindari volume tinggi squat/pull. Fokus bar path & confidence.' : 'Drop volume 40–50%. Intensity may stay 80–90% on limited singles. Avoid high squat/pull volume. Focus bar path & confidence.'}</p></div>`;
+  } else if (diff <= 28) {
+    html = `<div class="taper-card"><h4>${id ? 'Peak block (3–4 minggu out)' : 'Peak block (3–4 weeks out)'}</h4>
+      <p>${id ? 'Seperti Template Minggu 3: intensitas 78–90%, volume sedang. Competition lifts prioritas. Kurangi aksesoris yang membuat lelah.' : 'Like Template Week 3: intensity 78–90%, moderate volume. Competition lifts priority. Reduce fatiguing accessories.'}</p></div>
+      <div class="taper-card"><h4>${id ? 'Lalu Deload' : 'Then Deload'}</h4>
+      <p>${id ? '1 minggu sebelum H: ikut pola Minggu 4 Deload (volume −40–50%, intensitas 50–70%).' : '1 week before meet: follow Week 4 Deload pattern (volume −40–50%, intensity 50–70%).'}</p></div>`;
+  } else if (diff <= 42) {
+    html = `<div class="taper-card"><h4>${id ? 'Build → Peak (5–6 minggu out)' : 'Build → Peak (5–6 weeks out)'}</h4>
+      <p>${id ? 'Selesaikan siklus Accumulation/Build. Minggu berikutnya masuk Peak. Pastikan 1RM akurat di kalkulator. Perbaiki 1–2 kelemahan utama saja.' : 'Finish Accumulation/Build cycle. Next weeks enter Peak. Ensure accurate 1RMs in calculator. Fix only 1–2 main weaknesses.'}</p></div>`;
+  } else {
+    const weeks = Math.floor(diff / 7);
+    html = `<div class="taper-card"><h4>${id ? 'Fase persiapan (' + weeks + ' minggu lagi)' : 'Preparation phase (' + weeks + ' weeks left)'}</h4>
+      <p>${id ? 'Fokus fondasi: Template 4 Minggu berulang, progresif overload, koreksi kelemahan. Mulai taper ketat sekitar 2–3 minggu sebelum kompetisi.' : 'Focus foundation: repeat 4-Week Template, progressive overload, fix weaknesses. Start strict taper ~2–3 weeks before competition.'}</p></div>`;
+  }
+
+  // Simple week timeline
+  html += '<h3 style="margin-top:16px">' + (id ? 'Timeline ringkas' : 'Quick timeline') + '</h3>';
+  const phases = id
+    ? [['H-42 s/d H-29', 'Build / Accumulation'], ['H-28 s/d H-15', 'Peak intensity'], ['H-14 s/d H-8', 'Taper volume'], ['H-7 s/d H-1', 'Competition week'], ['H', 'Compete']]
+    : [['D-42 to D-29', 'Build / Accumulation'], ['D-28 to D-15', 'Peak intensity'], ['D-14 to D-8', 'Taper volume'], ['D-7 to D-1', 'Competition week'], ['D-0', 'Compete']];
+  phases.forEach(p => {
+    html += `<div class="session-step"><div class="step-num" style="width:auto;padding:0 8px;border-radius:8px;font-size:0.75rem">${p[0]}</div><div><b>${p[1]}</b></div></div>`;
+  });
+  box.innerHTML = html;
+}
+
+// ========== PWA ==========
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  const ban = document.getElementById('installBanner');
+  if (ban) ban.classList.add('show');
+  const st = document.getElementById('pwaStatus');
+  if (st) st.innerHTML = currentLang === 'id'
+    ? 'Status: siap di-install di perangkat ini.'
+    : 'Status: ready to install on this device.';
+});
+
+function promptInstall() {
+  if (!deferredPrompt) {
+    alert(currentLang === 'id'
+      ? 'Install belum tersedia. Buka via HTTPS/localhost, atau gunakan menu browser → Add to Home Screen.'
+      : 'Install not available yet. Open via HTTPS/localhost, or use browser menu → Add to Home Screen.');
+    return;
+  }
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.then(() => { deferredPrompt = null; });
+}
+
+function registerSW() {
+  if (!('serviceWorker' in navigator)) return;
+  // Inline minimal SW via blob (works when page is http/https origin)
+  const swCode = `
+    const CACHE = 'angkatbesi-v1';
+    self.addEventListener('install', e => {
+      self.skipWaiting();
+      e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./'])));
+    });
+    self.addEventListener('activate', e => {
+      e.waitUntil(self.clients.claim());
+    });
+    self.addEventListener('fetch', e => {
+      e.respondWith(
+        caches.match(e.request).then(r => r || fetch(e.request).then(res => {
+          const copy = res.clone();
+          caches.open(CACHE).then(c => c.put(e.request, copy));
+          return res;
+        }).catch(() => caches.match('./')))
+      );
+    });
+  `;
+  try {
+    const blob = new Blob([swCode], { type: 'application/javascript' });
+    const url = URL.createObjectURL(blob);
+    navigator.serviceWorker.register(url).then(() => {
+      const st = document.getElementById('pwaStatus');
+      if (st && location.protocol.startsWith('http')) {
+        st.innerHTML = (currentLang === 'id'
+          ? 'Status: Service Worker aktif — offline cache tersedia.'
+          : 'Status: Service Worker active — offline cache available.');
+      }
+    }).catch(() => {});
+  } catch(e) {}
+}
+
+// Hook setLanguage to persist
+const _setLanguage = setLanguage;
+setLanguage = function(lang) {
+  _setLanguage(lang);
+  const data = getStored();
+  data.lang = lang;
+  setStored(data);
+  updateTaper();
+  renderHistory();
+};
+
+// Init
+document.documentElement.setAttribute('lang', 'id');
+loadRMs();
+loadProfile();
+loadLog();
+renderTable();
+calcLoads();
+renderWeaknesses();
+renderHistory();
+updateTaper();
+const stored = getStored();
+setLanguage(stored.lang || 'id');
+if (localStorage.getItem('aa_entered') === '1') {
+  const sp = document.getElementById('splash');
+  if (sp) sp.classList.add('hide');
+}
+// Debounced log save
+document.addEventListener('focusout', function(e) {
+  if (e.target && e.target.closest && e.target.closest('#logBody')) saveLog();
+});
+registerSW();
+</script>
+</body>
+</html>

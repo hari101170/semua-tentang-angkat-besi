@@ -1,0 +1,926 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pembuat ID Card Kejuaraan</title>
+<style>
+:root {
+  --blue: #b4232f;
+  --card-outline: #b4232f;
+  --gold: #e2b54b;
+  --ink: #172033;
+  --line: #d8dee8;
+  --card-text: #ffffff;
+  --card-muted: #fff0c7;
+  --button-bg: #b4232f;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #f3f5f8;
+  color: var(--ink);
+  font: 15px/1.45 Arial, sans-serif;
+}
+header {
+  background: var(--blue);
+  color: var(--card-text);
+  padding: 18px 22px;
+}
+header h1 { margin: 0; font-size: 23px; }
+header p { margin: 4px 0 0; }
+main {
+  max-width: 1250px;
+  margin: 20px auto;
+  padding: 0 16px;
+  display: grid;
+  grid-template-columns: minmax(300px, 390px) 1fr;
+  gap: 18px;
+}
+.panel {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 2px 8px #1720330a;
+}
+h2 { font-size: 18px; margin: 0 0 12px; }
+h3 { font-size: 15px; margin: 18px 0 8px; }
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+  margin: 10px 0 4px;
+}
+input, select, textarea, button { font: inherit; }
+input[type="text"], input[type="date"], select, textarea {
+  width: 100%;
+  border: 1px solid #cbd3df;
+  border-radius: 7px;
+  padding: 9px;
+  background: white;
+  color: var(--ink);
+}
+input[type="file"] { width: 100%; font-size: 12px; }
+input[type="color"] { width: 100%; height: 40px; }
+textarea { min-height: 130px; resize: vertical; }
+.grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+button {
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 13px;
+  background: var(--button-bg);
+  color: #ffffff;
+  font-weight: bold;
+  cursor: pointer;
+}
+button.secondary { background: #e9eef5; color: #21344f; }
+button.danger { background: #a83232; }
+.small { font-size: 12px; color: #667085; }
+.participant {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px;
+  margin: 8px 0;
+  break-inside: avoid;
+}
+.participant strong { display: block; overflow-wrap: anywhere; }
+.preview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+.idcard {
+  position: relative;
+  --model-radius: 12px;
+  --model-border: 2px;
+  --model-accent: var(--gold);
+  overflow: hidden;
+  background: white;
+  border: var(--model-border) solid var(--card-outline);
+  border-radius: var(--model-radius);
+  min-height: 340px;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  color: var(--ink);
+}
+.card-top {
+  background: var(--blue);
+  color: var(--card-text);
+  padding: 10px 9px 12px;
+  border-bottom: 5px solid var(--model-accent);
+}
+.logos {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  margin-bottom: 6px;
+}
+.logos img,
+.logos img:only-child {
+  width: auto;
+  height: 38px;
+  max-width: 55px;
+  max-height: 38px;
+  object-fit: contain;
+  flex: 0 0 auto;
+  background: white;
+  border-radius: 4px;
+  padding: 2px;
+}
+.event {
+  font-weight: 800;
+  font-size: 13px;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+.region {
+  font-size: 11px;
+  margin-top: 4px;
+  color: var(--card-muted);
+}
+.photo {
+  width: 90px;
+  height: 112px;
+  flex: 0 0 auto;
+  object-fit: cover;
+  border: 3px solid white;
+  border-radius: 8px;
+  background: #e9edf3;
+  margin: 15px auto 8px;
+}
+.no-photo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #667085;
+  font-size: 12px;
+}
+.person-name {
+  font-weight: 800;
+  font-size: 16px;
+  line-height: 1.2;
+  padding: 0 10px;
+  overflow-wrap: anywhere;
+}
+.role {
+  display: inline-block;
+  align-self: center;
+  margin: 7px auto 2px;
+  padding: 4px 13px;
+  background: var(--blue);
+  color: var(--card-text);
+  border-radius: 20px;
+  font-weight: 800;
+  font-size: 11px;
+}
+.person-region {
+  font-size: 12px;
+  color: #475467;
+  margin: 5px 8px;
+  overflow-wrap: anywhere;
+}
+.card-bottom {
+  margin-top: auto;
+  padding: 10px 8px;
+  border-top: 1px solid #e4e8ef;
+}
+.sponsors {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.sponsors img {
+  max-width: 105px;
+  height: 41px;
+  object-fit: contain;
+}
+.sponsor-caption {
+  font-size: 8px;
+  color: #667085;
+  margin-bottom: 4px;
+}
+/* Empat model desain kartu yang bisa dipilih */
+.idcard.model-classic { --model-radius: 12px; --model-border: 2px; --model-accent: var(--gold); }
+.idcard.model-modern { --model-radius: 18px; --model-border: 0px; --model-accent: #ffffff; }
+.idcard.model-minimal { --model-radius: 2px; --model-border: 1px; --model-accent: var(--blue); }
+.idcard.model-sport { --model-radius: 14px; --model-border: 3px; --model-accent: #ff7a00; }
+.idcard.model-modern .card-top { background: linear-gradient(135deg, var(--blue), #101828); }
+.idcard.model-modern .role { border-radius: 6px; }
+.idcard.model-minimal .card-top { border-bottom-width: 2px; }
+.idcard.model-minimal .role { background: var(--blue); border: 1px solid var(--blue); color: var(--card-text); }
+.idcard.model-sport .card-top { transform: none; border-bottom-width: 7px; }
+/* Empat tata letak foto dan identitas */
+.person-row { display:flex; align-items:center; justify-content:center; gap:12px; padding:8px 12px; flex:1; min-height:0; }
+.person-info { min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; overflow-wrap:anywhere; }
+.person-info .person-name { padding:0; }
+.person-info .role { margin:7px 0 2px; max-width:100%; }
+.person-info .person-region { margin:5px 0; }
+.model-modern .person-row { justify-content:flex-start; text-align:left; }
+.model-modern .photo { width:34%; height:105px; margin:0; border-color:var(--blue); }
+.model-modern .person-info { align-items:flex-start; text-align:left; }
+.model-modern .person-name { font-size:15px; }
+.model-minimal .person-row { flex-direction:row; justify-content:space-between; text-align:left; }
+.model-minimal .photo { width:32%; height:92px; margin:0; align-self:flex-end; }
+.model-minimal .person-info { align-items:flex-start; text-align:left; }
+.model-minimal .person-info .role { margin-left:0; }
+.model-sport .person-row { justify-content:flex-start; text-align:left; background:linear-gradient(90deg,#f2f4f7 0 36%,#fff 36%); }
+.model-sport .photo { width:35%; height:118px; margin:0; border-radius:4px; border:2px solid var(--blue); }
+.model-sport .person-info { align-items:flex-start; text-align:left; }
+.model-sport .person-name { font-size:15px; }
+.model-classic .person-row { flex-direction:column; gap:0; }
+.model-classic .person-row .photo { margin:8px auto 8px; }
+.model-classic .person-info { align-items:center; text-align:center; }
+.empty {
+  padding: 28px;
+  text-align: center;
+  color: #667085;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+}
+@media(max-width:850px) {
+  main { grid-template-columns: 1fr; }
+}
+@page {
+  size: A4 landscape;
+  margin: 5mm;
+}
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+  }
+  header, .editor, .preview-head, .small, .empty, #list {
+    display: none !important;
+  }
+  main {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  main > .panel {
+    padding: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+  #cards {
+    display: grid !important;
+    grid-template-columns: repeat(2, 100mm) !important;
+    grid-auto-rows: 150mm !important;
+    justify-content: center !important;
+    align-content: start !important;
+    column-gap: 5mm !important;
+    row-gap: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .idcard {
+    width: 100mm !important;
+    height: 150mm !important;
+    min-width: 100mm !important;
+    max-width: 100mm !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    border: 1px solid var(--card-outline) !important;
+    border-radius: 3mm !important;
+    overflow: hidden !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    break-after: auto !important;
+    page-break-after: auto !important;
+    background: white !important;
+  }
+  /* Dua kartu berdampingan pada setiap halaman A4 landscape */
+  .idcard:nth-child(2n) {
+    break-after: page !important;
+    page-break-after: always !important;
+  }
+  .idcard:last-child {
+    break-after: auto !important;
+    page-break-after: auto !important;
+  }
+  .card-top {
+    background: var(--blue) !important;
+    color: var(--card-text) !important;
+    padding: 5mm 4mm 4mm !important;
+    border-bottom: 2mm solid var(--gold) !important;
+  }
+  .logos {
+    height: 20mm !important;
+    min-height: 20mm !important;
+    margin-bottom: 2mm !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 4mm !important;
+  }
+  /* Satu logo saja: tetap di tengah dan tidak membesar. */
+  .logos.centered { justify-content: center !important; }
+  .logos img,
+  .logos img:only-child {
+    display: block !important;
+    width: auto !important;
+    height: 18mm !important;
+    max-width: 22mm !important;
+    max-height: 18mm !important;
+    min-width: 0 !important;
+    object-fit: contain !important;
+    flex: 0 0 auto !important;
+    background: white !important;
+  }
+  .event { font-size: 15pt !important; }
+  .region { font-size: 9pt !important; }
+  .person-row { flex: 1 1 auto !important; min-height: 0 !important; padding: 3mm !important; gap: 3mm !important; }
+  .person-info { min-width: 0 !important; }
+  .photo {
+    display: flex;
+    width: 28mm !important;
+    height: 36mm !important;
+    max-width: 100% !important;
+    margin: 1mm auto 2mm !important;
+    border: 1mm solid white !important;
+    border-radius: 2mm !important;
+    background: #e9edf3 !important;
+    object-fit: cover !important;
+  }
+  img.photo { display: block !important; }
+  .no-photo { display: flex !important; }
+  .person-name {
+    font-size: 17pt !important;
+    padding: 0 5mm !important;
+  }
+  .role {
+    font-size: 10pt !important;
+    padding: 2mm 4mm !important;
+    background: var(--blue) !important;
+    color: var(--card-text) !important;
+    border-color: var(--blue) !important;
+  }
+  .person-name { color: #172033 !important; }
+  .person-region { font-size: 10pt !important; color: #344054 !important; }
+  /* Tata letak cetak mengikuti model yang sedang dipilih di pratinjau. */
+  .model-classic .person-row {
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 0 !important;
+  }
+  .model-classic .photo {
+    width: 24mm !important;
+    height: 30mm !important;
+    min-width: 24mm !important;
+    max-width: 24mm !important;
+    flex: 0 0 24mm !important;
+    margin: 1mm auto 1.5mm !important;
+    align-self: center !important;
+  }
+  .model-classic .person-info {
+    display: flex !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+    flex: 0 0 auto !important;
+    overflow: visible !important;
+    align-items: center !important;
+    text-align: center !important;
+  }
+  .model-classic .person-name {
+    display: block !important;
+    width: 100% !important;
+    max-height: none !important;
+    overflow: visible !important;
+    flex: 0 0 auto !important;
+    font-size: 14pt !important;
+    line-height: 1.2 !important;
+    padding: 0 2mm !important;
+    overflow-wrap: anywhere !important;
+    color: #172033 !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+  .model-classic .person-row {
+    overflow: visible !important;
+  }
+  .model-modern .person-row,
+  .model-minimal .person-row,
+  .model-sport .person-row {
+    flex-direction: row !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    gap: 3mm !important;
+  }
+  .model-modern .photo {
+    width: 25mm !important;
+    height: 34mm !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    align-self: center !important;
+    flex: 0 0 25mm !important;
+  }
+  .model-modern .person-info,
+  .model-minimal .person-info,
+  .model-sport .person-info {
+    flex: 1 1 0 !important;
+    width: 0 !important;
+    min-width: 0 !important;
+    align-items: flex-start !important;
+    text-align: left !important;
+  }
+  .model-minimal .person-row { align-items: stretch !important; }
+  .model-minimal .photo {
+    width: 24mm !important;
+    height: 32mm !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    align-self: flex-end !important;
+    flex: 0 0 24mm !important;
+  }
+  .model-sport .person-row { background: linear-gradient(90deg,#f2f4f7 0 36%,#fff 36%) !important; }
+  .model-sport .photo {
+    width: 26mm !important;
+    height: 35mm !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    align-self: center !important;
+    flex: 0 0 26mm !important;
+    border-radius: 1mm !important;
+    border: 1mm solid var(--card-outline) !important;
+  }
+  .person-row { overflow: hidden !important; }
+  .person-info { overflow: hidden !important; overflow-wrap: anywhere !important; }
+  .photo { object-fit: cover !important; }
+  .card-bottom { padding: 3mm !important; }
+  .sponsors img {
+    max-width: 33.75mm !important; /* 75% dari ukuran sebelumnya */
+    height: 11.25mm !important;   /* 75% dari ukuran sebelumnya */
+    flex: 0 1 auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Pembuat ID Card Kejuaraan</h1>
+  <p>Dibuat oleh Hari Setiawan</p>
+</header>
+
+<main>
+<section class="panel editor">
+  <h2>Informasi kejuaraan</h2>
+
+  <label>Nama kejuaraan</label>
+  <input id="event" type="text" value="KEJUARAAN OLAHRAGA">
+
+  <label>Tanggal kejuaraan</label>
+  <input id="date" type="text" placeholder="Contoh: 12–14 November 2026">
+
+  <label>Lokasi / tempat</label>
+  <input id="region" type="text" placeholder="Contoh: GOR Kota Bekasi">
+
+  <label>Model desain ID Card (pilih 1 dari 4)</label>
+  <select id="cardModel">
+    <option value="classic">Model 1 — Klasik</option>
+    <option value="modern">Model 2 — Modern</option>
+    <option value="minimal">Model 3 — Minimalis</option>
+    <option value="sport">Model 4 — Sport / Kejuaraan</option>
+  </select>
+
+  <label>Warna utama kartu</label>
+  <div class="grid2">
+    <input id="themeColor" type="color" value="#b4232f" aria-label="Pilih warna">
+    <select id="presetColor" aria-label="Pilihan warna">
+      <option value="#b4232f">Merah</option>
+      <option value="#123c72">Biru navy</option>
+      <option value="#176b45">Hijau</option>
+      <option value="#6b3fa0">Ungu</option>
+      <option value="#222222">Hitam</option>
+      <option value="#ffffff">Putih</option>
+    </select>
+  </div>
+
+  <div class="grid2">
+    <div>
+      <label>Logo penyelenggara</label>
+      <input id="logo1" type="file" accept="image/*">
+    </div>
+    <div>
+      <label>Logo kejuaraan</label>
+      <input id="logo2" type="file" accept="image/*">
+    </div>
+  </div>
+
+  <h3>Tambah banyak peserta sekaligus</h3>
+  <label>Nama peserta — satu nama per baris</label>
+  <textarea id="bulk" placeholder="Budi Santoso&#10;Siti Aminah&#10;Andi Pratama"></textarea>
+
+  <div class="grid2">
+    <div>
+      <label>Daerah / kontingen</label>
+      <input id="bulkRegion" type="text" placeholder="Nama daerah">
+    </div>
+    <div>
+      <label>Peran peserta</label>
+      <select id="bulkRole">
+        <option>ATLET</option>
+        <option>PELATIH</option>
+        <option>OFFICIAL</option>
+        <option>PANITIA</option>
+        <option>WASIT</option>
+        <option>TECHNICAL OFFICIAL</option>
+        <option>GUEST</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="buttons">
+    <button id="addBulk">Tambahkan semua nama</button>
+    <button class="secondary" id="clearBulk">Kosongkan nama</button>
+  </div>
+
+  <h3>Logo sponsor (opsional)</h3>
+  <label>Pilih satu atau beberapa logo</label>
+  <input id="sponsorFiles" type="file" accept="image/*" multiple>
+
+  <div class="buttons">
+    <button class="secondary" id="save">Simpan data JSON</button>
+    <button class="secondary" id="loadBtn">Buka data JSON</button>
+    <input id="loadFile" type="file" accept=".json,application/json" hidden>
+  </div>
+
+  <p class="small">
+    Untuk memberi foto, gunakan tombol Foto pada daftar peserta di sebelah kanan.
+    Simpan data JSON sebagai cadangan pekerjaan Anda.
+  </p>
+</section>
+
+<section class="panel">
+  <div class="preview-head">
+    <h2>Pratinjau kartu (<span id="count">0</span>)</h2>
+    <div class="buttons">
+      <button id="print">Cetak / Simpan PDF</button>
+      <button class="secondary" id="removeAll">Hapus semua peserta</button>
+    </div>
+  </div>
+
+  <div id="cards" class="cards">
+    <div class="empty">Tambahkan peserta untuk melihat kartu.</div>
+  </div>
+  <div id="list"></div>
+</section>
+</main>
+
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+
+let people = [];
+let logo1 = "";
+let logo2 = "";
+let sponsors = [];
+
+function readImage(file) {
+  return new Promise((resolve, reject) => {
+    if (!file) return resolve("");
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result));
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+function addPerson(person) {
+  if (!person.name.trim()) return;
+  people.push({
+    ...person,
+    id: Date.now() + Math.random()
+  });
+}
+
+$("logo1").addEventListener("change", async event => {
+  logo1 = await readImage(event.target.files[0]);
+  render();
+});
+
+$("logo2").addEventListener("change", async event => {
+  logo2 = await readImage(event.target.files[0]);
+  render();
+});
+
+$("addBulk").onclick = () => {
+  const names = $("bulk").value
+    .split(/\r?\n/)
+    .map(name => name.trim())
+    .filter(Boolean);
+
+  if (!names.length) {
+    alert("Masukkan nama peserta, satu nama per baris.");
+    return;
+  }
+
+  const region = $("bulkRegion").value.trim() ||
+                 $("region").value.trim();
+  const role = $("bulkRole").value;
+
+  names.forEach(name => addPerson({
+    name,
+    region,
+    role,
+    photo: ""
+  }));
+
+  $("bulk").value = "";
+  render();
+};
+
+$("clearBulk").onclick = () => {
+  $("bulk").value = "";
+};
+
+$("sponsorFiles").onchange = async event => {
+  for (const file of Array.from(event.target.files)) {
+    if (sponsors.length >= 8) {
+      alert("Maksimal 8 logo sponsor.");
+      break;
+    }
+    sponsors.push(await readImage(file));
+  }
+  event.target.value = "";
+  render();
+};
+
+function card(person) {
+  const date = $("date").value.trim();
+  const eventName = $("event").value || "KEJUARAAN";
+  const region = $("region").value || "LOKASI BELUM DIISI";
+
+  const logoCount = Number(Boolean(logo1)) + Number(Boolean(logo2));
+  const logosClass = logoCount === 1 ? "logos centered" : "logos";
+  const logos =
+    (logo1 ? `<img src="${logo1}" alt="Logo penyelenggara">` : "") +
+    (logo2 ? `<img src="${logo2}" alt="Logo kejuaraan">` : "");
+
+  const photo = person.photo
+    ? `<img class="photo" src="${person.photo}" alt="Foto peserta">`
+    : `<div class="photo no-photo">FOTO PESERTA</div>`;
+
+  const sponsorHTML = sponsors.length
+    ? `<div class="sponsor-caption">DIDUKUNG OLEH</div>
+       <div class="sponsors">
+       ${sponsors.map(src =>
+         `<img src="${src}" alt="Logo sponsor">`
+       ).join("")}
+       </div>`
+    : "";
+
+  return `
+    <article class="idcard model-${$("cardModel").value}">
+      <div class="card-top">
+        <div class="${logosClass}">${logos}</div>
+        <div class="event">${escapeHTML(eventName)}</div>
+        <div class="region">
+          ${escapeHTML(region)}${date ? " • " + escapeHTML(date) : ""}
+        </div>
+      </div>
+
+      <div class="person-row">
+        ${photo}
+        <div class="person-info">
+          <div class="person-name">${escapeHTML(person.name)}</div>
+          <div class="role">${escapeHTML(person.role)}</div>
+          <div class="person-region">${escapeHTML(person.region || "")}</div>
+        </div>
+      </div>
+
+      <div class="card-bottom">${sponsorHTML}</div>
+    </article>
+  `;
+}
+
+function render() {
+  $("count").textContent = people.length;
+
+  $("cards").innerHTML = people.length
+    ? people.map(card).join("")
+    : `<div class="empty">Tambahkan peserta untuk melihat kartu.</div>`;
+
+  $("list").innerHTML = people.map((person, index) => `
+    <div class="participant">
+      <strong>${index + 1}. ${escapeHTML(person.name)}</strong>
+      <span class="small">
+        ${escapeHTML(person.region || "-")} · ${escapeHTML(person.role)}
+      </span>
+      <div class="buttons">
+        <button class="secondary" data-edit="${index}">Ubah</button>
+        <button class="danger" data-del="${index}">Hapus</button>
+        <label style="margin:0;font-weight:400">
+          Foto peserta
+          <input type="file" accept="image/*" data-photo="${index}">
+        </label>
+      </div>
+    </div>
+  `).join("");
+
+  $("list").querySelectorAll("[data-del]").forEach(button => {
+    button.onclick = () => {
+      people.splice(Number(button.dataset.del), 1);
+      render();
+    };
+  });
+
+  $("list").querySelectorAll("[data-edit]").forEach(button => {
+    button.onclick = () => {
+      const index = Number(button.dataset.edit);
+      const person = people[index];
+
+      const name = prompt("Nama peserta:", person.name);
+      if (name === null) return;
+
+      const region = prompt("Daerah / kontingen:", person.region || "");
+      if (region === null) return;
+
+      const role = prompt(
+        "Peran: ATLET, PELATIH, OFFICIAL, PANITIA, WASIT, TECHNICAL OFFICIAL, atau GUEST",
+        person.role
+      );
+      if (role === null) return;
+
+      person.name = name.trim() || person.name;
+      person.region = region.trim();
+      const normalizedRole = role.trim().toUpperCase();
+
+      if (["ATLET", "PELATIH", "OFFICIAL", "PANITIA", "WASIT", "TECHNICAL OFFICIAL", "GUEST"].includes(normalizedRole)) {
+        person.role = normalizedRole;
+      }
+
+      render();
+    };
+  });
+
+  $("list").querySelectorAll("[data-photo]").forEach(input => {
+    input.onchange = async () => {
+      const index = Number(input.dataset.photo);
+      const file = input.files[0];
+      if (!file) return;
+
+      people[index].photo = await readImage(file);
+      render();
+    };
+  });
+}
+
+function applyTheme(color) {
+  document.documentElement.style.setProperty("--blue", color);
+  // Otomatis pilih warna teks yang kontras agar tetap terbaca saat warna kartu berubah.
+  const hex = color.replace("#", "");
+  const rgb = [0,2,4].map(i => parseInt(hex.slice(i, i+2), 16) / 255).map(v => v <= .04045 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4));
+  const luminance = .2126*rgb[0] + .7152*rgb[1] + .0722*rgb[2];
+  const textColor = luminance > .42 ? "#172033" : "#ffffff";
+  // Warna putih tetap memakai garis tepi abu-abu agar batas kartu terlihat saat dicetak.
+  document.documentElement.style.setProperty("--card-outline", luminance > .88 ? "#667085" : color);
+  // Tombol utama tetap kontras; warna putih/terang memakai latar tombol gelap.
+  document.documentElement.style.setProperty("--button-bg", luminance > .42 ? "#172033" : color);
+  const mutedColor = luminance > .42 ? "#344054" : "#fff0c7";
+  document.documentElement.style.setProperty("--card-text", textColor);
+  document.documentElement.style.setProperty("--card-muted", mutedColor);
+  $("themeColor").value = color;
+  $("presetColor").value = [...$("presetColor").options]
+    .some(option => option.value === color) ? color : "";
+}
+
+$("themeColor").addEventListener("input", event => {
+  applyTheme(event.target.value);
+  render();
+});
+
+$("presetColor").addEventListener("change", event => {
+  applyTheme(event.target.value);
+  render();
+});
+
+$("cardModel").addEventListener("change", render);
+
+["event", "date", "region"].forEach(id => {
+  $(id).addEventListener("input", render);
+});
+
+$("print").onclick = () => {
+  if (!people.length) {
+    alert("Belum ada peserta.");
+    return;
+  }
+  window.print();
+};
+
+$("removeAll").onclick = () => {
+  if (confirm("Hapus semua peserta?")) {
+    people = [];
+    render();
+  }
+};
+
+$("save").onclick = () => {
+  const data = {
+    event: $("event").value,
+    date: $("date").value,
+    region: $("region").value,
+    themeColor: $("themeColor").value,
+    cardModel: $("cardModel").value,
+    logo1,
+    logo2,
+    sponsors,
+    people
+  };
+
+  const blob = new Blob(
+    [JSON.stringify(data)],
+    { type: "application/json" }
+  );
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "data_id_card.json";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
+
+$("loadBtn").onclick = () => $("loadFile").click();
+
+$("loadFile").onchange = async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  try {
+    const data = JSON.parse(await file.text());
+
+    $("event").value = data.event || "";
+    $("date").value = data.date || "";
+    $("region").value = data.region || "";
+
+    applyTheme(data.themeColor || "#b4232f");
+    $("cardModel").value = ["classic", "modern", "minimal", "sport"].includes(data.cardModel) ? data.cardModel : "classic";
+
+    logo1 = data.logo1 || "";
+    logo2 = data.logo2 || "";
+    sponsors = Array.isArray(data.sponsors)
+      ? data.sponsors.slice(0, 8)
+      : [];
+    people = Array.isArray(data.people) ? data.people : [];
+
+    render();
+  } catch {
+    alert("File JSON tidak valid.");
+  }
+
+  event.target.value = "";
+};
+
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Peta Wajah dan Ekspresi</title>
+<style>
+:root{--bg:#f4f6fa;--paper:#fff;--ink:#202a3b;--muted:#68748a;--red:#a92f48;--red2:#fff0f3;--line:#e1e6ef;--green:#176b49}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(135deg,#702033,#b83b55);color:#fff;padding:30px 16px}
+.wrap{max-width:1120px;margin:auto;padding:0 16px}.kicker{font-size:.76rem;letter-spacing:.13em;text-transform:uppercase;font-weight:800;opacity:.85}
+h1{font-size:clamp(1.9rem,4vw,3rem);line-height:1.12;margin:.45rem 0}.subtitle{max-width:820px;color:#ffedf1;margin:12px 0 0}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}button{font:inherit;cursor:pointer}
+nav button,.btn{border:0;border-radius:11px;padding:10px 14px;background:white;color:var(--ink);font-weight:750;box-shadow:0 2px 8px #1b26380b}
+nav button.active,.btn.primary{background:var(--red);color:white}
+main{padding:0 0 36px}.panel{display:none}.panel.active{display:block}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:15px}
+.card{grid-column:span 12;background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:19px;box-shadow:0 8px 24px #24334a07}
+.half{grid-column:span 6}.third{grid-column:span 4}.two-third{grid-column:span 8}
+h2{font-size:1.32rem;margin:.05rem 0 .6rem}h3{font-size:1.04rem;margin:.2rem 0 .4rem}
+.muted{color:var(--muted)}.small{font-size:.89rem}.tag{display:inline-block;border-radius:999px;background:var(--red2);color:#8f243b;font-size:.76rem;font-weight:800;padding:4px 9px}
+.callout{border-left:4px solid var(--red);background:#fff4f6;padding:12px 14px;border-radius:7px;margin:12px 0}
+.notice{border:1px solid #f0d59c;background:#fff9e8;border-radius:12px;padding:13px 15px;margin:12px 0}
+.module-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.module{border:1px solid var(--line);border-radius:14px;padding:15px;background:#fff}
+.module p{margin:.3rem 0;color:var(--muted);font-size:.92rem}.module button{margin-top:8px}
+.facegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.facecard{border:1px solid var(--line);border-radius:13px;text-align:center;padding:13px;background:white}
+.emoji{font-size:52px;line-height:1.35}.facecard p{font-size:.88rem;color:var(--muted);margin:.25rem 0}
+.progress{height:9px;background:#e9edf4;border-radius:99px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;width:0;background:var(--red)}
+label{font-weight:700}input[type=checkbox]{width:auto;margin-right:7px;accent-color:var(--red)}
+textarea,input[type=text]{width:100%;font:inherit;border:1px solid #cdd5e1;border-radius:10px;padding:10px 12px;margin-top:5px}
+textarea{min-height:90px;resize:vertical}.field{margin:12px 0}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.question{border:1px solid var(--line);border-radius:13px;padding:15px;margin:12px 0}.options{display:grid;gap:8px;margin-top:10px}
+.option{border:1px solid var(--line);background:white;text-align:left;border-radius:9px;padding:10px 12px}
+.option.selected{border-color:var(--red);background:var(--red2)}.option.correct{border-color:#73b79a;background:#edfff4}.option.wrong{border-color:#e1a0a0;background:#fff0f0}
+.smallprint{font-size:.82rem;color:var(--muted)}.footer{text-align:center;color:var(--muted);padding:18px 0 30px;font-size:.86rem}
+.hidden{display:none!important}.score{font-size:1.8rem;font-weight:850}
+.model-layout{display:grid;grid-template-columns:minmax(220px,320px) 1fr;gap:18px;align-items:center}.model-stage{text-align:center;background:#fff8f3;border-radius:15px;padding:12px}.model-stage svg{width:min(100%,300px);height:auto}.model-controls select{width:100%;font:inherit;border:1px solid #cdd5e1;border-radius:10px;padding:10px;background:#fff}.model-buttons{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:12px}.model-buttons button{border:1px solid var(--line);border-radius:10px;background:#fff;padding:9px}.model-buttons button.selected{border-color:var(--red);background:var(--red2);color:#8f243b;font-weight:800}.interactive-layout{display:grid;grid-template-columns:minmax(220px,1fr) minmax(220px,1fr);gap:20px;align-items:center}.face-figure{text-align:center;background:#fff8f3;border-radius:15px;padding:12px}.face-figure svg{width:min(100%,330px);height:auto}.face-zone{cursor:pointer;outline:none}.face-zone:focus path,.face-zone:focus ellipse,.face-zone:focus circle,.face-zone:focus{filter:drop-shadow(0 0 3px #a92f48)}.face-zone:hover{opacity:.82}.zone-info{background:#f8f9fc;border-radius:13px;padding:18px;min-height:180px}.compare-selects{display:grid;grid-template-columns:1fr 1fr;gap:15px}.compare-selects select{width:100%;font:inherit;border:1px solid #cdd5e1;border-radius:10px;padding:10px;background:#fff;margin-top:5px}.comparison{display:grid;grid-template-columns:1fr 1fr;gap:12px}.comparison .facecard{height:100%}.comparison .emoji{font-size:64px}.comparison .facecard p{color:var(--ink)}.comparison .facecard svg{width:min(100%,230px);height:auto;display:block;margin:auto}.compare-selects select{margin-bottom:8px}
+@media(max-width:720px){.interactive-layout,.compare-selects,.comparison,.model-layout{grid-template-columns:1fr}}
+a{color:#8e233a}
+@media(max-width:720px){.half,.third,.two-third{grid-column:span 12}.card{padding:15px}nav button{flex:1}}
+@media print{nav,.btn,button{display:none!important}body{background:white}.panel{display:block!important}.card{box-shadow:none;break-inside:avoid}}
+
+.photo-workspace{display:grid;grid-template-columns:minmax(240px,1fr) minmax(260px,1fr);gap:18px;align-items:start}
+.photo-preview-wrap{border:1px dashed #cbd2df;border-radius:14px;background:#f8fafc;min-height:250px;display:flex;align-items:center;justify-content:center;padding:12px;overflow:hidden}
+.photo-preview-wrap img{display:block;max-width:100%;max-height:520px;object-fit:contain;border-radius:10px}
+.photo-placeholder{text-align:center;color:var(--muted);padding:28px}
+.photo-tools select,.photo-tools textarea{width:100%;font:inherit;border:1px solid #cdd5e1;border-radius:10px;padding:10px;background:#fff;margin-top:5px}
+.photo-tools .field{margin:12px 0}
+.photo-checks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.photo-checks label{background:#f8f9fc;border:1px solid var(--line);border-radius:10px;padding:9px;font-size:.94rem}
+.photo-result{white-space:pre-wrap;background:#f8f9fc;border:1px solid var(--line);border-radius:12px;padding:14px;min-height:110px}
+@media(max-width:720px){.photo-workspace{grid-template-columns:1fr}.photo-checks{grid-template-columns:1fr}}
+
+/* Skor interaktif + Match 2 foto */
+.score-board{display:grid;gap:10px;margin:14px 0}
+.score-row{display:grid;grid-template-columns:140px 1fr 42px;gap:10px;align-items:center}
+.score-row label{font-size:.9rem;font-weight:650;color:var(--ink)}
+.score-track{height:14px;background:#e9edf4;border-radius:99px;overflow:hidden;position:relative}
+.score-fill{height:100%;border-radius:99px;width:0;transition:width .7s cubic-bezier(.2,.8,.2,1);background:linear-gradient(90deg,#b83b55,#e07a8f)}
+.score-fill.high{background:linear-gradient(90deg,#176b49,#3cb371)}
+.score-fill.mid{background:linear-gradient(90deg,#c47a1a,#e8b04a)}
+.score-val{font-weight:800;font-size:.95rem;text-align:right}
+.archetype-card{background:linear-gradient(135deg,#fff8f3,#fff0f3);border:1px solid #f0d0d8;border-radius:14px;padding:16px;margin:12px 0;text-align:center}
+.archetype-card h3{margin:.2rem 0;font-size:1.35rem;color:#8f243b}
+.archetype-card .arch-desc{color:var(--muted);font-size:.92rem;margin:.4rem 0 0}
+.match-workspace{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
+.match-panel{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff}
+.match-panel h3{margin:0 0 10px;font-size:1.05rem}
+.match-preview{border:1px dashed #cbd2df;border-radius:12px;background:#f8fafc;min-height:180px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:10px}
+.match-preview img{max-width:100%;max-height:220px;object-fit:contain;border-radius:8px}
+.match-score-circle{width:110px;height:110px;border-radius:50%;border:6px solid #e1e6ef;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:12px auto;font-weight:850;transition:border-color .4s}
+.match-score-circle .big{font-size:1.8rem;line-height:1}
+.match-score-circle .sub{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.match-bars{display:grid;gap:8px;margin-top:12px}
+.match-bar-row{display:grid;grid-template-columns:110px 1fr 36px;gap:8px;align-items:center;font-size:.88rem}
+.match-bar-track{height:10px;background:#e9edf4;border-radius:99px;overflow:hidden}
+.match-bar-fill{height:100%;border-radius:99px;width:0;transition:width .6s ease;background:#a92f48}
+@media(max-width:720px){.match-workspace{grid-template-columns:1fr}.score-row{grid-template-columns:110px 1fr 36px}}
+
+
+.behavior-panel{margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:12px;background:#fff}
+
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="kicker">Aplikasi belajar interaktif</div><h1>Peta Wajah dan Ekspresi</h1><p class="subtitle">Belajar mengamati bagian wajah, membandingkan ekspresi, berlatih deskripsi netral, dan menyimpan catatan.</p></div></header>
+<div class="wrap">
+<nav aria-label="Menu"><button class="active" data-tab="home">Beranda</button><button data-tab="peta">Peta wajah</button><button data-tab="materi">Materi</button><button data-tab="praktik">Praktik</button><button data-tab="catatan">Catatan</button></nav>
+<main>
+<section id="home" class="panel active"><div class="grid">
+<div class="card" id="quickCam"><span class="tag">LANGSUNG COBA</span><h2>Ambil foto dari kamera HP</h2><p class="muted">Foto langsung dianalisis di perangkat Anda dan tidak diunggah oleh aplikasi. Gunakan foto diri sendiri atau orang yang memberi izin.</p><div class="row"><button class="btn primary" type="button" id="quickCamBtn" style="font-size:1.05rem;padding:14px 18px">📷 Ambil dari kamera HP</button><button class="btn" type="button" id="quickGalleryBtn">🖼️ Pilih dari galeri</button></div><div class="field" style="margin-top:10px"><label for="quickCamFacing">Kamera yang dipakai</label><select id="quickCamFacing"><option value="environment">Belakang (memotret orang lain)</option><option value="user">Depan (selfie)</option></select></div><p class="small muted" id="quickCamMsg" aria-live="polite"></p><input type="file" id="quickCamInput" accept="image/*" capture="environment" style="display:none"><input type="file" id="quickGalleryInput" accept="image/*" style="display:none"></div>
+<div class="card two-third"><span class="tag">MULAI BELAJAR</span><h2>Selamat datang</h2><p>Aplikasi interaktif untuk menjelajahi bagian wajah, mengamati ekspresi, membandingkan ilustrasi, dan menyimpan pengamatan.</p><div class="notice"><b>Catatan kritis:</b> materi ini membahas fisiognomi, termasuk tafsir karakter dan tanda kebohongan dari wajah. Tafsir karakter berdasarkan bentuk wajah dan gerakan tertentu bukan metode yang dapat diandalkan untuk memastikan kepribadian atau kebohongan seseorang. Gunakan materi sebagai latihan observasi, bukan untuk menghakimi orang.</div><h3>Alur belajar</h3><ol><li>Lihat peta topik wajah.</li><li>Baca ringkasan setiap topik.</li><li>Latih deskripsi netral dari ekspresi yang tampak.</li><li>Bandingkan ekspresi dan simpan catatan pengamatan.</li></ol></div>
+<div class="card half"><h2>Progres Anda</h2><div class="score" id="pct">0%</div><div class="progress"><span id="bar"></span></div><p class="muted small">Berdasarkan materi yang ditandai selesai.</p><button class="btn primary" onclick="tab('peta')">Lihat peta wajah</button></div>
+</div></section>
+<section id="peta" class="panel"><div class="grid">
+<div class="card"><h2>Peta wajah interaktif</h2><p class="muted">Pilih area pada ilustrasi untuk melihat bagian yang dapat diamati. Ini peta anatomi sederhana, bukan alat untuk menilai karakter.</p>
+<div class="callout"><b>4 model wajah × 6 ekspresi = 24 kombinasi.</b> Pilih model dan ekspresi untuk melihat variasi ilustrasi. Ilustrasi ini untuk latihan visual, bukan alat diagnosis atau penentu karakter.</div>
+<div class="model-layout"><div class="model-stage"><div id="modelFaceArt" aria-live="polite"></div><h3 id="modelFaceCaption">Laki-laki dewasa — Netral</h3><p class="small muted">Ilustrasi wajah bergaya sederhana</p></div><div class="model-controls"><div class="field"><label for="faceModel">Pilih model wajah</label><select id="faceModel"><option value="pria">Laki-laki dewasa</option><option value="wanita">Perempuan dewasa</option><option value="anak">Anak-anak</option><option value="lansia">Lansia</option></select></div><h3>Pilih ekspresi</h3><div class="model-buttons" id="modelExpressionButtons"></div><p class="small muted" id="modelExpressionDesc">Amati perubahan pada alis, mata, dan mulut.</p></div></div>
+<div class="interactive-layout"><div class="face-figure" role="group" aria-label="Ilustrasi wajah interaktif">
+<svg viewBox="0 0 300 340" role="img" aria-label="Ilustrasi wajah dengan area yang dapat dipilih">
+<path d="M150 20 C85 20 55 72 62 151 L76 231 Q90 288 150 310 Q210 288 224 231 L238 151 C245 72 215 20 150 20Z" fill="#f5d6bd" stroke="#9d705c" stroke-width="3"/>
+<path d="M62 111 Q58 30 150 24 Q242 30 238 111 L220 78 Q185 54 150 61 Q112 52 80 79Z" fill="#503b39"/>
+<g class="face-zone" tabindex="0" role="button" aria-label="Dahi" data-zone="dahi"><path d="M91 79 Q150 58 209 79 L214 121 Q150 107 86 121Z" fill="#efb995" stroke="#b27e65" stroke-width="1.5"/></g>
+<g class="face-zone" tabindex="0" role="button" aria-label="Mata dan alis" data-zone="mata"><path d="M79 125 Q111 104 137 126 Q111 148 79 125Z M163 126 Q189 104 221 125 Q189 148 163 126Z" fill="#fff8ed" stroke="#795b50" stroke-width="2"/><path d="M80 111 Q109 96 136 112 M164 112 Q191 96 220 111" fill="none" stroke="#503b39" stroke-width="6" stroke-linecap="round"/><circle cx="109" cy="126" r="7" fill="#6b5147"/><circle cx="191" cy="126" r="7" fill="#6b5147"/></g>
+<g class="face-zone" tabindex="0" role="button" aria-label="Hidung" data-zone="hidung"><path d="M150 126 L137 177 Q150 190 164 177Z" fill="#e9b08e" stroke="#b27e65" stroke-width="2"/></g>
+<g class="face-zone" tabindex="0" role="button" aria-label="Mulut dan bibir" data-zone="mulut"><path d="M112 218 Q132 202 150 213 Q168 202 188 218 Q170 241 150 236 Q130 241 112 218Z" fill="#b85b63" stroke="#91414c" stroke-width="2"/><path d="M118 219 Q150 226 182 219" stroke="#f9d9d5" stroke-width="2" fill="none"/></g>
+<g class="face-zone" tabindex="0" role="button" aria-label="Pipi" data-zone="pipi"><ellipse cx="91" cy="181" rx="24" ry="18" fill="#eeb7a0" opacity=".7"/><ellipse cx="209" cy="181" rx="24" ry="18" fill="#eeb7a0" opacity=".7"/></g>
+<g class="face-zone" tabindex="0" role="button" aria-label="Dagu dan rahang" data-zone="dagu"><path d="M91 246 Q150 277 209 246 L193 282 Q150 306 107 282Z" fill="#efc2a4" stroke="#b27e65" stroke-width="1.5"/></g>
+</svg><p class="small muted">Klik bagian wajah atau gunakan Tab lalu Enter.</p></div>
+<div class="zone-info"><span class="tag">AREA TERPILIH</span><h3 id="zoneTitle">Pilih bagian wajah</h3><p id="zoneDesc">Penjelasan area akan muncul di sini.</p><p class="small muted" id="zoneObserve">Cobalah memilih dahi, mata, hidung, mulut, pipi, atau dagu.</p></div></div></div>
+<div class="card"><h2>Galeri ekspresi</h2><p class="muted">Pilih kartu untuk membaca ciri visual yang mungkin tampak. Satu ekspresi tidak selalu memiliki satu makna.</p><div class="facegrid" id="expressionGallery"></div><div class="callout" id="galleryInfo">Pilih salah satu ekspresi untuk melihat catatan pengamatan.</div></div>
+<div class="card"><h2>Bandingkan dua ekspresi</h2><p class="muted">Pilih dua ilustrasi untuk membandingkan ciri visualnya.</p><div class="compare-selects"><div class="field"><label for="compareModelA">Model wajah pertama</label><select id="compareModelA"><option value="pria">Laki-laki dewasa</option><option value="wanita">Perempuan dewasa</option><option value="anak">Anak-anak</option><option value="lansia">Lansia</option></select></div><div class="field"><label for="compareModelB">Model wajah kedua</label><select id="compareModelB"><option value="wanita">Perempuan dewasa</option><option value="pria">Laki-laki dewasa</option><option value="anak">Anak-anak</option><option value="lansia">Lansia</option></select></div><div class="field"><label for="compareA">Ekspresi pertama</label><select id="compareA"><option value="senang">Senang / senyum</option><option value="sedih">Sedih</option><option value="terkejut">Terkejut</option><option value="marah">Marah</option><option value="takut">Takut</option><option value="netral">Netral</option></select></div><div class="field"><label for="compareB">Ekspresi kedua</label><select id="compareB"><option value="sedih">Sedih</option><option value="senang">Senang / senyum</option><option value="terkejut">Terkejut</option><option value="marah">Marah</option><option value="takut">Takut</option><option value="netral">Netral</option></select></div></div><div class="comparison" id="comparisonResult"></div></div>
+<div class="card"><h2>Peta topik belajar</h2><p>Gunakan tombol “Pelajari” untuk membuka ringkasan topik dan latihan.</p><div class="module-list" id="bookMap"></div></div></div></section>
+<section id="materi" class="panel"><div class="grid">
+<div class="card"><h2>Materi belajar</h2><p class="muted">Pilih topik untuk melihat pengantar dan latihan singkat serta catatan kehati-hatian.</p><div class="module-list" id="lessons"></div></div>
+<div class="card"><h2>Kerangka tiga wilayah wajah</h2><div class="module-list">
+<div class="module"><h3>Ide dan gagasan</h3><p>Wilayah garis tepian rambut hingga dahi dikelompokkan sebagai “ungkapan ide serta gagasan”.</p></div>
+<div class="module"><h3>Hati dan perasaan</h3><p>Wilayah alis sampai mulut dikelompokkan sebagai “ungkapan hati dan perasaan”.</p></div>
+<div class="module"><h3>Semangat dan kemauan</h3><p>Wilayah dagu dan rahang dikelompokkan sebagai “ungkapan semangat dan kemauan”.</p></div>
+</div><div class="notice">Pengelompokan di atas merupakan salah satu kerangka fisiognomi. Jangan menganggap wilayah wajah tersebut secara ilmiah membuktikan cara berpikir, perasaan, atau kemauan seseorang.</div></div>
+<div class="card">
+  <h2>Referensi sifat (tradisi fisiognomi)</h2>
+  <p class="muted">Jelajahi bagaimana tradisi lama mengaitkan wajah dengan label sifat. Setiap kartu menampilkan pandangan tradisional, catatan kritis dari sains, dan apa yang lebih berguna diamati di kehidupan nyata.</p>
+  <div class="notice"><b>Penting:</b> materi ini untuk memahami sejarah & kerangka bacaan wajah, <b>bukan</b> untuk menilai kejujuran, kemarahan, iri, atau kepribadian seseorang dari foto.</div>
+  <div class="module-list" id="traitExplorer"></div>
+  <div id="traitExplorerDetail" class="callout hidden" style="margin-top:14px"></div>
+</div>
+<div class="card"><h2>Kuis pemahaman</h2><p class="muted">Uji pemahaman Anda tentang observasi kritis dan batas fisiognomi.</p><div id="quiz"></div><div class="row" style="margin-top:12px"><button class="btn primary" type="button" onclick="grade()">Periksa jawaban</button><button class="btn" type="button" onclick="renderQuiz()">Reset kuis</button></div><div id="result" class="callout" style="display:none"></div></div>
+</div></section>
+
+<section id="praktik" class="panel"><div class="grid">
+<div class="card">
+<h2>Analisis ekspresi dari foto</h2>
+<p>Unggah foto dari komputer. Aplikasi akan mencoba mendeteksi pola visual ekspresi secara otomatis (MediaPipe), lalu menyusun laporan gaya <b>FaceSage</b>: arketipe ilustratif, skor kesan pertama, bacaan tradisional (hanya untuk belajar), green/red flags, serta refleksi berdasarkan perilaku yang Anda catat. Deteksi ekspresi bisa keliru dan <b>tidak dapat menentukan kepribadian seseorang dari wajah</b>.</p>
+<div class="notice"><b>Privasi:</b> foto diproses di halaman ini dan tidak dikirim ke server oleh aplikasi. Pilih foto yang Anda berhak gunakan. Untuk privasi orang lain, mintalah izin sebelum menggunakan atau membagikan fotonya.</div>
+<div class="callout"><b>Inspirasi FaceSage:</b> aplikasi ini meniru struktur laporan (arketipe + skor kesan + cue perilaku) untuk tujuan edukasi. FaceSage sendiri menekankan bahwa bacaan wajah adalah hiburan dan tidak dapat diandalkan untuk menilai karakter secara pasti. Gunakan hasil di sini sebagai latihan observasi, bukan keputusan tentang orang.</div>
+<div class="photo-workspace">
+<div>
+<div class="field"><label for="photoUpload">Pilih foto (JPG, PNG, WEBP)</label><input id="photoUpload" type="file" accept="image/*"></div>
+<div class="row" style="margin-bottom:10px"><button class="btn primary" type="button" id="praktikCamBtn">📷 Ambil dari kamera HP</button></div>
+<div class="photo-preview-wrap" id="photoPreviewWrap"><div class="photo-placeholder" id="photoPlaceholder">Foto yang dipilih akan tampil di sini.</div><img id="photoPreview" alt="Pratinjau foto yang dipilih" style="display:none"></div>
+<p class="small muted" id="photoStatus" aria-live="polite">Belum ada foto dipilih.</p>
+<div class="notice" id="autoVisionStatus" aria-live="polite"><b>Analisis otomatis:</b> setelah memilih foto, aplikasi akan mencoba mendeteksi landmark dan beberapa pola ekspresi wajah. Koneksi internet diperlukan untuk memuat model analisis. Jika foto berisi <b>2 wajah</b>, aplikasi akan otomatis membuat perbandingan langsung (match ilustratif).</div>
+
+<button class="btn" type="button" id="clearPhoto">Hapus foto dari tampilan</button>
+</div>
+<div class="photo-tools">
+<h3>Catat ciri yang tampak</h3>
+<p class="small muted">Pilih hanya yang terlihat jelas. Foto, sudut kamera, pencahayaan, dan momen sesaat dapat memengaruhi tampilan.</p>
+<div class="field"><label for="browCue">Alis</label><select id="browCue"><option value="unknown">Belum jelas / tidak terlihat</option><option value="relaxed">Tampak rileks</option><option value="raised">Tampak terangkat</option><option value="drawn">Tampak saling mendekat atau mengerut</option><option value="uneven">Tampak tidak simetris</option></select></div>
+<div class="field"><label for="eyeCue">Mata</label><select id="eyeCue"><option value="unknown">Belum jelas / tertutup</option><option value="normal">Terbuka seperti biasa</option><option value="wide">Terlihat terbuka lebar</option><option value="narrow">Terlihat menyipit</option><option value="down">Arah pandang menunduk</option></select></div>
+<div class="field"><label for="mouthCue">Mulut</label><select id="mouthCue"><option value="unknown">Belum jelas / tertutup oleh objek</option><option value="neutral">Tampak netral atau tertutup</option><option value="smile">Sudut mulut terangkat / tersenyum</option><option value="down">Sudut mulut tampak menurun</option><option value="open">Mulut terbuka</option><option value="pressed">Bibir tampak mengatup rapat</option></select></div>
+<div class="field"><label for="faceTension">Ketegangan wajah yang terlihat</label><select id="faceTension"><option value="unknown">Tidak dapat dipastikan</option><option value="relaxed">Relatif rileks</option><option value="tense">Beberapa bagian tampak tegang</option></select></div>
+<div class="field"><label for="photoContext">Konteks foto (jika diketahui)</label><textarea id="photoContext" rows="2" placeholder="Contoh: foto resmi, sedang bercanda, pencahayaan redup, atau konteks tidak diketahui"></textarea></div>
+<div class="notice"><b>Ingin memahami karakter?</b> Foto tidak dapat membuktikan sifat. Untuk menilai karakter dengan lebih masuk akal, gunakan perilaku yang Anda amati berulang kali dalam situasi nyata. Bagian berikut opsional dan tidak diambil dari bentuk wajah.</div>
+<div class="field"><label for="behaviorPeriod">Seberapa lama Anda mengenal perilakunya?</label><select id="behaviorPeriod"><option value="unknown">Saya tidak tahu / hanya melihat foto</option><option value="brief">Baru sebentar</option><option value="some">Beberapa minggu atau bulan</option><option value="long">Sudah lama dan dalam beragam situasi</option></select></div>
+<div class="field"><label for="behaviorReliability">Menepati janji dan tanggung jawab (berdasarkan pengalaman)</label><select id="behaviorReliability"><option value="unknown">Belum ada bukti</option><option value="rare">Sering tidak menepati janji</option><option value="mixed">Kadang konsisten, kadang tidak</option><option value="often">Sering menepati janji</option></select></div>
+<div class="field"><label for="behaviorEmpathy">Mendengarkan dan menghargai orang lain (berdasarkan pengalaman)</label><select id="behaviorEmpathy"><option value="unknown">Belum ada bukti</option><option value="rare">Sering mengabaikan pendapat/perasaan orang lain</option><option value="mixed">Bervariasi menurut situasi</option><option value="often">Sering mendengarkan dan menghargai</option></select></div>
+<div class="field"><label for="behaviorConflict">Menghadapi perbedaan pendapat atau konflik</label><select id="behaviorConflict"><option value="unknown">Belum ada bukti</option><option value="escalate">Sering memperkeruh konflik</option><option value="mixed">Responsnya beragam</option><option value="constructive">Biasanya berdiskusi dan mencari solusi</option></select></div>
+<div class="field"><label for="behaviorExamples">Contoh perilaku nyata (opsional)</label><textarea id="behaviorExamples" rows="3" placeholder="Tuliskan kejadian spesifik, konteks, dan apakah pola yang sama berulang. Hindari menuliskan data pribadi sensitif."></textarea></div>
+
+<div class="row"><button class="btn primary" type="button" id="analyzePhoto">Buat ringkasan pengamatan</button><button class="btn" type="button" id="savePhotoObservation">Simpan ke praktik</button></div>
+</div>
+</div>
+<h3>Ringkasan pengamatan</h3>
+<div id="photoAnalysisResult" class="photo-result" aria-live="polite">Unggah foto, pilih ciri visual yang terlihat, lalu tekan “Buat ringkasan pengamatan”.</div>
+<div id="dualFaceResult" class="hidden" style="margin:14px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fff8f3"></div>
+<div id="scoreVisual" class="hidden">
+  <div class="archetype-card" id="archCard">
+    <span class="tag">ARKETIPE ILUSTRATIF</span>
+    <h3 id="archName">—</h3>
+    <p class="arch-desc" id="archDesc"></p>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center;margin:14px 0">
+    <div class="match-score-circle" id="overallCircle" style="border-color:var(--line)">
+      <span class="big" id="overallScoreNum">—</span>
+      <span class="sub">Skor akhir</span>
+    </div>
+    <div style="max-width:320px">
+      <h3 style="margin:0 0 4px" id="overallLabel">Ringkasan skor</h3>
+      <p class="small muted" id="overallExplain" style="margin:0">Skor akhir adalah rata-rata tertimbang kesan pertama + sifat “positif” ilustratif. Bukan nilai kepribadian nyata.</p>
+    </div>
+  </div>
+  <h3>Skor kesan pertama & sifat (interaktif)</h3>
+  <p class="small muted">Klik bar sifat untuk melihat penjelasan tradisional + catatan kritis. Semua angka bersifat ilustratif dari ciri visual yang dipilih.</p>
+  <div class="score-board" id="scoreBoard"></div>
+</div>
+<p class="small muted">Batasan penting: ekspresi bukan bukti pasti tentang emosi, niat, kejujuran, kecerdasan, atau sifat seseorang. Ringkasan hanya merangkum pilihan observasi Anda dan beberapa kemungkinan umum.</p>
+</div>
+
+<!-- ===== PERBANDINGAN 2 FOTO (Match) ===== -->
+<div class="card">
+  <h2>Perbandingan 2 foto (Match)</h2>
+  <p class="muted">Unggah dua foto untuk melihat kesan kompatibilitas ilustratif (gaya FaceSage match). Hasil hanya untuk latihan observasi — bukan prediksi hubungan nyata.</p>
+  <div class="notice"><b>Privasi:</b> kedua foto tetap di browser Anda. Aplikasi tidak mengunggah atau menyimpan foto.</div>
+  <div class="match-workspace">
+    <div class="match-panel">
+      <h3>Foto A</h3>
+      <div class="match-preview" id="matchPreviewA"><div class="photo-placeholder">Pilih foto A</div></div>
+      <input type="file" id="matchUploadA" accept="image/*"><button class="btn" type="button" data-matchcam="A" style="margin-top:8px">📷 Kamera HP</button>
+      <div class="field" style="margin-top:10px"><label for="matchCueA">Kesan visual A (opsional)</label>
+        <select id="matchCueA">
+          <option value="neutral">Netral / belum jelas</option>
+          <option value="warm">Lebih hangat / senyum</option>
+          <option value="tense">Lebih tegang / serius</option>
+          <option value="open">Lebih terbuka / ekspresif</option>
+          <option value="calm">Lebih tenang / tertutup</option>
+        </select>
+      </div>
+    </div>
+    <div class="match-panel">
+      <h3>Foto B</h3>
+      <div class="match-preview" id="matchPreviewB"><div class="photo-placeholder">Pilih foto B</div></div>
+      <input type="file" id="matchUploadB" accept="image/*"><button class="btn" type="button" data-matchcam="B" style="margin-top:8px">📷 Kamera HP</button>
+      <div class="field" style="margin-top:10px"><label for="matchCueB">Kesan visual B (opsional)</label>
+        <select id="matchCueB">
+          <option value="neutral">Netral / belum jelas</option>
+          <option value="warm">Lebih hangat / senyum</option>
+          <option value="tense">Lebih tegang / serius</option>
+          <option value="open">Lebih terbuka / ekspresif</option>
+          <option value="calm">Lebih tenang / tertutup</option>
+        </select>
+      </div>
+    </div>
+  </div>
+  <p class="small muted" id="matchAutoMsg" aria-live="polite"></p>
+  <div class="row" style="margin-top:14px">
+    <button class="btn primary" type="button" id="runMatch">Buat perbandingan match</button>
+    <button class="btn" type="button" id="clearMatch">Hapus kedua foto</button>
+  </div>
+  <div id="matchResult" class="hidden" style="margin-top:18px">
+    <div class="match-score-circle" id="matchCircle">
+      <span class="big" id="matchScoreNum">—</span>
+      <span class="sub">Match</span>
+    </div>
+    <p class="muted small" style="text-align:center" id="matchPairLabel">—</p>
+    <div class="match-bars" id="matchBars"></div>
+    <div class="callout" id="matchNarrative" style="margin-top:14px"></div>
+    <p class="small muted">Skor match ini bersifat ilustratif berdasarkan kombinasi kesan visual yang dipilih. Hubungan nyata ditentukan oleh komunikasi, nilai, dan perilaku berulang — bukan perbandingan foto.</p>
+  </div>
+</div>
+
+<div class="card half"><h2>Latihan observasi</h2><p>Pilih ilustrasi sebagai pemicu latihan. Emoji bukan foto ilmiah dan tidak bisa dipakai untuk menentukan emosi seseorang secara pasti.</p><div class="facegrid">
+<button class="facecard option" data-face="Senyum" onclick="face(this)"><div class="emoji">🙂</div><b>A. Senyum</b><p>Amati sudut mulut dan area mata.</p></button>
+<button class="facecard option" data-face="Sedih" onclick="face(this)"><div class="emoji">☹️</div><b>B. Wajah menurun</b><p>Amati alis dan sudut mulut.</p></button>
+<button class="facecard option" data-face="Terkejut" onclick="face(this)"><div class="emoji">😮</div><b>C. Terkejut</b><p>Amati mata dan mulut terbuka.</p></button>
+<button class="facecard option" data-face="Marah" onclick="face(this)"><div class="emoji">😠</div><b>D. Alis mengerut</b><p>Amati area alis dan ketegangan wajah.</p></button>
+</div>
+<div class="callout"><b>Tantangan observasi</b><p id="practicePrompt">Pilih “Buat tantangan” untuk mendapat latihan singkat.</p><button class="btn" type="button" id="newPrompt">Buat tantangan</button></div><div class="field"><label for="obs">Apa yang terlihat secara langsung?</label><textarea id="obs" placeholder="Contoh: alis tampak saling mendekat..."></textarea></div>
+<div class="field"><label for="interp">Apa beberapa kemungkinan tafsirnya?</label><textarea id="interp" placeholder="Tuliskan lebih dari satu kemungkinan, jika ada..."></textarea></div>
+<div class="field"><label for="ctx">Konteks apa yang masih perlu diketahui?</label><textarea id="ctx" placeholder="Situasi, ucapan, kebiasaan, atau hal lain..."></textarea></div>
+<div class="row"><button class="btn primary" onclick="savePractice()">Simpan praktik</button><button class="btn" onclick="clearPractice()">Kosongkan</button><span id="practiceMsg" class="small muted"></span></div></div>
+<div class="card half"><h2>Checklist pengamatan yang hati-hati</h2><p>Centang setelah Anda melakukan tiap langkah.</p><p><label><input type="checkbox" class="tick"> Saya menulis ciri yang terlihat tanpa memberi label kepribadian.</label></p><p><label><input type="checkbox" class="tick"> Saya mempertimbangkan lebih dari satu kemungkinan.</label></p><p><label><input type="checkbox" class="tick"> Saya mempertimbangkan situasi dan ucapan.</label></p><p><label><input type="checkbox" class="tick"> Saya tidak menyimpulkan kebohongan dari gerakan wajah saja.</label></p><div class="callout">Tujuan latihan adalah meningkatkan ketelitian mengamati, bukan membaca pikiran.</div><div class="question"><h3>Studio kamera (opsional)</h3><p class="small muted">Kamera hanya aktif setelah Anda menekan tombol. Video diproses di tampilan ini dan tidak diunggah oleh aplikasi.</p><div class="row"><button class="btn" id="cameraStart" type="button">Aktifkan kamera</button><button class="btn" id="cameraStop" type="button" disabled>Matikan kamera</button><button class="btn primary" id="cameraCapture" type="button" disabled>Ambil foto latihan</button><button class="btn" id="cameraFlip" type="button">Ganti kamera</button><button class="btn primary" id="cameraUse" type="button">Pakai untuk analisis</button></div><canvas id="cameraCanvas" style="display:none"></canvas><video id="cameraPreview" autoplay playsinline muted style="display:none;width:100%;max-height:340px;object-fit:contain;border-radius:12px;margin-top:12px;background:#172033"></video><p id="cameraMsg" class="small muted">Kamera belum aktif. Browser mungkin meminta izin kamera.</p><div id="captureResult" class="small muted" aria-live="polite"></div></div><h3>Riwayat praktik</h3><div id="practiceHistory" class="small muted">Belum ada praktik tersimpan.</div></div>
+</div></section>
+<section id="catatan" class="panel"><div class="grid"><div class="card half"><h2>Catatan belajar</h2><div class="field"><label for="nt">Judul catatan</label><input id="nt" type="text" placeholder="Misalnya: — instrumen wajah"></div><div class="field"><label for="nb">Isi catatan</label><textarea id="nb" placeholder="Hal yang saya pelajari, pertanyaan, atau kutipan pendek dan pertanyaan..."></textarea></div><div class="row"><button class="btn primary" onclick="saveNote()">Simpan catatan</button><button class="btn" onclick="exportData()">Ekspor data</button><button class="btn" type="button" onclick="document.getElementById('importFile').click()">Impor data</button><input type="file" id="importFile" accept="application/json,.json" style="display:none"></div><p id="noteMsg" class="small muted"></p></div><div class="card half"><h2>Catatan tersimpan</h2><div id="notes"></div></div></div></section>
+
+</main><div class="footer">Aplikasi pembelajaran • Bukan alat diagnosis, penilaian kepribadian, atau pendeteksi kebohongan.</div>
+</div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const KEY='membacaEkspresiWajahBookApp2';
+const parts=[
+{title:'Sejarah pembacaan wajah',pages:'Topik wajah',desc:'Membahas sejarah dan gambaran fisiognomi, termasuk karakter pewayangan, tradisi Tiongkok, tokoh Yunani, dan ekspresi wajah sebagai pesan komunikasi.',note:'Isi historis dan pandangan yang dipaparkan hanyalah gambaran tradisi; bukan bukti bahwa bentuk wajah dapat menentukan karakter.'},
+{title:'Instrumen wajah',pages:'Topik wajah',desc:'Membahas ungkapan ide dan gagasan, hati dan perasaan, semangat dan kemauan, serta bentuk wajah asimetris.',note:'Gunakan sebagai kerangka pembahasan, bukan alat diagnosis karakter.'},
+{title:'Membaca Instrumen Wajah',pages:'Topik wajah',desc:'Daftar isi menyebut kepala, rambut, mata, dahi, hidung, filtrum, mulut, bibir, dagu, rahang, pipi, dan telinga.',note:'Bentuk anatomi tidak dapat secara andal memastikan kepribadian seseorang.'},
+{title:'Membaca Wajah Orang Lain dari Bentuk Wajah',pages:'Topik wajah',desc:'Membahas pembacaan wajah laki-laki dan perempuan; daftar isi memuat tinggi tubuh, kepala, rambut, wajah, dahi, alis, mata, hidung, bibir, dagu, pipi, dan telinga.',note:'Jangan menggunakan tafsir fisiognomi untuk mendiskriminasi atau mengambil keputusan penting tentang seseorang.'},
+{title:'Membaca Emosi Orang Lain dari Raut Wajah',pages:'Topik wajah',desc:'Mencakup pengantar, bentuk-bentuk emosi, serta pembahasan wajah dan perasaan.',note:'Ekspresi dapat memberi petunjuk, tetapi bukan pembacaan emosi yang pasti; perhatikan konteks dan tanyakan langsung bila sesuai.'},
+{title:'Membaca Kebohongan dari Raut Wajah',pages:'Topik wajah',desc:'Daftar isi mencakup bentuk kebohongan dan pembahasan gerakan mata, hidung, mulut, daun telinga, memalingkan wajah, isyarat vokal, dan senyum.',note:'Tidak ada satu isyarat wajah yang bisa memastikan seseorang berbohong. Kegugupan atau gerakan tubuh memiliki banyak sebab.'},
+{title:'Menghadapi Mereka yang Berbohong',pages:'Topik wajah',desc:'Daftar isi mencantumkan mencari penyebab, mengungkapkan perasaan, memikirkan langkah ke depan, membangun kembali kepercayaan, atau memutuskan hubungan.',note:'Utamakan komunikasi, bukti yang relevan, keselamatan, dan batasan pribadi; hindari menuduh berdasarkan ekspresi saja.'}
+];
+const lessons=[
+{title:'Ekspresi sebagai pesan komunikasi',pages:'Topik wajah',desc:'Materi mencakup bagian “Ekspresi Wajah sebagai Sebuah Pesan Komunikasi”. Gunakan topik ini untuk membedakan ekspresi yang terlihat, ucapan, dan konteks percakapan.',kind:'Struktur'},
+{title:'Tiga wilayah wajah',pages:'Topik wajah',desc:'Dalam kerangka fisiognomi: tepian rambut–dahi untuk ide/gagasan; alis–mulut untuk hati/perasaan; dagu–rahang untuk semangat/kemauan.',kind:'Kerangka fisiognomi'},
+{title:'Instrumen wajah',pages:'Topik wajah',desc:'Daftar isi memuat kepala, rambut, mata, dahi, hidung, filtrum, mulut, bibir, dagu, rahang, pipi, dan telinga.',kind:'Peta topik'},
+{title:'Bentuk wajah laki-laki dan perempuan',pages:'Topik wajah',desc:'Materi membahas bentuk wajah berdasarkan gender dan bagian-bagian wajah. Bacalah secara kritis: deskripsi fisik tidak membuktikan watak.',kind:'Peta topik'},
+{title:'Membaca emosi',pages:'Topik wajah',desc:'Materi mencakup bentuk emosi serta hubungan raut wajah dan perasaan. Dalam praktik, jangan menyimpulkan perasaan hanya dari satu tanda.',kind:'Topik + catatan kritis'},
+{title:'Isyarat yang dikaitkan dengan kebohongan',pages:'Topik wajah',desc:'Materi mengulas mata, hidung, mulut, telinga, arah wajah, suara, dan senyum. Ini adalah daftar topik, bukan daftar tanda kebohongan yang terbukti.',kind:'Topik + catatan kritis'},
+{title:'Menangani konflik dan kepercayaan',pages:'Topik wajah',desc:'Materi membahas beberapa kemungkinan langkah dalam hubungan. Pilih tindakan berdasarkan komunikasi dan keadaan nyata, bukan bentuk wajah.',kind:'Topik + refleksi'}
+];
+function data(){try{return JSON.parse(localStorage.getItem(KEY))||{done:[],quiz:null,notes:[],practice:[]}}catch(e){return {done:[],quiz:null,notes:[],practice:[]}}}
+function put(d){try{localStorage.setItem(KEY,JSON.stringify(d));return true}catch(e){const m=$('#noteMsg')||$('#practiceMsg');if(m)m.textContent='Penyimpanan browser penuh atau dinonaktifkan. Ekspor data agar tidak hilang.';return false}}
+function tab(id){try{if(id!=='praktik'&&cameraStream)stopCamera()}catch(e){}$$('.panel').forEach(p=>p.classList.toggle('active',p.id===id));$$('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'})}
+$$('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+function update(){let d=data(),pct=Math.round(d.done.length/lessons.length*100);$('#pct').textContent=pct+'%';$('#bar').style.width=pct+'%'}
+function buildMap(){let box=$('#bookMap');parts.forEach((p,i)=>{let d=document.createElement('div');d.className='module';d.innerHTML=`<span class="tag">${p.pages}</span><h3>${p.title}</h3><p>${p.desc}</p><button class="btn" data-part="${i}">Pelajari</button>`;box.append(d)});$$('[data-part]').forEach(b=>b.onclick=()=>openLesson(+b.dataset.part))}
+function openLesson(i){let p=parts[i];tab('materi');let cards=$$('#lessons .module');cards.forEach(c=>c.classList.remove('selected'));let target=cards[Math.min(i,cards.length-1)];if(target){target.scrollIntoView({behavior:'smooth',block:'center'});target.style.outline='2px solid #a92f48';setTimeout(()=>target.style.outline='',1800)}}
+function buildLessons(){let box=$('#lessons');lessons.forEach((l,i)=>{let d=document.createElement('div');d.className='module';d.innerHTML=`<span class="tag">${l.kind}</span><h3>${l.title}</h3><p><b>${l.kind}</b></p><p>${l.desc}</p><label><input type="checkbox" class="done" data-id="${i}"> Tandai selesai</label>`;box.append(d)});$$('.done').forEach(c=>{c.checked=data().done.includes(+c.dataset.id);c.onchange=()=>{let d=data(),i=+c.dataset.id;d.done=c.checked?[...new Set([...d.done,i])]:d.done.filter(x=>x!==i);put(d);update()}})}
+let selectedFace='';
+function face(b){$$('#praktik .option').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');selectedFace=b.dataset.face}
+function savePractice(){let obs=$('#obs').value.trim(),interp=$('#interp').value.trim(),ctx=$('#ctx').value.trim();if(!selectedFace&&!obs){$('#practiceMsg').textContent='Pilih ilustrasi atau isi pengamatan terlebih dahulu.';return}let d=data();d.practice.unshift({face:selectedFace,obs,interp,ctx,date:new Date().toLocaleString('id-ID')});put(d);$('#practiceMsg').textContent='Praktik tersimpan.';renderPractice()}
+function clearPractice(){selectedFace='';$$('#praktik .option').forEach(x=>x.classList.remove('selected'));$('#obs').value=$('#interp').value=$('#ctx').value='';$('#practiceMsg').textContent=''}
+function renderPractice(){let list=data().practice,box=$('#practiceHistory');if(!list.length){box.textContent='Belum ada praktik tersimpan.';return}box.innerHTML='';list.slice(0,8).forEach(x=>{let d=document.createElement('div');d.className='question';let h=document.createElement('b');h.textContent=(x.face||'Pengamatan bebas')+' • '+x.date;let p=document.createElement('p');p.textContent=x.obs||'(tanpa deskripsi)';d.append(h,p);box.append(d)})}
+const qs=[
+{q:'Topik mana yang memuat daftar bagian wajah seperti kepala, rambut, mata, dahi, hidung, dan dagu?',a:['Instrumen-Instrumen Wajah','Menghadapi Mereka yang Berbohong','Sejarah Pembacaan Wajah'],c:0,why:'“Instrumen wajah” memuat daftar bagian-bagian wajah; dua topik lain membahas kebohongan dan sejarah.'},
+{q:'Menurut kerangka fisiognomi yang dipaparkan, wilayah tepian rambut hingga dahi dikaitkan dengan…',a:['Semangat dan kemauan','Ide serta gagasan','Daun telinga'],c:1,why:'Ini menjelaskan kerangka fisiognomi, bukan fakta ilmiah yang memastikan cara berpikir.'},
+{q:'Topik mana yang membahas emosi dari raut wajah?',a:['Membaca Wajah dari Bentuk','Membaca Emosi Orang Lain dari Raut Wajah','Menghadapi Mereka yang Berbohong'],c:1,why:'Topik berjudul “Membaca Emosi Orang Lain dari Raut Wajah”.'},
+{q:'Bisakah gerakan mata saja memastikan seseorang berbohong?',a:['Ya, selalu','Tidak, satu isyarat tidak cukup memastikan kebohongan','Ya, bila ia memalingkan wajah'],c:1,why:'Gerakan mata memiliki banyak kemungkinan sebab dan tidak dapat menjadi bukti tunggal kebohongan.'},
+{q:'Saat mengamati ekspresi, tindakan paling bertanggung jawab adalah…',a:['Menetapkan kepribadian berdasarkan bentuk wajah','Mencatat yang terlihat, mempertimbangkan konteks, dan mengakui ketidakpastian','Langsung menuduh jika ekspresi tampak aneh'],c:1,why:'Observasi netral dan konteks membantu mengurangi salah tafsir.'}
+];
+function renderQuiz(){let box=$('#quiz');box.innerHTML='';qs.forEach((q,i)=>{let d=document.createElement('div');d.className='question';d.innerHTML=`<h3>${i+1}. ${q.q}</h3><div class="options">${q.a.map((a,j)=>`<button class="option" data-q="${i}" data-a="${j}">${String.fromCharCode(65+j)}. ${a}</button>`).join('')}</div><p class="small muted hidden" id="why${i}"></p>`;box.append(d)});$$('#quiz .option').forEach(b=>b.onclick=()=>{$$(`#quiz .option[data-q="${b.dataset.q}"]`).forEach(x=>x.classList.remove('selected'));b.classList.add('selected')});$('#result').innerHTML=''}
+function grade(){let score=0;qs.forEach((q,i)=>{let s=$(`#quiz .option.selected[data-q="${i}"]`),why=$('#why'+i);why.classList.remove('hidden');why.textContent=q.why;if(s&&+s.dataset.a===q.c){score++;s.classList.add('correct')}else if(s){s.classList.add('wrong');$(`#quiz .option[data-q="${i}"][data-a="${q.c}"]`).classList.add('correct')}});const res=$('#result');res.style.display='block';res.className='callout';res.innerHTML=`<b>Nilai: ${score}/${qs.length}</b><p>${score===qs.length?'Bagus! Anda memahami materi dan prinsip observasi kritis.':'Baca penjelasan tiap soal, lalu ulangi kuis untuk berlatih.'}</p>`;let d=data();put(d);update()}
+function saveNote(){let title=$('#nt').value.trim(),body=$('#nb').value.trim();if(!title&&!body){$('#noteMsg').textContent='Isi judul atau catatan terlebih dahulu.';return}let d=data();d.notes.unshift({title:title||'Catatan tanpa judul',body,date:new Date().toLocaleString('id-ID')});put(d);$('#nt').value=$('#nb').value='';$('#noteMsg').textContent='Catatan tersimpan di browser.';renderNotes()}
+function renderNotes(){let box=$('#notes'),list=data().notes;box.innerHTML='';if(!list.length){box.textContent='Belum ada catatan.';return}list.forEach((n,i)=>{let d=document.createElement('div');d.className='question';let h=document.createElement('h3');h.textContent=n.title;let p=document.createElement('p');p.textContent=n.body;let sm=document.createElement('p');sm.className='small muted';sm.textContent=n.date;let b=document.createElement('button');b.className='btn';b.textContent='Hapus';b.onclick=()=>{let x=data();x.notes.splice(i,1);put(x);renderNotes()};d.append(h,p,sm,b);box.append(d)})}
+function exportData(){let blob=new Blob([JSON.stringify(data(),null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='data-belajar-ekspresi-wajah.json';a.click();URL.revokeObjectURL(url)}
+
+const zoneDetails={
+ dahi:{title:'Dahi',desc:'Area antara garis rambut dan alis.',observe:'Amati kerutan, gerakan alis, atau perubahan kulit yang tampak; jangan menghubungkannya otomatis dengan kecerdasan atau karakter.'},
+ mata:{title:'Mata dan alis',desc:'Area mata, kelopak, dan alis sering berubah ketika seseorang membuat ekspresi.',observe:'Catat apakah alis terangkat atau mengerut, mata terbuka lebar atau menyipit. Hal ini saja tidak memastikan emosi.'},
+ hidung:{title:'Hidung',desc:'Bagian tengah wajah yang dapat tampak berubah saat tersenyum, mengernyit, atau membuat ekspresi lain.',observe:'Jangan memakai sentuhan hidung atau gerak tertentu sebagai bukti kebohongan.'},
+ mulut:{title:'Mulut dan bibir',desc:'Bentuk bibir, sudut mulut, dan apakah mulut terbuka dapat menjadi ciri visual yang terlihat.',observe:'Senyum, misalnya, bisa memiliki banyak makna bergantung pada konteks dan orangnya.'},
+ pipi:{title:'Pipi',desc:'Area pipi dapat terangkat atau berubah bentuk saat senyum dan gerakan wajah lainnya.',observe:'Bandingkan dengan bagian mata dan mulut, tetapi hindari kesimpulan pasti dari satu ciri.'},
+ dagu:{title:'Dagu dan rahang',desc:'Bagian bawah wajah yang membentuk kontur dagu dan garis rahang.',observe:'Bentuk dagu atau rahang tidak dapat memastikan kepribadian, kemauan, atau moral seseorang.'}
+};
+const expressions={
+ senang:{label:'Senang / senyum',emoji:'😊',desc:'Sudut mulut dapat terangkat dan pipi mungkin naik.',note:'Senyum bisa berarti senang, sopan, gugup, atau hal lain sesuai konteks.'},
+ sedih:{label:'Sedih',emoji:'☹️',desc:'Sudut mulut dapat menurun dan bagian dalam alis mungkin terangkat.',note:'Wajah seperti ini tidak cukup untuk mengetahui penyebab atau keadaan batin seseorang.'},
+ terkejut:{label:'Terkejut',emoji:'😮',desc:'Mata dapat tampak lebih terbuka dan mulut terbuka.',note:'Bisa berkaitan dengan kejutan, rasa ingin tahu, atau reaksi lain.'},
+ marah:{label:'Marah',emoji:'😠',desc:'Alis dapat mengerut dan rahang atau bibir tampak tegang.',note:'Ketegangan wajah juga dapat muncul karena konsentrasi atau ketidaknyamanan.'},
+ takut:{label:'Takut',emoji:'😨',desc:'Mata dapat tampak terbuka lebar dan alis terangkat atau tegang.',note:'Ciri ini tidak memastikan seseorang sedang takut; cari konteks dan tanyakan dengan sopan.'},
+ netral:{label:'Netral',emoji:'😐',desc:'Tidak tampak perubahan ekspresi yang kuat pada ilustrasi.',note:'Wajah netral bukan berarti seseorang tidak memiliki emosi.'}
+};
+const faceModels={
+ pria:{label:'Laki-laki dewasa',skin:'#e9b995',hair:'#49352f',hairPath:'M62 112 Q48 28 150 22 Q252 28 238 112 L219 78 Q184 53 150 61 Q111 53 80 79Z',shape:'M150 20 C85 20 55 72 62 151 L76 231 Q90 288 150 310 Q210 288 224 231 L238 151 C245 72 215 20 150 20Z',beard:false},
+ wanita:{label:'Perempuan dewasa',skin:'#f0c7aa',hair:'#49352f',hairPath:'M53 145 Q35 30 150 19 Q265 30 247 145 L235 244 L214 245 L220 100 Q185 61 150 60 Q112 60 80 100 L86 245 L65 244Z',shape:'M150 20 C85 20 55 72 62 151 L76 231 Q90 288 150 310 Q210 288 224 231 L238 151 C245 72 215 20 150 20Z',beard:false},
+ anak:{label:'Anak-anak',skin:'#f2c7a9',hair:'#634632',hairPath:'M60 120 Q52 25 150 26 Q248 25 240 120 L218 81 Q150 49 82 81Z',shape:'M150 35 C88 35 66 82 72 151 L84 220 Q99 270 150 287 Q201 270 216 220 L228 151 C234 82 212 35 150 35Z',beard:false},
+ lansia:{label:'Lansia',skin:'#e7c3a8',hair:'#c4c8cc',hairPath:'M62 111 Q58 30 150 24 Q242 30 238 111 L220 78 Q185 54 150 61 Q112 52 80 79Z',shape:'M150 20 C85 20 55 72 62 151 L76 231 Q90 288 150 310 Q210 288 224 231 L238 151 C245 72 215 20 150 20Z',beard:false}
+};
+let chosenModel='pria',chosenExpression='netral';
+function modelFaceSvg(modelKey,exprKey){
+ const m=faceModels[modelKey], e=exprKey;
+ const eyeRy=e==='terkejut'||e==='takut'?10:(e==='senang'?5:7);
+ let browL='M80 111 Q109 96 136 112',browR='M164 112 Q191 96 220 111';
+ if(e==='marah'){browL='M80 106 L136 119';browR='M164 119 L220 106'}
+ if(e==='sedih'||e==='takut'){browL='M80 112 Q108 91 136 116';browR='M164 116 Q192 91 220 112'}
+ if(e==='terkejut'){browL='M82 99 Q109 82 136 99';browR='M164 99 Q191 82 218 99'}
+ let mouth='M116 220 Q150 220 184 220';
+ if(e==='senang')mouth='M112 211 Q150 251 188 211';
+ if(e==='sedih')mouth='M114 235 Q150 205 186 235';
+ if(e==='terkejut')mouth='M137 216 Q150 206 163 216 Q170 245 150 249 Q130 245 137 216Z';
+ if(e==='marah')mouth='M119 229 Q150 220 181 229';
+ if(e==='takut')mouth='M132 218 Q150 208 168 218 Q172 242 150 244 Q128 242 132 218Z';
+ let wrinkles=modelKey==='lansia'?'<path d="M82 137 Q108 145 133 137 M167 137 Q192 145 218 137 M104 190 Q115 195 126 190 M174 190 Q185 195 196 190" fill="none" stroke="#b28b77" stroke-width="2" opacity=".8"/><path d="M113 255 Q150 264 187 255" fill="none" stroke="#b28b77" stroke-width="2"/>':'';
+ let beard=modelKey==='pria'?'<path d="M91 220 Q100 282 150 292 Q200 282 209 220 L190 250 Q150 270 110 250Z" fill="#49352f" opacity=".82"/>':'';
+ return `<svg viewBox="0 0 300 330" role="img" aria-label="${m.label}, ekspresi ${expressions[e].label}"><path d="${m.shape}" fill="${m.skin}" stroke="#9d705c" stroke-width="3"/><path d="${m.hairPath}" fill="${m.hair}"/><path d="M79 132 Q109 ${132-eyeRy} 137 132 Q109 ${132+eyeRy} 79 132Z M163 132 Q191 ${132-eyeRy} 221 132 Q191 ${132+eyeRy} 163 132Z" fill="#fffaf4" stroke="#795b50" stroke-width="2"/><circle cx="109" cy="132" r="${e==='terkejut'||e==='takut'?7:6}" fill="#493b35"/><circle cx="191" cy="132" r="${e==='terkejut'||e==='takut'?7:6}" fill="#493b35"/><path d="${browL} ${browR}" fill="none" stroke="${m.hair}" stroke-width="6" stroke-linecap="round"/><path d="M150 136 L139 181 Q150 190 162 181Z" fill="#dfaa8b" stroke="#b27e65" stroke-width="2"/><ellipse cx="94" cy="185" rx="19" ry="12" fill="#eaa9a0" opacity=".45"/><ellipse cx="206" cy="185" rx="19" ry="12" fill="#eaa9a0" opacity=".45"/><path d="${mouth}" fill="${e==='terkejut'||e==='takut'?'#7e3c42':'none'}" stroke="#91414c" stroke-width="4" stroke-linecap="round"/>${wrinkles}${beard}</svg>`;
+}
+function renderModelFace(){const m=faceModels[chosenModel],e=expressions[chosenExpression];$('#modelFaceArt').innerHTML=modelFaceSvg(chosenModel,chosenExpression);$('#modelFaceCaption').textContent=m.label+' — '+e.label;$('#modelExpressionDesc').textContent=e.desc+' '+e.note;$$('#modelExpressionButtons button').forEach(b=>b.classList.toggle('selected',b.dataset.expr===chosenExpression));}
+function initModelFace(){const sel=$('#faceModel'),buttons=$('#modelExpressionButtons');Object.entries(expressions).forEach(([key,e])=>{const b=document.createElement('button');b.type='button';b.dataset.expr=key;b.textContent=e.emoji+' '+e.label;b.addEventListener('click',()=>{chosenExpression=key;renderModelFace()});buttons.append(b)});sel.addEventListener('change',()=>{chosenModel=sel.value;renderModelFace()});renderModelFace();}
+
+function initFaceTools(){
+ $$('.face-zone').forEach(el=>{const activate=()=>{const d=zoneDetails[el.dataset.zone];if(!d)return;$('#zoneTitle').textContent=d.title;$('#zoneDesc').textContent=d.desc;$('#zoneObserve').textContent=d.observe;};el.addEventListener('click',activate);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate()}})});
+ const gallery=$('#expressionGallery');Object.entries(expressions).forEach(([key,e])=>{const b=document.createElement('button');b.className='facecard option';b.type='button';b.innerHTML=`<div class="emoji">${e.emoji}</div><b>${e.label}</b><p>${e.desc}</p>`;b.addEventListener('click',()=>{ $$('#expressionGallery .facecard').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');$('#galleryInfo').textContent=e.note; });gallery.append(b)});
+ $$('#compareA,#compareB,#compareModelA,#compareModelB').forEach(el=>el.addEventListener('change',renderComparison));renderComparison();
+}
+function renderComparison(){
+ const aKey=$('#compareA').value,bKey=$('#compareB').value;
+ const a=expressions[aKey],b=expressions[bKey],box=$('#comparisonResult');
+ if(!box||!a||!b)return;
+ const modelA=$('#compareModelA')?.value||chosenModel,modelB=$('#compareModelB')?.value||'wanita';
+ box.innerHTML='';
+ [[a,modelA,aKey], [b,modelB,bKey]].forEach(([e,mkey,ekey])=>{
+  const c=document.createElement('div');c.className='facecard';
+  const art=document.createElement('div');art.innerHTML=modelFaceSvg(mkey,ekey);
+  const h=document.createElement('h3');h.textContent=faceModels[mkey].label+' — '+e.label;
+  const p=document.createElement('p');p.textContent=e.desc;
+  const n=document.createElement('p');n.className='small muted';n.textContent=e.note;
+  c.append(art,h,p,n);box.append(c);
+ });
+}
+const practicePrompts=[
+ 'Amati alis dan mata terlebih dahulu. Tuliskan dua ciri yang benar-benar terlihat.',
+ 'Bandingkan area mata dan mulut. Apakah keduanya menunjukkan perubahan yang sama?',
+ 'Tuliskan dua kemungkinan penjelasan untuk ekspresi ini tanpa memastikan salah satunya.',
+ 'Bayangkan konteks berbeda (misalnya bercanda atau berkonsentrasi). Bagaimana konteks dapat mengubah tafsir?',
+ 'Deskripsikan bentuk wajah secara netral tanpa memberi label kepribadian.'
+];
+$('#newPrompt').addEventListener('click',()=>{$('#practicePrompt').textContent=practicePrompts[Math.floor(Math.random()*practicePrompts.length)];});
+
+let cameraStream=null;
+async function startCamera(){const msg=$('#cameraMsg'),video=$('#cameraPreview');if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){msg.textContent='Browser ini tidak mendukung akses kamera. Coba browser terbaru dan koneksi aman (localhost/HTTPS).';return}try{cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:camFacing},audio:false});video.srcObject=cameraStream;video.style.display='block';$('#cameraStart').disabled=true;$('#cameraStop').disabled=false;$('#cameraCapture').disabled=false;msg.textContent='Kamera aktif. Tidak ada rekaman atau unggahan otomatis.'}catch(err){msg.textContent=err&&err.name==='NotAllowedError'?'Izin kamera ditolak. Izinkan kamera di pengaturan browser bila ingin mencoba lagi.':'Kamera tidak dapat diaktifkan. Periksa perangkat, izin, dan apakah kamera sedang digunakan aplikasi lain.'}}
+function stopCamera(){if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null}const v=$('#cameraPreview');v.pause();v.srcObject=null;v.style.display='none';$('#cameraStart').disabled=false;$('#cameraStop').disabled=true;$('#cameraCapture').disabled=true;$('#cameraMsg').textContent='Kamera dimatikan.'}
+$('#cameraStart').addEventListener('click',startCamera);$('#cameraStop').addEventListener('click',stopCamera);
+function captureCamera(){
+ const video=$('#cameraPreview'),canvas=$('#cameraCanvas'),out=$('#captureResult');
+ if(!video.videoWidth){out.textContent='Aktifkan kamera dan tunggu gambar muncul terlebih dahulu.';return}
+ canvas.width=video.videoWidth;canvas.height=video.videoHeight;
+ canvas.getContext('2d').drawImage(video,0,0,canvas.width,canvas.height);
+ const link=document.createElement('a');link.download='foto-latihan-wajah-'+new Date().toISOString().replace(/[:.]/g,'-')+'.png';link.href=canvas.toDataURL('image/png');link.click();
+ out.textContent='Foto latihan diunduh ke perangkat Anda. Aplikasi tidak mengirim foto ke server.';
+}
+$('#cameraCapture').addEventListener('click',captureCamera);
+
+window.addEventListener('pagehide',stopCamera);
+
+
+// Foto lokal: pratinjau di browser saja; tidak ada unggahan jaringan.
+let currentPhotoUrl = null;
+let latestPhotoSummary = '';
+function clearPhotoPreview(){analysisToken++;stripAutoContext();
+  if(currentPhotoUrl){URL.revokeObjectURL(currentPhotoUrl);currentPhotoUrl=null;}
+  const img=$('#photoPreview'); img.removeAttribute('src'); img.style.display='none';
+  $('#photoPlaceholder').style.display='block';
+  $('#photoUpload').value='';
+  $('#photoStatus').textContent='Belum ada foto dipilih.'; updateAutoStatus('Pilih foto untuk memulai analisis otomatis.');
+  $('#photoAnalysisResult').textContent='Unggah foto, pilih ciri visual yang terlihat, lalu tekan “Buat ringkasan pengamatan”.';
+  latestPhotoSummary='';
+  const sv=$('#scoreVisual'); if(sv) sv.classList.add('hidden');
+  const df=$('#dualFaceResult'); if(df){df.classList.add('hidden');df.innerHTML='';}
+}
+function loadPhotoFile(file){
+  if(!file)return;
+  if(!file.type || !file.type.startsWith('image/')){
+    $('#photoStatus').textContent='File tidak dikenali sebagai gambar. Pilih JPG, PNG, atau WEBP.';
+    $('#photoUpload').value=''; return;
+  }
+  if(currentPhotoUrl)URL.revokeObjectURL(currentPhotoUrl);
+  currentPhotoUrl=URL.createObjectURL(file);
+  const img=$('#photoPreview');
+  img.onload=()=>{ $('#photoPlaceholder').style.display='none'; img.style.display='block'; $('#photoStatus').textContent='Foto siap diamati: '+file.name+' ('+img.naturalWidth+' × '+img.naturalHeight+' piksel). Foto tetap berada di browser.'; runAutomaticFaceAnalysis(img); };
+  img.onerror=()=>{ $('#photoStatus').textContent='Foto tidak dapat dibuka. Coba file gambar lain.'; };
+  img.src=currentPhotoUrl;
+  latestPhotoSummary='';
+  $('#photoAnalysisResult').textContent='Pilih ciri-ciri visual yang terlihat, lalu buat ringkasan.';
+}
+function photoCueLabel(id){
+  const el=$('#'+id);return el.options[el.selectedIndex].text;
+}
+// Arketipe ilustratif (inspirasi FaceSage) — hanya untuk latihan, bukan diagnosis
+const archetypes=[
+  {id:'oak-lion',name:'Singa Oak',desc:'Tradisi sering mengaitkan ciri tegas + ekspresi tenang dengan kesan stabil dan berwibawa. Ini hanya kerangka historis.',scores:{warmth:55,trust:70,competence:78,presence:72,social:48,charge:65}},
+  {id:'river-swan',name:'Angsa Sungai',desc:'Ciri lembut + senyum atau mata terbuka sering dikaitkan dengan kesan hangat dan mudah didekati dalam tradisi bacaan wajah.',scores:{warmth:82,trust:75,competence:58,presence:50,social:80,charge:35}},
+  {id:'stone-rhino',name:'Badak Batu',desc:'Ketegangan atau alis yang lebih rendah sering digambarkan sebagai keteguhan dan fokus; tradisi berbeda memberi tafsir berbeda.',scores:{warmth:40,trust:62,competence:80,presence:68,social:35,charge:78}},
+  {id:'iron-hawk',name:'Elang Besi',desc:'Mata yang tajam/terbuka + garis wajah tegas sering dikaitkan dengan kewaspadaan dan inisiatif dalam beberapa tradisi.',scores:{warmth:45,trust:58,competence:75,presence:80,social:55,charge:72}},
+  {id:'willow-deer',name:'Rusa Willow',desc:'Ekspresi lebih netral atau lembut sering digambarkan sebagai fleksibel dan peka terhadap suasana.',scores:{warmth:70,trust:68,competence:55,presence:42,social:65,charge:30}},
+  {id:'coral-fox',name:'Rubah Karang',desc:'Kombinasi senyum + mata aktif sering dikaitkan dengan kelincahan sosial dan kemampuan membaca situasi.',scores:{warmth:75,trust:60,competence:62,presence:55,social:85,charge:48}}
+];
+function pickArchetype(brows,eyes,mouth,tension){
+  if(mouth==='smile' && (eyes==='wide'||eyes==='normal') && tension!=='tense') return archetypes[1];
+  if(brows==='drawn' || tension==='tense') return archetypes[2];
+  if(eyes==='wide' && brows==='raised') return archetypes[3];
+  if(mouth==='smile') return archetypes[5];
+  if(mouth==='down' || eyes==='down') return archetypes[4];
+  return archetypes[0];
+}
+
+/* Referensi sifat dari tradisi fisiognomi (ilustratif saja) */
+const traitRefs={
+  kejujuran:{
+    title:'Kejujuran / Keterbukaan',
+    icon:'🛡️',
+    traditional:'Beberapa tradisi mengaitkan pandangan mata yang lurus, senyum yang sampai ke mata, dan sedikit ketegangan rahang dengan kesan “terbuka”. Sebaliknya, sering memalingkan wajah atau menyentuh hidung kadang disebut sebagai tanda ketidaknyamanan — tetapi memiliki banyak sebab lain (malu, alergi, kebiasaan).',
+    science:'Tidak ada isyarat wajah tunggal yang membuktikan kejujuran atau kebohongan. Penelitian menunjukkan deteksi kebohongan dari ekspresi saja sedikit di atas tebakan acak.',
+    observe:['Apakah ucapan konsisten dengan tindakan berulang?','Apakah ia mengakui kesalahan tanpa banyak membela diri?','Apakah detail cerita tetap stabil bila ditanyakan ulang dengan sopan?'],
+    avoid:'Jangan menuduh berbohong hanya karena seseorang mengusap hidung, memalingkan wajah, atau tersenyum tidak simetris.'
+  },
+  marah:{
+    title:'Sifat marah / mudah tersulut',
+    icon:'🔥',
+    traditional:'Tradisi sering menghubungkan alis yang menukik ke dalam, rahang mengatup, dan bibir tipis/tegang dengan kesan mudah marah atau tegas. Dalam beberapa sistem, dahi berkerut vertikal juga disebut sebagai tanda temperamen.',
+    science:'Ekspresi marah (Action Units tertentu) memang dapat dikenali lintas budaya, tetapi frekuensi munculnya di foto/video tidak sama dengan “sifat pemarah”. Stres, konsentrasi, silau, atau pose juga menghasilkan pola mirip.',
+    observe:['Bagaimana ia merespons kritik ringan?','Apakah amarah cepat mereda atau berlarut?','Apakah ia bisa menyatakan ketidaksetujuan tanpa menyerang pribadi?'],
+    avoid:'Jangan menyimpulkan seseorang “pemarah” hanya dari satu foto alis mengerut atau rahang tegas.'
+  },
+  iri:{
+    title:'Iri / kecemburuan',
+    icon:'👁️',
+    traditional:'Beberapa teks klasik mengaitkan tatapan menyamping, senyum tipis tanpa keterlibatan mata, atau kerutan di dekat mata dengan “iri tersembunyi”. Ini sangat spekulatif dan tidak konsisten antar tradisi.',
+    science:'Iri adalah emosi internal. Tidak ada pola wajah yang terbukti secara ilmiah sebagai “tanda iri”. Yang lebih berguna adalah mengamati pola perilaku: membanding-bandingkan, meremehkan keberhasilan orang lain, atau menarik dukungan.',
+    observe:['Apakah ia bisa ikut senang saat orang lain berhasil?','Apakah ia sering membandingkan diri secara negatif?','Apakah dukungan yang diberikan terasa tulus atau bersyarat?'],
+    avoid:'Jangan menafsirkan tatapan atau senyum tertentu sebagai bukti iri. Itu spekulasi berbahaya.'
+  },
+  empati:{
+    title:'Empati / kepekaan',
+    icon:'💗',
+    traditional:'Tradisi sering menghubungkan mata yang lebih “lembut”, alis yang tidak terlalu tajam, dan ekspresi yang mudah berubah mengikuti lawan bicara dengan kesan empatik.',
+    science:'Empati lebih terlihat dari perilaku (mendengarkan, merespons perasaan, menolong) daripada bentuk wajah tetap. Ekspresi mirroring memang terkait dengan proses sosial, tetapi tidak menentukan kapasitas empati seseorang.',
+    observe:['Apakah ia mendengar sampai selesai sebelum menjawab?','Apakah ia menanyakan perasaan orang lain?','Apakah bantuan yang diberikan sesuai kebutuhan, bukan hanya untuk terlihat baik?'],
+    avoid:'Wajah “lembut” tidak menjamin empati; wajah “tegas” tidak berarti kurang empati.'
+  },
+  dominan:{
+    title:'Dominasi / inisiatif',
+    icon:'🦁',
+    traditional:'Dahi lebar, rahang kuat, tatapan langsung, dan sedikit senyum sering dikaitkan dengan kesan pemimpin atau dominan dalam banyak tradisi (termasuk personology Barat).',
+    science:'Kesan “dominan” dari wajah memang memengaruhi first impression, tetapi kepemimpinan nyata bergantung pada kompetensi, integritas, dan kemampuan memfasilitasi orang lain.',
+    observe:['Apakah ia mengambil inisiatif lalu tetap bertanggung jawab?','Apakah ia memberi ruang bagi orang lain berbicara?','Apakah keputusan diambil dengan mendengar masukan?'],
+    avoid:'Jangan menyamakan “tampak berwibawa di foto” dengan kemampuan memimpin yang baik.'
+  },
+  kecemasan:{
+    title:'Kecemasan / kewaspadaan',
+    icon:'⚡',
+    traditional:'Mata lebih terbuka, alis terangkat, bibir menekan, atau sering mengedip kadang disebut sebagai tanda cemas atau waspada dalam teks lama.',
+    science:'Ekspresi cemas dapat dikenali, tetapi satu foto tidak membedakan sifat cemas kronis, reaksi situasional, atau sekadar ekspresi istirahat. Diagnosis kecemasan memerlukan konteks klinis, bukan bacaan wajah.',
+    observe:['Apakah kekhawatiran muncul berulang di banyak situasi?','Apakah ia bisa menenangkan diri atau butuh dukungan?','Apakah kewaspadaan membantu atau menghambat fungsinya sehari-hari?'],
+    avoid:'Jangan menyimpulkan gangguan kecemasan dari ekspresi di satu foto.'
+  },
+  keceriaan:{
+    title:'Keceriaan / optimisme',
+    icon:'😊',
+    traditional:'Sudut mulut naik, pipi terangkat, dan kerutan di pojok mata (Duchenne smile) sering dikaitkan dengan keceriaan sejati dalam tradisi maupun penelitian ekspresi.',
+    science:'Senyum Duchenne memang lebih sering muncul saat emosi positif tulus, tetapi orang juga tersenyum karena sopan, gugup, atau kebiasaan budaya. Optimisme sebagai sifat lebih terlihat dari cara menghadapi setback.',
+    observe:['Apakah ia tetap mencari solusi saat ada masalah?','Apakah keceriaan bertahan di situasi sulit atau hanya di permukaan?','Apakah ia mendukung semangat orang lain?'],
+    avoid:'Senyum di foto resmi atau selfie tidak otomatis berarti orang tersebut selalu optimis.'
+  },
+  ketertutupan:{
+    title:'Ketertutupan / reservasi',
+    icon:'🚪',
+    traditional:'Bibir tipisan, ekspresi netral, sedikit senyum, dan tatapan yang tidak terlalu langsung kadang disebut sebagai tanda pendiam atau tertutup.',
+    science:'Gaya ekspresi dipengaruhi budaya, kepribadian introversi, dan konteks. Banyak orang yang “netral” di foto justru sangat hangat dalam interaksi nyata.',
+    observe:['Apakah ia membuka diri secara bertahap setelah merasa aman?','Apakah keheningan berarti menolak atau sekadar berpikir?','Apakah ia punya cara lain mengekspresikan perhatian (tindakan, tulisan, dll.)?'],
+    avoid:'Jangan menganggap wajah datar sebagai tanda tidak tertarik atau tidak ramah.'
+  },
+  kesetiaan:{
+    title:'Kesetiaan / komitmen',
+    icon:'🤝',
+    traditional:'Beberapa tradisi mengaitkan tatapan stabil, ekspresi tenang, dan sedikit “permainan” wajah dengan kesan setia atau dapat diandalkan dalam jangka panjang.',
+    science:'Kesetiaan adalah pola perilaku lintas waktu (menepati janji, konsisten saat sulit, tidak mudah berpaling). Bentuk wajah tidak memprediksi ini.',
+    observe:['Apakah ia menepati komitmen kecil maupun besar?','Bagaimana ia bersikap saat ada godaan atau tekanan?','Apakah dukungan tetap ada saat situasi tidak menguntungkan baginya?'],
+    avoid:'Jangan menyimpulkan kesetiaan atau pengkhianatan dari wajah di foto.'
+  },
+  kedermawanan:{
+    title:'Kedermawanan / kemurahan',
+    icon:'🎁',
+    traditional:'Senyum lebar, mata “lembut”, dan pipi yang terangkat kadang dikaitkan dengan sifat dermawan atau murah hati dalam teks klasik.',
+    science:'Kemurahan hati terlihat dari tindakan berbagi waktu, sumber daya, atau perhatian — bukan dari bentuk senyum. Orang dapat tersenyum ramah tanpa dermawan, dan sebaliknya.',
+    observe:['Apakah ia membantu tanpa mengumumkan?','Apakah pemberiannya sesuai kebutuhan penerima?','Apakah ia tetap murah hati saat sumber dayanya terbatas?'],
+    avoid:'Senyum ramah di foto tidak sama dengan kedermawanan nyata.'
+  },
+  ketegasan:{
+    title:'Ketegasan / asertivitas',
+    icon:'⚖️',
+    traditional:'Rahang yang tegas, bibir yang jelas, dan tatapan langsung sering dikaitkan dengan ketegasan atau kemampuan mengambil keputusan.',
+    science:'Asertivitas adalah keterampilan komunikasi (menyampaikan kebutuhan tanpa menyerang). Wajah “tegas” bisa jadi genetik atau hasil fotografi, bukan bukti asertivitas.',
+    observe:['Apakah ia bisa bilang tidak dengan sopan?','Apakah ia menyampaikan pendapat tanpa merendahkan orang lain?','Apakah ia menindaklanjuti keputusan yang diambil?'],
+    avoid:'Jangan menyamakan rahang kuat atau ekspresi serius dengan ketegasan yang sehat.'
+  },
+  kreativitas:{
+    title:'Kreativitas / imajinasi',
+    icon:'🎨',
+    traditional:'Dahi yang lebih luas, mata ekspresif, dan asimetri ringan kadang disebut dalam tradisi sebagai tanda pikiran imajinatif atau artistik.',
+    science:'Kreativitas terkait dengan proses kognitif, pengalaman, dan latihan. Tidak ada bukti kuat bahwa proporsi dahi atau mata memprediksi kemampuan kreatif.',
+    observe:['Apakah ia menawarkan ide baru saat ada masalah?','Apakah ia terbuka mencoba pendekatan berbeda?','Apakah ia menyelesaikan ide sampai ada hasil, bukan hanya wacana?'],
+    avoid:'Jangan menghakimi “kurang kreatif” dari bentuk dahi atau wajah di foto.'
+  },
+  kesabaran:{
+    title:'Kesabaran / ketenangan',
+    icon:'⏳',
+    traditional:'Ekspresi netral yang stabil, alis rileks, dan sedikit kerutan marah sering dikaitkan dengan kesabaran dalam bacaan wajah klasik.',
+    science:'Kesabaran terlihat saat seseorang menahan reaksi impulsif dan tetap konstruktif di bawah tekanan. Satu foto tidak mengukur ini.',
+    observe:['Bagaimana ia menunggu atau menghadapi keterlambatan?','Apakah ia tetap sopan saat penjelasan berulang?','Apakah amarahnya (jika ada) cepat diarahkan ke solusi?'],
+    avoid:'Wajah tenang di foto tidak menjamin kesabaran di situasi nyata.'
+  },
+  ambisi:{
+    title:'Ambisi / dorongan berprestasi',
+    icon:'🎯',
+    traditional:'Tatapan tajam, dagu maju, dan ekspresi “siap” kadang dikaitkan dengan ambisi tinggi atau hasrat naik tingkat.',
+    science:'Ambisi terkait motivasi, tujuan, dan ketekunan. First impression “ambisius” dari wajah bisa menyesatkan; banyak orang ambisius tampak lembut, dan sebaliknya.',
+    observe:['Apakah ia punya tujuan jangka panjang yang jelas?','Apakah ia bekerja konsisten meski tanpa pujian?','Apakah ambisinya mempertimbangkan dampak pada orang lain?'],
+    avoid:'Jangan menyimpulkan ambisi atau “tidak berambisi” hanya dari ekspresi di foto.'
+  },
+  kepekaanSosial:{
+    title:'Kepekaan sosial / membaca suasana',
+    icon:'📡',
+    traditional:'Mata yang aktif, senyum yang menyesuaikan lawan bicara, dan ekspresi yang cepat berubah kadang disebut sebagai tanda “pandai membaca orang”.',
+    science:'Kecerdasan sosial melibatkan pengamatan isyarat, empati, dan penyesuaian perilaku. Ekspresi ekspresif membantu, tetapi bukan satu-satunya indikator.',
+    observe:['Apakah ia menyesuaikan nada bicara dengan situasi?','Apakah ia menyadari saat orang lain tidak nyaman?','Apakah ia memakai kepekaan untuk membangun, bukan memanipulasi?'],
+    avoid:'Wajah ekspresif tidak otomatis berarti bijak secara sosial.'
+  },
+  ketahanan:{
+    title:'Ketahanan / resiliensi',
+    icon:'🏔️',
+    traditional:'Garis wajah yang “kokoh”, ekspresi tenang di bawah tekanan, dan sedikit tanda kelelahan yang berlebihan kadang dikaitkan dengan daya tahan.',
+    science:'Resiliensi adalah kemampuan pulih dari stres atau gagal. Itu dibangun lewat dukungan, makna, dan strategi coping — bukan proporsi wajah.',
+    observe:['Bagaimana ia bangkit setelah gagal?','Apakah ia mencari bantuan saat dibutuhkan?','Apakah ia belajar dari setback atau hanya menyalahkan?'],
+    avoid:'Jangan menilai “lemah” atau “kuat” mental dari satu foto wajah.'
+  },
+  humor:{
+    title:'Humor / keceriaan sosial',
+    icon:'😄',
+    traditional:'Sudut mata berkerut, senyum asimetris ringan, dan ekspresi “playful” sering dikaitkan dengan selera humor dalam kesan sehari-hari maupun beberapa tradisi.',
+    science:'Humor melibatkan timing, teori pikiran, dan konteks budaya. Orang humoris tidak selalu tersenyum di foto formal.',
+    observe:['Apakah humornya membuat orang lain nyaman atau menyinggung?','Apakah ia bisa tertawa pada diri sendiri?','Apakah humor dipakai untuk mencairkan suasana atau menghindari masalah?'],
+    avoid:'Ketidakadaan senyum di foto tidak berarti orang tersebut tidak punya humor.'
+  },
+  kecurigaan:{
+    title:'Kecurigaan / kewaspadaan berlebih',
+    icon:'🔍',
+    traditional:'Mata menyipit, alis turun, dan sedikit senyum kadang ditafsirkan sebagai sikap curiga atau sulit percaya dalam teks lama.',
+    science:'Kecurigaan bisa muncul dari pengalaman masa lalu, konteks berbahaya, atau gangguan kecemasan. Menilai “orang curiga” dari wajah berisiko menyalahkan korban atau salah baca situasi.',
+    observe:['Apakah kewaspadaannya proporsional dengan situasi?','Apakah ia tetap bisa membangun kepercayaan bertahap?','Apakah kecurigaan menghambat hubungan yang sehat?'],
+    avoid:'Jangan menuduh seseorang “penuh curiga” hanya karena matanya menyipit di foto.'
+  },
+  kelembutan:{
+    title:'Kelembutan / kehalusan sikap',
+    icon:'🌸',
+    traditional:'Garis wajah membulat, mata “lembut”, dan senyum halus sering dikaitkan dengan sifat lembut atau pengasuh dalam berbagai tradisi.',
+    science:'Kelembutan adalah pilihan perilaku (cara bicara, sentuhan, kesabaran). Bentuk wajah membulat banyak ditentukan genetika dan lemak wajah, bukan karakter.',
+    observe:['Apakah nada bicaranya menenangkan saat orang lain stres?','Apakah ia menghargai batas orang lain?','Apakah kelembutannya konsisten juga saat ia sedang lelah?'],
+    avoid:'Wajah tegas tidak berarti kasar; wajah lembut tidak otomatis pengasuh.'
+  }
+};
+function estimateTraitScores(brows,eyes,mouth,tension){
+  // Skor 0-100 bersifat ilustratif dari kombinasi cue — BUKAN prediksi sifat
+  const base={
+    kejujuran:55,marah:40,iri:35,empati:55,dominan:50,kecemasan:40,keceriaan:50,ketertutupan:45,
+    kesetiaan:50,kedermawanan:50,ketegasan:50,kreativitas:50,kesabaran:50,ambisi:50,
+    kepekaanSosial:50,ketahanan:50,humor:50,kecurigaan:40,kelembutan:50
+  };
+  if(mouth==='smile'){base.keceriaan+=25;base.empati+=10;base.ketertutupan-=15;base.kejujuran+=5;base.kedermawanan+=12;base.humor+=18;base.kelembutan+=10;base.kepekaanSosial+=8;}
+  if(mouth==='down'){base.keceriaan-=20;base.ketertutupan+=10;base.kecemasan+=10;base.humor-=12;base.kelembutan+=5;}
+  if(mouth==='pressed'){base.ketertutupan+=15;base.marah+=10;base.kejujuran-=5;base.ketegasan+=10;base.kecurigaan+=10;base.kesabaran-=8;}
+  if(mouth==='open'){base.keceriaan+=5;base.kecemasan+=8;base.kepekaanSosial+=5;}
+  if(brows==='drawn'){base.marah+=25;base.dominan+=10;base.empati-=8;base.keceriaan-=10;base.ketegasan+=15;base.kecurigaan+=12;base.kesabaran-=15;base.kelembutan-=10;}
+  if(brows==='raised'){base.kecemasan+=15;base.keceriaan+=5;base.kreativitas+=8;base.kepekaanSosial+=5;}
+  if(brows==='relaxed'){base.empati+=8;base.marah-=10;base.kesabaran+=12;base.kelembutan+=10;base.kesetiaan+=5;}
+  if(eyes==='wide'){base.kecemasan+=12;base.keceriaan+=5;base.dominan+=5;base.kreativitas+=8;base.kepekaanSosial+=10;}
+  if(eyes==='narrow'){base.marah+=10;base.ketertutupan+=8;base.iri+=8;base.kecurigaan+=15;base.ketegasan+=8;}
+  if(eyes==='down'){base.ketertutupan+=12;base.kecemasan+=5;base.keceriaan-=8;base.kelembutan+=5;}
+  if(tension==='tense'){base.marah+=15;base.kecemasan+=15;base.ketertutupan+=10;base.keceriaan-=12;base.ketegasan+=10;base.kesabaran-=12;base.ketahanan+=5;}
+  if(tension==='relaxed'){base.empati+=10;base.keceriaan+=10;base.marah-=10;base.kecemasan-=10;base.kesabaran+=15;base.kelembutan+=12;base.kesetiaan+=8;}
+  Object.keys(base).forEach(k=>{base[k]=Math.max(5,Math.min(95,base[k]));});
+  return base;
+}
+function makePhotoSummary(){
+  if(!currentPhotoUrl){$('#photoAnalysisResult').textContent='Pilih foto terlebih dahulu.';return '';}
+  const brows=$('#browCue').value, eyes=$('#eyeCue').value, mouth=$('#mouthCue').value, tension=$('#faceTension').value;
+  const observations=[];
+  if(brows!=='unknown') observations.push('Alis: '+photoCueLabel('browCue')+'.');
+  if(eyes!=='unknown') observations.push('Mata: '+photoCueLabel('eyeCue')+'.');
+  if(mouth!=='unknown') observations.push('Mulut: '+photoCueLabel('mouthCue')+'.');
+  if(tension!=='unknown') observations.push('Ketegangan: '+photoCueLabel('faceTension')+'.');
+  const possibilities=[];
+  if(mouth==='smile') possibilities.push('Senyum dapat berkaitan dengan keramahan, kesenangan, kesopanan, pose untuk kamera, atau kebiasaan sosial; foto saja tidak membedakan kemungkinan ini.');
+  if(mouth==='down') possibilities.push('Sudut mulut yang menurun kadang tampak pada ekspresi sedih, lelah, atau saat wajah sedang beristirahat; maknanya belum pasti.');
+  if(mouth==='open' && eyes==='wide') possibilities.push('Mulut terbuka bersama mata yang terbuka lebar dapat tampak seperti ekspresi terkejut, tetapi juga bisa terjadi saat berbicara atau bereaksi pada hal lain.');
+  if(brows==='drawn' && eyes==='narrow') possibilities.push('Alis mengerut dan mata menyipit dapat terlihat saat konsentrasi, ketidaknyamanan, silau, atau frustrasi; konteks diperlukan.');
+  if(brows==='raised' && eyes==='wide') possibilities.push('Alis terangkat dan mata terbuka lebar dapat muncul dalam ekspresi terkejut atau tertarik, namun tidak membuktikan apa yang dirasakan.');
+  if(mouth==='pressed' || tension==='tense') possibilities.push('Bibir mengatup atau ketegangan wajah dapat berkaitan dengan usaha berkonsentrasi, menahan reaksi, rasa tidak nyaman, atau pose sesaat.');
+  if(!possibilities.length) possibilities.push('Ciri yang dipilih belum cukup untuk mengusulkan pola ekspresi tertentu. Lebih baik pertahankan deskripsi netral daripada menebak perasaan.');
+  const ctx=$('#photoContext').value.trim();
+  const period=$('#behaviorPeriod').value;
+  const reliability=$('#behaviorReliability').value;
+  const empathy=$('#behaviorEmpathy').value;
+  const conflict=$('#behaviorConflict').value;
+  const examples=$('#behaviorExamples').value.trim();
+  const periodText=$('#behaviorPeriod').options[$('#behaviorPeriod').selectedIndex].text;
+  const behaviorLines=[];
+  behaviorLines.push('Lama pengamatan: '+periodText+'.');
+  if(reliability!=='unknown')behaviorLines.push('Tanggung jawab: '+$('#behaviorReliability').options[$('#behaviorReliability').selectedIndex].text+'.');
+  if(empathy!=='unknown')behaviorLines.push('Menghargai orang lain: '+$('#behaviorEmpathy').options[$('#behaviorEmpathy').selectedIndex].text+'.');
+  if(conflict!=='unknown')behaviorLines.push('Menghadapi konflik: '+$('#behaviorConflict').options[$('#behaviorConflict').selectedIndex].text+'.');
+  if(examples)behaviorLines.push('Contoh yang dicatat: '+examples);
+  let behaviorConclusion='Belum ada informasi perilaku yang cukup untuk membuat refleksi karakter. Foto saja tidak dapat mengisi kekosongan bukti ini.';
+  if(period==='unknown'||period==='brief'){
+    behaviorConclusion='Dasar pengamatan masih terbatas. Hindari memberi label karakter; cari beberapa contoh perilaku dalam konteks berbeda dan beri waktu untuk melihat apakah polanya konsisten.';
+  } else {
+    const positive=[reliability==='often',empathy==='often',conflict==='constructive'].filter(Boolean).length;
+    const negative=[reliability==='rare',empathy==='rare',conflict==='escalate'].filter(Boolean).length;
+    if(positive>=2&&negative===0)behaviorConclusion='Dalam pengamatan yang Anda laporkan, beberapa perilaku tampak mendukung kesan bertanggung jawab, menghargai orang lain, atau konstruktif. Ini merupakan kesan sementara dari contoh yang Anda amati, bukan label tetap tentang keseluruhan kepribadian.';
+    else if(negative>=2&&positive===0)behaviorConclusion='Dalam pengamatan yang Anda laporkan, ada beberapa perilaku yang mungkin menimbulkan kekhawatiran dalam hal tanggung jawab, penghargaan terhadap orang lain, atau penyelesaian konflik. Periksa konteks, frekuensi, dampak, dan penjelasan lain sebelum menarik kesimpulan.';
+    else if(positive||negative)behaviorConclusion='Catatan perilaku menunjukkan pola yang bercampur atau belum lengkap. Jangan menyederhanakannya menjadi satu label; lihat situasi, frekuensi, dampak, dan apakah pola tersebut berulang dari waktu ke waktu.';
+    else behaviorConclusion='Belum ada cukup contoh perilaku yang dipilih. Untuk refleksi karakter, gunakan kejadian konkret yang dapat diamati, bukan bentuk wajah.';
+  }
+
+  // === Bagian inspirasi FaceSage + referensi sifat tradisional (ilustratif + disclaimer kuat) ===
+  const arch=pickArchetype(brows,eyes,mouth,tension);
+  const s=arch.scores;
+  const traitScores=estimateTraitScores(brows,eyes,mouth,tension);
+  const scoreLine=(label,val)=>label+': '+val+'/100';
+  const firstImpression=[
+    scoreLine('Kehangatan (kesan ramah)',s.warmth),
+    scoreLine('Kepercayaan (kesan dapat diandalkan)',s.trust),
+    scoreLine('Kompetensi (kesan mampu)',s.competence),
+    scoreLine('Kehadiran (kesan menonjol)',s.presence),
+    scoreLine('Energi sosial',s.social),
+    scoreLine('Inisiatif / mengambil alih',s.charge)
+  ];
+  const traitLines=Object.entries(traitScores).map(([k,v])=>{
+    const t=traitRefs[k];
+    return (t?t.icon+' ':'')+(t?t.title:k)+': '+v+'/100 (ilustratif)';
+  });
+  const greenFlags=[
+    'Perhatikan apakah orang tersebut menepati janji kecil dalam beberapa minggu ke depan.',
+    'Amati apakah ia mendengarkan tanpa memotong saat orang lain berbicara.',
+    'Lihat apakah ia mengakui kesalahan dengan cara yang sederhana, bukan hanya membela diri.'
+  ];
+  const redFlags=[
+    'Hindari menyimpulkan niat buruk hanya dari satu ekspresi atau foto.',
+    'Jangan gunakan hasil ini untuk menuduh kebohongan, iri, atau marah sebagai sifat tetap.',
+    'Jika ada konflik, prioritaskan komunikasi langsung dan bukti perilaku, bukan bentuk wajah.'
+  ];
+  const traditionalNote='Dalam beberapa tradisi fisiognomi (Tiongkok, Yunani, India, dll.), ciri visual tertentu dikaitkan dengan kecenderungan karakter (kejujuran, marah, iri, empati, dll.). Aplikasi ini menampilkan contoh kerangka tersebut HANYA untuk latihan observasi historis. Penelitian modern menunjukkan bahwa bentuk wajah tidak dapat secara andal memprediksi kepribadian, kejujuran, atau nilai seseorang.';
+
+  const overall=computeOverallScore(arch, traitScores);
+  const band=overallBand(overall);
+  const out=
+    '══════════════════════════════════════\n'+
+    'RINGKASAN PENGAMATAN FOTO (Gaya FaceSage + Edukatif)\n'+
+    '══════════════════════════════════════\n\n'+
+    '0. SKOR AKHIR (ILUSTRATIF): '+overall+'/100\n'+
+    '   '+band.label+'\n'+
+    '   '+band.hint+'\n'+
+    '   Cara hitung: ~45% rata-rata kesan pertama + ~55% sifat konstruktif (sifat kehati-hatian dihitung terbalik). Bukan skor kepribadian ilmiah.\n\n'+
+    '1. ARKETIPE ILUSTRATIF (bukan diagnosis)\n'+
+    '   → '+arch.name+'\n'+
+    '   '+arch.desc+'\n\n'+
+    '2. SKOR KESAN PERTAMA (dari foto tunggal — kesan visual saja)\n'+
+    firstImpression.map(x=>'   • '+x).join('\n')+'\n'+
+    '   Catatan: skor ini menggambarkan bagaimana wajah cenderung DILIHAT orang lain pada momen foto, bukan siapa orang tersebut sebenarnya.\n\n'+
+    '2b. REFERENSI SIFAT TRADISIONAL (ILUSTRATIF — BUKAN DIAGNOSIS)\n'+
+    traitLines.map(x=>'   • '+x).join('\n')+'\n'+
+    '   Skor di atas dihitung dari kombinasi ciri visual yang Anda pilih / deteksi otomatis. Angka tinggi pada “marah” atau “iri” TIDAK berarti orang tersebut pemarah atau iri. Ini hanya contoh bagaimana tradisi lama mengaitkan pola wajah dengan label sifat.\n\n'+
+    '3. PENGAMATAN VISUAL YANG ANDA PILIH\n'+
+    (observations.length?observations.map(x=>'   • '+x).join('\n'):'   • Belum ada ciri spesifik yang dipilih.')+'\n\n'+
+    '4. KEMUNGKINAN EKSPRESI (BUKAN KESIMPULAN)\n'+
+    possibilities.map(x=>'   • '+x).join('\n')+'\n\n'+
+    '5. KONTEKS FOTO\n'+
+    '   '+(ctx||'Konteks foto belum diketahui. Sudut, pencahayaan, momen, dan situasi dapat mengubah tampilan wajah.')+'\n\n'+
+    '6. BACAAN TRADISIONAL (ILUSTRATIF)\n'+
+    '   '+traditionalNote+'\n\n'+
+    '7. GREEN FLAGS (hal yang layak diamati di kehidupan nyata)\n'+
+    greenFlags.map(x=>'   ✓ '+x).join('\n')+'\n\n'+
+    '8. RED FLAGS / BATASAN PENTING\n'+
+    redFlags.map(x=>'   ⚠ '+x).join('\n')+'\n\n'+
+    '9. REFLEKSI BERDASARKAN PERILAKU YANG ANDA LAPORKAN\n'+
+    behaviorLines.map(x=>'   • '+x).join('\n')+'\n'+
+    '   '+behaviorConclusion+'\n\n'+
+    '══════════════════════════════════════\n'+
+    'BATASAN UTAMA (seperti yang ditekankan FaceSage & sains modern)\n'+
+    'Foto tidak dapat memastikan sifat asli, niat, kejujuran, kecerdasan, moralitas, atau kondisi kesehatan. Arketipe dan skor di atas adalah alat belajar untuk memahami bagaimana tradisi fisiognomi bekerja, bukan alat penilai orang. Selalu utamakan perilaku berulang, komunikasi, dan konteks.\n'+
+    '══════════════════════════════════════';
+
+  latestPhotoSummary=out;
+  $('#photoAnalysisResult').textContent=out;
+  renderScoreVisual(arch, traitScores);
+  return out;
+}
+
+function computeOverallScore(arch, traitScores){
+  // Skor akhir ilustratif: 50% rata-rata kesan pertama + 50% rata-rata sifat "konstruktif"
+  // Sifat konstruktif: kejujuran, empati, keceriaan, kesetiaan, kedermawanan, ketegasan, kreativitas,
+  // kesabaran, kepekaanSosial, ketahanan, humor, kelembutan
+  // Sifat yang di-invert (tinggi = kurang diinginkan dalam ringkasan positif): marah, iri, kecemasan, ketertutupan, kecurigaan
+  const impressionVals=Object.values(arch.scores||{});
+  const impressionAvg=impressionVals.length?impressionVals.reduce((a,b)=>a+b,0)/impressionVals.length:50;
+
+  const positiveKeys=['kejujuran','empati','keceriaan','kesetiaan','kedermawanan','ketegasan','kreativitas','kesabaran','kepekaanSosial','ketahanan','humor','kelembutan','dominan','ambisi'];
+  const cautionKeys=['marah','iri','kecemasan','ketertutupan','kecurigaan'];
+  let posSum=0,posN=0,cauSum=0,cauN=0;
+  if(traitScores){
+    positiveKeys.forEach(k=>{if(traitScores[k]!=null){posSum+=traitScores[k];posN++;}});
+    cautionKeys.forEach(k=>{if(traitScores[k]!=null){cauSum+=(100-traitScores[k]);cauN++;}}); // invert
+  }
+  const posAvg=posN?posSum/posN:50;
+  const cauAvg=cauN?cauSum/cauN:50;
+  const traitBlend=posN||cauN? (posAvg*0.7 + cauAvg*0.3) : 50;
+  const overall=Math.round(impressionAvg*0.45 + traitBlend*0.55);
+  return Math.max(5,Math.min(95,overall));
+}
+function overallBand(score){
+  if(score>=75) return {label:'Kesan keseluruhan cenderung positif (ilustratif)',color:'#176b49',hint:'Banyak indikator kesan pertama dan sifat konstruktif yang relatif tinggi pada kombinasi ciri visual ini. Tetap verifikasi lewat perilaku nyata.'};
+  if(score>=55) return {label:'Kesan keseluruhan seimbang / campuran',color:'#c47a1a',hint:'Ada campuran sinyal positif dan kehati-hatian. Cocok sebagai pengingat untuk mengamati lebih lanjut, bukan label tetap.'};
+  return {label:'Kesan keseluruhan perlu konteks lebih',color:'#a92f48',hint:'Beberapa ciri visual mengarah ke skor kehati-hatian lebih tinggi. Ini bisa karena pose, pencahayaan, atau momen — bukan bukti sifat negatif.'};
+}
+function renderScoreVisual(arch, traitScores){
+  const box=$('#scoreVisual');
+  if(!box||!arch)return;
+  box.classList.remove('hidden');
+  $('#archName').textContent=arch.name;
+  $('#archDesc').textContent=arch.desc;
+
+  const overall=computeOverallScore(arch, traitScores);
+  const band=overallBand(overall);
+  $('#overallScoreNum').textContent=overall;
+  const circle=$('#overallCircle');
+  if(circle) circle.style.borderColor=band.color;
+  $('#overallLabel').textContent=band.label;
+  $('#overallExplain').textContent=band.hint+' Skor akhir = gabungan kesan pertama (~45%) + sifat konstruktif ilustratif (~55%). Bukan nilai kepribadian ilmiah.';
+
+  const labels={
+    warmth:'Kehangatan',
+    trust:'Kepercayaan',
+    competence:'Kompetensi',
+    presence:'Kehadiran',
+    social:'Energi sosial',
+    charge:'Inisiatif'
+  };
+  const board=$('#scoreBoard');
+  board.innerHTML='';
+  const h1=document.createElement('h4');
+  h1.textContent='Kesan pertama';
+  h1.style.margin='8px 0 4px';
+  board.append(h1);
+  Object.entries(arch.scores).forEach(([key,val])=>{
+    const row=document.createElement('div');
+    row.className='score-row';
+    const lab=document.createElement('label');
+    lab.textContent=labels[key]||key;
+    const track=document.createElement('div');
+    track.className='score-track';
+    const fill=document.createElement('div');
+    fill.className='score-fill'+(val>=70?' high':val>=45?' mid':'');
+    track.append(fill);
+    const num=document.createElement('span');
+    num.className='score-val';
+    num.textContent=val;
+    row.append(lab,track,num);
+    board.append(row);
+    requestAnimationFrame(()=>{requestAnimationFrame(()=>{fill.style.width=val+'%';});});
+  });
+  if(traitScores){
+    const h2=document.createElement('h4');
+    h2.textContent='Referensi sifat tradisional (ilustratif)';
+    h2.style.margin='16px 0 4px';
+    board.append(h2);
+    const note=document.createElement('p');
+    note.className='small muted';
+    note.textContent='Angka tinggi ≠ sifat nyata. Klik bar untuk penjelasan. Sifat “kehati-hatian” (marah, iri, dll.) dihitung terbalik saat menyusun skor akhir.';
+    board.append(note);
+    Object.entries(traitScores).forEach(([key,val])=>{
+      const t=traitRefs[key];
+      const row=document.createElement('div');
+      row.className='score-row';
+      row.style.cursor='pointer';
+      row.title=t?(t.avoid||''):'';
+      const lab=document.createElement('label');
+      lab.textContent=(t?t.icon+' ':'')+(t?t.title:key);
+      const track=document.createElement('div');
+      track.className='score-track';
+      const fill=document.createElement('div');
+      fill.className='score-fill'+(val>=70?' high':val>=45?' mid':'');
+      track.append(fill);
+      const num=document.createElement('span');
+      num.className='score-val';
+      num.textContent=val;
+      row.append(lab,track,num);
+      row.addEventListener('click',()=>showTraitDetail(key));
+      board.append(row);
+      requestAnimationFrame(()=>{requestAnimationFrame(()=>{fill.style.width=val+'%';});});
+    });
+  }
+}
+function showTraitDetail(key){
+  const t=traitRefs[key];
+  if(!t)return;
+  const html=`<div class="callout"><b>${t.icon} ${t.title}</b><br><br>
+    <b>Pandangan tradisional:</b> ${t.traditional}<br><br>
+    <b>Catatan sains / kritis:</b> ${t.science}<br><br>
+    <b>Yang lebih berguna diamati di kehidupan nyata:</b><ul>${t.observe.map(x=>'<li>'+x+'</li>').join('')}</ul>
+    <b>Hindari:</b> ${t.avoid}</div>`;
+  const existing=$('#traitDetailBox');
+  if(existing){existing.innerHTML=html;existing.scrollIntoView({behavior:'smooth',block:'nearest'});}
+  else{
+    const d=document.createElement('div');
+    d.id='traitDetailBox';
+    d.innerHTML=html;
+    $('#scoreVisual').append(d);
+  }
+}
+
+function savePhotoPractice(){
+  const summary=latestPhotoSummary||makePhotoSummary();
+  if(!summary)return;
+  const d=data();
+  d.practice.unshift({face:'Pengamatan foto',obs:summary,interp:'Refleksi berdasarkan perilaku yang dilaporkan; bukan kesimpulan dari wajah.',ctx:$('#photoContext').value.trim(),date:new Date().toLocaleString('id-ID')});
+  put(d);renderPractice();
+  $('#photoStatus').textContent='Ringkasan pengamatan disimpan ke riwayat praktik. Foto tidak ikut disimpan.';
+}
+
+let faceLandmarkerPromise = null;
+async function getFaceLandmarker(){
+  if(!faceLandmarkerPromise){
+    faceLandmarkerPromise=(async()=>{
+      const vision=await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm');
+      const fileset=await vision.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm');
+      return await vision.FaceLandmarker.createFromOptions(fileset,{
+        baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task',delegate:'CPU'},
+        runningMode:'IMAGE',numFaces:2,outputFaceBlendshapes:true,outputFacialTransformationMatrixes:false
+      });
+    })().catch(err=>{faceLandmarkerPromise=null;throw err;});
+  }
+  return faceLandmarkerPromise;
+}
+function updateAutoStatus(message,kind='info'){
+  const el=$('#autoVisionStatus');
+  if(!el)return;
+  el.innerHTML='<b>Analisis otomatis:</b> '+message;
+  if(kind==='warn')el.style.borderColor='#d99b36';
+  else el.style.borderColor='var(--line)';
+}
+function categoriesToMap(result, faceIndex){
+  const list=result?.faceBlendshapes?.[faceIndex||0]?.categories||[];
+  return Object.fromEntries(list.map(c=>[c.categoryName,Number(c.score)||0]));
+}
+function blendToCues(b){
+  const smile=Math.max(b.mouthSmileLeft||0,b.mouthSmileRight||0);
+  const frown=Math.max(b.mouthFrownLeft||0,b.mouthFrownRight||0);
+  const browDown=Math.max(b.browDownLeft||0,b.browDownRight||0);
+  const browUp=Math.max(b.browInnerUp||0,b.browOuterUpLeft||0,b.browOuterUpRight||0);
+  const eyeWide=Math.max(b.eyeWideLeft||0,b.eyeWideRight||0);
+  const squint=Math.max(b.eyeSquintLeft||0,b.eyeSquintRight||0);
+  const jawOpen=b.jawOpen||0;
+  const press=Math.max(b.mouthPressLeft||0,b.mouthPressRight||0);
+  return {
+    smile,frown,browDown,browUp,eyeWide,squint,jawOpen,press,
+    brow: browDown>.35?'drawn':browUp>.35?'raised':'relaxed',
+    eye: eyeWide>.35?'wide':squint>.38?'narrow':'normal',
+    mouth: smile>.45?'smile':jawOpen>.45?'open':frown>.4?'down':press>.4?'pressed':'neutral',
+    tension: (browDown>.4||press>.45||squint>.45)?'tense':'relaxed',
+    matchCue: smile>.4?'warm':(browDown>.35||press>.4)?'tense':eyeWide>.35?'open':'neutral'
+  };
+}
+function applyCuesToForm(cues){
+  $('#browCue').value=cues.brow==='relaxed'?'relaxed':cues.brow;
+  $('#eyeCue').value=cues.eye;
+  $('#mouthCue').value=cues.mouth;
+  $('#faceTension').value=cues.tension;
+}
+function faceMetricsNote(cues, label){
+  return label+': senyum '+Math.round(cues.smile*100)+'%, alis mengerut '+Math.round(cues.browDown*100)+'%, mata lebar '+Math.round(cues.eyeWide*100)+'%, mulut terbuka '+Math.round(cues.jawOpen*100)+'%';
+}
+function runInlineDualMatch(cuesA, cuesB){
+  const keyA=cuesA.matchCue in cueProfile?cuesA.matchCue:'neutral';
+  const keyB=cuesB.matchCue in cueProfile?cuesB.matchCue:'neutral';
+  const a=cueProfile[keyA], b=cueProfile[keyB];
+  const dims=[
+    {key:'talk',label:'Cara berbicara / ekspresi',score:Math.round(100-Math.abs(a.social-b.social)*0.7-Math.abs(a.warmth-b.warmth)*0.3)},
+    {key:'pace',label:'Tempo & energi',score:Math.round(100-Math.abs(a.charge-b.charge)*0.6-Math.abs(a.presence-b.presence)*0.4)},
+    {key:'affection',label:'Kehangatan & afeksi',score:Math.round((a.warmth+b.warmth)/2)},
+    {key:'space',label:'Ruang & kedekatan',score:Math.round(100-Math.abs(a.social-b.social)*0.5)},
+    {key:'longterm',label:'Kesan jangka panjang',score:Math.round((a.trust+b.trust+a.competence+b.competence)/4)}
+  ];
+  dims.forEach(d=>{d.score=Math.max(15,Math.min(95,d.score));});
+  const overall=Math.round(dims.reduce((s,d)=>s+d.score,0)/dims.length);
+  return {overall, dims, pairName:a.label+' × '+b.label, keyA, keyB};
+}
+let analysisToken=0;
+const AUTO_TAG='(otomatis) ';
+function stripAutoContext(){const el=$('#photoContext');if(!el)return;el.value=el.value.split('\n').filter(l=>!l.startsWith(AUTO_TAG)).join('\n').trim()}
+function setAutoContext(text){stripAutoContext();const el=$('#photoContext');el.value=(el.value?el.value+'\n':'')+AUTO_TAG+text}
+function downscaleForDetection(img,max=1280){const w=img.naturalWidth||img.width,h=img.naturalHeight||img.height;if(!w||!h)return img;const k=Math.min(1,max/Math.max(w,h));if(k>=1)return img;const c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c}
+async function runAutomaticFaceAnalysis(img){
+  const my=++analysisToken;stripAutoContext();
+  updateAutoStatus('Memuat model analisis wajah… pastikan perangkat terhubung ke internet.');
+  const dualBox=$('#dualFaceResult');
+  if(dualBox){dualBox.classList.add('hidden');dualBox.innerHTML='';}
+  try{
+    const landmarker=await getFaceLandmarker();
+    if(my!==analysisToken)return;
+    const result=landmarker.detect(downscaleForDetection(img));
+    if(!result.faceLandmarks||!result.faceLandmarks.length){
+      updateAutoStatus('Wajah tidak terdeteksi dengan cukup jelas. Coba foto satu atau dua wajah menghadap kamera, dengan pencahayaan yang baik.', 'warn');
+      $('#photoAnalysisResult').textContent='Analisis otomatis belum dapat dilakukan karena wajah tidak terdeteksi dengan jelas. Foto tidak memberi dasar untuk menilai karakter. Anda dapat mencoba foto lain.';
+      return;
+    }
+    const nFaces=result.faceLandmarks.length;
+    const cues0=blendToCues(categoriesToMap(result,0));
+    applyCuesToForm(cues0);
+
+    if(nFaces>=2){
+      const cues1=blendToCues(categoriesToMap(result,1));
+      // cueProfile didefinisikan nanti di script; pastikan sudah ada saat runtime
+      const match=runInlineDualMatch(cues0, cues1);
+      const notes=[
+        'Model mendeteksi '+nFaces+' wajah dalam satu foto.',
+        faceMetricsNote(cues0, 'Wajah A'),
+        faceMetricsNote(cues1, 'Wajah B'),
+        'Kesan visual A: '+(cueProfile[match.keyA]?cueProfile[match.keyA].label:match.keyA)+'; B: '+(cueProfile[match.keyB]?cueProfile[match.keyB].label:match.keyB),
+        'Skor match ilustratif (dari 1 foto): '+match.overall+'/100'
+      ];
+      const previous=$('#photoContext').value.trim();
+      setAutoContext('Foto berisi '+nFaces+' wajah. Analisis default memakai wajah A. Match otomatis A vs B = '+match.overall+'/100. Skor model bukan probabilitas emosi atau kepribadian.');
+      const summary=makePhotoSummary();
+      let matchText='\n\n—— PERBANDINGAN 2 WAJAH DALAM 1 FOTO (ILUSTRATIF) ——\n';
+      matchText+='Skor match: '+match.overall+'/100 ('+match.pairName+')\n';
+      match.dims.forEach(d=>{matchText+='• '+d.label+': '+d.score+'\n';});
+      matchText+='\nIni perbandingan kesan visual dari dua wajah di foto yang sama, bukan prediksi hubungan. Perilaku nyata tetap lebih menentukan.\n';
+
+      $('#photoAnalysisResult').textContent='HASIL ANALISIS OTOMATIS DARI FOTO\n'+
+        'Wajah terdeteksi: '+nFaces+' (perbandingan langsung diaktifkan).\n'+
+        notes.map(x=>'• '+x).join('\n')+
+        matchText+
+        '\n\n—— ANALISIS UTAMA (mengacu wajah A / form di atas) ——\n'+summary+
+        '\n\nCATATAN METODE\nModel memperkirakan pola wajah hingga 2 orang per foto. Urutan A/B mengikuti deteksi model. Skor bukan ukuran ilmiah kepribadian.';
+      latestPhotoSummary=$('#photoAnalysisResult').textContent;
+
+      if(dualBox){
+        dualBox.classList.remove('hidden');
+        dualBox.innerHTML=
+          '<h3>Perbandingan langsung (2 wajah dalam 1 foto)</h3>'+
+          '<p class="small muted">Deteksi otomatis menemukan 2 wajah. Skor match bersifat ilustratif dari pola ekspresi visual, bukan prediksi kecocokan hubungan.</p>'+
+          '<div class="match-score-circle" style="border-color:'+(match.overall>=70?'#176b49':match.overall>=45?'#c47a1a':'#a92f48')+'">'+
+          '<span class="big">'+match.overall+'</span><span class="sub">Match</span></div>'+
+          '<p class="muted small" style="text-align:center">'+match.pairName+' · dari satu foto</p>'+
+          '<div class="match-bars" id="dualMatchBars"></div>'+
+          '<div class="callout" style="margin-top:12px"><b>Wajah A:</b> '+(cueProfile[match.keyA]?cueProfile[match.keyA].label:match.keyA)+' (senyum '+Math.round(cues0.smile*100)+'%)<br>'+
+          '<b>Wajah B:</b> '+(cueProfile[match.keyB]?cueProfile[match.keyB].label:match.keyB)+' (senyum '+Math.round(cues1.smile*100)+'%)<br><br>'+
+          'Form pengamatan di atas diisi dari <b>Wajah A</b>. Ubah manual jika ingin menganalisis Wajah B, lalu tekan “Buat ringkasan pengamatan” lagi.</div>';
+        const bars=$('#dualMatchBars');
+        if(bars){
+          match.dims.forEach(d=>{
+            const row=document.createElement('div');
+            row.className='match-bar-row';
+            row.innerHTML='<span>'+d.label+'</span><div class="match-bar-track"><div class="match-bar-fill" style="width:0"></div></div><span>'+d.score+'</span>';
+            bars.append(row);
+            const fill=row.querySelector('.match-bar-fill');
+            requestAnimationFrame(()=>requestAnimationFrame(()=>{fill.style.width=d.score+'%';}));
+          });
+        }
+      }
+      updateAutoStatus('Selesai: '+nFaces+' wajah terdeteksi. Perbandingan langsung A vs B tersedia. Hasil tetap ilustratif.');
+      return;
+    }
+
+    const notes=[];
+    notes.push('Model mendeteksi satu wajah dan menghasilkan perkiraan pola visual.');
+    notes.push(faceMetricsNote(cues0, 'Indikator'));
+    const previous=$('#photoContext').value.trim();
+    setAutoContext('Catatan otomatis model: '+notes.join('; ')+'. Skor model bukan probabilitas emosi atau kepribadian.');
+    const summary=makePhotoSummary();
+    $('#photoAnalysisResult').textContent='HASIL ANALISIS OTOMATIS DARI FOTO\n'+
+      'Wajah terdeteksi: ya (1 wajah dianalisis).\n'+
+      notes.map(x=>'• '+x).join('\n')+
+      '\n\n'+summary+
+      '\n\nCATATAN METODE\nModel memperkirakan pola gerak/konfigurasi wajah yang terlihat pada satu gambar. Skor bukan ukuran ilmiah kepribadian dan dapat dipengaruhi pose, pencahayaan, kualitas gambar, serta variasi individu.';
+    latestPhotoSummary=$('#photoAnalysisResult').textContent;
+    updateAutoStatus('Selesai. Hasil merupakan perkiraan pola visual, bukan pembacaan sifat atau emosi batin secara pasti.');
+  }catch(err){
+    if(my!==analysisToken)return;console.error('Automatic face analysis failed:',err);
+    updateAutoStatus('Model tidak berhasil dimuat. Periksa koneksi internet atau buka file melalui browser yang mengizinkan modul eksternal. Aplikasi tetap dapat dipakai dengan pilihan pengamatan manual. <button class="btn" type="button" id="retryModel">Coba lagi</button>', 'warn');
+    $('#photoAnalysisResult').textContent='Analisis otomatis belum tersedia karena model atau koneksi tidak berhasil dimuat. Coba lagi saat internet tersedia, atau pilih ciri visual secara manual. Aplikasi tidak akan menebak sifat seseorang dari wajah.';
+  }
+}
+
+// ===== Match 2 foto =====
+let matchUrlA=null, matchUrlB=null;
+const cueProfile={
+  neutral:{warmth:50,trust:55,competence:55,presence:50,social:50,charge:50,label:'Netral'},
+  warm:{warmth:82,trust:72,competence:58,presence:55,social:78,charge:40,label:'Hangat'},
+  tense:{warmth:35,trust:48,competence:75,presence:70,social:30,charge:72,label:'Tegang/serius'},
+  open:{warmth:70,trust:60,competence:62,presence:68,social:85,charge:55,label:'Terbuka'},
+  calm:{warmth:60,trust:70,competence:65,presence:42,social:40,charge:30,label:'Tenang'}
+};
+function loadMatchPhoto(side,file){
+  if(!file||!file.type.startsWith('image/'))return;
+  const url=URL.createObjectURL(file);
+  if(side==='A'){if(matchUrlA)URL.revokeObjectURL(matchUrlA);matchUrlA=url;}
+  else{if(matchUrlB)URL.revokeObjectURL(matchUrlB);matchUrlB=url;}
+  const wrap=$('#matchPreview'+side);
+  wrap.innerHTML='';
+  const img=document.createElement('img');
+  img.alt='Foto '+side;
+  img.src=url;
+  wrap.append(img);autoMatchCue(side,url);
+}
+function clearMatch(){
+  if(matchUrlA)URL.revokeObjectURL(matchUrlA);
+  if(matchUrlB)URL.revokeObjectURL(matchUrlB);
+  matchUrlA=matchUrlB=null;
+  $('#matchPreviewA').innerHTML='<div class="photo-placeholder">Pilih foto A</div>';
+  $('#matchPreviewB').innerHTML='<div class="photo-placeholder">Pilih foto B</div>';
+  $('#matchUploadA').value='';
+  $('#matchUploadB').value='';
+  $('#matchResult').classList.add('hidden');
+}
+function runMatch(){
+  if(!matchUrlA||!matchUrlB){
+    alert('Pilih kedua foto terlebih dahulu.');
+    return;
+  }
+  const a=cueProfile[$('#matchCueA').value]||cueProfile.neutral;
+  const b=cueProfile[$('#matchCueB').value]||cueProfile.neutral;
+  // Hitung skor dimensi (semakin mirip / saling melengkapi → skor lebih tinggi)
+  const dims=[
+    {key:'talk',label:'Cara berbicara / ekspresi',score:Math.round(100-Math.abs(a.social-b.social)*0.7-Math.abs(a.warmth-b.warmth)*0.3)},
+    {key:'pace',label:'Tempo & energi',score:Math.round(100-Math.abs(a.charge-b.charge)*0.6-Math.abs(a.presence-b.presence)*0.4)},
+    {key:'affection',label:'Kehangatan & afeksi',score:Math.round((a.warmth+b.warmth)/2)},
+    {key:'space',label:'Ruang & kedekatan',score:Math.round(100-Math.abs(a.social-b.social)*0.5)},
+    {key:'longterm',label:'Kesan jangka panjang',score:Math.round((a.trust+b.trust+a.competence+b.competence)/4)}
+  ];
+  dims.forEach(d=>{d.score=Math.max(15,Math.min(95,d.score));});
+  const overall=Math.round(dims.reduce((s,d)=>s+d.score,0)/dims.length);
+  const pairName=a.label+' × '+b.label;
+
+  const circle=$('#matchCircle');
+  $('#matchScoreNum').textContent=overall;
+  circle.style.borderColor=overall>=70?'#176b49':overall>=45?'#c47a1a':'#a92f48';
+  $('#matchPairLabel').textContent=pairName+' · skor ilustratif '+overall+'/100';
+
+  const bars=$('#matchBars');
+  bars.innerHTML='';
+  dims.forEach(d=>{
+    const row=document.createElement('div');
+    row.className='match-bar-row';
+    row.innerHTML=`<span>${d.label}</span><div class="match-bar-track"><div class="match-bar-fill" style="width:0"></div></div><span>${d.score}</span>`;
+    bars.append(row);
+    const fill=row.querySelector('.match-bar-fill');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{fill.style.width=d.score+'%';}));
+  });
+
+  let narrative='';
+  if(overall>=70){
+    narrative='<b>Kesan kompatibilitas relatif tinggi (ilustratif).</b> Kombinasi kesan visual yang dipilih cenderung saling mendukung pada beberapa dimensi. Dalam kehidupan nyata, tetap perhatikan komunikasi, nilai bersama, dan pola perilaku — bukan hanya foto.';
+  } else if(overall>=45){
+    narrative='<b>Kesan campuran.</b> Ada area yang tampak cocok dan area yang mungkin menimbulkan gesekan (misalnya tempo atau kebutuhan ruang). Gunakan ini sebagai bahan diskusi, bukan prediksi.';
+  } else {
+    narrative='<b>Kesan perbedaan cukup besar.</b> Perbedaan kesan visual tidak berarti hubungan buruk — sering justru saling melengkapi. Yang menentukan adalah bagaimana keduanya mengelola perbedaan lewat komunikasi.';
+  }
+  narrative+='<br><br><b>Yang layak diamati:</b> Apakah keduanya mendengarkan saat berbicara? Apakah janji kecil ditepati? Bagaimana mereka menangani ketidaksetujuan?';
+  $('#matchNarrative').innerHTML=narrative;
+  $('#matchResult').classList.remove('hidden');
+}
+
+function initPhotoAnalysis(){
+  $('#photoUpload').addEventListener('change',e=>loadPhotoFile(e.target.files&&e.target.files[0]));
+  $('#clearPhoto').addEventListener('click',clearPhotoPreview);
+  $('#analyzePhoto').addEventListener('click',makePhotoSummary);
+  $('#savePhotoObservation').addEventListener('click',savePhotoPractice);
+  window.addEventListener('beforeunload',()=>{
+    if(currentPhotoUrl)URL.revokeObjectURL(currentPhotoUrl);
+    if(matchUrlA)URL.revokeObjectURL(matchUrlA);
+    if(matchUrlB)URL.revokeObjectURL(matchUrlB);
+  });
+  // Match
+  $('#matchUploadA').addEventListener('change',e=>loadMatchPhoto('A',e.target.files&&e.target.files[0]));
+  $('#matchUploadB').addEventListener('change',e=>loadMatchPhoto('B',e.target.files&&e.target.files[0]));
+  $('#runMatch').addEventListener('click',runMatch);
+  $('#clearMatch').addEventListener('click',clearMatch);
+}
+
+function buildTraitExplorer(){
+  const box=$('#traitExplorer');
+  if(!box)return;
+  box.innerHTML='';
+  Object.entries(traitRefs).forEach(([key,t])=>{
+    const d=document.createElement('div');
+    d.className='module';
+    d.style.cursor='pointer';
+    d.innerHTML=`<span class="tag">Tradisi + kritis</span><h3>${t.icon} ${t.title}</h3><p>${t.traditional.slice(0,110)}…</p><button class="btn" type="button">Baca lengkap</button>`;
+    d.querySelector('button').addEventListener('click',(e)=>{e.stopPropagation();openTraitExplorer(key);});
+    d.addEventListener('click',()=>openTraitExplorer(key));
+    box.append(d);
+  });
+}
+function openTraitExplorer(key){
+  const t=traitRefs[key];
+  if(!t)return;
+  const el=$('#traitExplorerDetail');
+  el.classList.remove('hidden');
+  el.innerHTML=`<b>${t.icon} ${t.title}</b><br><br>
+    <b>Pandangan tradisional:</b><br>${t.traditional}<br><br>
+    <b>Catatan sains / kritis:</b><br>${t.science}<br><br>
+    <b>Yang lebih berguna diamati di kehidupan nyata:</b>
+    <ul>${t.observe.map(x=>'<li>'+x+'</li>').join('')}</ul>
+    <b style="color:var(--red)">Hindari:</b> ${t.avoid}
+    <p class="small muted" style="margin-top:10px">Sumber kerangka: ringkasan dari tradisi fisiognomi (Tiongkok, Yunani/Arab, India, personology Barat) + temuan penelitian ekspresi wajah modern. Bukan alat diagnosis.</p>`;
+  el.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+let camFacing='user';
+function receivePhoto(file,label){
+  const msg=$('#quickCamMsg');
+  if(!file)return;
+  if(!file.type||!file.type.startsWith('image/')){if(msg)msg.textContent='File yang dipilih bukan gambar.';return}
+  tab('praktik');loadPhotoFile(file);
+  if(msg)msg.textContent=(label||'Foto')+' diterima dan dibuka di tab Praktik.';
+  setTimeout(()=>{const w=$('#photoPreviewWrap');if(w)w.scrollIntoView({behavior:'smooth',block:'center'})},400);
+}
+function initQuickCam(){
+  const cam=$('#quickCamInput'),gal=$('#quickGalleryInput'),sel=$('#quickCamFacing');
+  try{const sv=localStorage.getItem('petaWajahCamFacing');if(sv)sel.value=sv}catch(e){}
+  sel.addEventListener('change',()=>{try{localStorage.setItem('petaWajahCamFacing',sel.value)}catch(e){}});
+  $('#quickCamBtn').addEventListener('click',()=>{cam.setAttribute('capture',sel.value);cam.value='';cam.click()});
+  $('#quickGalleryBtn').addEventListener('click',()=>{gal.value='';gal.click()});
+  cam.addEventListener('change',e=>receivePhoto(e.target.files&&e.target.files[0],'Foto dari kamera HP'));
+  gal.addEventListener('change',e=>receivePhoto(e.target.files&&e.target.files[0],'Foto dari galeri'));
+  $('#praktikCamBtn').addEventListener('click',()=>$('#quickCamBtn').click());
+  if(!/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent))$('#quickCamMsg').textContent='Di komputer tombol ini membuka pemilih file; di HP tombol ini membuka kamera.';
+  $$('[data-matchcam]').forEach(b=>b.addEventListener('click',()=>{const i=document.createElement('input');i.type='file';i.accept='image/*';i.style.display='none';i.setAttribute('capture',sel.value);document.body.append(i);i.addEventListener('change',()=>{const f=i.files&&i.files[0];if(f)loadMatchPhoto(b.dataset.matchcam,f);i.remove()});i.click()}));
+  $('#cameraFlip').addEventListener('click',()=>{camFacing=camFacing==='user'?'environment':'user';if(cameraStream){stopCamera();startCamera()}});
+  $('#cameraUse').addEventListener('click',()=>{const v=$('#cameraPreview');if(!v.videoWidth){$('#captureResult').textContent='Aktifkan kamera dan tunggu gambar muncul terlebih dahulu.';return}const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);c.toBlob(bl=>{if(!bl)return;stopCamera();receivePhoto(new File([bl],'studio-kamera-'+Date.now()+'.jpg',{type:'image/jpeg'}),'Foto studio kamera')},'image/jpeg',0.92)});
+  document.addEventListener('click',e=>{if(e.target&&e.target.id==='retryModel'){const im=$('#photoPreview');if(im&&im.getAttribute('src'))runAutomaticFaceAnalysis(im)}});
+}
+async function autoMatchCue(side,url){
+  const msg=$('#matchAutoMsg');const say=t=>{if(msg)msg.textContent=t};
+  try{say('Mendeteksi kesan visual foto '+side+'…');const im=new Image();im.src=url;await im.decode();const lm=await getFaceLandmarker();const r=lm.detect(downscaleForDetection(im));
+    if(!r.faceLandmarks||!r.faceLandmarks.length){say('Wajah pada foto '+side+' tidak terdeteksi. Pilih kesan visual secara manual.');return}
+    const cue=blendToCues(categoriesToMap(r,0)).matchCue;$('#matchCue'+side).value=cue;say('Kesan visual foto '+side+' diisi otomatis: '+cueProfile[cue].label+'. Anda dapat mengubahnya.')
+  }catch(e){say('Deteksi otomatis tidak tersedia (perlu internet). Pilih kesan visual foto '+side+' secara manual.')}
+}
+function importData(file){
+  const msg=$('#noteMsg'),r=new FileReader();
+  r.onload=()=>{try{
+    const d=JSON.parse(r.result);if(!d||typeof d!=='object'||(!Array.isArray(d.notes)&&!Array.isArray(d.practice)&&!Array.isArray(d.done)))throw 0;
+    const cur=data(),str=v=>String(v==null?'':v);
+    const seen=new Set(cur.notes.map(n=>n.title+'|'+n.body+'|'+n.date)),seenP=new Set(cur.practice.map(x=>x.face+'|'+x.obs+'|'+x.date));
+    const nn=(d.notes||[]).filter(n=>n&&typeof n==='object').map(n=>({title:str(n.title)||'Catatan tanpa judul',body:str(n.body),date:str(n.date)})).filter(n=>!seen.has(n.title+'|'+n.body+'|'+n.date));
+    const pp=(d.practice||[]).filter(x=>x&&typeof x==='object').map(x=>({face:str(x.face),obs:str(x.obs),interp:str(x.interp),ctx:str(x.ctx),date:str(x.date)})).filter(x=>!seenP.has(x.face+'|'+x.obs+'|'+x.date));
+    const dn=[...new Set([...(cur.done||[]),...(d.done||[]).map(Number).filter(n=>Number.isInteger(n)&&n>=0&&n<lessons.length)])];
+    if(put({done:dn,quiz:cur.quiz,notes:[...nn,...cur.notes],practice:[...pp,...cur.practice]})){renderNotes();renderPractice();update();$$('.done').forEach(c=>{c.checked=dn.includes(+c.dataset.id)});if(msg)msg.textContent='Impor selesai: '+nn.length+' catatan dan '+pp.length+' praktik baru ditambahkan.'}
+  }catch(e){if(msg)msg.textContent='File tidak valid. Pilih file hasil “Ekspor data” aplikasi ini.'}};
+  r.onerror=()=>{if(msg)msg.textContent='File tidak dapat dibaca.'};
+  r.readAsText(file);
+}
+$('#importFile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(f)importData(f);e.target.value=''});
+initQuickCam();
+initPhotoAnalysis();
+buildMap();buildLessons();renderNotes();renderPractice();initModelFace();initFaceTools();renderQuiz();buildTraitExplorer();update();
+</script></body></html>

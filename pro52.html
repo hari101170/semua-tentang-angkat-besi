@@ -1,0 +1,2173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f2744">
+<title>OWL LITE BY HARI SETIAWAN</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#edf2f7;--card:#fff;--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--a:#2563eb;--ok:#059669;--warn:#d97706;--bad:#dc2626;--yel:#fef08a;--r:12px;--shadow:0 4px 18px rgba(15,39,68,.08)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font:13px/1.45 'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:16px}
+h1,h2,h3{font-family:Outfit,sans-serif;margin:0}
+header{background:linear-gradient(135deg,#0f2744,#1e3a5f);color:#fff;padding:12px 14px;position:sticky;top:0;z-index:40;box-shadow:var(--shadow)}
+header h1{font-size:1.05rem}
+header .sub{font-size:11px;opacity:.85;margin-top:2px}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:5px;background:var(--card);border-bottom:1px solid var(--line);padding:8px 10px;position:sticky;top:52px;z-index:35}
+nav button{flex:0 1 auto;border:0;background:transparent;color:var(--mut);padding:8px 12px;border-radius:999px;font:600 12px Outfit,sans-serif;cursor:pointer;white-space:nowrap}
+nav button.on{background:var(--a);color:#fff}
+@media(max-width:760px){nav{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}nav button{flex:0 0 auto}}
+main{max-width:1100px;margin:0 auto;padding:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:12px;box-shadow:var(--shadow)}
+.card h2{font-size:1.15rem;margin-bottom:8px}
+.card h3{font-size:1rem;margin:12px 0 8px}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+label{display:block;font-size:10px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.03em;margin-bottom:3px}
+input,select,textarea{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;min-height:36px}
+button.b{background:var(--a);color:#fff;border:0;border-radius:8px;padding:9px 14px;font:700 13px Outfit,sans-serif;cursor:pointer}
+button.g{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font:600 12px Outfit,sans-serif;cursor:pointer}
+button.d{background:var(--bad);color:#fff;border:0;border-radius:8px;padding:8px 12px;cursor:pointer}
+button.sm{padding:4px 8px;font-size:11px;border-radius:5px;border:0;cursor:pointer;background:#e2e8f0}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font:700 11px Outfit,sans-serif;color:#fff}
+.G{background:var(--ok)}.Y{background:var(--warn)}.R{background:var(--bad)}.N{background:var(--mut)}
+.kpi{text-align:center;padding:12px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
+.kpi b{display:block;font:800 1.35rem Outfit,sans-serif;color:var(--a)}
+.kpi span{font-size:11px;color:var(--mut)}
+.alert{border-left:4px solid var(--warn);padding:9px 11px;background:var(--bg);border-radius:0 8px 8px 0;margin:7px 0;font-size:13px}
+.alert.R{border-color:var(--bad)}.alert.G{border-color:var(--ok)}.alert.Y{border-color:var(--warn)}
+.mut{color:var(--mut);font-size:12px}
+.row{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+table{width:100%;border-collapse:collapse;font-size:11px;background:#fff}
+th,td{border:1px solid #c5d0dc;padding:4px 5px;text-align:center;vertical-align:middle}
+th{background:#1F4E79;color:#fff;font-size:10px;white-space:nowrap}
+td.ex{text-align:left;min-width:120px}
+.d1{background:#dbeafe}.d2{background:#d1fae5}.d3{background:#fef9c3}.d4{background:#ffedd5}.d5{background:#ede9fe}.d6{background:#fce7f3}
+.sc{overflow-x:auto;-webkit-overflow-scrolling:touch}
+input.pct,input.reps,input.kg{width:42px;padding:2px 3px;text-align:center;font-size:10px;background:var(--yel);border:1px solid #eab308;border-radius:3px;min-height:26px}
+input.kg{background:#eff6ff;border-color:#60a5fa}
+span.kg-lock{display:inline-block;width:42px;padding:2px 3px;text-align:center;font-size:10px;background:#e2e8f0;border:1px solid #94a3b8;border-radius:3px;min-height:26px;line-height:20px;color:#334155;font-weight:700}
+input.rpct,input.rreps,input.rkg{width:42px;padding:2px 3px;text-align:center;font-size:10px;border-radius:3px;min-height:26px}
+input.rpct{background:#fff7ed;border:1px solid #fb923c}
+input.rreps{background:#fff7ed;border:1px solid #fb923c}
+input.rkg{background:#ffedd5;border:1px solid #f97316;font-weight:600}
+.set-cell{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:48px}
+.set-cell .set-row{display:flex;gap:2px;align-items:center;justify-content:center}
+.set-cell .kg-lab{font-size:9px;color:var(--mut);font-weight:600}
+tr.row-plan td{background:#fff}
+tr.row-real td{background:#fff8f1}
+.tot-cell{font-weight:700;font-size:11px;min-width:44px}
+.patuh-ok{color:#059669;font-weight:800}.patuh-mid{color:#d97706;font-weight:800}.patuh-low{color:#dc2626;font-weight:800}.patuh-none{color:#94a3b8}
+.bar-bot{position:fixed;bottom:0;left:0;right:0;background:#0f2744;color:#fff;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;z-index:50;font-size:12px;flex-wrap:wrap;gap:6px}
+.bar-bot button{background:#fff;color:#0f2744;border:0;padding:6px 12px;border-radius:6px;font-weight:700;cursor:pointer}
+.langsw{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:2px}
+.langsw button{border:0;background:transparent;color:#0f2744;font:800 12px Outfit,sans-serif;padding:5px 11px;border-radius:999px;cursor:pointer}
+.langsw button.on{background:var(--a);color:#fff}
+#cover{position:fixed;inset:0;z-index:200;background:linear-gradient(160deg,#edf2f7,#dbe6f3);display:flex;align-items:center;justify-content:center;transition:opacity .35s}
+#cover.out{opacity:0;pointer-events:none}
+.cv-in{text-align:center;padding:20px}
+.cv-in h1{font-size:clamp(1.4rem,5vw,2.2rem);margin:12px 0 4px}
+.cv-in h2{font-size:1rem;color:var(--mut);font-weight:700}
+.cv-btn{margin-top:20px;padding:12px 44px;border:0;border-radius:999px;background:var(--a);color:#fff;font:800 1rem Outfit,sans-serif;cursor:pointer;box-shadow:var(--shadow)}
+.hero{width:72px;height:72px;margin:0 auto 10px;border-radius:18px;background:linear-gradient(145deg,#2563eb,#0f2744);display:grid;place-items:center;font-size:30px}
+.chart-wrap{width:100%;height:200px}
+.chart-wrap svg{width:100%;height:100%;display:block}
+.prog-wrap{max-height:min(65vh,640px);overflow:auto;border:1px solid var(--line);border-radius:10px}
+.prog-wrap thead th{position:sticky;top:0;z-index:2}
+.prog-wrap th.set-h{font-size:9px;line-height:1.2;min-width:52px}
+@media(max-width:600px){main{padding:8px}.grid{grid-template-columns:1fr 1fr}input,select,button{font-size:16px!important;min-height:42px}body{padding-bottom:16px}}
+/* Cetak PDF hitam-putih — hanya konten program */
+@media print{
+  body *{visibility:hidden!important}
+  #printArea,#printArea *{visibility:visible!important}
+  #printArea{position:absolute;left:0;top:0;width:100%;background:#fff!important;color:#000!important}
+  #printArea table{border-collapse:collapse;width:100%;font-size:10px}
+  #printArea th,#printArea td{border:1px solid #000!important;padding:3px 4px;color:#000!important;background:#fff!important}
+  #printArea th{background:#eee!important;font-weight:700}
+  #printArea h2,#printArea h3,#printArea p{color:#000!important;margin:4px 0}
+  header,nav,.bar-bot,#cover,#app{display:none!important}
+  body{padding:0;background:#fff}
+}
+</style>
+</head>
+<body>
+<div id="cover">
+  <div class="cv-in">
+    <div class="hero">🏋️</div>
+    <h1>OWL LITE</h1>
+    <h2>Weightlifting · 5 Modul Inti</h2>
+    <p class="mut" style="max-width:320px;margin:10px auto 0">Dashboard · Program 52 · Grafik · Kesiapan · Evaluasi</p>
+    <p class="mut" style="margin-top:6px">BY HARI SETIAWAN</p>
+    <div class="langsw" style="margin:14px auto;display:inline-flex" role="group">
+      <button type="button" data-l="id" class="on">ID</button>
+      <button type="button" data-l="en">EN</button>
+    </div>
+    <br>
+    <button type="button" class="cv-btn" onclick="enterApp()">MASUK</button>
+  </div>
+</div>
+
+<header>
+  <div class="row" style="justify-content:space-between">
+    <div>
+      <h1>OWL LITE BY HARI SETIAWAN</h1>
+      <div class="sub">Dashboard · Program 52 · Grafik · Kesiapan · Evaluasi</div>
+    </div>
+    <div class="row" style="gap:8px">
+      <div class="langsw" role="group"><button type="button" data-l="id">ID</button><button type="button" data-l="en">EN</button></div>
+      <select id="selAth" style="width:auto;min-width:110px;background:#fff2;color:#fff;border-color:#fff4"></select>
+    </div>
+  </div>
+</header>
+<nav id="nav"></nav>
+<main id="app"></main>
+<input id="importJSONFile" type="file" accept="application/json,.json" style="display:none">
+
+<script>
+/* ========== OWL Lite 5-Tab — standalone, localStorage key terpisah ========== */
+const LS_KEY = 'owl_lite_5tab_v1';
+const TABS = [
+  ['dashboard', 'Dashboard Atlet', 'Athlete Dashboard'],
+  ['prog', 'Program 52', 'Program 52'],
+  ['grafik', 'Grafik', 'Charts'],
+  ['siap', 'Kesiapan', 'Readiness'],
+  ['eval', 'Evaluasi', 'Evaluation']
+];
+
+let tab = 'dashboard', curW = 1, lang = 'id';
+try { lang = localStorage.getItem('ssab_lang') || 'id' } catch(e){}
+
+let S = {
+  ath: [],
+  cur: null,
+  customLat: [], /* jenis latihan tambahan user: {id, name, cat, ratio} */
+  latOverrides: {}, /* name -> ratio (0-1) override proporsi base/custom */
+  hiddenLat: [], /* nama jenis latihan yang disembunyikan dari dropdown */
+  prog: {
+    rm: { snatch: '', cj: '', bs: '', dl: '', mp: '', bp: '' },
+    phases: {},
+    weeks: {},
+    progress: {},
+    visibleSessions: {}
+  }
+};
+
+try {
+  const x = localStorage.getItem(LS_KEY);
+  if (x) {
+    const d = JSON.parse(x);
+    S = Object.assign(S, d);
+    if (d.prog) S.prog = Object.assign(S.prog, d.prog);
+  }
+} catch(e){}
+if (!Array.isArray(S.customLat)) S.customLat = [];
+if (!S.latOverrides || typeof S.latOverrides !== 'object') S.latOverrides = {};
+if (!Array.isArray(S.hiddenLat)) S.hiddenLat = [];
+
+const cloneData = x => JSON.parse(JSON.stringify(x));
+const save = () => {
+  try {
+    const cur = S.ath.find(a => a.id === S.cur);
+    if (cur) cur.program = cloneData(S.prog);
+    localStorage.setItem(LS_KEY, JSON.stringify(S));
+    const el = document.getElementById('saveSt');
+    if (el) el.textContent = (lang === 'en' ? 'Saved ' : 'Tersimpan ') + new Date().toLocaleTimeString(lang === 'en' ? 'en-GB' : 'id-ID');
+  } catch(e) {
+    const el = document.getElementById('saveSt');
+    if (el) el.textContent = lang === 'en' ? 'Save failed' : 'Gagal menyimpan';
+  }
+};
+const $ = s => document.querySelector(s);
+const A = () => S.ath.find(a => a.id === S.cur);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const today = () => {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+};
+const t = (id, en) => lang === 'en' ? en : id;
+const F = (id, l, v, typ = 'text', x = '') =>
+  `<div><label>${l}</label><input id="${id}" type="${typ}" value="${esc(v ?? '')}" ${x}></div>`;
+
+/* 12 sesi latihan: Senin pagi – Sabtu sore */
+/* 12 sesi: Senin pagi – Sabtu sore */
+const DAYS = [
+  { k: 'senin_pagi', l: 'Senin — Pagi', c: 'd1' }, { k: 'senin_sore', l: 'Senin — Sore', c: 'd1' },
+  { k: 'selasa_pagi', l: 'Selasa — Pagi', c: 'd2' }, { k: 'selasa_sore', l: 'Selasa — Sore', c: 'd2' },
+  { k: 'rabu_pagi', l: 'Rabu — Pagi', c: 'd3' }, { k: 'rabu_sore', l: 'Rabu — Sore', c: 'd3' },
+  { k: 'kamis_pagi', l: 'Kamis — Pagi', c: 'd4' }, { k: 'kamis_sore', l: 'Kamis — Sore', c: 'd4' },
+  { k: 'jumat_pagi', l: 'Jumat — Pagi', c: 'd5' }, { k: 'jumat_sore', l: 'Jumat — Sore', c: 'd5' },
+  { k: 'sabtu_pagi', l: 'Sabtu — Pagi', c: 'd6' }, { k: 'sabtu_sore', l: 'Sabtu — Sore', c: 'd6' }
+];
+const NUM_SETS = 10;
+const PHASE_OPTIONS = ['PERSIAPAN UMUM', 'PERSIAPAN KHUSUS', 'PRA KOMPETISI', 'KOMPETISI', 'TRANSISI'];
+const DEF_PHASES = (() => {
+  const p = {};
+  for (let w = 1; w <= 52; w++) {
+    if (w <= 12) p[w] = 'PERSIAPAN UMUM';
+    else if (w <= 28) p[w] = 'PERSIAPAN KHUSUS';
+    else if (w <= 36) p[w] = 'PRA KOMPETISI';
+    else if (w <= 48) p[w] = 'KOMPETISI';
+    else p[w] = 'TRANSISI';
+  }
+  return p;
+})();
+if (!S.prog.phases || !Object.keys(S.prog.phases).length) S.prog.phases = { ...DEF_PHASES };
+
+/* 344 jenis latihan — proporsi × Total 1RM (dari app lengkap OWL & SS) */
+const LAT = [[1,"Snatch – from Floor","Snatch",0.444],[2,"Snatch – from Risers (Barbell Touches the Ground)","Snatch",0.42],[3,"Snatch – from Risers (No Touch) / Hang Start","Snatch",0.41],[4,"Hang Snatch – Below the Knee","Snatch",0.417],[5,"Hang Snatch – at the Knee","Snatch",0.41],[6,"Hang Snatch – Above the Knee","Snatch",0.4],[7,"Hang Snatch – from the Hip","Snatch",0.39],[8,"Snatch from Blocks – Below the Knee","Snatch",0.43],[9,"Snatch from Blocks – at the Knee","Snatch",0.42],[10,"Snatch from Blocks – Above the Knee","Snatch",0.431],[11,"Power Snatch – from Floor","Snatch",0.364],[12,"Power Snatch – from Risers (Barbell Touches the Ground)","Snatch",0.35],[13,"Power Snatch – Paused Below the Knee","Snatch",0.34],[14,"Power Snatch – Pause at the Knee","Snatch",0.34],[15,"Hang Power Snatch – Below the Knee","Snatch",0.355],[16,"Hang Power Snatch – at the Knee","Snatch",0.35],[17,"Hang Power Snatch – Above the Knee","Snatch",0.345],[18,"Hang Power Snatch – from Risers (No Touch)","Snatch",0.34],[19,"Power Snatch from Blocks – Below the Knee","Snatch",0.36],[20,"Power Snatch from Blocks – at the Knee","Snatch",0.355],[21,"Power Snatch from Blocks – Above the Knee","Snatch",0.35],[22,"Power Snatch without Split – from the Floor","Snatch",0.36],[23,"Hang Power Snatch without Split – Below the Knee","Snatch",0.35],[24,"Hang Power Snatch without Split – at the Knee","Snatch",0.345],[25,"Hang Power Snatch without Split – Above the Knee","Snatch",0.34],[26,"Power Snatch without Split – Blocks Below the Knee","Snatch",0.355],[27,"Power Snatch without Split – Blocks at the Knee","Snatch",0.35],[28,"Power Snatch without Split – Blocks Above the Knee","Snatch",0.345],[29,"Muscle Snatch – from Floor","Snatch",0.289],[30,"Hang Muscle Snatch Above the Knee","Snatch",0.28],[31,"3-level Snatch","Snatch",0.4],[32,"Half Snatch","Snatch",0.4],[33,"Clean Grip Snatch","Snatch",0.38],[34,"Seated Snatch","Snatch",0.3],[35,"Slow Motion Snatch","Snatch",0.35],[36,"Snatch Turnover","Snatch",0.32],[37,"Split Snatch","Snatch",0.38],[38,"Snatch Pull – from Floor","Snatch",0.511],[39,"Snatch Pull – from Risers (Bar Touches the Ground)","Snatch",0.49],[40,"Snatch Pull – from Risers (No Touch) / Floating","Snatch",0.48],[41,"Snatch Pull – Paused at Chest","Snatch",0.47],[42,"Standing Snatch","Snatch",0.364],[43,"Hang Snatch Pull – Below the Knee","Snatch",0.5],[44,"Hang Snatch Pull – at the Knee","Snatch",0.49],[45,"Hang Snatch Pull – Above the Knee","Snatch",0.48],[46,"Snatch Pull from Blocks – Below the Knee","Snatch",0.52],[47,"Snatch Pull from Blocks – at the Knee","Snatch",0.51],[48,"Snatch Pull from Blocks – Above the Knee","Snatch",0.5],[49,"Snatch Pull to the Neck – from Floor","Snatch",0.48],[50,"Snatch Pull to the Neck – from Risers (Bar Touches Ground)","Snatch",0.47],[51,"Snatch Pull to the Neck – Hang Above Knee","Snatch",0.46],[52,"Snatch Pull to the Neck – Blocks Above Knee","Snatch",0.45],[53,"Snatch Speed Pull (Panda Pull) – from Floor","Snatch",0.49],[54,"Snatch Speed Pull – from Risers (Bar Touches Ground)","Snatch",0.48],[55,"Snatch Speed Pull – Hang Above Knee","Snatch",0.47],[56,"Snatch Speed Pull – Blocks Above Knee","Snatch",0.5],[57,"Snatch Speed Pull with Split – from Floor","Snatch",0.48],[58,"Snatch Speed Pull with Split – Hang Above Knee","Snatch",0.47],[59,"Snatch Speed Pull with Split – Blocks Above Knee","Snatch",0.49],[60,"Clean and Jerk","Clean",0.556],[61,"Clean – from Risers (Barbell Touches the Ground)","Clean",0.53],[62,"Clean – from Risers (No Touch) / Hang Start","Clean",0.52],[63,"Hang Clean – Below the Knee","Clean",0.517],[64,"Hang Clean – at the Knee","Clean",0.51],[65,"Hang Clean – Above the Knee","Clean",0.5],[66,"Hang Clean – from the Hip","Clean",0.49],[67,"Clean from Blocks – Below the Knee","Clean",0.54],[68,"Clean from Blocks – at the Knee","Clean",0.53],[69,"Clean from Blocks – Above the Knee","Clean",0.52],[70,"Power Clean – from Floor","Clean",0.456],[71,"Power Clean – from Risers (Barbell Touches the Ground)","Clean",0.44],[72,"Power Clean – Paused Below the Knee","Clean",0.43],[73,"Power Clean – Pause at the Knee","Clean",0.43],[74,"Hang Power Clean – Below the Knee","Clean",0.445],[75,"Hang Power Clean – at the Knee","Clean",0.44],[76,"Hang Power Clean – Above the Knee","Clean",0.435],[77,"Hang Power Clean – from Risers (No Touch)","Clean",0.43],[78,"Power Clean from Blocks – Below the Knee","Clean",0.45],[79,"Power Clean from Blocks – at the Knee","Clean",0.445],[80,"Power Clean from Blocks – Above the Knee","Clean",0.44],[81,"Power Clean without Split – from the Floor","Clean",0.45],[82,"Hang Power Clean without Split – Below the Knee","Clean",0.44],[83,"Hang Power Clean without Split – at the Knee","Clean",0.435],[84,"Hang Power Clean without Split – Above the Knee","Clean",0.43],[85,"Power Clean without Split – Blocks Below the Knee","Clean",0.445],[86,"Power Clean without Split – Blocks at the Knee","Clean",0.44],[87,"Power Clean without Split – Blocks Above the Knee","Clean",0.435],[88,"Half Clean","Clean",0.5],[89,"3-level Clean","Clean",0.5],[90,"Split Clean","Clean",0.48],[91,"Clean Pull – from Floor","Clean",0.667],[92,"Clean Pull – from Risers (Barbell Touches the Ground)","Clean",0.64],[93,"Clean Pull – from Risers (No Touch) / Floating","Clean",0.63],[94,"Clean Pull Paused at Navel","Clean",0.62],[95,"Hang Clean Pull – Below the Knee","Clean",0.65],[96,"Hang Clean Pull – at the Knee","Clean",0.64],[97,"Hang Clean Pull – Above the Knee","Clean",0.63],[98,"Clean Pull from Blocks – Below the Knee","Clean",0.67],[99,"Clean Pull from Blocks – at the Knee","Clean",0.66],[100,"Clean Pull from Blocks – Above the Knee","Clean",0.65],[101,"Clean Speed Pull (Panda Pull) – from Floor","Clean",0.64],[102,"Clean Speed Pull – from Risers (Bar Touches Ground)","Clean",0.63],[103,"Clean Speed Pull – Hang Above Knee","Clean",0.62],[104,"Clean Speed Pull – Blocks Above Knee","Clean",0.65],[105,"Clean Speed Pull with Split – from Floor","Clean",0.63],[106,"Clean Speed Pull with Split – Hang Above Knee","Clean",0.62],[107,"Clean Speed Pull with Split – Blocks Above Knee","Clean",0.64],[108,"Snatch Deadlift – from Floor","Deadlift",0.533],[109,"Snatch Deadlift – Pause Below Knee","Deadlift",0.51],[110,"Snatch Deadlift – Pause at the Knee","Deadlift",0.5],[111,"Snatch Deadlift – Pause Above Knee","Deadlift",0.49],[112,"Snatch Deadlift from Blocks – Below the Knee","Deadlift",0.55],[113,"Snatch Deadlift from Blocks – at the Knee","Deadlift",0.54],[114,"Snatch Deadlift from Blocks – Above the Knee","Deadlift",0.56],[115,"Snatch Deadlift with Extension – from Risers (Bar Touches Ground)","Deadlift",0.52],[116,"Snatch Deadlift with Extension – from Floor","Deadlift",0.53],[117,"Snatch Deadlift with Extension – Pause Below Knee","Deadlift",0.51],[118,"Snatch Deadlift with Extension – Pause at the Knee","Deadlift",0.5],[119,"Snatch Deadlift with Extension – Pause Above Knee","Deadlift",0.49],[120,"Snatch Deadlift with Extension – from Risers (No Touch)","Deadlift",0.51],[121,"Snatch Deadlift with Extension – from Blocks Below the Knee","Deadlift",0.54],[122,"Snatch Deadlift with Extension – from Blocks at the Knee","Deadlift",0.53],[123,"Snatch Deadlift with Extension – from Blocks Above the Knee","Deadlift",0.55],[124,"Snatch Romanian Deadlift (RDL)","Deadlift",0.48],[125,"Snatch RDL – from Risers (No Touch)","Deadlift",0.46],[126,"Stiff-Legged Snatch Deadlift","Deadlift",0.45],[127,"Rounded Back Snatch Deadlift","Deadlift",0.44],[128,"Rounded Back Snatch Deadlift – from Risers (Barbell Touches the Ground)","Deadlift",0.43],[129,"Rounded Back Snatch Deadlift – from Risers (No Touch)","Deadlift",0.42],[130,"Clean Deadlift – from Floor","Deadlift",0.639],[131,"Clean Deadlift – Pause Below Knee","Deadlift",0.61],[132,"Clean Deadlift – Pause at the Knee","Deadlift",0.6],[133,"Clean Deadlift – Pause Above Knee","Deadlift",0.59],[134,"Clean Deadlift from Blocks – Below the Knee","Deadlift",0.65],[135,"Clean Deadlift from Blocks – at the Knee","Deadlift",0.64],[136,"Clean Deadlift from Blocks – Above the Knee","Deadlift",0.66],[137,"Clean Deadlift with Extension – from Floor","Deadlift",0.64],[138,"Clean Deadlift with Extension – Pause Below Knee","Deadlift",0.62],[139,"Clean Deadlift with Extension – Pause Above Knee","Deadlift",0.61],[140,"Clean Deadlift with Extension – from Risers (Bar Touches Ground)","Deadlift",0.62],[141,"Clean Deadlift with Extension – from Risers (No Touch)","Deadlift",0.61],[142,"Clean Deadlift with Extension – from Blocks Below the Knee","Deadlift",0.65],[143,"Clean Deadlift with Extension – from Blocks at the Knee","Deadlift",0.64],[144,"Clean Deadlift with Extension – from Blocks Above the Knee","Deadlift",0.66],[145,"Clean Romanian Deadlift (RDL)","Deadlift",0.58],[146,"Clean RDL – from Risers (No Touch)","Deadlift",0.56],[147,"Stiff-legged Clean Deadlift","Deadlift",0.55],[148,"Clean Grip Rounded Back Deadlift","Deadlift",0.54],[149,"Sumo Clean Deadlift","Deadlift",0.62],[150,"Sumo Clean Deadlift with Extension","Deadlift",0.61],[151,"Sumo Clean Deadlift – from Risers (Barbell Touches the Ground)","Deadlift",0.6],[152,"Sumo Clean Deadlift – from Risers (No Touch)","Deadlift",0.59],[153,"Sumo RDL","Deadlift",0.56],[154,"Trap Bar Deadlift","Deadlift",0.65],[155,"Half Jerk","Jerk",0.52],[156,"Half Jerk – behind the Neck","Jerk",0.5],[157,"Jerk Dip","Jerk",0.6],[158,"Jerk Dip – Continuous","Jerk",0.58],[159,"Jerk Dip – Paused","Jerk",0.57],[160,"Jerk Drive","Jerk",0.55],[161,"Jerk Extension","Jerk",0.54],[162,"Jerk Recovery – Power","Jerk",0.56],[163,"Jerk Recovery – Half Power","Jerk",0.54],[164,"Jerk Recovery – Split","Jerk",0.55],[165,"Jerk Recovery – Bottom-up Overhead Squat","Jerk",0.48],[166,"Power Jerk","Jerk",0.525],[167,"Power Jerk – Behind the Neck","Jerk",0.51],[168,"Power Jerk – without Split","Jerk",0.52],[169,"Split Jerk","Jerk",0.556],[170,"Split Jerk – Paused","Jerk",0.54],[171,"Split Jerk – with Hanging Weights","Jerk",0.5],[172,"Split Jerk Lunge – Elevated","Jerk",0.45],[173,"Split Jerk Lunge – Static","Jerk",0.46],[174,"Squat Jerk","Jerk",0.52],[175,"Squat Jerk – behind the Neck","Jerk",0.5],[176,"Back Squat","Squat",0.72],[177,"Back Squat – Hold","Squat",0.8],[178,"Back Squat – Narrow Stance","Squat",0.68],[179,"Back Squat – 1¼","Squat",0.65],[180,"Back Squat – Off Box","Squat",0.7],[181,"Back Squat Off Pins","Squat",0.75],[182,"Back Squat – Paused","Squat",0.65],[183,"Back Squat – Quarter","Squat",0.85],[184,"Back Squat – without Lockout","Squat",0.68],[185,"Back Squat – Wide Stance (Sumo)","Squat",0.7],[186,"Back Squat – Wide Stance Quarter Bottom Up","Squat",0.78],[187,"Jump Squat – Continuous","Squat",0.45],[188,"Jump Squat – Paused","Squat",0.42],[189,"Jump Squat – Reset","Squat",0.48],[190,"Jump Squat – Deep","Squat",0.4],[191,"Front Squat","Squat",0.62],[192,"Front Squat – Holds","Squat",0.7],[193,"Front Squat – Narrow Stance","Squat",0.59],[194,"Front Squat – No Hands","Squat",0.5],[195,"Front Squat – 1¼","Squat",0.56],[196,"Front Squat – Off Box","Squat",0.6],[197,"Front Squat Off Pins","Squat",0.65],[198,"Front Squat – Paused","Squat",0.56],[199,"Front Squat – Walks","Squat",0.55],[200,"Front Squat – Wide Stance, Quarter, Paused","Squat",0.68],[201,"Kettlebell Squat","Squat",0.35],[202,"Overhead Half Squat – Snatch Grip Bottom Up","Squat",0.45],[203,"Overhead Squat – Snatch Grip","Squat",0.48],[204,"Overhead Squat – Snatch Grip Bottom Up","Squat",0.5],[205,"Overhead Squat – Clean Grip","Squat",0.46],[206,"Overhead Squat – Clean Grip Bottom Up","Squat",0.48],[207,"Behind the Neck Press – from Split","Press",0.32],[208,"Behind the Neck Press – Seated Snatch Grip","Press",0.3],[209,"Behind the Neck Press – Standing","Press",0.31],[210,"Drop Snatch – Quarter Squat","Press",0.2],[211,"Drop Snatch – Half Squat","Press",0.19],[212,"Drop Snatch – Full Squat","Press",0.178],[213,"Dumbbell Press – Unilateral","Press",0.15],[214,"Kettlebell Press – Unilateral","Press",0.14],[215,"Push Press","Press",0.445],[216,"Push Press – Narrow Grip, Behind the Neck","Press",0.43],[217,"Push Press – Wide Grip, Behind the Neck","Press",0.4],[218,"Overhead Press (Strict / Military)","Press",0.334],[219,"Overhead Press – from Pins","Press",0.35],[220,"Overhead Press – Seated","Press",0.32],[221,"Overhead Press – Split Jerk Position","Press",0.3],[222,"Snatch Press – Full Squat","Press",0.25],[223,"Snatch Press – Half Squat","Press",0.27],[224,"Snatch Press – Quarter Squat","Press",0.29],[225,"Sotts Press – Full Squat","Press",0.22],[226,"Sotts Press – Half Squat","Press",0.24],[227,"Sotts Press – Quarter Squat","Press",0.26],[228,"Bench Press","Press",0.4],[229,"Bench Press – Feet Elevated","Press",0.38],[230,"Bench Press – Narrow Grip","Press",0.37],[231,"Pushups","Press",0],[232,"Pushups – Diamond","Press",0],[233,"Pushups – Handstand","Press",0],[234,"Pushups – Incline","Press",0],[235,"Pushups – Decline","Press",0],[236,"Barbell Curl – Standard Grip","Arm",0.2],[237,"Barbell Curl – Wide Grip","Arm",0.19],[238,"Dumbbell Curl – Neutral Grip","Arm",0.1],[239,"Forearm Curls","Arm",0.15],[240,"Forearm Extensions","Arm",0.14],[241,"Reverse Curls","Arm",0.18],[242,"Plate Pinch","Arm",0],[243,"Shot Put Grabs","Arm",0],[244,"Standing Wrist Rolls","Arm",0.1],[245,"Bench Dips","Arm",0],[246,"Triceps Extension – Decline","Arm",0.18],[247,"Triceps Extension – Lying","Arm",0.17],[248,"Triceps Extension – 30 Degree","Arm",0.16],[249,"Triceps Extension – Overhead Prone Grip","Arm",0.15],[250,"Triceps Extension – Overhead Supine Grip","Arm",0.14],[251,"Triceps Extension – Overhead with Plate","Arm",0.13],[252,"Overhead Triceps Extension – Single Arm Dumbbell","Arm",0.08],[253,"Triceps Pushdown – Cable/Banded","Arm",0.15],[254,"Triceps Kickback","Arm",0.07],[255,"Bent Over Row – Overhand","Back",0.45],[256,"Bent Over Row – Underhand","Back",0.44],[257,"Chest Supported Row on Bench – Prone Grip","Back",0.4],[258,"Chest Supported Row on Bench – Wide Grip","Back",0.38],[259,"Chin-up – Neutral Grip","Back",0],[260,"Chin-up – Supine Grip","Back",0],[261,"Explosive Dumbbell Row","Back",0.25],[262,"Lat Pull","Back",0.35],[263,"Lat Pull – Behind the Neck","Back",0.33],[264,"Pull-up","Back",0],[265,"Pull-up – Behind the Neck","Back",0],[266,"Seated Row","Back",0.4],[267,"Cable Pulldown","Chest",0.3],[268,"Chest Dip","Chest",0],[269,"Dumbbell Pullover","Chest",0.2],[270,"Flyes – Dumbbell","Chest",0.18],[271,"Flyes – Standing Cable","Chest",0.17],[272,"Ab Rollouts – Kneeling","Core",0],[273,"Ab Rollouts – Diagonal","Core",0],[274,"Ab Rollouts – Straight Legged","Core",0],[275,"Ab Rotation – Standing","Core",0.1],[276,"Ab Rotation – GHD","Core",0.08],[277,"Crunches","Core",0],[278,"Crunches – Decline","Core",0],[279,"Knee Raise – Hanging","Core",0],[280,"Knee Raises – Lying Single/Double Legged (Deadbug)","Core",0],[281,"Leg Raise – Hanging","Core",0],[282,"Leg Raises – Lying","Core",0],[283,"Plank – Prone","Core",0],[284,"Plank – Supine","Core",0],[285,"Plank – Side","Core",0],[286,"Side Bend – Single Arm","Core",0.15],[287,"Side Bend – Barbell/Double Arm","Core",0.3],[288,"Single Arm Weighted Carry","Core",0.25],[289,"Calf Raise – Seated","Leg",0.4],[290,"Calf Raise – Seated Single-Legged","Leg",0.2],[291,"Calf Raise – Standard (Standing)","Leg",0.5],[292,"Calf Raise – Standing Continuous","Leg",0.48],[293,"Calf Raise – Standing Single-Legged","Leg",0.25],[294,"Lateral Squat (Lateral Lunge)","Leg",0.4],[295,"Leg Curl","Leg",0.35],[296,"Leg Curl – Single legged","Leg",0.18],[297,"Leg Extension","Leg",0.4],[298,"Leg Extension – Single legged","Leg",0.2],[299,"Leg Press – Machine","Leg",0.9],[300,"Leg Press – Barbell (Vertical)","Leg",0.8],[301,"Lunge – Front Squat Grip","Leg",0.45],[302,"Lunge – Overhead","Leg",0.35],[303,"Lunge – Upright Torso","Leg",0.4],[304,"Lunge – Torso Forward","Leg",0.38],[305,"Lying Leg Abduction","Leg",0],[306,"Reverse Lunge – Upright Torso","Leg",0.42],[307,"Reverse Lunge – Torso Forward","Leg",0.4],[308,"Single Legged Deadlift","Leg",0.3],[309,"Single Legged RDL","Leg",0.28],[310,"Single Legged Squat","Leg",0.25],[311,"Split Squat – Dumbbell","Leg",0.3],[312,"Step-ups","Leg",0.4],[313,"Reverse Calf Raise","Leg",0.2],[314,"Reverse Calf Raise – Single Legged","Leg",0.1],[315,"Back Extension – on 45 Degree Incline Bench","Lower",0.35],[316,"Back Extension – Single-Legged on 45 Degree","Lower",0.2],[317,"Back Extension – 90 Degrees on Bench or GHD","Lower",0.3],[318,"Back Extension – Static 90 Degree on Bench or GHD","Lower",0.28],[319,"Good Morning","Lower",0.45],[320,"Good Morning – Olympic Style","Lower",0.42],[321,"Good Morning – from Jerk Blocks","Lower",0.48],[322,"Good Morning – Rounded Back and Seated","Lower",0.35],[323,"Good Morning – Seated","Lower",0.38],[324,"Good Morning – Wide","Lower",0.43],[325,"Hip Thrust – Barbell","Lower",0.6],[326,"Hip Thrust – Staggered","Lower",0.35],[327,"Reverse Hyperextension","Lower",0.3],[328,"Reverse Hyperextension – Static","Lower",0.28],[329,"Reverse Hyperextension – Single-Legged","Lower",0.18],[330,"Sumo Deadlift High Pull","Lower",0.4],[331,"Face Pulls","Shoulder",0.15],[332,"Reverse Fly – Bent Over 45 Degrees","Shoulder",0.12],[333,"Reverse Fly – Bent Over 90 Degrees","Shoulder",0.11],[334,"Reverse Fly – Seated","Shoulder",0.1],[335,"Standing Cable/Banded Crossover","Shoulder",0.13],[336,"Lateral Raise – Cable","Shoulder",0.1],[337,"Lateral Raise – Lying","Shoulder",0.08],[338,"Lateral Raise – Standing","Shoulder",0.09],[339,"Lateral Raise – Static","Shoulder",0],[340,"Lateral Raise – Bumper Flyes (Lu Xiaojun)","Shoulder",0.08],[341,"Upright Row","Shoulder",0.3],[342,"Upright Row – Clean Grip","Shoulder",0.32],[343,"Upright Row – Explosive","Shoulder",0.35],[344,"Front Raise","Shoulder",0.12]];
+const LATNAME = {};
+LAT.forEach(x => { LATNAME[x[1]] = x });
+const LAT_ACT = { 1: 'snatch', 60: 'cj', 176: 'bs', 218: 'mp', 228: 'bp' };
+const LAT_CATS = ['Snatch', 'Clean', 'Jerk', 'Squat', 'Deadlift', 'Press', 'Lower', 'Leg', 'Back', 'Shoulder', 'Chest', 'Arm', 'Core', 'Custom'];
+const EXTRA_EX = ['Core + Mobility', 'Mobility', 'Teknik ringan / Recovery', 'Latihan bebas'];
+
+/** Gabungkan 344 LAT + custom user → lookup name */
+function rebuildLatName() {
+  Object.keys(LATNAME).forEach(k => { delete LATNAME[k] });
+  LAT.forEach(x => { LATNAME[x[1]] = x });
+  (S.customLat || []).forEach(c => {
+    LATNAME[c.name] = [c.id, c.name, c.cat || 'Custom', +c.ratio || 0];
+  });
+}
+rebuildLatName();
+
+/** Proporsi efektif (0–1): override user > custom > LAT base */
+function getLatRatio(name) {
+  if (!name) return 0;
+  if (S.latOverrides && Object.prototype.hasOwnProperty.call(S.latOverrides, name)) {
+    const r = +S.latOverrides[name];
+    return Number.isFinite(r) ? r : 0;
+  }
+  const e = LATNAME[name];
+  if (e) return +e[3] || 0;
+  return 0;
+}
+
+/** Set proporsi base % (input bisa 0–150 sebagai persen, disimpan 0–1.5) */
+function setLatRatio(name, pctOrRatio) {
+  if (!name) return;
+  let r = parseFloat(String(pctOrRatio).replace(',', '.'));
+  if (!Number.isFinite(r)) r = 0;
+  /* jika user ketik 45 artinya 45% → 0.45; jika <= 2 anggap sudah rasio */
+  if (r > 2) r = r / 100;
+  r = Math.max(0, Math.min(1.5, r));
+  S.latOverrides = S.latOverrides || {};
+  S.latOverrides[name] = r;
+  /* jika custom, sinkronkan juga */
+  const c = (S.customLat || []).find(x => x.name === name);
+  if (c) c.ratio = r;
+  rebuildLatName();
+  save();
+}
+
+function setExBasePct(w, idx, val) {
+  const list = ensureW(w);
+  const ex = list[idx];
+  if (!ex || !ex.name) return;
+  setLatRatio(ex.name, val);
+  if (!ex.rm) ex.rm = 'lat';
+  const base = getRM(ex.rm, ex);
+  ex.sets = padSets(ex.sets);
+  ex.sets.forEach((s, si) => {
+    if (+s.pct > 0 && base > 0) {
+      s.kg = roundKg(base * +s.pct / 100);
+      const lock = document.querySelector(`span.kg-lock[data-w="${w}"][data-i="${idx}"][data-s="${si}"]`);
+      if (lock) lock.textContent = s.kg || '—';
+    }
+  });
+  try { updateRowTotalsDOM(w, idx); } catch (e) {}
+  save();
+}
+
+/** Hapus jenis latihan dari daftar dropdown (344+). Custom dihapus; base disembunyikan. */
+function deleteExerciseType(name) {
+  if (!name) return;
+  if (!confirm(t(
+    'Hapus jenis latihan "' + name + '" dari daftar dropdown? (Baris program yang memakai nama ini tidak dihapus otomatis.)',
+    'Remove exercise type "' + name + '" from the dropdown list?'
+  ))) return;
+  const ci = (S.customLat || []).findIndex(c => c.name === name);
+  if (ci >= 0) {
+    S.customLat.splice(ci, 1);
+  } else {
+    S.hiddenLat = S.hiddenLat || [];
+    if (!S.hiddenLat.includes(name)) S.hiddenLat.push(name);
+  }
+  if (S.latOverrides) delete S.latOverrides[name];
+  rebuildLatName();
+  save();
+  go();
+}
+
+function restoreHiddenExercises() {
+  if (!(S.hiddenLat || []).length) {
+    alert(t('Tidak ada jenis latihan yang disembunyikan.', 'No hidden exercise types.'));
+    return;
+  }
+  if (!confirm(t('Pulihkan ' + S.hiddenLat.length + ' jenis latihan yang disembunyikan?', 'Restore ' + S.hiddenLat.length + ' hidden exercise types?'))) return;
+  S.hiddenLat = [];
+  rebuildLatName();
+  save();
+  go();
+}
+
+window.setLatRatio = setLatRatio;
+window.setExBasePct = setExBasePct;
+window.deleteExerciseType = deleteExerciseType;
+window.restoreHiddenExercises = restoreHiddenExercises;
+window.getLatRatio = getLatRatio;
+
+
+function nextCustomId() {
+  const used = new Set(LAT.map(x => x[0]).concat((S.customLat || []).map(c => c.id)));
+  let id = 1000;
+  while (used.has(id)) id++;
+  return id;
+}
+
+/** Tambah jenis latihan baru (melebihi 344) — disimpan di localStorage */
+function addCustomExercise(opts) {
+  opts = opts || {};
+  let name = (opts.name != null ? opts.name : prompt(t('Nama jenis latihan baru:', 'New exercise name:'), '') || '').trim();
+  if (!name) return null;
+  if (LATNAME[name] || (S.customLat || []).some(c => c.name === name)) {
+    alert(t('Nama latihan sudah ada.', 'Exercise name already exists.'));
+    return null;
+  }
+  let cat = opts.cat;
+  if (!cat) {
+    cat = prompt(
+      t('Kategori (Snatch/Clean/Jerk/Squat/Deadlift/Press/Lower/Leg/Back/Shoulder/Chest/Arm/Core/Custom):', 'Category:'),
+      'Custom'
+    ) || 'Custom';
+  }
+  if (!LAT_CATS.includes(cat) && cat !== 'Custom') {
+    /* izinkan kategori baru */
+  }
+  let ratio = opts.ratio;
+  if (ratio == null || ratio === '') {
+    const rStr = prompt(
+      t('Proporsi vs Total 1RM (0–1). Contoh 0.45 = 45% Total. Kosong = 0 (bodyweight/teknik):', 'Proportion of Total 1RM (0–1). Example 0.45. Empty = 0:'),
+      '0'
+    );
+    ratio = rStr === null || rStr === '' ? 0 : parseFloat(String(rStr).replace(',', '.'));
+  }
+  ratio = Number.isFinite(+ratio) ? Math.max(0, Math.min(1.5, +ratio)) : 0;
+  if (!S.customLat) S.customLat = [];
+  const item = { id: nextCustomId(), name, cat: cat || 'Custom', ratio };
+  S.customLat.push(item);
+  rebuildLatName();
+  save();
+  return item;
+}
+
+function removeCustomExercise(name) {
+  if (!S.customLat) return;
+  const i = S.customLat.findIndex(c => c.name === name);
+  if (i < 0) return;
+  if (!confirm(t('Hapus jenis latihan kustom "' + name + '"?', 'Delete custom exercise "' + name + '"?'))) return;
+  S.customLat.splice(i, 1);
+  rebuildLatName();
+  save();
+  go();
+}
+
+/** Dialog UI tambah jenis latihan */
+function openAddExerciseDialog(dayKey) {
+  const name = prompt(t(
+    'Nama jenis latihan baru (akan muncul di daftar dropdown):',
+    'New exercise name (will appear in the dropdown):'
+  ), '');
+  if (name == null) return;
+  const item = addCustomExercise({ name: name.trim() });
+  if (!item) return;
+  /* jika dipanggil dari sesi tertentu, tambah baris program juga */
+  if (dayKey) {
+    ensureW(curW).push({ day: dayKey, name: item.name, rm: item.ratio > 0 ? 'lat' : '', note: '', sets: emptySets() });
+    S.prog.visibleSessions = S.prog.visibleSessions || {};
+    const vis = visibleSessions(curW);
+    if (!vis.includes(dayKey)) S.prog.visibleSessions[curW] = vis.concat([dayKey]);
+    save();
+  }
+  go();
+  alert(t(
+    'Jenis latihan ditambahkan: ' + item.name + ' (' + item.cat + ', ' + (item.ratio ? Math.round(item.ratio * 1000) / 10 + '%Tot' : 'BW') + '). Sekarang ada ' + (344 + S.customLat.length) + ' jenis di daftar.',
+    'Exercise added: ' + item.name + '. Total types: ' + (344 + S.customLat.length) + '.'
+  ));
+}
+
+window.addCustomExercise = addCustomExercise;
+window.removeCustomExercise = removeCustomExercise;
+window.openAddExerciseDialog = openAddExerciseDialog;
+
+/** Dropdown: 344 LAT + custom user + opsi Lain */
+let _exOptsCache = null;
+let _exOptsCacheKey = '';
+function invalidateExOptsCache() { _exOptsCache = null; _exOptsCacheKey = ''; }
+function buildExOptsCache() {
+  const hidden = (S.hiddenLat || []).join('\0');
+  const custom = (S.customLat || []).map(c => c.name + '|' + (c.cat || '')).join('\0');
+  const key = hidden + '##' + custom;
+  if (_exOptsCache && _exOptsCacheKey === key) return _exOptsCache;
+  let html = `<option value="">— kosong (hapus latihan+set) —</option>`;
+  const cats = LAT_CATS.slice();
+  (S.customLat || []).forEach(c => { if (c.cat && !cats.includes(c.cat)) cats.push(c.cat); });
+  const hid = new Set(S.hiddenLat || []);
+  cats.forEach(cat => {
+    const fromBase = LAT.filter(x => x[2] === cat && !hid.has(x[1]));
+    const fromCustom = (S.customLat || []).filter(c => (c.cat || 'Custom') === cat && !hid.has(c.name));
+    if (!fromBase.length && !fromCustom.length) return;
+    html += `<optgroup label="${esc(cat)}">`;
+    fromBase.forEach(x => { html += `<option value="${esc(x[1])}">${esc(x[1])}</option>`; });
+    fromCustom.forEach(c => { html += `<option value="${esc(c.name)}">${esc(c.name)}</option>`; });
+    html += `</optgroup>`;
+  });
+  html += `<optgroup label="Lain">` + EXTRA_EX.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('') + `</optgroup>`;
+  _exOptsCache = html; _exOptsCacheKey = key; return html;
+}
+function exerciseOptionsHtml(selected) {
+  const full = buildExOptsCache();
+  if (!selected) return full.replace('<option value="">', '<option value="" selected>');
+  const needle = `value="${esc(selected)}"`;
+  if (full.indexOf(needle) >= 0) return full.replace(needle, needle + ' selected');
+  return `<option value="${esc(selected)}" selected>${esc(selected)}</option>` + full;
+}
+function fillExSelect(sel) {
+  if (!sel || sel.dataset.full === '1') return;
+  const prev = sel.value;
+  sel.innerHTML = exerciseOptionsHtml(prev);
+  if (prev) sel.value = prev;
+  sel.dataset.full = '1';
+}
+window.fillExSelect = fillExSelect;
+
+const DAY_TPL = {
+  senin_pagi: [{ n: 'Snatch – from Floor', rm: 'lat' }, { n: 'Snatch Pull – from Floor', rm: 'lat' }, { n: 'Hang Snatch – at the Knee', rm: 'lat' }, { n: 'Overhead Squat – Snatch Grip', rm: 'lat' }, { n: 'Back Extension – 90 Degrees on Bench or GHD', rm: 'lat' }],
+  senin_sore: [{ n: 'Back Squat', rm: 'lat' }, { n: 'Overhead Press (Strict / Military)', rm: 'lat' }, { n: 'Snatch Romanian Deadlift (RDL)', rm: 'lat' }, { n: 'Pull-up', rm: '' }, { n: 'Core + Mobility', rm: '' }],
+  selasa_pagi: [{ n: 'Clean and Jerk', rm: 'lat' }, { n: 'Clean Pull – from Floor', rm: 'lat' }, { n: 'Hang Clean – at the Knee', rm: 'lat' }, { n: 'Front Squat', rm: 'lat' }, { n: 'Core + Mobility', rm: '' }],
+  selasa_sore: [{ n: 'Front Squat', rm: 'lat' }, { n: 'Split Jerk', rm: 'lat' }, { n: 'Good Morning', rm: 'lat' }, { n: 'Pull-up', rm: '' }, { n: 'Mobility', rm: '' }],
+  rabu_pagi: [{ n: 'Power Snatch – from Floor', rm: 'lat' }, { n: 'Snatch Pull – from Floor', rm: 'lat' }, { n: 'Overhead Squat – Snatch Grip', rm: 'lat' }, { n: 'Core + Mobility', rm: '' }],
+  rabu_sore: [{ n: 'Back Squat', rm: 'lat' }, { n: 'Bench Press', rm: 'lat' }, { n: 'Snatch Romanian Deadlift (RDL)', rm: 'lat' }, { n: 'Pull-up', rm: '' }, { n: 'Mobility', rm: '' }],
+  kamis_pagi: [{ n: 'Mobility', rm: '' }, { n: 'Core + Mobility', rm: '' }, { n: 'Teknik ringan / Recovery', rm: '' }],
+  kamis_sore: [{ n: 'Teknik ringan / Recovery', rm: '' }, { n: 'Mobility', rm: '' }, { n: 'Plank – Prone', rm: '' }],
+  jumat_pagi: [{ n: 'Snatch – from Floor', rm: 'lat' }, { n: 'Clean and Jerk', rm: 'lat' }, { n: 'Snatch Pull – from Floor', rm: 'lat' }, { n: 'Clean Pull – from Floor', rm: 'lat' }, { n: 'Front Squat', rm: 'lat' }],
+  jumat_sore: [{ n: 'Back Squat', rm: 'lat' }, { n: 'Bench Press', rm: 'lat' }, { n: 'Snatch Romanian Deadlift (RDL)', rm: 'lat' }, { n: 'Overhead Press (Strict / Military)', rm: 'lat' }, { n: 'Core + Mobility', rm: '' }],
+  sabtu_pagi: [{ n: 'Power Clean – from Floor', rm: 'lat' }, { n: 'Front Squat', rm: 'lat' }, { n: 'Power Snatch – from Floor', rm: 'lat' }, { n: 'Core + Mobility', rm: '' }],
+  sabtu_sore: [{ n: 'Core + Mobility', rm: '' }, { n: 'Mobility', rm: '' }, { n: 'Teknik ringan / Recovery', rm: '' }]
+};
+
+function emptySets() {
+  return Array.from({ length: NUM_SETS }, () => ({ pct: '', reps: '', kg: '', rPct: '', rReps: '', rKg: '' }));
+}
+function padSets(sets) {
+  const out = (sets || []).slice(0, NUM_SETS).map(s => ({
+    pct: s.pct || '', reps: s.reps || '', kg: s.kg || '',
+    rPct: s.rPct || '', rReps: s.rReps || '', rKg: s.rKg || ''
+  }));
+  while (out.length < NUM_SETS) out.push({ pct: '', reps: '', kg: '', rPct: '', rReps: '', rKg: '' });
+  return out;
+}
+function rowTotals(ex) {
+  const base = getRM(ex.rm, ex);
+  const sets = padSets(ex.sets);
+  let repsP = 0, volP = 0, intP = 0, intPN = 0;
+  let repsR = 0, volR = 0, intR = 0, intRN = 0, hasR = false;
+  sets.forEach(s => {
+    const pct = +s.pct || 0, r = +s.reps || 0;
+    let kg = +s.kg || 0;
+    if (!kg && base > 0 && pct > 0) kg = pct * base / 100;
+    if (r > 0) { repsP += r; volP += kg * r; if (pct > 0) { intP += pct * r; intPN += r } }
+    const rPct = +s.rPct || 0, rReps = +s.rReps || 0;
+    let rKg = +s.rKg || 0;
+    if (!rKg && base > 0 && rPct > 0) rKg = rPct * base / 100;
+    if (rPct > 0 || rReps > 0 || rKg > 0) hasR = true;
+    if (rReps > 0) { repsR += rReps; volR += rKg * rReps; if (rPct > 0) { intR += rPct * rReps; intRN += rReps } }
+  });
+  return {
+    repsP, volP: Math.round(volP), avgIntP: intPN ? Math.round(intP / intPN) : 0,
+    repsR, volR: Math.round(volR), avgIntR: intRN ? Math.round(intR / intRN) : 0,
+    hasR, kep: (hasR && volP > 0) ? Math.round((volR / volP) * 100) : null
+  };
+}
+function defaultWeek() {
+  const list = [];
+  DAYS.forEach(d => {
+    (DAY_TPL[d.k] || []).forEach(ex => list.push({ day: d.k, name: ex.n, rm: ex.rm || '', note: '', sets: emptySets() }));
+  });
+  return list;
+}
+function ensureW(w) {
+  if (!S.prog.weeks[w]) S.prog.weeks[w] = defaultWeek();
+  return S.prog.weeks[w];
+}
+function progTotal() {
+  const a = A();
+  if (a && +a.total > 0) return +a.total;
+  const r = S.prog.rm || {};
+  const sn = +(r.snatch || (a && a.sn) || 0) || 0;
+  const cj = +(r.cj || (a && a.cj) || 0) || 0;
+  return sn + cj;
+}
+function latOf(ex) { return ex ? (LATNAME[ex.name] || null) : null }
+function getRM(k, ex) {
+  if (k === 'lat') {
+    const e = latOf(ex);
+    if (!e) return 0;
+    const ak = LAT_ACT[e[0]];
+    if (ak) { const v = getRM(ak); if (v) return v }
+    const ratio = typeof getLatRatio === 'function' ? getLatRatio(ex && ex.name) : (+e[3] || 0);
+    if (!ratio) return 0;
+    return ratio * progTotal();
+  }
+  if (!k) return ex && +ex.own || 0;
+  const a = A(), r = S.prog.rm || {};
+  if (k === 'snatch') return +(r.snatch || a?.sn || 0);
+  if (k === 'cj') return +(r.cj || a?.cj || 0);
+  return +(r[k] || 0);
+}
+function weekStats(w) {
+  const list = ensureW(w);
+  let reps = 0, vol = 0, intSum = 0, intN = 0, maxPct = 0;
+  list.forEach(ex => {
+    if (!ex.name) return;
+    const base = getRM(ex.rm, ex);
+    padSets(ex.sets).forEach(s => {
+      const pct = +s.pct || 0, r = +s.reps || 0;
+      if (r <= 0 && pct <= 0 && !(+s.kg > 0)) return;
+      if (r > 0) reps += r;
+      let kg = +s.kg || 0;
+      if (!kg && base > 0 && pct > 0) kg = pct * base / 100;
+      if (r > 0) vol += kg * r;
+      if (pct > 0 && r > 0) { intSum += pct * r; intN += r; maxPct = Math.max(maxPct, pct) }
+      else if (pct > 0) maxPct = Math.max(maxPct, pct);
+    });
+  });
+  return { reps, vol: Math.round(vol), avgInt: intN ? Math.round(intSum / intN) : 0, intN, maxPct };
+}
+function allWeekStats() {
+  const out = [];
+  for (let w = 1; w <= 52; w++) out.push({ w, ...weekStats(w), phase: S.prog.phases[w] || '' });
+  return out;
+}
+function readyScore(w) {
+  if (!w) return null;
+  /* Skala 1–5: sleep, mood, hyd (tinggi=baik); sore, fat, stress (tinggi=buruk) */
+  const sleepQ = +w.sleep || 3;
+  const sore = +w.sore || 3;
+  const mood = +w.mood || 3;
+  const fat = +w.fat || 3;
+  const hy = +w.hyd || 3;
+  const st = +w.stress || 3;
+  const motiv = +w.motiv || 3;
+  /* jam tidur: ideal 7–9 → skor 5; <5 atau >11 → 1 */
+  let sleepH = +w.sleepHrs;
+  if (!Number.isFinite(sleepH) || sleepH <= 0) sleepH = 7;
+  let sleepHScore = 3;
+  if (sleepH >= 7 && sleepH <= 9) sleepHScore = 5;
+  else if (sleepH >= 6 && sleepH < 7) sleepHScore = 4;
+  else if (sleepH > 9 && sleepH <= 10) sleepHScore = 4;
+  else if (sleepH >= 5 && sleepH < 6) sleepHScore = 2;
+  else sleepHScore = 1;
+  /* sakit/cedera: ya → penalti kuat */
+  const ill = !!(w.ill || w.injury);
+  const illScore = ill ? 1 : 5;
+
+  /* bobot: tidur kualitas+jam, nyeri, kelelahan, mood, hidrasi, stres, motivasi, sehat */
+  const m = (
+    sleepQ * 1.5 +
+    sleepHScore * 1.2 +
+    (6 - sore) * 1.3 +
+    (6 - fat) * 1.3 +
+    mood * 1.0 +
+    hy * 0.8 +
+    (6 - st) * 1.0 +
+    motiv * 1.2 +
+    illScore * 1.5
+  ) / 10.8;
+  let sc = Math.round((m - 1) / 4 * 100);
+  sc = Math.max(0, Math.min(100, sc));
+  if (ill) sc = Math.min(sc, 40); /* sakit/cedera: max skor 40 */
+  return {
+    sc,
+    c: sc >= 70 ? 'G' : sc >= 50 ? 'Y' : 'R',
+    ill,
+    sleepHrs: sleepH,
+    motiv
+  };
+}
+function visibleSessions(w = curW) {
+  if (!S.prog.visibleSessions) S.prog.visibleSessions = {};
+  if (!Array.isArray(S.prog.visibleSessions[w])) S.prog.visibleSessions[w] = DAYS.map(d => d.k);
+  return S.prog.visibleSessions[w];
+}
+
+/* ===== Athlete helpers ===== */
+function addAth() {
+  const name = ($('#n') || {}).value?.trim();
+  if (!name) return alert(t('Isi nama atlet.', 'Enter athlete name.'));
+  const id = Date.now();
+  const a = {
+    id, name,
+    age: +($('#age') || {}).value || null,
+    level: ($('#level') || {}).value || 'senior',
+    sex: ($('#sex') || {}).value || 'putra',
+    bw: +($('#bw') || {}).value || null,
+    height: +($('#ht') || {}).value || null,
+    sn: +($('#sn') || {}).value || null,
+    cj: +($('#cj') || {}).value || null,
+    total: +($('#newAthTotal') || {}).value || null,
+    performance: [],
+    well: [],
+    load: []
+  };
+  S.ath.push(a);
+  S.cur = id;
+  S.prog.rm.snatch = a.sn || '';
+  S.prog.rm.cj = a.cj || '';
+  save(); go();
+}
+function delAth(id) {
+  if (!confirm(t('Hapus atlet ini?', 'Delete this athlete?'))) return;
+  S.ath = S.ath.filter(a => a.id !== id);
+  if (S.cur === id) S.cur = S.ath[0]?.id || null;
+  save(); go();
+}
+function switchAth(id) {
+  const cur = S.ath.find(a => a.id === S.cur);
+  if (cur) cur.program = cloneData(S.prog);
+  S.cur = +id || null;
+  const a = A();
+  if (a && a.program) S.prog = Object.assign(S.prog, cloneData(a.program));
+  else if (a) {
+    S.prog.rm.snatch = a.sn || S.prog.rm.snatch || '';
+    S.prog.rm.cj = a.cj || S.prog.rm.cj || '';
+  }
+  save(); go();
+}
+function setAthleteField(field, val) {
+  const a = A(); if (!a) return;
+  if (['sn', 'cj', 'total', 'bw', 'age', 'height'].includes(field)) a[field] = val === '' ? null : +val;
+  else a[field] = val;
+  if (field === 'sn') S.prog.rm.snatch = a.sn || '';
+  if (field === 'cj') S.prog.rm.cj = a.cj || '';
+  save();
+}
+function addPerf() {
+  const a = A(); if (!a) return alert(t('Pilih atlet dulu.', 'Select an athlete first.'));
+  const d = ($('#perfDate') || {}).value || today();
+  const sn = +($('#perfSn') || {}).value || 0;
+  const cj = +($('#perfCj') || {}).value || 0;
+  const total = +($('#perfTotal') || {}).value || (sn + cj);
+  a.performance = a.performance || [];
+  a.performance.push({ id: Date.now(), d, sn, cj, total });
+  a.performance.sort((x, y) => String(x.d).localeCompare(String(y.d)));
+  if (total > 0) a.total = total;
+  if (sn > 0) { a.sn = sn; S.prog.rm.snatch = sn }
+  if (cj > 0) { a.cj = cj; S.prog.rm.cj = cj }
+  save(); go();
+}
+function delPerf(id) {
+  const a = A(); if (!a) return;
+  a.performance = (a.performance || []).filter(x => x.id !== id);
+  save(); go();
+}
+
+/* ===== Program 52 helpers ===== */
+function setPhase(w, v) { S.prog.phases[w] = v; save() }
+function setExName(w, idx, name) {
+  const list = ensureW(w);
+  if (!list[idx]) return;
+  list[idx].name = name;
+  if (!name) {
+    list[idx].rm = '';
+    list[idx].sets = emptySets();
+    list[idx].note = '';
+  } else {
+    const e = latOf(list[idx]);
+    list[idx].rm = e && (+e[3] > 0 || getLatRatio(name) > 0) ? 'lat' : (list[idx].rm || 'lat');
+    list[idx].sets = padSets(list[idx].sets);
+    const base = getRM(list[idx].rm, list[idx]);
+    list[idx].sets.forEach(s => {
+      if (+s.pct > 0 && base > 0) s.kg = roundKg(base * +s.pct / 100);
+    });
+  }
+  save();
+}
+function setSet(w, idx, si, field, val) {
+  const list = ensureW(w);
+  if (!list[idx]) return;
+  list[idx].sets = padSets(list[idx].sets);
+  const s = list[idx].sets[si];
+  const base = getRM(list[idx].rm, list[idx]);
+  if (field === 'pct') {
+    s.pct = val;
+    const pct = +val || 0;
+    if (base > 0 && pct > 0) s.kg = roundKg(base * pct / 100);
+    else s.kg = '';
+    const lock = document.querySelector(`span.kg-lock[data-w="${w}"][data-i="${idx}"][data-s="${si}"]`);
+    if (lock) lock.textContent = s.kg || '—';
+  } else if (field === 'reps') {
+    s.reps = val;
+  } else if (field === 'rPct') {
+    const pct = val === '' ? '' : Math.round(+val || 0);
+    s.rPct = pct === '' ? '' : pct;
+    if (base > 0 && +pct > 0) s.rKg = roundKg(base * +pct / 100);
+    else s.rKg = '';
+    const kgEl = document.querySelector(`input.rkg[data-w="${w}"][data-i="${idx}"][data-s="${si}"]`);
+    if (kgEl) kgEl.value = s.rKg || '';
+    const pctEl = document.querySelector(`input.rpct[data-w="${w}"][data-i="${idx}"][data-s="${si}"]`);
+    if (pctEl && document.activeElement !== pctEl) pctEl.value = s.rPct;
+  } else if (field === 'rReps') {
+    s.rReps = val;
+  } else if (field === 'rKg') {
+    s.rKg = val !== '' ? roundKg(val) : '';
+    if (s.rKg !== '' && base > 0) {
+      s.rPct = Math.round((+s.rKg / base) * 100);
+      const pctEl = document.querySelector(`input.rpct[data-w="${w}"][data-i="${idx}"][data-s="${si}"]`);
+      if (pctEl && document.activeElement !== pctEl) pctEl.value = s.rPct || '';
+    }
+    const kgEl = document.querySelector(`input.rkg[data-w="${w}"][data-i="${idx}"][data-s="${si}"]`);
+    if (kgEl && document.activeElement !== kgEl) kgEl.value = s.rKg || '';
+  }
+  try { updateRowTotalsDOM(w, idx); } catch (e) {}
+  save();
+}
+window.setSet = setSet;
+function updateRowTotalsDOM(w, idx) {
+  const list = ensureW(w);
+  if (!list[idx]) return;
+  const t = rowTotals(list[idx]);
+  const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  set(`tot-reps-p-${w}-${idx}`, t.repsP || '—');
+  set(`tot-vol-p-${w}-${idx}`, t.volP || '—');
+  set(`tot-int-p-${w}-${idx}`, t.avgIntP ? t.avgIntP + '%' : '—');
+  set(`tot-reps-r-${w}-${idx}`, t.hasR ? t.repsR : '—');
+  set(`tot-vol-r-${w}-${idx}`, t.hasR ? t.volR : '—');
+  set(`tot-int-r-${w}-${idx}`, t.hasR && t.avgIntR ? t.avgIntR + '%' : '—');
+  const kepEl = document.getElementById(`tot-kep-${w}-${idx}`);
+  if (kepEl) {
+    if (t.kep == null) { kepEl.textContent = '—'; kepEl.className = 'tot-cell patuh-none'; }
+    else {
+      kepEl.textContent = t.kep + '%';
+      kepEl.className = 'tot-cell ' + (t.kep >= 90 ? 'patuh-ok' : t.kep >= 70 ? 'patuh-mid' : 'patuh-low');
+    }
+  }
+}
+function addExRow(w, day) {
+  try {
+    w = +w || curW;
+    if (!day) {
+      const vis = visibleSessions(w);
+      day = (vis && vis[0]) || DAYS[0].k;
+    }
+    ensureW(w).push({ day: String(day), name: '', rm: '', note: '', sets: emptySets() });
+    S.prog.visibleSessions = S.prog.visibleSessions || {};
+    const vis = visibleSessions(w);
+    if (!vis.includes(day)) {
+      S.prog.visibleSessions[w] = vis.concat([String(day)]);
+    }
+    save();
+    go();
+  } catch (err) {
+    console.error(err);
+    alert(t('Gagal menambah baris latihan: ', 'Failed to add exercise row: ') + err.message);
+  }
+}
+function delExRow(w, idx) {
+  ensureW(+w || curW).splice(+idx, 1);
+  save(); go();
+}
+window.addExRow = addExRow;
+window.delExRow = delExRow;
+
+/** Batas sesi per kelompok (maks 12 = Senin–Sabtu pagi+sore) */
+const SESSION_LIMITS = {
+  remaja: { min: 3, max: 5, default: 4 },
+  junior: { min: 5, max: 8, default: 6 },
+  senior: { min: 5, max: 12, default: 8 }
+};
+
+/** Template sesi per level × sex (urutan prioritas) */
+function smartSessionPlan(level, sex, nSessions) {
+  const L = level || 'senior';
+  const isF = sex === 'putri';
+  /* Urutan sesi yang disarankan */
+  let pool;
+  if (L === 'remaja') {
+    pool = isF
+      ? ['senin_pagi', 'rabu_pagi', 'jumat_pagi', 'selasa_pagi', 'kamis_pagi']
+      : ['senin_pagi', 'selasa_pagi', 'rabu_pagi', 'jumat_pagi', 'kamis_pagi'];
+  } else if (L === 'junior') {
+    pool = isF
+      ? ['senin_pagi', 'senin_sore', 'rabu_pagi', 'rabu_sore', 'jumat_pagi', 'selasa_pagi', 'kamis_pagi', 'jumat_sore']
+      : ['senin_pagi', 'senin_sore', 'selasa_pagi', 'rabu_pagi', 'rabu_sore', 'jumat_pagi', 'jumat_sore', 'kamis_pagi'];
+  } else {
+    pool = isF
+      ? ['senin_pagi', 'senin_sore', 'selasa_pagi', 'rabu_pagi', 'rabu_sore', 'jumat_pagi', 'jumat_sore', 'kamis_pagi', 'selasa_sore', 'kamis_sore', 'sabtu_pagi', 'sabtu_sore']
+      : ['senin_pagi', 'senin_sore', 'selasa_pagi', 'selasa_sore', 'rabu_pagi', 'rabu_sore', 'jumat_pagi', 'jumat_sore', 'kamis_pagi', 'kamis_sore', 'sabtu_pagi', 'sabtu_sore'];
+  }
+  const lim = SESSION_LIMITS[L] || SESSION_LIMITS.senior;
+  const n = Math.max(lim.min, Math.min(lim.max, nSessions || lim.default));
+  return pool.slice(0, n);
+}
+
+/** Baca centangan sesi dari UI Smart Generator */
+function getCheckedSgSessions() {
+  const keys = [];
+  DAYS.forEach(d => {
+    const el = document.getElementById('sgDay_' + d.k);
+    if (el && el.checked) keys.push(d.k);
+  });
+  return keys;
+}
+function setSgSessionChecks(keys) {
+  const set = new Set(keys || []);
+  DAYS.forEach(d => {
+    const el = document.getElementById('sgDay_' + d.k);
+    if (el) el.checked = set.has(d.k);
+  });
+  const cnt = document.getElementById('sgCheckCount');
+  if (cnt) cnt.textContent = String(set.size);
+}
+function onSgDayToggle() {
+  const n = getCheckedSgSessions().length;
+  const cnt = document.getElementById('sgCheckCount');
+  if (cnt) cnt.textContent = String(n);
+  /* sinkron dropdown jumlah jika ada opsi yang cocok */
+  const el = document.getElementById('sgSess');
+  if (el && n > 0) {
+    const opt = Array.from(el.options).find(o => +o.value === n);
+    if (opt) el.value = String(n);
+  }
+}
+function applySgSessCountToChecks() {
+  const level = (document.getElementById('sgLevel') || {}).value || 'senior';
+  const sex = (document.getElementById('sgSex') || {}).value || 'putra';
+  const n = +(document.getElementById('sgSess') || {}).value;
+  const plan = smartSessionPlan(level, sex, n);
+  setSgSessionChecks(plan);
+}
+
+/** Template latihan per sesi disesuaikan level & sex */
+function smartDayExercises(dayKey, level, sex) {
+  const L = level || 'senior';
+  const isF = sex === 'putri';
+  const light = L === 'remaja';
+  const mid = L === 'junior';
+
+  const templates = {
+    senin_pagi: light
+      ? [{ n: 'Power Snatch – from Floor', rm: 'lat' }, { n: 'Hang Snatch – at the Knee', rm: 'lat' }, { n: 'Snatch Pull – from Floor', rm: 'lat' }, { n: 'Overhead Squat – Snatch Grip', rm: 'lat' }, { n: 'Core + Mobility', rm: '' }]
+      : [{ n: 'Snatch – from Floor', rm: 'lat' }, { n: 'Snatch Pull – from Floor', rm: 'lat' }, { n: 'Hang Snatch – at the Knee', rm: 'lat' }, { n: 'Overhead Squat – Snatch Grip', rm: 'lat' }, { n: 'Back Extension – 90 Degrees on Bench or GHD', rm: 'lat' }],
+    senin_sore: light
+      ? [{ n: 'Front Squat', rm: 'lat' }, { n: 'Push Press', rm: 'lat' }, { n: 'Core + Mobility', rm: '' }]
+      : isF
+        ? [{ n: 'Front Squat', rm: 'lat' }, { n: 'Overhead Press (Strict / Military)', rm: 'lat' }, { n: 'Snatch Romanian Deadlift (RDL)', rm: 'lat' }, { n: 'Core + Mobility', rm: '' }]
+        : [{ n: 'Back Squat', rm: 'lat' }, { n: 'Overhead Press (Strict / Military)', rm: 'lat' }, { n: 'Snatch Romanian Deadlift (RDL)', rm: 'lat' }, { n: 'Pull-up', rm: '' }, { n: 'Core + Mobility', rm: '' }],
+    selasa_pagi: light
+      ? [{ n: 'Power Clean – from Floor', rm: 'lat' }, { n: 'Hang Clean – at the Knee', rm: 'lat' }, { n: 'Front Squat', rm: 'lat' }, { n: 'Core + Mobility', rm: '' }]
+      : [{ n: 'Clean and Jerk', rm: 'lat' }, { n: 'Clean Pull – from Floor', rm: 'lat' }, { n: 'Hang Clean – at the Knee', rm: 'lat' }, { n: 'Front Squat', rm: 'lat' }, { n: 'Core + Mobility', rm: '' }],
+    selasa_sore: [
+      { n: 'Front Squat', rm: 'lat' }, { n: 'Split Jerk', rm: 'lat' }, { n: 'Good Morning', rm: 'lat' }, { n: 'Pull-up', rm: '' }, { n: 'Mobility', rm: '' }
+    ],
+    rabu_pagi: light
+      ? [{ n: 'Power Snatch – from Floor', rm: 'lat' }, { n: 'Snatch Pull – from Floor', rm: 'lat' }, { n: 'Core + Mobility', rm: '' }]
+      : [{ n: 'Power Snatch – from Floor', rm: 'lat' }, { n: 'Snatch Pull – from Floor', rm: 'lat' }, { n: 'Overhead Squat – Snatch Grip', rm: 'lat' }, { n: 'Core + Mobility', rm: '' }],
+    rabu_sore: isF
+      ? [{ n: 'Front Squat', rm: 'lat' }, { n: 'Push Press', rm: 'lat' }, { n: 'Snatch Romanian Deadlift (RDL)', rm: 'lat' }, { n: 'Mobility', rm: '' }]
+      : [{ n: 'Back Squat', rm: 'lat' }, { n: 'Bench Press', rm: 'lat' }, { n: 'Snatch Romanian Deadlift (RDL)', rm: 'lat' }, { n: 'Pull-up', rm: '' }, { n: 'Mobility', rm: '' }],
+    kamis_pagi: [
+      { n: 'Mobility', rm: '' }, { n: 'Core + Mobility', rm: '' }, { n: 'Teknik ringan / Recovery', rm: '' }
+    ],
+    kamis_sore: [
+      { n: 'Teknik ringan / Recovery', rm: '' }, { n: 'Mobility', rm: '' }, { n: 'Plank – Prone', rm: '' }
+    ],
+    jumat_pagi: light
+      ? [{ n: 'Power Snatch – from Floor', rm: 'lat' }, { n: 'Power Clean – from Floor', rm: 'lat' }, { n: 'Front Squat', rm: 'lat' }, { n: 'Core + Mobility', rm: '' }]
+      : [{ n: 'Snatch – from Floor', rm: 'lat' }, { n: 'Clean and Jerk', rm: 'lat' }, { n: 'Snatch Pull – from Floor', rm: 'lat' }, { n: 'Clean Pull – from Floor', rm: 'lat' }, { n: 'Front Squat', rm: 'lat' }],
+    jumat_sore: isF
+      ? [{ n: 'Front Squat', rm: 'lat' }, { n: 'Push Press', rm: 'lat' }, { n: 'Core + Mobility', rm: '' }]
+      : [{ n: 'Back Squat', rm: 'lat' }, { n: 'Bench Press', rm: 'lat' }, { n: 'Snatch Romanian Deadlift (RDL)', rm: 'lat' }, { n: 'Overhead Press (Strict / Military)', rm: 'lat' }, { n: 'Core + Mobility', rm: '' }],
+    sabtu_pagi: light
+      ? [{ n: 'Power Snatch – from Floor', rm: 'lat' }, { n: 'Power Clean – from Floor', rm: 'lat' }, { n: 'Core + Mobility', rm: '' }]
+      : [{ n: 'Power Clean – from Floor', rm: 'lat' }, { n: 'Front Squat', rm: 'lat' }, { n: 'Power Snatch – from Floor', rm: 'lat' }, { n: 'Core + Mobility', rm: '' }],
+    sabtu_sore: [
+      { n: 'Core + Mobility', rm: '' }, { n: 'Mobility', rm: '' }, { n: 'Teknik ringan / Recovery', rm: '' }
+    ]
+  };
+  return templates[dayKey] || [{ n: 'Core + Mobility', rm: '' }];
+}
+
+/** Norma intensitas angkat besi (remaja / junior / senior) per fase */
+function intensityFor(level, phase) {
+  const L = level || 'senior';
+  const P = (phase || '').toUpperCase();
+  /* Norma: remaja fokus teknik+volume rendah intensitas; junior naik intensitas; senior peaking & densitas tinggi */
+  let basePct = 70, topPct = 85, setsN = 5;
+  if (L === 'remaja') {
+    /* Remaja: jarang >85–90%, lebih banyak teknik & volume sedang */
+    basePct = 55; topPct = 75; setsN = 4;
+    if (P.includes('KHUSUS')) { basePct = 60; topPct = 80; setsN = 4 }
+    if (P.includes('PRA')) { basePct = 65; topPct = 85; setsN = 3 }
+    if (P.includes('KOMPETISI')) { basePct = 70; topPct = 88; setsN = 3 }
+    if (P.includes('TRANSISI')) { basePct = 50; topPct = 68; setsN = 3 }
+  } else if (L === 'junior') {
+    /* Junior: stimulus kekuatan naik, max out terbatas */
+    basePct = 65; topPct = 85; setsN = 5;
+    if (P.includes('KHUSUS')) { basePct = 70; topPct = 90; setsN = 5 }
+    if (P.includes('PRA')) { basePct = 75; topPct = 95; setsN = 4 }
+    if (P.includes('KOMPETISI')) { basePct = 80; topPct = 98; setsN = 4 }
+    if (P.includes('TRANSISI')) { basePct = 55; topPct = 72; setsN = 3 }
+  } else {
+    /* Senior: densitas & intensitas kompetitif, peaking hingga ~100% */
+    basePct = 70; topPct = 88; setsN = 6;
+    if (P.includes('KHUSUS')) { basePct = 75; topPct = 92; setsN = 6 }
+    if (P.includes('PRA')) { basePct = 80; topPct = 97; setsN = 5 }
+    if (P.includes('KOMPETISI')) { basePct = 85; topPct = 100; setsN = 4 }
+    if (P.includes('TRANSISI')) { basePct = 55; topPct = 72; setsN = 4 }
+  }
+  return { basePct, topPct, setsN };
+}
+
+function roundKg(v) {
+  const n = +v;
+  if (!Number.isFinite(n) || n <= 0) return '';
+  return String(Math.round(n));
+}
+function applySetsToEx(ex, basePct, topPct, setsN) {
+  const isTech = /mobility|core|recovery|plank|pull-up/i.test(ex.name || '');
+  ex.sets = emptySets();
+  if (!ex.name) return;
+  if (isTech) {
+    for (let i = 0; i < 3; i++) ex.sets[i] = { pct: '', reps: '10', kg: '' };
+    return;
+  }
+  const base = getRM(ex.rm, ex);
+  for (let i = 0; i < setsN; i++) {
+    const pct = Math.round(basePct + (topPct - basePct) * (i / Math.max(1, setsN - 1)));
+    const reps = pct >= 95 ? 1 : pct >= 90 ? 2 : pct >= 85 ? 3 : pct >= 80 ? 4 : 5;
+    const kg = base > 0 ? roundKg(base * pct / 100) : '';
+    ex.sets[i] = { pct: String(pct), reps: String(reps), kg };
+  }
+}
+
+/** Smart Program Generator — mengisi minggu sesuai level + sex + sesi yang dicentang */
+function runSmartGenerator(opts) {
+  const a = A();
+  if (!a) return alert(t('Pilih atlet dulu di Dashboard.', 'Select an athlete in Dashboard first.'));
+  const level = (opts && opts.level) || a.level || 'senior';
+  const sex = (opts && opts.sex) || a.sex || 'putra';
+  const lim = SESSION_LIMITS[level] || SESSION_LIMITS.senior;
+
+  /* Prioritas: sesi yang dicentang di UI; jika kosong pakai rencana dari jumlah sesi */
+  let sessions = (opts && Array.isArray(opts.sessions) && opts.sessions.length)
+    ? opts.sessions.slice()
+    : [];
+  if (!sessions.length) {
+    let nSess = +(opts && opts.nSessions);
+    if (!Number.isFinite(nSess) || nSess < lim.min || nSess > lim.max) nSess = lim.default;
+    sessions = smartSessionPlan(level, sex, nSess);
+  }
+  /* Urutkan sesuai DAYS */
+  const order = DAYS.map(d => d.k);
+  sessions = sessions.filter(k => order.includes(k)).sort((a, b) => order.indexOf(a) - order.indexOf(b));
+  if (!sessions.length) {
+    return alert(t('Centang minimal 1 sesi latihan.', 'Check at least 1 training session.'));
+  }
+
+  const phase = S.prog.phases[curW] || DEF_PHASES[curW] || 'PERSIAPAN UMUM';
+  const { basePct, topPct, setsN } = intensityFor(level, phase);
+
+  S.prog.visibleSessions = S.prog.visibleSessions || {};
+  S.prog.visibleSessions[curW] = sessions.slice();
+
+  const list = [];
+  sessions.forEach(dayKey => {
+    const exs = smartDayExercises(dayKey, level, sex);
+    exs.forEach(tpl => {
+      const row = { day: dayKey, name: tpl.n, rm: tpl.rm || '', note: '', sets: emptySets() };
+      applySetsToEx(row, basePct, topPct, setsN);
+      list.push(row);
+    });
+  });
+  S.prog.weeks[curW] = list;
+
+  if (opts && opts.syncProfile) {
+    a.level = level;
+    a.sex = sex;
+  }
+
+  save();
+  go();
+  alert(t(
+    'Smart Generator: ' + level + ' ' + sex + ' · ' + sessions.length + ' sesi tercentang · intensitas ' + basePct + '–' + topPct + '% · fase ' + phase,
+    'Smart Generator: ' + level + ' ' + sex + ' · ' + sessions.length + ' checked sessions · intensity ' + basePct + '–' + topPct + '% · phase ' + phase
+  ));
+}
+
+function fillSmartWeek(w) {
+  const a = A();
+  if (!a) return alert(t('Pilih atlet dulu.', 'Select an athlete first.'));
+  runSmartGenerator({ level: a.level || 'senior', sex: a.sex || 'putra', nSessions: null, syncProfile: false });
+}
+
+function smartGenFromUI() {
+  const level = (document.getElementById('sgLevel') || {}).value || 'senior';
+  const sex = (document.getElementById('sgSex') || {}).value || 'putra';
+  const checked = getCheckedSgSessions();
+  const n = +(document.getElementById('sgSess') || {}).value;
+  runSmartGenerator({
+    level, sex,
+    sessions: checked.length ? checked : null,
+    nSessions: n,
+    syncProfile: true
+  });
+}
+window.smartGenFromUI = smartGenFromUI;
+window.addExRow = addExRow;
+window.delExRow = delExRow;
+window.onSgDayToggle = onSgDayToggle;
+window.applySgSessCountToChecks = applySgSessCountToChecks;
+window.updateSgSessLimits = updateSgSessLimits;
+window.setSgSessionChecks = setSgSessionChecks;
+window.getCheckedSgSessions = getCheckedSgSessions;
+window.printProgramWeek = printProgramWeek;
+
+function sgSessOptionsHtml(level, selected) {
+  const lim = SESSION_LIMITS[level] || SESSION_LIMITS.senior;
+  let opts = '';
+  for (let n = lim.min; n <= lim.max; n++) {
+    opts += `<option value="${n}" ${n === selected ? 'selected' : ''}>${n} ${t('sesi', 'sessions')}</option>`;
+  }
+  return opts;
+}
+
+function updateSgSessLimits() {
+  const level = (document.getElementById('sgLevel') || {}).value || 'senior';
+  const lim = SESSION_LIMITS[level] || SESSION_LIMITS.senior;
+  const el = document.getElementById('sgSess');
+  const hint = document.getElementById('sgSessHint');
+  if (el) {
+    const cur = +el.value;
+    const sel = (Number.isFinite(cur) && cur >= lim.min && cur <= lim.max) ? cur : lim.default;
+    el.innerHTML = sgSessOptionsHtml(level, sel);
+  }
+  if (hint) hint.textContent = t(
+    'Remaja 3–5 · Junior 5–8 · Senior 5–10 — jumlah yang dipilih = sesi yang muncul di program',
+    'Youth 3–5 · Junior 5–8 · Senior 5–10 — selected count = sessions shown in program'
+  );
+}
+function copyWeek(from, to) {
+  S.prog.weeks[to] = cloneData(ensureW(from));
+  save(); go();
+}
+
+/* ===== Readiness ===== */
+function saveWell() {
+  const a = A(); if (!a) return alert(t('Pilih atlet dulu.', 'Select an athlete first.'));
+  const d = ($('#wellDate') || {}).value || today();
+  const ill = (($('#w_ill') || {}).value === '1');
+  const injury = (($('#w_injury') || {}).value === '1');
+  const entry = {
+    id: Date.now(), d,
+    sleep: +($('#w_sleep') || {}).value || 3,
+    sleepHrs: +($('#w_sleepHrs') || {}).value || 7,
+    sore: +($('#w_sore') || {}).value || 3,
+    mood: +($('#w_mood') || {}).value || 3,
+    fat: +($('#w_fat') || {}).value || 3,
+    hyd: +($('#w_hyd') || {}).value || 3,
+    stress: +($('#w_stress') || {}).value || 3,
+    motiv: +($('#w_motiv') || {}).value || 3,
+    ill, injury,
+    note: ($('#w_note') || {}).value || ''
+  };
+  a.well = a.well || [];
+  a.well.push(entry);
+  a.well.sort((x, y) => String(x.d).localeCompare(String(y.d)));
+  save(); go();
+  const rd = readyScore(entry);
+  if (rd && (rd.sc < 50 || rd.ill)) {
+    alert(t(
+      'Skor kesiapan ' + rd.sc + (rd.ill ? ' · SAKIT/CEDERA aktif' : '') + '. Buka Evaluasi / Program 52 untuk menyesuaikan sesi, %, dan reps.',
+      'Readiness score ' + rd.sc + (rd.ill ? ' · ILLNESS/INJURY active' : '') + '. Open Evaluation / Program 52 to adjust sessions, %, and reps.'
+    ));
+  }
+}
+function delWell(id) {
+  const a = A(); if (!a) return;
+  a.well = (a.well || []).filter(x => x.id !== id);
+  save(); go();
+}
+
+/* ===== Views ===== */
+const V = {};
+
+V.dashboard = function () {
+  const a = A();
+  let html = `<div class="card"><h2>${t('Dashboard Atlet', 'Athlete Dashboard')}</h2>
+    <p class="mut">${t('Profil atlet, 1RM, dan hasil prestasi. Pilih atlet aktif di tabel atau header.', 'Athlete profile, 1RM, and results. Select active athlete in the table or header.')}</p>`;
+
+  /* Daftar atlet + kolom Atlet Aktif */
+  html += `<h3>${t('Daftar atlet', 'Athlete list')}</h3>
+    <div class="sc"><table>
+      <tr>
+        <th>${t('Atlet aktif', 'Active')}</th>
+        <th>${t('Nama', 'Name')}</th>
+        <th>${t('Kelompok', 'Group')}</th>
+        <th>${t('JK', 'Sex')}</th>
+        <th>${t('Usia', 'Age')}</th>
+        <th>Sn</th><th>C&amp;J</th><th>Total</th>
+        <th></th>
+      </tr>`;
+  if (!S.ath.length) {
+    html += `<tr><td colspan="9" class="mut">${t('Belum ada atlet.', 'No athletes yet.')}</td></tr>`;
+  } else {
+    S.ath.forEach(x => {
+      const active = x.id === S.cur;
+      html += `<tr style="${active ? 'background:#dbeafe;font-weight:700' : ''}">
+        <td>${active
+          ? `<span class="pill G">${t('AKTIF', 'ACTIVE')}</span>`
+          : `<button type="button" class="sm b" onclick="switchAth(${x.id})">${t('Pilih', 'Select')}</button>`}</td>
+        <td style="text-align:left">${esc(x.name)}</td>
+        <td>${esc(x.level || 'senior')}</td>
+        <td>${x.sex === 'putri' ? 'Putri' : 'Putra'}</td>
+        <td>${x.age || '—'}</td>
+        <td>${x.sn || '—'}</td>
+        <td>${x.cj || '—'}</td>
+        <td><b>${x.total || '—'}</b></td>
+        <td><button type="button" class="sm" style="background:#fecaca" onclick="delAth(${x.id})">×</button></td>
+      </tr>`;
+    });
+  }
+  html += `</table></div>`;
+
+  if (!a) {
+    html += `<div class="alert Y" style="margin-top:10px">${t('Belum ada atlet aktif. Buat profil di bawah atau pilih dari daftar.', 'No active athlete. Create a profile below or select from the list.')}</div>`;
+  } else {
+    const sn = +(S.prog.rm.snatch || a.sn || 0);
+    const cj = +(S.prog.rm.cj || a.cj || 0);
+    const tot = +(a.total || 0) || (sn + cj);
+    html += `<div class="grid" style="margin-top:12px">
+      <div class="kpi"><span>Snatch 1RM</span><b>${sn || '—'}</b><span>kg</span></div>
+      <div class="kpi"><span>C&amp;J 1RM</span><b>${cj || '—'}</b><span>kg</span></div>
+      <div class="kpi"><span>Total</span><b>${tot || '—'}</b><span>kg</span></div>
+      <div class="kpi"><span>${t('BB', 'BW')}</span><b>${a.bw || '—'}</b><span>kg</span></div>
+    </div>
+    <h3>${esc(a.name)} · <span class="pill G">${t('ATLET AKTIF', 'ACTIVE ATHLETE')}</span> · ${a.sex === 'putri' ? 'Putri' : 'Putra'} · ${a.level || 'senior'} · ${a.age || '—'} th</h3>
+    <div class="grid">
+      ${F('e_sn', 'Snatch 1RM', a.sn, 'number', `onchange="setAthleteField('sn',this.value);go()"`)}
+      ${F('e_cj', 'C&J 1RM', a.cj, 'number', `onchange="setAthleteField('cj',this.value);go()"`)}
+      ${F('e_total', t('Total kompetisi', 'Competition total'), a.total ?? '', 'number', `onchange="setAthleteField('total',this.value);go()"`)}
+      ${F('e_bw', t('BB kg', 'BW kg'), a.bw, 'number', `step=0.1 onchange="setAthleteField('bw',this.value);go()"`)}
+      ${F('e_age', t('Usia', 'Age'), a.age, 'number', `onchange="setAthleteField('age',this.value);go()"`)}
+      <div><label>${t('Kelompok', 'Group')}</label>
+        <select onchange="setAthleteField('level',this.value);go()">
+          <option value="remaja" ${a.level === 'remaja' ? 'selected' : ''}>Remaja</option>
+          <option value="junior" ${a.level === 'junior' ? 'selected' : ''}>Junior</option>
+          <option value="senior" ${!a.level || a.level === 'senior' ? 'selected' : ''}>Senior</option>
+        </select>
+      </div>
+      <div><label>${t('Jenis kelamin', 'Sex')}</label>
+        <select onchange="setAthleteField('sex',this.value);go()">
+          <option value="putra" ${a.sex !== 'putri' ? 'selected' : ''}>Putra</option>
+          <option value="putri" ${a.sex === 'putri' ? 'selected' : ''}>Putri</option>
+        </select>
+      </div>
+    </div>
+    <p style="margin-top:8px"><button type="button" class="d sm" onclick="delAth(${a.id})">${t('Hapus atlet', 'Delete athlete')}</button></p>`;
+
+    const perf = (a.performance || []).slice().reverse().slice(0, 12);
+    html += `<h3>${t('Hasil prestasi', 'Performance results')}</h3>
+      <div class="grid">
+        ${F('perfDate', t('Tanggal', 'Date'), today(), 'date')}
+        ${F('perfSn', 'Snatch', '', 'number')}
+        ${F('perfCj', 'C&J', '', 'number')}
+        ${F('perfTotal', 'Total', '', 'number')}
+      </div>
+      <p style="margin-top:8px"><button type="button" class="b" onclick="addPerf()">${t('Simpan hasil', 'Save result')}</button></p>
+      <div class="sc"><table><tr><th>${t('Tgl', 'Date')}</th><th>Sn</th><th>C&amp;J</th><th>Total</th><th></th></tr>
+      ${perf.length ? perf.map(x => `<tr><td>${esc(x.d)}</td><td>${x.sn || '—'}</td><td>${x.cj || '—'}</td><td><b>${x.total || '—'}</b></td>
+        <td><button type="button" class="sm" style="background:#fecaca" onclick="delPerf(${x.id})">×</button></td></tr>`).join('') : `<tr><td colspan="5" class="mut">—</td></tr>`}
+      </table></div>`;
+  }
+
+  html += `</div><div class="card"><h2>${t('Tambah atlet baru', 'Add new athlete')}</h2>
+    <div class="grid">
+      ${F('n', t('Nama', 'Name'), '')}
+      ${F('age', t('Usia', 'Age'), '', 'number')}
+      <div><label>${t('Kelompok', 'Group')}</label><select id="level"><option value="remaja">Remaja</option><option value="junior">Junior</option><option value="senior" selected>Senior</option></select></div>
+      <div><label>${t('Jenis kelamin', 'Sex')}</label><select id="sex"><option value="putra" selected>Putra</option><option value="putri">Putri</option></select></div>
+      ${F('bw', t('BB kg', 'BW kg'), '', 'number', 'step=0.1')}
+      ${F('ht', t('Tinggi cm', 'Height cm'), '', 'number')}
+      ${F('sn', '1RM Snatch', '', 'number')}
+      ${F('cj', '1RM C&J', '', 'number')}
+      ${F('newAthTotal', t('Total kompetisi', 'Competition total'), '', 'number')}
+    </div>
+    <p style="margin-top:10px"><button type="button" class="b" onclick="addAth()">${t('Simpan atlet', 'Save athlete')}</button></p>
+  </div>`;
+  return html;
+};
+
+V.prog = function () {
+  const a = A();
+  if (!a) return `<div class="card"><h2>Program 52</h2><div class="alert Y">${t('Pilih atau buat atlet di Dashboard dulu.', 'Select or create an athlete in Dashboard first.')}</div></div>`;
+
+  ensureW(curW);
+  const vis = visibleSessions(curW);
+  const list = ensureW(curW);
+  const st = weekStats(curW);
+  const phase = S.prog.phases[curW] || DEF_PHASES[curW];
+  const lvl = a.level || 'senior';
+  const sx = a.sex || 'putra';
+  const lim = SESSION_LIMITS[lvl] || SESSION_LIMITS.senior;
+
+  let weekBtns = '';
+  for (let w = 1; w <= 52; w++) {
+    const wk = S.prog.weeks[w];
+    const filled = !!(wk && wk.some(ex => ex && ex.name));
+    weekBtns += `<button type="button" class="sm ${w === curW ? 'b' : ''}" style="${filled ? 'border:1px solid #059669' : ''}" onclick="curW=${w};go()">${w}</button>`;
+  }
+
+  const sessionChecks = DAYS.map(d => {
+    const on = vis.includes(d.k);
+    return `<label style="display:inline-flex;align-items:center;gap:4px;text-transform:none;font-size:11px;margin:2px 6px 2px 0">
+      <input type="checkbox" ${on ? 'checked' : ''} onchange="toggleSession('${d.k}',this.checked)"> ${d.l}</label>`;
+  }).join('');
+
+  const setHeaders = Array.from({ length: NUM_SETS }, (_, i) =>
+    `<th class="set-h">S${i + 1}<br><span style="font-weight:500">% · rep · kg</span></th>`
+  ).join('');
+  const COLSPAN = NUM_SETS + 7;
+
+  let rows = '';
+  const shown = list.map((ex, idx) => ({ ex, idx })).filter(x => vis.includes(x.ex.day));
+  let lastDay = '';
+  shown.forEach(({ ex, idx }) => {
+    if (ex.day !== lastDay) {
+      const dayMeta = DAYS.find(d => d.k === ex.day) || { l: ex.day, c: '' };
+      rows += `<tr class="${dayMeta.c}"><td colspan="${COLSPAN}" style="text-align:left;font-weight:700;background:#f1f5f9">
+        ${dayMeta.l}
+        <button type="button" class="sm" onclick="window.addExRow(${curW},'${ex.day}')">＋ ${t('Baris latihan', 'Exercise row')}</button>
+      </td></tr>`;
+      lastDay = ex.day;
+    }
+    const base = getRM(ex.rm, ex);
+    const sets = padSets(ex.sets);
+    const tot = rowTotals(ex);
+
+    const planCells = sets.map((s, si) => {
+      const autoKg = base > 0 && +s.pct ? roundKg(base * +s.pct / 100) : '';
+      const kgVal = s.kg !== '' && s.kg != null ? roundKg(s.kg) : autoKg;
+      return `<td><div class="set-cell"><div class="set-row">
+        <input class="pct" data-w="${curW}" data-i="${idx}" data-s="${si}" value="${esc(s.pct)}" placeholder="%" title="% plan"
+          oninput="window.setSet(${curW},${idx},${si},'pct',this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur()}">
+        <input class="reps" data-w="${curW}" data-i="${idx}" data-s="${si}" value="${esc(s.reps)}" placeholder="r" title="reps plan"
+          oninput="window.setSet(${curW},${idx},${si},'reps',this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur()}">
+        <span class="kg-lock" data-w="${curW}" data-i="${idx}" data-s="${si}" title="Kg plan terkunci">${kgVal !== '' && kgVal != null ? esc(kgVal) : '—'}</span>
+      </div></div></td>`;
+    }).join('');
+
+    const realCells = sets.map((s, si) => {
+      const autoKgR = base > 0 && +s.rPct ? roundKg(base * +s.rPct / 100) : '';
+      const kgRVal = s.rKg !== '' && s.rKg != null ? roundKg(s.rKg) : autoKgR;
+      const rPctShow = s.rPct === '' || s.rPct == null ? '' : Math.round(+s.rPct);
+      return `<td><div class="set-cell"><div class="set-row">
+        <input class="rpct" data-w="${curW}" data-i="${idx}" data-s="${si}" value="${esc(rPctShow)}" placeholder="%" title="% real (bulat)" step="1"
+          oninput="window.setSet(${curW},${idx},${si},'rPct',this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur()}">
+        <input class="rreps" data-w="${curW}" data-i="${idx}" data-s="${si}" value="${esc(s.rReps)}" placeholder="r" title="reps real"
+          oninput="window.setSet(${curW},${idx},${si},'rReps',this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur()}">
+        <input class="rkg" data-w="${curW}" data-i="${idx}" data-s="${si}" value="${esc(kgRVal)}" placeholder="kg" title="kg real"
+          oninput="window.setSet(${curW},${idx},${si},'rKg',this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur()}">
+      </div></div></td>`;
+    }).join('');
+
+    const selName = ex.name || '';
+    const lightOpts = selName
+      ? `<option value="${esc(selName)}" selected>${esc(selName)}</option><option value="">— kosong —</option>`
+      : `<option value="" selected>— kosong (hapus latihan+set) —</option>`;
+    const basePct = ex.name ? (Math.round(getLatRatio(ex.name) * 1000) / 10) : '';
+    const kepCls = tot.kep == null ? 'patuh-none' : tot.kep >= 90 ? 'patuh-ok' : tot.kep >= 70 ? 'patuh-mid' : 'patuh-low';
+    const kepTxt = tot.kep == null ? '—' : tot.kep + '%';
+
+    rows += `<tr class="row-plan">
+      <td class="ex" style="min-width:200px;width:220px" rowspan="2">
+        <div style="font-size:9px;font-weight:800;color:#1d4ed8;margin-bottom:2px">PLAN</div>
+        <select style="width:100%;min-width:180px;font-size:12px;min-height:32px;padding:4px 6px"
+          onfocus="fillExSelect(this)" onchange="setExName(${curW},${idx},this.value);go()">${lightOpts}</select>
+      </td>
+      <td style="min-width:72px;width:80px;background:#f8fafc" rowspan="2">
+        <input type="number" step="0.1" min="0" max="150" value="${basePct === '' ? '' : basePct}" placeholder="%Tot"
+          style="width:64px;text-align:center;font-weight:700;color:#1d4ed8" ${ex.name ? '' : 'disabled'}
+          onchange="window.setExBasePct(${curW},${idx},this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur()}">
+        <div class="mut" style="font-size:9px;margin-top:2px">%Tot</div>
+      </td>
+      ${planCells}
+      <td class="tot-cell" id="tot-reps-p-${curW}-${idx}">${tot.repsP || '—'}</td>
+      <td class="tot-cell" id="tot-vol-p-${curW}-${idx}">${tot.volP || '—'}</td>
+      <td class="tot-cell" id="tot-int-p-${curW}-${idx}">${tot.avgIntP ? tot.avgIntP + '%' : '—'}</td>
+      <td class="tot-cell ${kepCls}" id="tot-kep-${curW}-${idx}" rowspan="2">${kepTxt}</td>
+      <td style="white-space:nowrap" rowspan="2">
+        <button type="button" class="sm" style="background:#dbeafe" onclick="window.addExRow(${curW},'${ex.day}')">＋</button>
+        <button type="button" class="sm" style="background:#fecaca" onclick="window.delExRow(${curW},${idx})">−</button>
+        <button type="button" class="sm" style="background:#fca5a5;font-size:10px" ${ex.name ? `onclick='window.deleteExerciseType(${JSON.stringify(ex.name)})'` : 'disabled'}>✕ jenis</button>
+      </td>
+    </tr>
+    <tr class="row-real">
+      ${realCells}
+      <td class="tot-cell" id="tot-reps-r-${curW}-${idx}">${tot.hasR ? tot.repsR : '—'}</td>
+      <td class="tot-cell" id="tot-vol-r-${curW}-${idx}">${tot.hasR ? tot.volR : '—'}</td>
+      <td class="tot-cell" id="tot-int-r-${curW}-${idx}">${tot.hasR && tot.avgIntR ? tot.avgIntR + '%' : '—'}</td>
+    </tr>`;
+  });
+
+  const daysWithRows = new Set(shown.map(x => x.ex.day));
+  vis.forEach(dk => {
+    if (!daysWithRows.has(dk)) {
+      const dayMeta = DAYS.find(d => d.k === dk) || { l: dk, c: '' };
+      rows += `<tr class="${dayMeta.c}"><td colspan="${COLSPAN}" style="text-align:left;font-weight:700;background:#f1f5f9">
+        ${dayMeta.l}
+        <button type="button" class="sm" onclick="window.addExRow(${curW},'${dk}')">＋ ${t('Baris latihan', 'Exercise row')}</button>
+      </td></tr>`;
+    }
+  });
+
+  const defaultPlan = smartSessionPlan(lvl, sx, lim.default);
+  const dayChecks = DAYS.map(d => {
+    const on = defaultPlan.includes(d.k) || vis.includes(d.k);
+    return `<label style="display:inline-flex;align-items:center;gap:4px;text-transform:none;font-size:12px;margin:3px 8px 3px 0;padding:4px 8px;background:#fff;border:1px solid #c5d0dc;border-radius:8px;cursor:pointer">
+      <input type="checkbox" id="sgDay_${d.k}" ${on ? 'checked' : ''} onchange="onSgDayToggle()"> ${d.l}</label>`;
+  }).join('');
+
+  const smartCard = `<div class="card" style="border:2px solid #2563eb;background:linear-gradient(135deg,#eff6ff,#fff)">
+    <h2>⚡ ${t('Smart Program Generator', 'Smart Program Generator')}</h2>
+    <p class="mut">${t(
+      '1) Centang sesi (12 pilihan: Senin pagi–Sabtu sore). 2) Atur jumlah jika perlu. 3) Generate — hanya sesi tercentang yang muncul di program.',
+      '1) Check sessions (12 options: Mon AM–Sat PM). 2) Adjust count if needed. 3) Generate — only checked sessions appear in the program.'
+    )}</p>
+    <div class="grid">
+      <div><label>${t('Kelompok', 'Group')}</label>
+        <select id="sgLevel" onchange="updateSgSessLimits();applySgSessCountToChecks()">
+          <option value="remaja" ${lvl === 'remaja' ? 'selected' : ''}>Remaja</option>
+          <option value="junior" ${lvl === 'junior' ? 'selected' : ''}>Junior</option>
+          <option value="senior" ${lvl === 'senior' || !lvl ? 'selected' : ''}>Senior</option>
+        </select>
+      </div>
+      <div><label>${t('Jenis kelamin', 'Sex')}</label>
+        <select id="sgSex" onchange="applySgSessCountToChecks()">
+          <option value="putra" ${sx !== 'putri' ? 'selected' : ''}>Putra</option>
+          <option value="putri" ${sx === 'putri' ? 'selected' : ''}>Putri</option>
+        </select>
+      </div>
+      <div><label>${t('Jumlah sesi (saran)', 'Session count (hint)')}</label>
+        <select id="sgSess" onchange="applySgSessCountToChecks()">${sgSessOptionsHtml(lvl, lim.default)}</select>
+        <span class="mut" id="sgSessHint">${t('Mengisi centang otomatis sesuai jumlah & norma', 'Auto-checks sessions by count & norms')}</span>
+      </div>
+    </div>
+    <h3 style="margin-top:12px">${t('Centang sesi latihan', 'Check training sessions')} (<span id="sgCheckCount">${defaultPlan.length}</span>/12)</h3>
+    <div style="display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 10px">${dayChecks}</div>
+    <p class="row" style="gap:8px">
+      <button type="button" class="b" onclick="smartGenFromUI()">${t('Generate program minggu ini', 'Generate this week’s program')}</button>
+      <button type="button" class="g" onclick="applySgSessCountToChecks()">${t('Reset centang dari jumlah', 'Reset checks from count')}</button>
+      <button type="button" class="g" onclick="setSgSessionChecks(DAYS.map(d=>d.k));onSgDayToggle()">${t('Centang semua', 'Check all')}</button>
+      <button type="button" class="g" onclick="setSgSessionChecks([]);onSgDayToggle()">${t('Kosongkan', 'Clear')}</button>
+    </p>
+    <p class="mut">${t('Atlet aktif', 'Active athlete')}: <b>${esc(a.name)}</b> · ${lvl} · ${sx === 'putri' ? 'Putri' : 'Putra'} · ${t('Fase', 'Phase')}: ${esc(phase)}</p>
+  </div>`;
+
+  const kelasLabel = lvl === 'remaja' ? 'Remaja' : lvl === 'junior' ? 'Junior' : 'Senior';
+  const sexLabel = sx === 'putri' ? 'Putri' : 'Putra';
+  /* Sinyal kesiapan — selalu di PALING ATAS tab Program 52 */
+  const wellSorted = (a.well || []).slice().sort((x, y) => String(x.d).localeCompare(String(y.d)));
+  const lastWell = wellSorted.length ? wellSorted[wellSorted.length - 1] : null;
+  const rdProg = readyScore(lastWell);
+  let readyBanner = '';
+  if (rdProg) {
+    const bg = (rdProg.ill || rdProg.sc < 50) ? '#fef2f2' : rdProg.sc < 70 ? '#fffbeb' : '#ecfdf5';
+    const bd = (rdProg.ill || rdProg.sc < 50) ? '#dc2626' : rdProg.sc < 70 ? '#d97706' : '#059669';
+    const title = rdProg.ill || rdProg.sc < 40
+      ? t('⚠ KESIAPAN SANGAT BURUK', '⚠ READINESS VERY POOR')
+      : rdProg.sc < 50
+        ? t('⚠ Kesiapan buruk', '⚠ Poor readiness')
+        : rdProg.sc < 70
+          ? t('Kesiapan waspada', 'Caution readiness')
+          : t('✓ Kesiapan baik', '✓ Good readiness');
+    const advice = rdProg.ill || rdProg.sc < 40
+      ? t('Jangan sesi berat. Kurangi sesi, turunkan % 10–15, prioritaskan recovery/mobilitas.', 'No hard sessions. Fewer sessions, drop % 10–15, recovery/mobility first.')
+      : rdProg.sc < 50
+        ? t('Turunkan % 5–10, kurangi 1–2 jenis latihan, atau ganti sesi berat jadi teknik.', 'Drop % 5–10, fewer exercises, or technique instead of heavy sessions.')
+        : rdProg.sc < 70
+          ? t('Pantau teknik set ≥85%. Volume sedang.', 'Watch technique on ≥85% sets. Moderate volume.')
+          : t('Aman untuk stimulus sesuai fase program.', 'Safe for phase-appropriate stimulus.');
+    readyBanner = `<div id="progReadySignal" style="margin:0 0 12px;padding:14px 16px;border-radius:12px;border:2px solid ${bd};background:${bg};box-shadow:0 2px 8px rgba(0,0,0,.08)">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px">
+        <div>
+          <div style="font-size:15px;font-weight:800;color:${bd}">${title} — ${rdProg.sc}/100${rdProg.ill ? ' · ' + t('SAKIT/CEDERA', 'ILL/INJURY') : ''}</div>
+          <div style="font-size:13px;margin-top:4px;color:#334155">${advice}</div>
+          <div class="mut" style="font-size:11px;margin-top:4px">${t('Catatan', 'Log')}: ${esc(lastWell.d || '')}${lastWell.sleepHrs != null ? ' · ' + lastWell.sleepHrs + 'h tidur' : ''}${lastWell.motiv != null ? ' · motiv ' + lastWell.motiv + '/5' : ''}</div>
+        </div>
+        <div class="row" style="gap:6px">
+          <button type="button" class="sm b" onclick="tab='siap';go()">${t('Kesiapan', 'Readiness')}</button>
+          <button type="button" class="sm b" onclick="tab='eval';go()">${t('Evaluasi', 'Evaluation')}</button>
+        </div>
+      </div>
+    </div>`;
+    if (rdProg.sleepHrs != null && rdProg.sleepHrs < 6) {
+      readyBanner += `<div style="margin:0 0 10px;padding:8px 12px;border-radius:8px;background:#fffbeb;border:1px solid #d97706;font-size:13px"><b>${t('Jam tidur < 6 jam', 'Sleep < 6 h')}</b> — ${t('Kurangi volume hari ini.', 'Reduce volume today.')}</div>`;
+    }
+  } else {
+    readyBanner = `<div id="progReadySignal" style="margin:0 0 12px;padding:14px 16px;border-radius:12px;border:2px solid #d97706;background:#fffbeb">
+      <b>${t('Belum ada data kesiapan', 'No readiness data')}</b> —
+      ${t('Isi tab Kesiapan agar sinyal muncul di Program 52.', 'Fill the Readiness tab so signals appear here.')}
+      <button type="button" class="sm b" style="margin-left:8px" onclick="tab='siap';go()">${t('Isi kesiapan', 'Log readiness')}</button>
+    </div>`;
+  }
+
+  return readyBanner + smartCard + `<div class="card">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;padding:12px 14px;background:linear-gradient(135deg,#0f2744,#1e3a5f);border-radius:12px;color:#fff">
+      <div>
+        <div style="font-size:11px;opacity:.85;text-transform:uppercase;letter-spacing:.04em">${t('Atlet aktif', 'Active athlete')}</div>
+        <div style="font-size:20px;font-weight:800;line-height:1.2">${esc(a.name)}</div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-size:13px;font-weight:700">${kelasLabel} · ${sexLabel}${rdProg ? ' · ' + t('Kesiapan', 'Ready') + ' ' + rdProg.sc : ''}</div>
+        <div style="font-size:12px;opacity:.9">Sn ${S.prog.rm.snatch || a.sn || '—'} / C&amp;J ${S.prog.rm.cj || a.cj || '—'} · Total ${progTotal() || a.total || '—'}</div>
+      </div>
+    </div>
+    <h2>Program 52 — ${t('Minggu', 'Week')} ${curW}</h2>
+    <p class="mut">${t('Fase', 'Phase')}: ${esc(phase)} · ${t('10 set · maks 12 sesi', '10 sets · max 12 sessions')} · ${344 + (S.customLat||[]).length} ${t('jenis latihan', 'exercise types')}${ (S.customLat||[]).length ? ' (' + (S.customLat||[]).length + ' kustom)' : '' }</p>
+    <div class="row" style="margin:8px 0;flex-wrap:wrap">${weekBtns}</div>
+    <div class="grid" style="margin:10px 0">
+      <div class="kpi"><span>${t('Total reps', 'Total reps')}</span><b>${st.reps}</b></div>
+      <div class="kpi"><span>${t('Volume', 'Volume')}</span><b>${st.vol}</b><span>kg</span></div>
+      <div class="kpi"><span>${t('Rata intensitas', 'Avg intensity')}</span><b>${st.avgInt || '—'}%</b></div>
+      <div class="kpi"><span>${t('Max %', 'Max %')}</span><b>${st.maxPct || '—'}%</b></div>
+    </div>
+    <div class="row" style="gap:8px;margin-bottom:10px;flex-wrap:wrap">
+      <div><label>${t('Fase', 'Phase')}</label>
+        <select onchange="setPhase(${curW},this.value);go()" style="min-width:160px">
+          ${PHASE_OPTIONS.map(p => `<option value="${p}" ${p === phase ? 'selected' : ''}>${p}</option>`).join('')}
+        </select>
+      </div>
+      <button type="button" class="b" onclick="fillSmartWeek(${curW})">${t('Isi otomatis minggu ini', 'Auto-fill this week')}</button>
+      <button type="button" class="g" onclick="if(curW<52){copyWeek(curW,curW+1);curW++;go()}">${t('Salin → minggu berikutnya', 'Copy → next week')}</button>
+      <button type="button" class="b" style="background:#0f2744" onclick="printProgramWeek()">${t('Cetak PDF (B/W)', 'Print PDF (B/W)')}</button>
+    </div>
+    <div class="row" style="gap:8px;margin-bottom:10px;flex-wrap:wrap;align-items:center">
+      <details style="flex:1;min-width:220px"><summary><b>${t('Pilih sesi tampil', 'Choose visible sessions')}</b> (${vis.length}/12)</summary>
+        <div style="padding:8px 0">${sessionChecks}
+          <p><button type="button" class="b sm" onclick="go()">${t('Terapkan', 'Apply')}</button></p>
+        </div>
+      </details>
+      <button type="button" class="b" style="background:#059669" onclick="window.openAddExerciseDialog()">${t('＋ Tambah jenis latihan baru', '+ Add new exercise type')}</button>
+      <button type="button" class="g" onclick="window.restoreHiddenExercises()">${t('Pulihkan jenis tersembunyi', 'Restore hidden types')}</button>
+    </div>
+    <div class="prog-wrap sc">
+      <table>
+        <thead><tr>
+          <th style="min-width:140px">${t('Latihan', 'Exercise')}</th>
+          <th style="min-width:70px" title="${t('Proporsi base vs Total 1RM', 'Base proportion of Total 1RM')}">${t('Base %', 'Base %')}</th>
+          ${setHeaders}
+          <th class="set-h">${t('Total<br>Reps', 'Total<br>Reps')}</th>
+          <th class="set-h">${t('Total<br>Vol', 'Total<br>Vol')}</th>
+          <th class="set-h">${t('Rata<br>Int%', 'Avg<br>Int%')}</th>
+          <th class="set-h">${t('Kepatuhan', 'Adherence')}</th>
+          <th>±</th>
+        </tr></thead>
+        <tbody>${rows || `<tr><td colspan="${NUM_SETS + 7}" class="mut">${t('Tidak ada sesi dipilih.', 'No sessions selected.')}</td></tr>`}</tbody>
+      </table>
+    </div>
+    <p class="mut" style="margin-top:8px">${t(
+      'PLAN: % & reps bisa diedit; kg terkunci. REAL (oranye): % bulat · reps · kg bisa diedit. Kanan: total reps, volume, rata intensitas, kepatuhan.',
+      'PLAN: % & reps editable; kg locked. REAL (orange): whole % · reps · kg editable. Right: totals & adherence.'
+    )}</p>
+  </div>`;
+};
+
+/** Cetak PDF hitam-putih: hanya sesi yang punya latihan terisi + kolom set yang ada isinya */
+function printProgramWeek() {
+  const a = A();
+  if (!a) return alert(t('Pilih atlet dulu.', 'Select an athlete first.'));
+  const list = ensureW(curW);
+  const vis = visibleSessions(curW);
+  const phase = S.prog.phases[curW] || '';
+
+  /* Kelompokkan per sesi; hanya latihan dengan nama */
+  const byDay = {};
+  list.forEach(ex => {
+    if (!vis.includes(ex.day)) return;
+    if (!ex.name || !String(ex.name).trim()) return;
+    const sets = padSets(ex.sets);
+    const filledSets = sets.map((s, i) => ({ s, i })).filter(({ s }) => (+s.pct > 0 || +s.reps > 0 || +s.kg > 0));
+    if (!filledSets.length && !ex.name) return;
+    if (!byDay[ex.day]) byDay[ex.day] = [];
+    byDay[ex.day].push({ ex, filledSets });
+  });
+
+  const dayKeys = DAYS.map(d => d.k).filter(k => byDay[k] && byDay[k].length);
+  if (!dayKeys.length) {
+    return alert(t('Tidak ada sesi dengan latihan terisi untuk dicetak.', 'No sessions with filled exercises to print.'));
+  }
+
+  /* Kolom set yang dipakai di minggu ini (gabungan semua) */
+  let usedSetIdx = new Set();
+  dayKeys.forEach(dk => {
+    byDay[dk].forEach(({ filledSets }) => filledSets.forEach(({ i }) => usedSetIdx.add(i)));
+  });
+  const setIdxList = Array.from(usedSetIdx).sort((a, b) => a - b);
+  if (!setIdxList.length) setIdxList.push(0);
+
+  const colW = Math.max(48, Math.floor(70 / Math.max(1, setIdxList.length)));
+  let body = '';
+  dayKeys.forEach(dk => {
+    const dayMeta = DAYS.find(d => d.k === dk) || { l: dk };
+    body += `<h3>${esc(dayMeta.l)}</h3>`;
+    body += `<table class="pt"><colgroup><col class="ex">`;
+    setIdxList.forEach(() => { body += `<col class="s">` });
+    body += `</colgroup><thead><tr><th class="ex">${t('Latihan', 'Exercise')}</th>`;
+    setIdxList.forEach(i => { body += `<th>S${i + 1}<br><span class="sub">${t('Rep × kg', 'Rep × kg')}</span></th>` });
+    body += `</tr></thead><tbody>`;
+    byDay[dk].forEach(({ ex, filledSets }) => {
+      const map = {};
+      filledSets.forEach(({ s, i }) => { map[i] = s });
+      const base = getRM(ex.rm, ex);
+      body += `<tr><td class="ex">${esc(ex.name)}</td>`;
+      setIdxList.forEach(i => {
+        const s = map[i];
+        if (!s) { body += `<td></td>`; return }
+        let kg = s.kg || (base > 0 && +s.pct ? base * +s.pct / 100 : '');
+        kg = kg !== '' ? roundKg(kg) : '';
+        const rep = (s.reps !== '' && s.reps != null) ? String(s.reps) : '';
+        body += `<td>${rep && kg ? rep + ' × ' + kg : (rep || (kg ? kg + ' kg' : ''))}</td>`;
+      });
+      body += `</tr>`;
+    });
+    body += `</tbody></table>`;
+  });
+
+  const sn = S.prog.rm.snatch || a.sn || '—';
+  const cj = S.prog.rm.cj || a.cj || '—';
+  const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Program M${curW} — ${esc(a.name)}</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Arial,Helvetica,sans-serif;color:#000;background:#fff;font-size:11px;padding:10mm}
+  h2{font-size:15px;margin:0 0 4px;font-weight:700}
+  h3{font-size:12px;margin:14px 0 4px;padding-bottom:3px;border-bottom:1.5px solid #000;font-weight:700}
+  p.meta{margin:0 0 10px;font-size:11px}
+  table.pt{width:100%;border-collapse:collapse;table-layout:fixed;margin-bottom:6px}
+  table.pt col.ex{width:28%}
+  table.pt col.s{width:auto}
+  table.pt th,table.pt td{border:1px solid #000;padding:4px 3px;text-align:center;vertical-align:middle;font-size:10px;line-height:1.25}
+  table.pt th{background:#f0f0f0;font-weight:700}
+  table.pt th .sub{font-weight:400;font-size:9px}
+  table.pt td.ex,table.pt th.ex{text-align:left;padding-left:6px;font-weight:600}
+  @media print{body{padding:0} @page{margin:10mm}}
+</style></head><body>
+  <h2>Program 52 — ${t('Minggu', 'Week')} ${curW}</h2>
+  <p class="meta"><b>${esc(a.name)}</b> · ${esc((a.level||'senior')==='remaja'?'Remaja':(a.level||'')==='junior'?'Junior':'Senior')} · ${esc((a.sex||'putra')==='putri'?'Putri':'Putra')} · Sn ${esc(String(sn))} / C&amp;J ${esc(String(cj))} · ${t('Fase', 'Phase')}: ${esc(phase)} · ${today()}</p>
+  ${body}
+</body></html>`;
+
+  /* Cetak via iframe tersembunyi (lebih andal daripada window.open) */
+  let frame = document.getElementById('printFrame');
+  if (!frame) {
+    frame = document.createElement('iframe');
+    frame.id = 'printFrame';
+    frame.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;opacity:0;pointer-events:none';
+    document.body.appendChild(frame);
+  }
+  const doc = frame.contentDocument || frame.contentWindow.document;
+  doc.open();
+  doc.write(html);
+  doc.close();
+  setTimeout(function () {
+    try {
+      frame.contentWindow.focus();
+      frame.contentWindow.print();
+    } catch (e) {
+      /* fallback: tab baru */
+      const w = window.open('', '_blank');
+      if (!w) {
+        alert(t('Gagal mencetak. Izinkan pop-up atau coba lagi.', 'Print failed. Allow pop-ups or try again.'));
+        return;
+      }
+      w.document.write(html);
+      w.document.close();
+      setTimeout(function () { try { w.print() } catch (e2) {} }, 250);
+    }
+  }, 300);
+}
+
+function toggleSession(key, on) {
+  const cur = visibleSessions(curW);
+  S.prog.visibleSessions[curW] = on
+    ? (cur.includes(key) ? cur : [...cur, key])
+    : cur.filter(k => k !== key);
+  save();
+}
+
+/** Agregasi Program 52 → harian (sesi minggu aktif), mingguan, bulanan, tahunan */
+function dayStatsForWeek(w) {
+  const list = ensureW(w);
+  const out = [];
+  DAYS.forEach(d => {
+    let reps = 0, vol = 0, intSum = 0, intN = 0;
+    list.filter(ex => ex.day === d.k && ex.name).forEach(ex => {
+      const base = getRM(ex.rm, ex);
+      padSets(ex.sets).forEach(s => {
+        const pct = +s.pct || 0, r = +s.reps || 0;
+        if (r <= 0) return;
+        reps += r;
+        let kg = +s.kg || 0;
+        if (!kg && base > 0 && pct > 0) kg = pct * base / 100;
+        vol += kg * r;
+        if (pct > 0) { intSum += pct * r; intN += r }
+      });
+    });
+    if (reps > 0) out.push({ lab: d.l.replace(' — ', ' '), reps, vol: Math.round(vol), avgInt: intN ? Math.round(intSum / intN) : 0 });
+  });
+  return out;
+}
+function monthStats() {
+  const out = [];
+  for (let m = 1; m <= 13; m++) {
+    const start = (m - 1) * 4 + 1;
+    const end = Math.min(52, m * 4);
+    if (start > 52) break;
+    let reps = 0, vol = 0, intSum = 0, intN = 0, n = 0;
+    for (let w = start; w <= end; w++) {
+      const s = weekStats(w);
+      if (s.reps <= 0) continue;
+      reps += s.reps; vol += s.vol; n++;
+      if (s.intN) { intSum += s.avgInt * s.intN; intN += s.intN }
+    }
+    if (n) out.push({ lab: 'B' + m, reps, vol: Math.round(vol), avgInt: intN ? Math.round(intSum / intN) : 0 });
+  }
+  return out;
+}
+function yearStatsBlock() {
+  const all = allWeekStats().filter(s => s.reps > 0);
+  if (!all.length) return [];
+  const reps = all.reduce((n, s) => n + s.reps, 0);
+  const vol = all.reduce((n, s) => n + s.vol, 0);
+  const intN = all.reduce((n, s) => n + (s.intN || 0), 0);
+  const intSum = all.reduce((n, s) => n + s.avgInt * (s.intN || 0), 0);
+  return [{ lab: t('Tahun', 'Year'), reps, vol: Math.round(vol), avgInt: intN ? Math.round(intSum / intN) : 0 }];
+}
+
+V.grafik = function () {
+  const a = A();
+  if (!a) return `<div class="card"><h2>${t('Grafik', 'Charts')}</h2><div class="alert Y">${t('Pilih atlet dulu.', 'Select an athlete first.')}</div></div>`;
+
+  const mode = window.graphMode || 'mingguan';
+  const stats = allWeekStats();
+  const filled = stats.filter(s => s.reps > 0);
+  const yearVol = filled.reduce((n, s) => n + s.vol, 0);
+  const yearReps = filled.reduce((n, s) => n + s.reps, 0);
+
+  function lineChart(items, key, color) {
+    if (!items.length) return `<div class="mut">${t('Belum ada data di Program 52 untuk periode ini.', 'No Program 52 data for this period yet.')}</div>`;
+    const W = 640, H = 180, L = 40, R = 12, T = 16, B = 28;
+    const vals = items.map(x => Number(x[key])).filter(Number.isFinite);
+    if (!vals.length) return `<div class="mut">—</div>`;
+    const max = Math.max(1, Math.max(...vals) * 1.1);
+    const range = max || 1;
+    const pts = items.map((x, i) => {
+      const v = Number(x[key]);
+      return {
+        x: L + (items.length === 1 ? (W - L - R) / 2 : i * (W - L - R) / (items.length - 1)),
+        y: T + (H - T - B) - (v / range) * (H - T - B),
+        v, lab: x.lab || x.w || ''
+      };
+    }).filter(p => Number.isFinite(p.v));
+    let grid = '';
+    for (let i = 0; i <= 4; i++) {
+      const y = T + i * (H - T - B) / 4;
+      const val = Math.round(max - i * range / 4);
+      grid += `<line x1="${L}" y1="${y}" x2="${W - R}" y2="${y}" stroke="#dbe4ee" stroke-dasharray="3 4"/><text x="${L - 6}" y="${y + 3}" font-size="10" text-anchor="end" fill="#64748b">${val}</text>`;
+    }
+    const poly = pts.map(p => p.x + ',' + p.y).join(' ');
+    const dots = pts.map(p => `<circle cx="${p.x}" cy="${p.y}" r="3.5" fill="${color}"><title>${p.lab}: ${p.v}</title></circle>`).join('');
+    const labels = pts.filter((_, i) => i === 0 || i === pts.length - 1 || i === Math.floor(pts.length / 2) || items.length <= 8)
+      .map(p => `<text x="${p.x}" y="${H - 8}" text-anchor="middle" font-size="9" fill="#64748b">${esc(String(p.lab).slice(0, 8))}</text>`).join('');
+    return `<div class="chart-wrap"><svg viewBox="0 0 ${W} ${H}">${grid}<polyline points="${poly}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linecap="round"/>${dots}${labels}</svg></div>`;
+  }
+
+  function pieChart(items, key) {
+    const rows = (items || []).map(x => ({ lab: String(x.lab || x.w || ''), v: Number(x[key]) || 0 })).filter(x => x.v > 0);
+    if (!rows.length) return `<div class="mut">${t('Belum ada data untuk pie chart.', 'No data for pie chart yet.')}</div>`;
+    const total = rows.reduce((s, x) => s + x.v, 0) || 1;
+    const colors = ['#2563eb','#059669','#d97706','#7c3aed','#dc2626','#0891b2','#ca8a04','#db2777','#4f46e5','#16a34a','#ea580c','#0d9488'];
+    const W = 320, H = 280, cx = 140, cy = 140, r = 100;
+    let ang = -Math.PI / 2;
+    let paths = '';
+    let legend = '';
+    rows.forEach((row, i) => {
+      const slice = (row.v / total) * Math.PI * 2;
+      const a0 = ang, a1 = ang + slice;
+      const x0 = cx + r * Math.cos(a0), y0 = cy + r * Math.sin(a0);
+      const x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1);
+      const large = slice > Math.PI ? 1 : 0;
+      const col = colors[i % colors.length];
+      const d = `M ${cx} ${cy} L ${x0} ${y0} A ${r} ${r} 0 ${large} 1 ${x1} ${y1} Z`;
+      const pct = Math.round(row.v / total * 100);
+      paths += `<path d="${d}" fill="${col}" stroke="#fff" stroke-width="2"><title>${esc(row.lab)}: ${row.v} (${pct}%)</title></path>`;
+      legend += `<div style="display:flex;align-items:center;gap:6px;margin:3px 0;font-size:12px">
+        <span style="width:12px;height:12px;border-radius:3px;background:${col};flex-shrink:0"></span>
+        <span style="flex:1">${esc(row.lab)}</span>
+        <b>${row.v.toLocaleString()}</b>
+        <span class="mut">${pct}%</span>
+      </div>`;
+      ang = a1;
+    });
+    return `<div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin:8px 0">
+      <svg viewBox="0 0 ${W} ${H}" style="width:min(100%,280px);height:auto">${paths}</svg>
+      <div style="min-width:160px;flex:1">${legend}</div>
+    </div>`;
+  }
+
+  let data = [];
+  if (mode === 'harian') data = dayStatsForWeek(curW);
+  else if (mode === 'bulanan') data = monthStats();
+  else if (mode === 'tahunan') data = yearStatsBlock();
+  else data = filled.map(s => ({ lab: 'M' + s.w, reps: s.reps, vol: s.vol, avgInt: s.avgInt }));
+
+  const chartType = window.graphType || 'line';
+  const modes = [
+    ['harian', t('Harian', 'Daily')],
+    ['mingguan', t('Mingguan', 'Weekly')],
+    ['bulanan', t('Bulanan', 'Monthly')],
+    ['tahunan', t('Tahunan', 'Yearly')]
+  ];
+  const modeBtns = modes.map(([k, lab]) =>
+    `<button type="button" class="sm ${mode === k ? 'b' : ''}" onclick="window.graphMode='${k}';go()">${lab}</button>`
+  ).join(' ');
+  const typeBtns = [
+    ['line', t('Garis', 'Line')],
+    ['pie', t('Pie', 'Pie')]
+  ].map(([k, lab]) =>
+    `<button type="button" class="sm ${chartType === k ? 'b' : ''}" style="${chartType === k ? 'background:#0f2744' : ''}" onclick="window.graphType='${k}';go()">${lab}</button>`
+  ).join(' ');
+
+  function renderMetric(title, key, color, explainId, explainEn) {
+    const chart = chartType === 'pie' ? pieChart(data, key) : lineChart(data, key, color);
+    return `<h3>${title}</h3>${chart}<p class="mut">${t(explainId, explainEn)}</p>`;
+  }
+
+  return `<div class="card"><h2>${t('Grafik Program 52', 'Program 52 Charts')}</h2>
+    <p class="mut">${esc(a.name)} · ${t('Data dari Program 52 (reps, volume, intensitas)', 'Data from Program 52 (reps, volume, intensity)')}</p>
+    <div class="row" style="margin:8px 0;gap:6px;flex-wrap:wrap">
+      <span class="mut">${t('Periode', 'Period')}:</span> ${modeBtns}
+    </div>
+    <div class="row" style="margin:4px 0 10px;gap:6px;flex-wrap:wrap">
+      <span class="mut">${t('Bentuk grafik', 'Chart type')}:</span> ${typeBtns}
+    </div>
+    <div class="grid">
+      <div class="kpi"><span>${t('Minggu terisi', 'Filled weeks')}</span><b>${filled.length}/52</b></div>
+      <div class="kpi"><span>${t('Volume tahun', 'Year volume')}</span><b>${yearVol.toLocaleString()}</b><span>kg</span></div>
+      <div class="kpi"><span>${t('Total reps tahun', 'Year reps')}</span><b>${yearReps.toLocaleString()}</b></div>
+      <div class="kpi"><span>${t('Periode', 'Period')}</span><b>${mode === 'harian' ? t('M' + curW, 'W' + curW) : mode}</b></div>
+    </div>
+    ${mode === 'harian' ? `<p class="mut">${t('Harian = sesi dalam minggu aktif (M' + curW + '). Ubah minggu di Program 52.', 'Daily = sessions in active week (W' + curW + '). Change week in Program 52.')}</p>` : ''}
+    ${chartType === 'pie' ? `<p class="mut">${t('Pie = proporsi tiap titik data terhadap total periode (cocok untuk harian/sesi atau perbandingan antar minggu).', 'Pie = share of each data point in the period total (good for daily/sessions or week comparison).')}</p>` : ''}
+    ${renderMetric(t('Total reps', 'Total reps'), 'reps', '#2563eb',
+      'Jumlah repetisi dari semua set di Program 52 pada periode yang dipilih. Naik tajam tanpa recovery → risiko overreaching; turun lama → stimulus kurang.',
+      'Total reps from all Program 52 sets in the selected period. Sharp rise without recovery → overreaching risk; prolonged drop → insufficient stimulus.')}
+    ${renderMetric(t('Total volume (kg)', 'Total volume (kg)'), 'vol', '#059669',
+      'Volume = Σ (beban × reps). Indikator beban kerja. Bandingkan antar minggu/bulan; lonjakan besar sebaiknya diikuti deload.',
+      'Volume = Σ (load × reps). Workload indicator. Compare across weeks/months; large spikes should be followed by deload.')}
+    ${renderMetric(t('Rata-rata intensitas (%)', 'Average intensity (%)'), 'avgInt', '#d97706',
+      'Rata-rata % 1RM tertimbang reps. Remaja biasanya lebih rendah; junior/senior naik di fase pra/kompetisi. Jika intensitas tinggi + kesiapan jelek → turunkan % atau reps di Program 52.',
+      'Rep-weighted average % of 1RM. Youth usually lower; junior/senior rise in pre/comp phases. High intensity + poor readiness → reduce % or reps in Program 52.')}
+  </div>`;
+};
+
+V.siap = function () {
+  const a = A();
+  if (!a) return `<div class="card"><h2>${t('Kesiapan', 'Readiness')}</h2><div class="alert Y">${t('Pilih atlet dulu.', 'Select an athlete first.')}</div></div>`;
+
+  a.well = a.well || [];
+  const last = a.well[a.well.length - 1];
+  const rd = readyScore(last);
+  const hist = a.well.slice().reverse().slice(0, 10);
+
+  const scale = [1, 2, 3, 4, 5].map(n => `<option value="${n}">${n}</option>`).join('');
+
+  const checklistAth = [
+    t('Tidur ≥7–8 jam malam sebelumnya', 'Sleep ≥7–8 h the night before'),
+    t('Hidrasi cukup (urine jernih/kuning muda)', 'Adequate hydration (pale urine)'),
+    t('Sarapan/camilan sesuai jadwal latihan', 'Meal/snack timed for the session'),
+    t('Nyeri sendi/otot dilaporkan ke pelatih', 'Joint/muscle pain reported to coach'),
+    t('Pemanasan aktif & mobilitas sendi utama', 'Active warm-up & key joint mobility'),
+    t('Fokus teknis: 1–2 cue utama saja', 'Technical focus: only 1–2 main cues')
+  ];
+  const checklistCoach = [
+    t('Cek skor kesiapan hari ini sebelum sesi berat', 'Check today’s readiness before hard sessions'),
+    t('Sesuaikan volume/% jika skor <50 atau nyeri tinggi', 'Adjust volume/% if score <50 or high soreness'),
+    t('Pastikan 1RM Program 52 terbaru', 'Ensure Program 52 1RMs are up to date'),
+    t('Observasi teknik pada set ≥85%', 'Watch technique on sets ≥85%'),
+    t('Rencanakan deload jika 2–3 hari skor merah beruntun', 'Plan deload if 2–3 red days in a row'),
+    t('Catat beban aktual vs rencana (Program 52)', 'Log actual load vs plan (Program 52)')
+  ];
+
+  return `<div class="card"><h2>${t('Kesiapan & Pemulihan', 'Readiness & Recovery')}</h2>
+    <p class="mut">${t(
+      'Isi manual tiap hari. Skor 0–100 dihitung otomatis (Hooper/AIS + jam tidur, motivasi, sakit/cedera) dan terhubung ke Evaluasi & Program 52.',
+      'Log daily. Score 0–100 is automatic (Hooper/AIS + sleep hours, motivation, illness/injury) and linked to Evaluation & Program 52.'
+    )}</p>
+    ${rd ? `<div class="grid" style="margin-bottom:10px">
+      <div class="kpi"><span>${t('Skor otomatis', 'Auto score')}</span><b style="color:${rd.c === 'G' ? '#059669' : rd.c === 'Y' ? '#d97706' : '#dc2626'}">${rd.sc}</b>
+        <span class="pill ${rd.c}">${rd.c === 'G' ? t('Siap', 'Ready') : rd.c === 'Y' ? t('Hati-hati', 'Caution') : t('Pulihkan', 'Recover')}</span>
+      </div>
+      ${rd.ill ? `<div class="kpi"><span>${t('Status', 'Status')}</span><b style="color:#dc2626">${t('Sakit/Cedera', 'Ill/Injured')}</b></div>` : ''}
+      <div class="kpi"><span>${t('Jam tidur terakhir', 'Last sleep hrs')}</span><b>${rd.sleepHrs != null ? rd.sleepHrs : '—'}h</b></div>
+      <div class="kpi"><span>${t('Motivasi', 'Motivation')}</span><b>${last && last.motiv != null ? last.motiv : '—'}/5</b></div>
+    </div>` : `<div class="alert Y">${t('Belum ada catatan kesiapan.', 'No readiness records yet.')}</div>`}
+    ${rd && rd.sc < 50 ? `<div class="alert R">${t(
+      'Skor rendah → di Evaluasi ada sinyal ubah Program 52 (kurangi sesi, %, reps, jenis latihan).',
+      'Low score → Evaluation signals changes to Program 52 (fewer sessions, %, reps, exercises).'
+    )}</div>` : ''}
+
+    <h3>${t('Checklist atlet', 'Athlete checklist')}</h3>
+    <ul style="margin:4px 0 10px;padding-left:18px;font-size:13px">${checklistAth.map(x => `<li>${x}</li>`).join('')}</ul>
+    <h3>${t('Checklist pelatih', 'Coach checklist')}</h3>
+    <ul style="margin:4px 0 10px;padding-left:18px;font-size:13px">${checklistCoach.map(x => `<li>${x}</li>`).join('')}</ul>
+
+    <h3>${t('Catat hari ini', 'Log today')}</h3>
+    <div class="grid">
+      ${F('wellDate', t('Tanggal', 'Date'), today(), 'date')}
+      <div><label>${t('Kualitas tidur', 'Sleep quality')} (1–5)</label><select id="w_sleep">${scale}</select></div>
+      <div><label>${t('Jam tidur', 'Sleep hours')}</label>
+        <input id="w_sleepHrs" type="number" min="0" max="16" step="0.5" value="7" title="${t('Durasi tidur malam sebelumnya', 'Previous night duration')}">
+      </div>
+      <div><label>${t('Nyeri otot', 'Soreness')} (1–5)</label><select id="w_sore">${scale}</select></div>
+      <div><label>Mood (1–5)</label><select id="w_mood">${scale}</select></div>
+      <div><label>${t('Kelelahan', 'Fatigue')} (1–5)</label><select id="w_fat">${scale}</select></div>
+      <div><label>${t('Hidrasi', 'Hydration')} (1–5)</label><select id="w_hyd">${scale}</select></div>
+      <div><label>${t('Stres', 'Stress')} (1–5)</label><select id="w_stress">${scale}</select></div>
+      <div><label>${t('Motivasi latihan', 'Training motivation')} (1–5)</label><select id="w_motiv">${scale}</select></div>
+      <div><label>${t('Sakit (illness)', 'Illness')}</label>
+        <select id="w_ill"><option value="0">${t('Tidak', 'No')}</option><option value="1">${t('Ya', 'Yes')}</option></select>
+      </div>
+      <div><label>${t('Cedera (injury)', 'Injury')}</label>
+        <select id="w_injury"><option value="0">${t('Tidak', 'No')}</option><option value="1">${t('Ya', 'Yes')}</option></select>
+      </div>
+      ${F('w_note', t('Catatan', 'Note'), '')}
+    </div>
+    <p style="margin-top:10px" class="row">
+      <button type="button" class="b" onclick="saveWell()">${t('Simpan kesiapan (skor otomatis)', 'Save readiness (auto score)')}</button>
+      <button type="button" class="g" onclick="tab='eval';go()">${t('Lihat Evaluasi', 'Open Evaluation')}</button>
+      <button type="button" class="g" onclick="tab='prog';go()">Program 52</button>
+    </p>
+    <h3>${t('Riwayat', 'History')}</h3>
+    <div class="sc"><table>
+      <tr>
+        <th>${t('Tgl', 'Date')}</th>
+        <th>${t('Tidur', 'Sleep')}</th>
+        <th>${t('Jam', 'Hrs')}</th>
+        <th>${t('Nyeri', 'Sore')}</th>
+        <th>Mood</th>
+        <th>${t('Lelah', 'Fat')}</th>
+        <th>${t('Hid', 'Hyd')}</th>
+        <th>${t('Stres', 'Str')}</th>
+        <th>${t('Motiv', 'Mot')}</th>
+        <th>${t('Sakit', 'Ill')}</th>
+        <th>${t('Cedera', 'Inj')}</th>
+        <th>${t('Skor', 'Score')}</th>
+        <th></th>
+      </tr>
+      ${hist.length ? hist.map(x => {
+        const r = readyScore(x);
+        return `<tr>
+          <td>${esc(x.d)}</td>
+          <td>${x.sleep ?? '—'}</td>
+          <td>${x.sleepHrs != null ? x.sleepHrs : '—'}</td>
+          <td>${x.sore ?? '—'}</td>
+          <td>${x.mood ?? '—'}</td>
+          <td>${x.fat ?? '—'}</td>
+          <td>${x.hyd ?? '—'}</td>
+          <td>${x.stress ?? '—'}</td>
+          <td>${x.motiv != null ? x.motiv : '—'}</td>
+          <td>${x.ill ? '✓' : '—'}</td>
+          <td>${x.injury ? '✓' : '—'}</td>
+          <td><span class="pill ${r.c}">${r.sc}</span></td>
+          <td><button type="button" class="sm" style="background:#fecaca" onclick="delWell(${x.id})">×</button></td>
+        </tr>`;
+      }).join('') : `<tr><td colspan="13" class="mut">—</td></tr>`}
+    </table></div>
+  </div>`;
+};
+
+V.eval = function () {
+  const a = A();
+  if (!a) return `<div class="card"><h2>${t('Evaluasi', 'Evaluation')}</h2><div class="alert Y">${t('Pilih atlet dulu.', 'Select an athlete first.')}</div></div>`;
+
+  const stats = allWeekStats();
+  const filled = stats.filter(s => s.reps > 0);
+  const yearVol = filled.reduce((n, s) => n + s.vol, 0);
+  const avgInt = filled.length ? Math.round(filled.reduce((n, s) => n + s.avgInt, 0) / filled.length) : 0;
+  const maxPct = filled.length ? Math.max(...filled.map(s => s.maxPct)) : 0;
+  const curSt = weekStats(curW);
+  const well = (a.well || []).slice().sort((x, y) => String(x.d).localeCompare(String(y.d)));
+  const lastWell = well[well.length - 1];
+  const rd = readyScore(lastWell);
+  const level = a.level || 'senior';
+  const norm = intensityFor(level, S.prog.phases[curW] || '');
+  const nSess = (visibleSessions(curW) || []).length;
+  const nEx = (ensureW(curW) || []).filter(ex => ex.name && visibleSessions(curW).includes(ex.day)).length;
+
+  /* —— Kesiapan harian / mingguan / bulanan / tahunan —— */
+  function avgReady(list) {
+    if (!list.length) return null;
+    const scores = list.map(readyScore).filter(Boolean);
+    if (!scores.length) return null;
+    const sc = Math.round(scores.reduce((s, x) => s + x.sc, 0) / scores.length);
+    return { sc, c: sc >= 70 ? 'G' : sc >= 50 ? 'Y' : 'R', n: scores.length };
+  }
+  const daily = lastWell ? readyScore(lastWell) : null;
+  const weekCut = (() => {
+    const d = new Date(); d.setDate(d.getDate() - 7);
+    return d.toISOString().slice(0, 10);
+  })();
+  const monthCut = (() => {
+    const d = new Date(); d.setDate(d.getDate() - 30);
+    return d.toISOString().slice(0, 10);
+  })();
+  const weeklyR = avgReady(well.filter(x => String(x.d) >= weekCut));
+  const monthlyR = avgReady(well.filter(x => String(x.d) >= monthCut));
+  const yearlyR = avgReady(well);
+
+  /* —— Penilaian program —— */
+  function scoreProgCompleteness() {
+    if (!filled.length) return { sc: 0, note: t('Program kosong', 'Empty program') };
+    return { sc: Math.min(100, Math.round(filled.length / 52 * 100)), note: filled.length + '/52' };
+  }
+  function scoreIntensityFit() {
+    if (!filled.length) return { sc: 0, note: '—' };
+    const target = (norm.basePct + norm.topPct) / 2;
+    let sc = Math.max(0, 100 - Math.abs(avgInt - target) * 3);
+    if (level === 'remaja' && maxPct > 92) sc = Math.min(sc, 70);
+    if (level === 'senior' && maxPct < 85 && filled.length >= 8) sc = Math.min(sc, 75);
+    return { sc: Math.round(sc), note: avgInt + '% vs ~' + Math.round(target) + '%' };
+  }
+  function scoreLoadBalance() {
+    if (filled.length < 3) return { sc: 40, note: t('Data kurang', 'Insufficient data') };
+    const vols = filled.map(s => s.vol);
+    const mean = vols.reduce((a, b) => a + b, 0) / vols.length;
+    const cv = mean > 0 ? Math.sqrt(vols.reduce((a, b) => a + Math.pow(b - mean, 2), 0) / vols.length) / mean : 1;
+    return { sc: Math.max(0, Math.min(100, Math.round(100 - cv * 80))), note: 'CV ' + (cv * 100).toFixed(0) + '%' };
+  }
+  function scoreReadiness() {
+    if (!rd) return { sc: 0, note: t('Belum ada data', 'No data') };
+    return { sc: rd.sc, note: rd.c === 'G' ? t('Siap', 'Ready') : rd.c === 'Y' ? t('Hati-hati', 'Caution') : t('Pulihkan', 'Recover') };
+  }
+  function scoreWeekNow() {
+    if (curSt.reps <= 0) return { sc: 0, note: t('Minggu kosong', 'Empty week') };
+    let sc = 50;
+    if (curSt.avgInt >= norm.basePct && curSt.avgInt <= norm.topPct + 5) sc += 25;
+    else if (curSt.avgInt > 0) sc += 10;
+    if (rd && rd.sc >= 70) sc += 25;
+    else if (rd && rd.sc >= 50) sc += 10;
+    else if (rd && rd.sc < 50) sc -= 15;
+    return { sc: Math.max(0, Math.min(100, sc)), note: 'M' + curW + ' · ' + nSess + ' ' + t('sesi', 'sess') + ' · ' + nEx + ' ' + t('latihan', 'ex') };
+  }
+
+  const p1 = scoreProgCompleteness(), p2 = scoreIntensityFit(), p3 = scoreLoadBalance(), p4 = scoreReadiness(), p5 = scoreWeekNow();
+  const overall = Math.round((p1.sc + p2.sc + p3.sc + p4.sc + p5.sc) / 5);
+  const overallC = overall >= 70 ? 'G' : overall >= 50 ? 'Y' : 'R';
+
+  /* Sinyal perubahan program jika kesiapan jelek */
+  const signals = [];
+  if (rd && rd.ill) {
+    signals.push({ sev: 'R', msg: t(
+      'SAKIT/CEDERA aktif. Program 52: hentikan sesi berat, hanya teknik/recovery/mobilitas, jangan naikkan %. Konsultasi medis jika perlu.',
+      'ILLNESS/INJURY active. Program 52: stop hard sessions, technique/recovery/mobility only, do not raise %. Medical review if needed.'
+    )});
+  }
+  if (rd && rd.sleepHrs != null && rd.sleepHrs < 6) {
+    signals.push({ sev: 'R', msg: t(
+      'Jam tidur <6 jam. Turunkan volume & % di Program 52 hari ini; prioritaskan recovery.',
+      'Sleep <6 h. Reduce volume & % in Program 52 today; prioritise recovery.'
+    )});
+  }
+  if (lastWell && +lastWell.motiv > 0 && +lastWell.motiv <= 2) {
+    signals.push({ sev: 'Y', msg: t(
+      'Motivasi latihan rendah (≤2). Pertimbangkan sesi teknik ringan atau kurangi jumlah jenis latihan.',
+      'Low training motivation (≤2). Consider light technique session or fewer exercise types.'
+    )});
+  }
+  if (rd && rd.sc < 50) {
+    signals.push({ sev: 'R', msg: t(
+      'Kesiapan HARIAN jelek (' + rd.sc + '). Sarankan: kurangi jumlah sesi minggu ini, turunkan % 5–10 poin, kurangi 1–2 jenis latihan per sesi, prioritaskan recovery/mobilitas.',
+      'DAILY readiness poor (' + rd.sc + '). Suggest: fewer sessions this week, drop % by 5–10, remove 1–2 exercises per session, prioritise recovery/mobility.'
+    )});
+  }
+  if (weeklyR && weeklyR.sc < 55) {
+    signals.push({ sev: 'R', msg: t(
+      'Kesiapan MINGGUAN rendah (rata ' + weeklyR.sc + ' dari ' + weeklyR.n + ' hari). Ubah Program 52: deload volume, intensitas ≤' + Math.max(60, norm.basePct - 5) + '%, sesi teknik lebih banyak.',
+      'WEEKLY readiness low (avg ' + weeklyR.sc + ' from ' + weeklyR.n + ' days). Change Program 52: deload volume, intensity ≤' + Math.max(60, norm.basePct - 5) + '%, more technique sessions.'
+    )});
+  }
+  if (monthlyR && monthlyR.sc < 55) {
+    signals.push({ sev: 'Y', msg: t(
+      'Kesiapan BULANAN di bawah ideal (rata ' + monthlyR.sc + '). Tinjau fase program, jumlah sesi/minggu, dan densitas set ≥90%.',
+      'MONTHLY readiness below ideal (avg ' + monthlyR.sc + '). Review phase, sessions/week, and density of ≥90% sets.'
+    )});
+  }
+  if (rd && rd.sc < 50 && curSt.maxPct >= 85) {
+    signals.push({ sev: 'R', msg: t(
+      'Program minggu aktif masih intens (max ' + curSt.maxPct + '%) saat kesiapan jelek — segera turunkan % dan reps di kolom set.',
+      'Active week still intense (max ' + curSt.maxPct + '%) while readiness is poor — reduce % and reps in set columns now.'
+    )});
+  }
+  if (rd && rd.sc >= 70 && !rd.ill && curSt.avgInt > 0 && curSt.avgInt < norm.basePct - 5) {
+    signals.push({ sev: 'G', msg: t(
+      'Kesiapan baik tetapi intensitas program di bawah norma — bisa naikkan % secara bertahap.',
+      'Readiness good but program intensity below norm — you may raise % gradually.'
+    )});
+  }
+  if (!signals.length) {
+    signals.push({ sev: 'G', msg: t('Tidak ada sinyal merah program↔kesiapan. Lanjutkan monitoring.', 'No red program↔readiness signals. Continue monitoring.') });
+  }
+
+  const readyRows = [
+    [t('Harian (terakhir)', 'Daily (latest)'), daily, lastWell ? lastWell.d : '—'],
+    [t('Mingguan (7 hari)', 'Weekly (7 days)'), weeklyR, weeklyR ? weeklyR.n + ' ' + t('catatan', 'logs') : '—'],
+    [t('Bulanan (30 hari)', 'Monthly (30 days)'), monthlyR, monthlyR ? monthlyR.n + ' ' + t('catatan', 'logs') : '—'],
+    [t('Tahunan (semua data)', 'Yearly (all data)'), yearlyR, yearlyR ? yearlyR.n + ' ' + t('catatan', 'logs') : '—']
+  ];
+
+  const rows = [
+    [t('Kelengkapan Program 52', 'Program 52 completeness'), p1],
+    [t('Intensitas vs norma kelompok', 'Intensity vs age-group norm'), p2],
+    [t('Keseimbangan volume', 'Volume balance'), p3],
+    [t('Kesiapan harian', 'Daily readiness'), p4],
+    [t('Minggu aktif + kesiapan', 'Active week + readiness'), p5]
+  ];
+
+  return `<div class="card"><h2>${t('Evaluasi Otomatis', 'Automatic Evaluation')}</h2>
+    <p class="mut">${t('Terhubung Program 52 & Kesiapan. Jika kesiapan jelek → sinyal ubah sesi, jenis latihan, %, dan reps.', 'Linked to Program 52 & Readiness. Poor readiness → signals to change sessions, exercises, %, and reps.')}</p>
+    <div class="grid">
+      <div class="kpi"><span>${t('Skor total', 'Overall')}</span><b style="color:${overallC === 'G' ? '#059669' : overallC === 'Y' ? '#d97706' : '#dc2626'}">${overall}</b><span class="pill ${overallC}">/100</span></div>
+      <div class="kpi"><span>${t('Sesi minggu ini', 'Sessions this week')}</span><b>${nSess}</b></div>
+      <div class="kpi"><span>${t('Jenis latihan', 'Exercises')}</span><b>${nEx}</b></div>
+      <div class="kpi"><span>${t('Volume tahun', 'Year volume')}</span><b>${yearVol.toLocaleString()}</b></div>
+    </div>
+
+    <h3>${t('Laporan kesiapan: harian → mingguan → bulanan → tahunan', 'Readiness report: daily → weekly → monthly → yearly')}</h3>
+    <div class="sc"><table>
+      <tr><th>${t('Periode', 'Period')}</th><th>${t('Skor', 'Score')}</th><th>${t('Status', 'Status')}</th><th>${t('Detail', 'Detail')}</th></tr>
+      ${readyRows.map(([lab, r, det]) => {
+        if (!r) return `<tr><td style="text-align:left">${lab}</td><td>—</td><td class="mut">${t('Belum ada data', 'No data')}</td><td>${det}</td></tr>`;
+        return `<tr><td style="text-align:left">${lab}</td><td><span class="pill ${r.c}">${r.sc}</span></td>
+          <td>${r.c === 'G' ? t('Baik', 'Good') : r.c === 'Y' ? t('Waspada', 'Caution') : t('Buruk', 'Poor')}</td><td>${esc(String(det))}</td></tr>`;
+      }).join('')}
+    </table></div>
+    <p class="mut">${t('Evaluasi tahunan = rata-rata seluruh catatan kesiapan. Isi tab Kesiapan secara rutin agar tren valid.', 'Yearly evaluation = average of all readiness logs. Log Readiness regularly for a valid trend.')}</p>
+
+    <h3>${t('Sinyal perubahan Program 52', 'Program 52 change signals')}</h3>
+    ${signals.map(n => `<div class="alert ${n.sev}">${esc(n.msg)}</div>`).join('')}
+    <p class="row" style="gap:8px;margin:8px 0">
+      <button type="button" class="b" onclick="tab='prog';go()">${t('Buka Program 52 untuk menyesuaikan', 'Open Program 52 to adjust')}</button>
+      <button type="button" class="g" onclick="tab='siap';go()">${t('Catat kesiapan', 'Log readiness')}</button>
+    </p>
+
+    <h3>${t('Kolom penilaian otomatis', 'Automatic assessment')}</h3>
+    <div class="sc"><table>
+      <tr><th>${t('Aspek', 'Aspect')}</th><th>${t('Skor', 'Score')}</th><th>${t('Keterangan', 'Detail')}</th></tr>
+      ${rows.map(([lab, p]) => {
+        const c = p.sc >= 70 ? 'G' : p.sc >= 50 ? 'Y' : 'R';
+        return `<tr><td style="text-align:left">${lab}</td><td><span class="pill ${c}">${p.sc}</span></td><td style="text-align:left">${esc(p.note)}</td></tr>`;
+      }).join('')}
+      <tr style="font-weight:700"><td style="text-align:left">${t('TOTAL', 'TOTAL')}</td><td><span class="pill ${overallC}">${overall}</span></td><td>${t('Rata 5 aspek', 'Avg of 5')}</td></tr>
+    </table></div>
+  </div>`;
+};
+
+/* ===== Navigation & shell ===== */
+function tabTitle(k, idLabel, enLabel) {
+  return lang === 'en' ? enLabel : idLabel;
+}
+
+function go() {
+  const nav = document.getElementById('nav');
+  nav.innerHTML = TABS.map(([k, idL, enL]) =>
+    `<button type="button" class="${tab === k ? 'on' : ''}" onclick="tab='${k}';go()">${tabTitle(k, idL, enL)}</button>`
+  ).join('');
+
+  const sel = document.getElementById('selAth');
+  sel.innerHTML = `<option value="">${t('— Pilih atlet —', '— Select athlete —')}</option>` +
+    S.ath.map(a => `<option value="${a.id}" ${a.id === S.cur ? 'selected' : ''}>${esc(a.name)}</option>`).join('');
+  sel.onchange = () => switchAth(sel.value);
+
+  document.querySelectorAll('.langsw button').forEach(b => {
+    b.classList.toggle('on', b.dataset.l === lang);
+  });
+
+  const app = document.getElementById('app');
+  const fn = V[tab];
+  app.innerHTML = typeof fn === 'function' ? fn() : `<div class="card"><h2>${tab}</h2></div>`;
+  save();
+}
+
+function enterApp() {
+  const c = document.getElementById('cover');
+  c.classList.add('out');
+  setTimeout(() => { c.style.display = 'none' }, 380);
+  tab = 'dashboard';
+  go();
+}
+
+function setLang(l) {
+  lang = l;
+  try { localStorage.setItem('ssab_lang', l) } catch(e){}
+  document.querySelectorAll('.langsw button').forEach(b => b.classList.toggle('on', b.dataset.l === l));
+  const coverBtn = document.querySelector('.cv-btn');
+  if (coverBtn) coverBtn.textContent = l === 'en' ? 'ENTER' : 'MASUK';
+  if (document.getElementById('cover').style.display !== 'none' && !document.getElementById('cover').classList.contains('out')) {
+    /* still on cover */
+  } else go();
+}
+
+document.querySelectorAll('.langsw').forEach(sw => {
+  sw.addEventListener('click', e => {
+    const b = e.target.closest('button[data-l]');
+    if (b) setLang(b.dataset.l);
+  });
+});
+
+function exportJSON() {
+  const blob = new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'owl-lite-' + today() + '.json';
+  a.click();
+}
+function importJSON() {
+  document.getElementById('importJSONFile').click();
+}
+document.getElementById('importJSONFile').addEventListener('change', function () {
+  const f = this.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const d = JSON.parse(r.result);
+      if (!d.ath) throw new Error('invalid');
+      S = Object.assign(S, d);
+      if (d.prog) S.prog = Object.assign(S.prog, d.prog);
+      save();
+      alert(t('Import berhasil.', 'Import successful.'));
+      go();
+    } catch(e) {
+      alert(t('File JSON tidak valid.', 'Invalid JSON file.'));
+    }
+  };
+  r.readAsText(f);
+  this.value = '';
+});
+
+/* Init language buttons on cover */
+setLang(lang);
+</script>
+</body>
+</html>

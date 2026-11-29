@@ -1,0 +1,3228 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KALKULATOR FITNESS BY : HARI SETIAWAN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-hover: #334155;
+      --primary: #22c55e;
+      --primary-dark: #16a34a;
+      --accent: #38bdf8;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --success: #22c55e;
+      --radius: 16px;
+      --shadow: 0 10px 40px rgba(0,0,0,0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    /* ========== HEADER ========== */
+    .header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, var(--primary), #16a34a);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 800;
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(34,197,94,0.4);
+    }
+
+    .logo-text {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      line-height: 1.2;
+    }
+
+    .logo-text span {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0;
+    }
+
+    .lang-switch {
+      display: flex;
+      background: var(--card);
+      border-radius: 10px;
+      padding: 3px;
+      border: 1px solid var(--border);
+    }
+
+    .lang-btn {
+      padding: 6px 14px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .lang-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* ========== HOME ========== */
+    .home {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+
+    /* ========== SPLASH / LANDING ========== */
+    .splash {
+      min-height: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px 20px 36px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .splash-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(34,197,94,0.18), transparent),
+        radial-gradient(ellipse 60% 40% at 80% 80%, rgba(56,189,248,0.08), transparent),
+        radial-gradient(ellipse 50% 30% at 10% 70%, rgba(34,197,94,0.06), transparent);
+      pointer-events: none;
+    }
+
+    .splash-visual {
+      width: min(160px, 42vw);
+      height: min(160px, 42vw);
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .splash-visual svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 12px 24px rgba(34,197,94,0.25));
+    }
+
+    .splash h1 {
+      font-size: clamp(24px, 4.5vw, 36px);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 4px;
+      background: linear-gradient(135deg, #fff 0%, #4ade80 50%, #22c55e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      position: relative;
+      z-index: 1;
+    }
+
+    .splash .author {
+      font-size: clamp(12px, 2vw, 15px);
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 1.5px;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .splash .tagline {
+      color: var(--text-muted);
+      font-size: 13px;
+      max-width: 380px;
+      margin: 0 auto 18px;
+      position: relative;
+      z-index: 1;
+      line-height: 1.5;
+    }
+
+    .btn-enter {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      border: none;
+      padding: 12px 32px;
+      border-radius: 50px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 22px rgba(34,197,94,0.4);
+      position: relative;
+      z-index: 1;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-enter:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 10px 30px rgba(34,197,94,0.55);
+    }
+
+    .btn-enter:active { transform: translateY(0) scale(1); }
+
+    .btn-enter .arrow {
+      font-size: 18px;
+      transition: transform 0.3s;
+    }
+
+    .btn-enter:hover .arrow { transform: translateX(4px); }
+
+    .splash-stats {
+      display: flex;
+      gap: 22px;
+      margin-top: 22px;
+      position: relative;
+      z-index: 1;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .splash-stat {
+      text-align: center;
+    }
+
+    .splash-stat .num {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .splash-stat .lbl {
+      font-size: 10px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Calculator list (hidden until enter) */
+    .calc-section {
+      display: none;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 20px 80px;
+    }
+
+    .calc-section.show { display: block; }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title span {
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 14px;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .hero h1 {
+      font-size: clamp(24px, 4vw, 32px);
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .calc-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .calc-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+
+    .calc-card:hover {
+      background: var(--card-hover);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+      border-color: var(--primary);
+    }
+
+    .calc-card:hover::before { opacity: 1; }
+
+    .calc-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+
+    .calc-card p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* ========== CALCULATOR VIEW ========== */
+    .calc-view {
+      display: none;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 24px 20px 80px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      margin-bottom: 24px;
+      transition: all 0.2s;
+    }
+
+    .back-btn:hover {
+      background: var(--card-hover);
+      border-color: var(--primary);
+    }
+
+    .calc-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .calc-box h2 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .calc-box .desc {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 28px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 560px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full { grid-column: 1 / -1; }
+
+    label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    input, select, textarea {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: var(--text);
+      font-size: 15px;
+      font-family: inherit;
+      transition: border-color 0.2s;
+      width: 100%;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .unit-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .unit-row input { flex: 1; }
+
+    .unit-row select {
+      width: 90px;
+      flex-shrink: 0;
+    }
+
+    .btn-calc {
+      width: 100%;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      border: none;
+      padding: 14px 24px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 4px 20px rgba(34,197,94,0.35);
+    }
+
+    .btn-calc:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 25px rgba(34,197,94,0.45);
+    }
+
+    .btn-calc:active { transform: translateY(0); }
+
+    /* Results */
+    .results {
+      display: none;
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .results.show { display: block; }
+
+    .result-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+    }
+
+    .result-item {
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      border: 1px solid var(--border);
+    }
+
+    .result-item .value {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .result-item .label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .result-item.highlight {
+      border-color: var(--primary);
+      background: rgba(34,197,94,0.08);
+    }
+
+    .result-note {
+      margin-top: 16px;
+      padding: 14px 16px;
+      background: rgba(56,189,248,0.08);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .result-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+
+    .result-table th,
+    .result-table td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .result-table th {
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+
+    .result-table tr:last-child td { border-bottom: none; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .badge-green { background: rgba(34,197,94,0.15); color: #4ade80; }
+    .badge-yellow { background: rgba(245,158,11,0.15); color: #fbbf24; }
+    .badge-red { background: rgba(239,68,68,0.15); color: #f87171; }
+    .badge-blue { background: rgba(56,189,248,0.15); color: #38bdf8; }
+
+    /* Food rows (Athlete Food Nutrition Calculator) */
+    .food-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .food-row select { flex: 1; }
+    .food-row input.food-grams { width: 80px; flex-shrink: 0; }
+    .food-row .food-unit { color: var(--text-muted); font-size: 13px; flex-shrink: 0; }
+    .btn-remove-row {
+      background: var(--card); border: 1px solid var(--border); color: var(--text-muted);
+      width: 40px; height: 40px; border-radius: 10px; cursor: pointer; flex-shrink: 0; font-size: 15px;
+      transition: all 0.2s;
+    }
+    .btn-remove-row:hover { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .btn-add-row {
+      background: transparent; border: 1px dashed var(--border); color: var(--primary);
+      width: 100%; padding: 12px; border-radius: 12px; cursor: pointer; font-weight: 600;
+      font-size: 14px; margin-bottom: 20px; transition: all 0.2s;
+    }
+    .btn-add-row:hover { background: rgba(34,197,94,0.08); border-color: var(--primary); }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 30px 20px;
+      color: var(--text-muted);
+      font-size: 13px;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer strong { color: var(--primary); }
+
+    /* Responsive tweaks */
+    @media (max-width: 480px) {
+      .header { padding: 12px 14px; }
+      .logo-text { font-size: 13px; }
+      .calc-box { padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo" onclick="showHome()">
+      <div class="logo-icon">HS</div>
+      <div class="logo-text">
+        KALKULATOR FITNESS
+        <span>BY : HARI SETIAWAN</span>
+      </div>
+    </div>
+    <div class="lang-switch">
+      <button class="lang-btn active" id="btn-id" onclick="setLang('id')">ID</button>
+      <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+    </div>
+  </header>
+
+  <!-- SPLASH / LANDING -->
+  <div class="home" id="home">
+    <div class="splash" id="splash">
+      <div class="splash-bg"></div>
+      <div class="splash-visual">
+        <!-- Fitness-themed SVG illustration -->
+        <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#22c55e"/>
+              <stop offset="100%" stop-color="#16a34a"/>
+            </linearGradient>
+            <linearGradient id="g2" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#38bdf8"/>
+              <stop offset="100%" stop-color="#0ea5e9"/>
+            </linearGradient>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="3" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <!-- Outer ring -->
+          <circle cx="100" cy="100" r="88" stroke="url(#g1)" stroke-width="3" opacity="0.3" fill="none"/>
+          <circle cx="100" cy="100" r="78" stroke="url(#g2)" stroke-width="2" opacity="0.2" fill="none" stroke-dasharray="8 6"/>
+          <!-- Dumbbell -->
+          <g filter="url(#glow)" transform="translate(100,100)">
+            <!-- Bar -->
+            <rect x="-55" y="-6" width="110" height="12" rx="3" fill="#e2e8f0"/>
+            <!-- Left plates -->
+            <rect x="-72" y="-22" width="14" height="44" rx="3" fill="url(#g1)"/>
+            <rect x="-84" y="-16" width="10" height="32" rx="2" fill="url(#g2)"/>
+            <!-- Right plates -->
+            <rect x="58" y="-22" width="14" height="44" rx="3" fill="url(#g1)"/>
+            <rect x="74" y="-16" width="10" height="32" rx="2" fill="url(#g2)"/>
+            <!-- Center grip lines -->
+            <line x1="-8" y1="-6" x2="-8" y2="6" stroke="#94a3b8" stroke-width="1.5"/>
+            <line x1="0" y1="-6" x2="0" y2="6" stroke="#94a3b8" stroke-width="1.5"/>
+            <line x1="8" y1="-6" x2="8" y2="6" stroke="#94a3b8" stroke-width="1.5"/>
+          </g>
+          <!-- Heart pulse line -->
+          <path d="M40 155 L55 155 L62 140 L70 170 L78 130 L86 155 L160 155" stroke="url(#g1)" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+        </svg>
+      </div>
+      <h1 id="hero-title">KALKULATOR FITNESS</h1>
+      <p class="author" id="hero-author">BY : HARI SETIAWAN</p>
+      <p class="tagline" id="hero-desc">Kumpulan kalkulator fitness profesional untuk coach & klien. Gratis, cepat, dan akurat.</p>
+      <button class="btn-enter" onclick="enterApp()" id="btn-enter">
+        <span id="enter-text">MASUK</span>
+        <span class="arrow">→</span>
+      </button>
+      <div class="splash-stats">
+        <div class="splash-stat"><div class="num" id="stat-count">27</div><div class="lbl" id="stat-lbl1">Kalkulator</div></div>
+        <div class="splash-stat"><div class="num">2</div><div class="lbl">ID / EN</div></div>
+        <div class="splash-stat"><div class="num">100%</div><div class="lbl" id="stat-lbl3">Gratis</div></div>
+      </div>
+    </div>
+
+    <!-- Calculator grid (shown after Enter) -->
+    <div class="calc-section" id="calc-section">
+      <div class="hero">
+        <h1 id="list-title">Pilih Kalkulator</h1>
+        <p id="list-desc">Klik salah satu untuk mulai menghitung</p>
+      </div>
+      <div class="calc-grid" id="calc-grid"></div>
+    </div>
+  </div>
+
+  <!-- CALCULATOR VIEW -->
+  <div class="calc-view" id="calc-view">
+    <button class="back-btn" onclick="showHome()">
+      <span>←</span> <span id="back-text">Kembali</span>
+    </button>
+    <div class="calc-box" id="calc-box"></div>
+  </div>
+
+  <footer class="footer">
+    <p>© 2026 <strong>KALKULATOR FITNESS BY : HARI SETIAWAN</strong> · Free for coaches & clients</p>
+  </footer>
+
+<script>
+/* ===================== LANGUAGE DATA ===================== */
+const L = {
+  id: {
+    heroTitle: "KALKULATOR FITNESS",
+    heroDesc: "Kumpulan kalkulator fitness profesional untuk coach & klien. Gratis, cepat, dan akurat.",
+    enter: "MASUK",
+    listTitle: "Pilih Kalkulator",
+    listDesc: "Klik salah satu untuk mulai menghitung",
+    back: "Kembali",
+    calculate: "Hitung",
+    results: "Hasil",
+    note: "Catatan",
+    statCalc: "Kalkulator",
+    statFree: "Gratis",
+    // Common labels
+    age: "Usia (tahun)",
+    gender: "Jenis Kelamin",
+    male: "Pria",
+    female: "Wanita",
+    weight: "Berat Badan",
+    height: "Tinggi Badan",
+    kg: "kg",
+    lb: "lb",
+    cm: "cm",
+    in: "in",
+    activity: "Tingkat Aktivitas",
+    goal: "Tujuan",
+    // Calculator names & short desc
+    calc: {
+      1:  { name: "Refeed Day Calculator", desc: "Target kalori & karbo refeed day dari maintenance, deficit & lama dieting." },
+      2:  { name: "Cut Length Calculator", desc: "Berapa minggu cut dibutuhkan dari body fat sekarang ke target." },
+      4:  { name: "Creatine Dosage Calculator", desc: "Dosis loading & maintenance creatine berdasarkan berat badan." },
+      5:  { name: "Macro Calculator by Body Type", desc: "Target protein, karbo, fat berdasarkan somatotype & goal." },
+      7:  { name: "Protein Per Meal Calculator", desc: "Protein per meal berdasarkan berat badan, jumlah meal & goal." },
+      14: { name: "Weight Loss Phase Calculator", desc: "Rencana fase penurunan berat dengan target yang menyesuaikan." },
+      19: { name: "Maintenance Calorie Calculator", desc: "Kalori untuk menjaga berat badan tetap stabil." },
+      20: { name: "BMR Calculator", desc: "Basal Metabolic Rate (Mifflin-St Jeor equation)." },
+      23: { name: "Protein Calculator", desc: "Kebutuhan protein harian berdasarkan berat badan & goal." },
+      28: { name: "Goal Weight Date Calculator", desc: "Kapan mencapai goal weight + deficit harian yang dibutuhkan." },
+      46: { name: "Strength Standards Calculator", desc: "Ranking strength (untrained → elite) berdasarkan lift & bodyweight." },
+      49: { name: "Body Fat Calculator (Navy)", desc: "Persentase lemak tubuh metode US Navy (tape measure)." },
+      53: { name: "Muscle Mass Calculator", desc: "Estimasi skeletal muscle mass (Lee 2000 formula)." },
+      54: { name: "BMI Calculator", desc: "Body Mass Index + kategori & catatan untuk atlet." },
+      55: { name: "Ideal Weight Calculator", desc: "Rentang berat ideal (Devine, Robinson, Miller, Hamwi)." },
+      60: { name: "Max Heart Rate Calculator", desc: "HRmax dari 3 formula: 220-age, Tanaka & Gellish." },
+      63: { name: "VO2 Max Calculator", desc: "Estimasi kapasitas aerobik dari field test atau formula." },
+      82: { name: "Weight Trend Reader", desc: "Analisis tren berat badan dari data weigh-in berurutan." },
+      109:{ name: "TDEE + Macro Lengkap", desc: "BMR, TDEE, target kalori + makro protein/karbo/fat sesuai goal." },
+      110:{ name: "Water Intake Calculator", desc: "Target hidrasi harian dari berat badan + olahraga." },
+      111:{ name: "Waist-to-Height Ratio", desc: "Rasio pinggang:tinggi — health marker yang lebih baik dari BMI." },
+      112:{ name: "RPE / RIR Calculator", desc: "Konversi RPE & reps ke %1RM dan working weight." },
+      113:{ name: "Heart Rate Zone Calculator", desc: "Max HR + 5 zona training (Zone 1–5) dalam bpm." },
+      114:{ name: "Cooper Test Calculator", desc: "12-menit lari → VO2 max, rating kebugaran, dan pace." },
+      115:{ name: "Race Time Predictor", desc: "Prediksi waktu 5K, 10K, half & marathon dari satu race (Riegel)." },
+      116:{ name: "Interval Walking Calculator", desc: "Protokol jalan interval Jepang 3-3 atau custom + kalori." },
+      117:{ name: "Ideal Protein Range", desc: "Rentang protein ideal (0.8–2.2 g/kg) dengan penjelasan per goal." },
+      118:{ name: "Kalkulator Gizi Makanan Atlet", desc: "Jumlahkan protein, kalori, karbo & lemak dari beberapa makanan sekaligus + database gizi makanan." },
+      119:{ name: "Carb Loading (Persiapan Kompetisi)", desc: "Target karbohidrat loading 1–3 hari sebelum lomba berdasarkan berat badan & jenis event." },
+      120:{ name: "Nutrisi Pre & Post Workout", desc: "Target protein & karbo sebelum/sesudah latihan berdasarkan berat badan & durasi sesi." },
+      121:{ name: "Target Serat Harian (Fiber)", desc: "Kebutuhan serat harian atlet dari kalori target atau berat badan." },
+      122:{ name: "Kafein untuk Performa", desc: "Dosis kafein ergogenik (3–6 mg/kg) aman untuk latihan & kompetisi." },
+      123:{ name: "Karbo Hari Latihan vs Istirahat", desc: "Target karbohidrat berbeda untuk hari hard / moderate / rest sesuai volume latihan." },
+      124:{ name: "Elektrolit & Pengganti Keringat", desc: "Estimasi sodium, kalium & cairan yang hilang saat latihan + rekomendasi pengganti." },
+      125:{ name: "Making Weight (Turun Kelas Tanding)", desc: "Rencana aman menurunkan berat ke kelas tanding angkat besi / combat sport." },
+      126:{ name: "Omega-3 untuk Atlet", desc: "Dosis EPA+DHA harian berdasarkan berat badan & tujuan (recovery / inflamasi)." }
+    }
+  },
+  en: {
+    heroTitle: "FITNESS CALCULATOR",
+    heroDesc: "Professional fitness calculators for coaches & clients. Free, fast, and accurate.",
+    enter: "ENTER",
+    listTitle: "Choose a Calculator",
+    listDesc: "Click one to start calculating",
+    back: "Back",
+    calculate: "Calculate",
+    results: "Results",
+    note: "Note",
+    statCalc: "Calculators",
+    statFree: "Free",
+    age: "Age (years)",
+    gender: "Gender",
+    male: "Male",
+    female: "Female",
+    weight: "Body Weight",
+    height: "Height",
+    kg: "kg",
+    lb: "lb",
+    cm: "cm",
+    in: "in",
+    activity: "Activity Level",
+    goal: "Goal",
+    calc: {
+      1:  { name: "Refeed Day Calculator", desc: "Refeed-day calorie & carb targets from maintenance, deficit and weeks dieting." },
+      2:  { name: "Cut Length Calculator", desc: "How many weeks a cut needs from current to target body fat." },
+      4:  { name: "Creatine Dosage Calculator", desc: "Loading-phase and daily maintenance dose based on body weight." },
+      5:  { name: "Macro Calculator by Body Type", desc: "Protein, carb & fat targets tuned to somatotype and goal." },
+      7:  { name: "Protein Per Meal Calculator", desc: "Protein per meal from bodyweight, meals per day and goal." },
+      14: { name: "Weight Loss Phase Calculator", desc: "Plan the whole journey in phases as TDEE falls." },
+      19: { name: "Maintenance Calorie Calculator", desc: "The calories that keep your weight steady." },
+      20: { name: "BMR Calculator", desc: "Basal metabolic rate from the Mifflin-St Jeor equation." },
+      23: { name: "Protein Calculator", desc: "How much protein to eat per day by bodyweight and goal." },
+      28: { name: "Goal Weight Date Calculator", desc: "When you will hit your goal weight at a chosen weekly rate." },
+      46: { name: "Strength Standards Calculator", desc: "Where a lift ranks for bodyweight and sex, from untrained to elite." },
+      49: { name: "Body Fat Calculator (Navy)", desc: "US Navy tape method – body fat percentage with just a tape measure." },
+      53: { name: "Muscle Mass Calculator", desc: "Estimate skeletal muscle mass (Lee 2000) in kg and lb." },
+      54: { name: "BMI Calculator", desc: "Body mass index and category – plus why it misleads for muscular clients." },
+      55: { name: "Ideal Weight Calculator", desc: "Healthy weight range across Devine, Robinson, Miller and Hamwi formulas." },
+      60: { name: "Max Heart Rate Calculator", desc: "Estimate HRmax by age from three formulas: 220-age, Tanaka and Gellish." },
+      63: { name: "VO2 Max Calculator", desc: "Estimate aerobic capacity from a field test and what the number means." },
+      82: { name: "Weight Trend Reader", desc: "Paste a series of weigh-ins and read the trend against the noise band." },
+      109:{ name: "TDEE + Full Macros", desc: "BMR, TDEE, calorie target + protein/carb/fat macros based on goal." },
+      110:{ name: "Water Intake Calculator", desc: "Daily hydration target from bodyweight plus exercise." },
+      111:{ name: "Waist-to-Height Ratio", desc: "Waist-to-height ratio — a stronger health marker than BMI." },
+      112:{ name: "RPE / RIR Calculator", desc: "Convert RPE & reps to % of 1RM and working weight." },
+      113:{ name: "Heart Rate Zone Calculator", desc: "Max HR + 5 training zones (Zone 1–5) in bpm." },
+      114:{ name: "Cooper Test Calculator", desc: "12-min run → VO2 max, fitness rating, and pace." },
+      115:{ name: "Race Time Predictor", desc: "Predict 5K, 10K, half & marathon times from one race (Riegel)." },
+      116:{ name: "Interval Walking Calculator", desc: "Japanese 3-3 interval walk protocol or custom + calories." },
+      117:{ name: "Ideal Protein Range", desc: "Ideal protein range (0.8–2.2 g/kg) with explanation per goal." },
+      118:{ name: "Athlete Food Nutrition Calculator", desc: "Add several foods at once to total protein, calories, carbs & fat, using a built-in food database." },
+      119:{ name: "Carb Loading (Competition Prep)", desc: "Carb-loading targets 1–3 days before competition based on body weight and event type." },
+      120:{ name: "Pre & Post Workout Nutrition", desc: "Protein & carb targets before/after training based on body weight and session duration." },
+      121:{ name: "Daily Fiber Target", desc: "Athlete daily fiber needs from calorie target or body weight." },
+      122:{ name: "Caffeine for Performance", desc: "Ergogenic caffeine dose (3–6 mg/kg) safe for training and competition." },
+      123:{ name: "Training vs Rest Day Carbs", desc: "Different carb targets for hard / moderate / rest days based on training volume." },
+      124:{ name: "Electrolytes & Sweat Replacement", desc: "Estimate sodium, potassium & fluid lost in training plus replacement tips." },
+      125:{ name: "Making Weight (Weight Class Cut)", desc: "Safe plan to cut toward a weightlifting / combat sport weight class." },
+      126:{ name: "Omega-3 for Athletes", desc: "Daily EPA+DHA dose by body weight and goal (recovery / inflammation)." }
+    }
+  }
+};
+
+let currentLang = 'id';
+const calcOrder = [1,2,4,5,7,14,19,20,23,28,46,49,53,54,55,60,63,82,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126];
+
+/* ===================== UI HELPERS ===================== */
+function t(key) {
+  return L[currentLang][key] || key;
+}
+
+function setLang(lang) {
+  currentLang = lang;
+  document.getElementById('btn-id').classList.toggle('active', lang === 'id');
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  document.getElementById('hero-title').textContent = t('heroTitle');
+  document.getElementById('hero-desc').textContent = t('heroDesc');
+  document.getElementById('enter-text').textContent = t('enter');
+  document.getElementById('list-title').textContent = t('listTitle');
+  document.getElementById('list-desc').textContent = t('listDesc');
+  document.getElementById('back-text').textContent = t('back');
+  document.getElementById('stat-lbl1').textContent = t('statCalc');
+  document.getElementById('stat-lbl3').textContent = t('statFree');
+  document.getElementById('stat-count').textContent = calcOrder.length;
+  renderHome();
+  const view = document.getElementById('calc-view');
+  if (view.style.display === 'block') {
+    const id = view.dataset.calcId;
+    if (id) openCalc(parseInt(id));
+  }
+}
+
+function enterApp() {
+  document.getElementById('splash').style.display = 'none';
+  document.getElementById('calc-section').classList.add('show');
+  window.scrollTo(0,0);
+}
+
+function showHome() {
+  document.getElementById('home').style.display = 'block';
+  document.getElementById('calc-view').style.display = 'none';
+  // Keep calc section visible if already entered
+  window.scrollTo(0,0);
+}
+
+function openCalc(id) {
+  document.getElementById('home').style.display = 'none';
+  const view = document.getElementById('calc-view');
+  view.style.display = 'block';
+  view.dataset.calcId = id;
+  document.getElementById('calc-box').innerHTML = buildCalcHTML(id);
+  window.scrollTo(0,0);
+}
+
+function renderHome() {
+  const grid = document.getElementById('calc-grid');
+  grid.innerHTML = calcOrder.map(id => {
+    const c = L[currentLang].calc[id];
+    return `
+      <div class="calc-card" onclick="openCalc(${id})">
+        <h3>${c.name}</h3>
+        <p>${c.desc}</p>
+      </div>`;
+  }).join('');
+}
+
+/* ===================== UNIT HELPERS ===================== */
+function toKg(val, unit) { return unit === 'lb' ? val * 0.453592 : val; }
+function toCm(val, unit) { return unit === 'in' ? val * 2.54 : val; }
+function toLb(kg) { return kg / 0.453592; }
+
+/* ===================== BUILD CALCULATOR HTML ===================== */
+function buildCalcHTML(id) {
+  const c = L[currentLang].calc[id];
+  let form = '';
+  switch(id) {
+    case 1:  form = formRefeed(); break;
+    case 2:  form = formCutLength(); break;
+    case 4:  form = formCreatine(); break;
+    case 5:  form = formMacroBodyType(); break;
+    case 7:  form = formProteinPerMeal(); break;
+    case 14: form = formWeightLossPhase(); break;
+    case 19: form = formMaintenance(); break;
+    case 20: form = formBMR(); break;
+    case 23: form = formProtein(); break;
+    case 28: form = formGoalWeightDate(); break;
+    case 46: form = formStrengthStandards(); break;
+    case 49: form = formBodyFat(); break;
+    case 53: form = formMuscleMass(); break;
+    case 54: form = formBMI(); break;
+    case 55: form = formIdealWeight(); break;
+    case 60: form = formMaxHR(); break;
+    case 63: form = formVO2(); break;
+    case 82: form = formWeightTrend(); break;
+    case 109: form = formTDEEMacro(); break;
+    case 110: form = formWaterIntake(); break;
+    case 111: form = formWHtR(); break;
+    case 112: form = formRPE(); break;
+    case 113: form = formHRZone(); break;
+    case 114: form = formCooper(); break;
+    case 115: form = formRaceTime(); break;
+    case 116: form = formIntervalWalk(); break;
+    case 117: form = formIdealProtein(); break;
+    case 118: form = formFoodCalc(); break;
+    case 119: form = formCarbLoad(); break;
+    case 120: form = formPrePost(); break;
+    case 121: form = formFiber(); break;
+    case 122: form = formCaffeine(); break;
+    case 123: form = formTrainDayCarb(); break;
+    case 124: form = formElectrolyte(); break;
+    case 125: form = formMakingWeight(); break;
+    case 126: form = formOmega3(); break;
+  }
+  return `
+    <h2>${c.name}</h2>
+    <p class="desc">${c.desc}</p>
+    ${form}
+    <button class="btn-calc" onclick="runCalc(${id})">${t('calculate')}</button>
+    <div class="results" id="results"></div>
+  `;
+}
+
+/* ========== FORM BUILDERS ========== */
+function genderSelect() {
+  return `
+    <div class="form-group">
+      <label>${t('gender')}</label>
+      <select id="gender">
+        <option value="male">${t('male')}</option>
+        <option value="female">${t('female')}</option>
+      </select>
+    </div>`;
+}
+
+function weightInput(id='weight') {
+  return `
+    <div class="form-group">
+      <label>${t('weight')}</label>
+      <div class="unit-row">
+        <input type="number" id="${id}" step="0.1" placeholder="70" />
+        <select id="${id}-unit">
+          <option value="kg">${t('kg')}</option>
+          <option value="lb">${t('lb')}</option>
+        </select>
+      </div>
+    </div>`;
+}
+
+function heightInput(id='height') {
+  return `
+    <div class="form-group">
+      <label>${t('height')}</label>
+      <div class="unit-row">
+        <input type="number" id="${id}" step="0.1" placeholder="170" />
+        <select id="${id}-unit">
+          <option value="cm">${t('cm')}</option>
+          <option value="in">${t('in')}</option>
+        </select>
+      </div>
+    </div>`;
+}
+
+function activitySelect() {
+  const acts = currentLang === 'id' ? [
+    ['1.2','Sedentary (hampir tidak olahraga)'],
+    ['1.375','Light (1-3x/minggu)'],
+    ['1.55','Moderate (3-5x/minggu)'],
+    ['1.725','Active (6-7x/minggu)'],
+    ['1.9','Very Active (2x sehari / atlet)']
+  ] : [
+    ['1.2','Sedentary (little or no exercise)'],
+    ['1.375','Light (1-3 days/week)'],
+    ['1.55','Moderate (3-5 days/week)'],
+    ['1.725','Active (6-7 days/week)'],
+    ['1.9','Very Active (2x/day / athlete)']
+  ];
+  return `
+    <div class="form-group full">
+      <label>${t('activity')}</label>
+      <select id="activity">
+        ${acts.map(([v,l]) => `<option value="${v}">${l}</option>`).join('')}
+      </select>
+    </div>`;
+}
+
+function formBMR() {
+  return `<div class="form-grid">
+    ${genderSelect()}
+    <div class="form-group"><label>${t('age')}</label><input type="number" id="age" placeholder="30" /></div>
+    ${weightInput()}
+    ${heightInput()}
+  </div>`;
+}
+
+function formMaintenance() {
+  return `<div class="form-grid">
+    ${genderSelect()}
+    <div class="form-group"><label>${t('age')}</label><input type="number" id="age" placeholder="30" /></div>
+    ${weightInput()}
+    ${heightInput()}
+    ${activitySelect()}
+  </div>`;
+}
+
+function formProtein() {
+  const goals = currentLang === 'id' ? [
+    ['1.6','Maintenance / Sedentary'],
+    ['1.8','Endurance / Fat Loss'],
+    ['2.0','Muscle Gain'],
+    ['2.2','Intense Training / Lean Bulk']
+  ] : [
+    ['1.6','Maintenance / Sedentary'],
+    ['1.8','Endurance / Fat Loss'],
+    ['2.0','Muscle Gain'],
+    ['2.2','Intense Training / Lean Bulk']
+  ];
+  return `<div class="form-grid">
+    ${weightInput()}
+    <div class="form-group">
+      <label>${t('goal')}</label>
+      <select id="goal">
+        ${goals.map(([v,l]) => `<option value="${v}">${l} (${v}g/kg)</option>`).join('')}
+      </select>
+    </div>
+  </div>`;
+}
+
+function formCreatine() {
+  return `<div class="form-grid">${weightInput()}</div>
+  <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">
+    ${currentLang==='id' ? 'Loading phase: 0.3 g/kg selama 5-7 hari. Maintenance: 3-5 g/hari.' : 'Loading phase: 0.3 g/kg for 5-7 days. Maintenance: 3-5 g/day.'}
+  </p>`;
+}
+
+function formProteinPerMeal() {
+  const goals = currentLang === 'id' ? [
+    ['1.6','Maintenance'],
+    ['1.8','Fat Loss'],
+    ['2.0','Muscle Gain'],
+    ['2.2','Intense']
+  ] : [
+    ['1.6','Maintenance'],
+    ['1.8','Fat Loss'],
+    ['2.0','Muscle Gain'],
+    ['2.2','Intense']
+  ];
+  return `<div class="form-grid">
+    ${weightInput()}
+    <div class="form-group">
+      <label>${currentLang==='id'?'Jumlah Meal per Hari':'Meals per Day'}</label>
+      <input type="number" id="meals" value="4" min="2" max="8" />
+    </div>
+    <div class="form-group full">
+      <label>${t('goal')}</label>
+      <select id="goal">
+        ${goals.map(([v,l]) => `<option value="${v}">${l} (${v}g/kg)</option>`).join('')}
+      </select>
+    </div>
+  </div>`;
+}
+
+function formMacroBodyType() {
+  const types = currentLang === 'id' ? [
+    ['ecto','Ectomorph (kurus, susah naik berat)'],
+    ['meso','Mesomorph (atletis, mudah membentuk otot)'],
+    ['endo','Endomorph (mudah naik lemak)']
+  ] : [
+    ['ecto','Ectomorph (hardgainer, lean)'],
+    ['meso','Mesomorph (athletic build)'],
+    ['endo','Endomorph (easy fat gain)']
+  ];
+  const goals = currentLang === 'id' ? [
+    ['cut','Cut / Fat Loss'],
+    ['maintain','Maintain'],
+    ['bulk','Bulk / Muscle Gain']
+  ] : [
+    ['cut','Cut / Fat Loss'],
+    ['maintain','Maintain'],
+    ['bulk','Bulk / Muscle Gain']
+  ];
+  return `<div class="form-grid">
+    ${genderSelect()}
+    <div class="form-group"><label>${t('age')}</label><input type="number" id="age" placeholder="30" /></div>
+    ${weightInput()}
+    ${heightInput()}
+    ${activitySelect()}
+    <div class="form-group">
+      <label>${currentLang==='id'?'Tipe Tubuh':'Body Type'}</label>
+      <select id="bodytype">${types.map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select>
+    </div>
+    <div class="form-group">
+      <label>${t('goal')}</label>
+      <select id="goal">${goals.map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select>
+    </div>
+  </div>`;
+}
+
+function formGoalWeightDate() {
+  return `<div class="form-grid">
+    ${weightInput('current')}
+    <div class="form-group">
+      <label>${currentLang==='id'?'Berat Target':'Goal Weight'}</label>
+      <div class="unit-row">
+        <input type="number" id="goal-weight" step="0.1" placeholder="65" />
+        <select id="goal-weight-unit"><option value="kg">kg</option><option value="lb">lb</option></select>
+      </div>
+    </div>
+    <div class="form-group full">
+      <label>${currentLang==='id'?'Laju Penurunan per Minggu':'Weekly Rate'}</label>
+      <select id="rate">
+        <option value="0.25">0.25 kg / 0.5 lb</option>
+        <option value="0.5" selected>0.5 kg / 1 lb</option>
+        <option value="0.75">0.75 kg / 1.5 lb</option>
+        <option value="1">1 kg / 2 lb</option>
+      </select>
+    </div>
+  </div>`;
+}
+
+function formCutLength() {
+  return `<div class="form-grid">
+    ${weightInput()}
+    <div class="form-group">
+      <label>${currentLang==='id'?'Body Fat Saat Ini (%)':'Current Body Fat (%)'}</label>
+      <input type="number" id="bf-current" step="0.1" placeholder="20" />
+    </div>
+    <div class="form-group">
+      <label>${currentLang==='id'?'Body Fat Target (%)':'Target Body Fat (%)'}</label>
+      <input type="number" id="bf-target" step="0.1" placeholder="12" />
+    </div>
+    <div class="form-group">
+      <label>${currentLang==='id'?'Laju Penurunan BF per Minggu (%)':'Weekly BF Loss Rate (%)'}</label>
+      <select id="rate">
+        <option value="0.5">0.5% (konservatif)</option>
+        <option value="0.7" selected>0.7% (standar)</option>
+        <option value="1.0">1.0% (agresif)</option>
+      </select>
+    </div>
+  </div>`;
+}
+
+function formRefeed() {
+  return `<div class="form-grid">
+    <div class="form-group">
+      <label>${currentLang==='id'?'Kalori Maintenance':'Maintenance Calories'}</label>
+      <input type="number" id="maint" placeholder="2500" />
+    </div>
+    <div class="form-group">
+      <label>${currentLang==='id'?'Kalori Deficit Saat Ini':'Current Deficit Calories'}</label>
+      <input type="number" id="deficit" placeholder="2000" />
+    </div>
+    <div class="form-group">
+      <label>${currentLang==='id'?'Minggu Dieting':'Weeks Dieting'}</label>
+      <input type="number" id="weeks" placeholder="6" min="1" />
+    </div>
+    ${weightInput()}
+  </div>`;
+}
+
+function formWeightLossPhase() {
+  return `<div class="form-grid">
+    ${genderSelect()}
+    <div class="form-group"><label>${t('age')}</label><input type="number" id="age" placeholder="30" /></div>
+    ${weightInput('current')}
+    ${heightInput()}
+    <div class="form-group">
+      <label>${currentLang==='id'?'Berat Target':'Goal Weight'}</label>
+      <div class="unit-row">
+        <input type="number" id="goal-weight" step="0.1" placeholder="65" />
+        <select id="goal-weight-unit"><option value="kg">kg</option><option value="lb">lb</option></select>
+      </div>
+    </div>
+    ${activitySelect()}
+    <div class="form-group">
+      <label>${currentLang==='id'?'Laju per Minggu (kg)':'Weekly Rate (kg)'}</label>
+      <select id="rate">
+        <option value="0.4">0.4 kg</option>
+        <option value="0.5" selected>0.5 kg</option>
+        <option value="0.6">0.6 kg</option>
+        <option value="0.75">0.75 kg</option>
+      </select>
+    </div>
+  </div>`;
+}
+
+function formBMI() {
+  return `<div class="form-grid">${weightInput()}${heightInput()}</div>`;
+}
+
+function formIdealWeight() {
+  return `<div class="form-grid">${genderSelect()}${heightInput()}</div>`;
+}
+
+function formBodyFat() {
+  return `<div class="form-grid">
+    ${genderSelect()}
+    ${heightInput()}
+    <div class="form-group">
+      <label>${currentLang==='id'?'Lingkar Leher (cm/in)':'Neck Circumference'}</label>
+      <div class="unit-row">
+        <input type="number" id="neck" step="0.1" placeholder="38" />
+        <select id="neck-unit"><option value="cm">cm</option><option value="in">in</option></select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>${currentLang==='id'?'Lingkar Pinggang (cm/in)':'Waist Circumference'}</label>
+      <div class="unit-row">
+        <input type="number" id="waist" step="0.1" placeholder="80" />
+        <select id="waist-unit"><option value="cm">cm</option><option value="in">in</option></select>
+      </div>
+    </div>
+    <div class="form-group" id="hip-group" style="display:none">
+      <label>${currentLang==='id'?'Lingkar Pinggul (cm/in)':'Hip Circumference'}</label>
+      <div class="unit-row">
+        <input type="number" id="hip" step="0.1" placeholder="95" />
+        <select id="hip-unit"><option value="cm">cm</option><option value="in">in</option></select>
+      </div>
+    </div>
+  </div>
+  <script>
+    document.getElementById('gender').addEventListener('change', function() {
+      document.getElementById('hip-group').style.display = this.value === 'female' ? 'block' : 'none';
+    });
+  <\/script>`;
+}
+
+function formMuscleMass() {
+  return `<div class="form-grid">
+    ${genderSelect()}
+    ${weightInput()}
+    ${heightInput()}
+    <div class="form-group">
+      <label>${currentLang==='id'?'Lingkar Lengan Atas (cm)':'Upper Arm Circumference (cm)'}</label>
+      <input type="number" id="arm" step="0.1" placeholder="32" />
+    </div>
+    <div class="form-group">
+      <label>${currentLang==='id'?'Lingkar Paha (cm)':'Thigh Circumference (cm)'}</label>
+      <input type="number" id="thigh" step="0.1" placeholder="55" />
+    </div>
+    <div class="form-group">
+      <label>${currentLang==='id'?'Lingkar Betis (cm)':'Calf Circumference (cm)'}</label>
+      <input type="number" id="calf" step="0.1" placeholder="36" />
+    </div>
+  </div>`;
+}
+
+function formMaxHR() {
+  return `<div class="form-grid">
+    <div class="form-group full"><label>${t('age')}</label><input type="number" id="age" placeholder="30" /></div>
+  </div>`;
+}
+
+function formVO2() {
+  const methods = currentLang === 'id' ? [
+    ['cooper','Cooper Test (12 menit lari)'],
+    ['resting','Estimasi dari Resting HR'],
+    ['age','Estimasi sederhana berdasarkan usia']
+  ] : [
+    ['cooper','Cooper Test (12-min run)'],
+    ['resting','Estimate from Resting HR'],
+    ['age','Simple age-based estimate']
+  ];
+  return `<div class="form-grid">
+    ${genderSelect()}
+    <div class="form-group"><label>${t('age')}</label><input type="number" id="age" placeholder="30" /></div>
+    ${weightInput()}
+    <div class="form-group full">
+      <label>${currentLang==='id'?'Metode':'Method'}</label>
+      <select id="method" onchange="toggleVO2Fields()">
+        ${methods.map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}
+      </select>
+    </div>
+    <div class="form-group full" id="cooper-fields">
+      <label>${currentLang==='id'?'Jarak 12 menit (meter)':'12-min Distance (meters)'}</label>
+      <input type="number" id="distance" placeholder="2400" />
+    </div>
+    <div class="form-group full" id="resting-fields" style="display:none">
+      <label>${currentLang==='id'?'Resting Heart Rate (bpm)':'Resting Heart Rate (bpm)'}</label>
+      <input type="number" id="rhr" placeholder="60" />
+    </div>
+  </div>`;
+}
+
+function toggleVO2Fields() {
+  const m = document.getElementById('method').value;
+  document.getElementById('cooper-fields').style.display = m === 'cooper' ? 'block' : 'none';
+  document.getElementById('resting-fields').style.display = m === 'resting' ? 'block' : 'none';
+}
+
+function formStrengthStandards() {
+  const lifts = currentLang === 'id' ? [
+    ['bench','Bench Press'],
+    ['squat','Squat'],
+    ['deadlift','Deadlift'],
+    ['ohp','Overhead Press']
+  ] : [
+    ['bench','Bench Press'],
+    ['squat','Squat'],
+    ['deadlift','Deadlift'],
+    ['ohp','Overhead Press']
+  ];
+  return `<div class="form-grid">
+    ${genderSelect()}
+    ${weightInput('bw')}
+    <div class="form-group">
+      <label>${currentLang==='id'?'Lift':'Lift'}</label>
+      <select id="lift">${lifts.map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select>
+    </div>
+    <div class="form-group">
+      <label>${currentLang==='id'?'Berat yang Diangkat':'Weight Lifted'}</label>
+      <div class="unit-row">
+        <input type="number" id="lifted" step="0.5" placeholder="100" />
+        <select id="lifted-unit"><option value="kg">kg</option><option value="lb">lb</option></select>
+      </div>
+    </div>
+  </div>`;
+}
+
+function formWeightTrend() {
+  return `<div class="form-grid">
+    <div class="form-group full">
+      <label>${currentLang==='id'?'Data Berat Badan (satu per baris, dari terlama ke terbaru)':'Weight Data (one per line, oldest to newest)'}</label>
+      <textarea id="weights" placeholder="72.5&#10;72.2&#10;71.8&#10;72.0&#10;71.5&#10;71.3"></textarea>
+    </div>
+    <div class="form-group">
+      <label>${currentLang==='id'?'Unit':'Unit'}</label>
+      <select id="unit"><option value="kg">kg</option><option value="lb">lb</option></select>
+    </div>
+    <div class="form-group">
+      <label>${currentLang==='id'?'Target Mingguan (opsional)':'Weekly Target (optional)'}</label>
+      <input type="number" id="target-rate" step="0.1" placeholder="-0.5" />
+    </div>
+  </div>`;
+}
+
+/* ===================== CALCULATION LOGIC ===================== */
+function runCalc(id) {
+  const res = document.getElementById('results');
+  let html = '';
+  try {
+    switch(id) {
+      case 20: html = calcBMR(); break;
+      case 19: html = calcMaintenance(); break;
+      case 23: html = calcProtein(); break;
+      case 4:  html = calcCreatine(); break;
+      case 7:  html = calcProteinPerMeal(); break;
+      case 5:  html = calcMacroBodyType(); break;
+      case 28: html = calcGoalWeightDate(); break;
+      case 2:  html = calcCutLength(); break;
+      case 1:  html = calcRefeed(); break;
+      case 14: html = calcWeightLossPhase(); break;
+      case 54: html = calcBMI(); break;
+      case 55: html = calcIdealWeight(); break;
+      case 49: html = calcBodyFat(); break;
+      case 53: html = calcMuscleMass(); break;
+      case 60: html = calcMaxHR(); break;
+      case 63: html = calcVO2(); break;
+      case 46: html = calcStrengthStandards(); break;
+      case 82: html = calcWeightTrend(); break;
+      case 109: html = calcTDEEMacro(); break;
+      case 110: html = calcWaterIntake(); break;
+      case 111: html = calcWHtR(); break;
+      case 112: html = calcRPE(); break;
+      case 113: html = calcHRZone(); break;
+      case 114: html = calcCooper(); break;
+      case 115: html = calcRaceTime(); break;
+      case 116: html = calcIntervalWalk(); break;
+      case 117: html = calcIdealProtein(); break;
+      case 118: html = calcFoodNutrition(); break;
+      case 119: html = calcCarbLoad(); break;
+      case 120: html = calcPrePost(); break;
+      case 121: html = calcFiber(); break;
+      case 122: html = calcCaffeine(); break;
+      case 123: html = calcTrainDayCarb(); break;
+      case 124: html = calcElectrolyte(); break;
+      case 125: html = calcMakingWeight(); break;
+      case 126: html = calcOmega3(); break;
+    }
+  } catch(e) {
+    html = `<p style="color:var(--danger)">${currentLang==='id'?'Mohon isi semua data dengan benar.':'Please fill all fields correctly.'}</p>`;
+  }
+  res.innerHTML = html;
+  res.classList.add('show');
+}
+
+function resultHeader() {
+  return `<div class="result-title">${t('results')}</div>`;
+}
+
+function calcBMR() {
+  const gender = document.getElementById('gender').value;
+  const age = +document.getElementById('age').value;
+  const w = toKg(+document.getElementById('weight').value, document.getElementById('weight-unit').value);
+  const h = toCm(+document.getElementById('height').value, document.getElementById('height-unit').value);
+  if (!age || !w || !h) throw 0;
+  const bmr = gender === 'male'
+    ? (10*w + 6.25*h - 5*age + 5)
+    : (10*w + 6.25*h - 5*age - 161);
+  return resultHeader() + `
+    <div class="result-grid">
+      <div class="result-item highlight">
+        <div class="value">${Math.round(bmr)}</div>
+        <div class="label">BMR (kcal/day)</div>
+      </div>
+    </div>
+    <div class="result-note">
+      ${currentLang==='id'
+        ? 'BMR adalah kalori yang dibutuhkan tubuh hanya untuk fungsi dasar (istirahat total). Formula: Mifflin-St Jeor.'
+        : 'BMR is the calories your body needs at complete rest. Formula: Mifflin-St Jeor.'}
+    </div>`;
+}
+
+function calcMaintenance() {
+  const gender = document.getElementById('gender').value;
+  const age = +document.getElementById('age').value;
+  const w = toKg(+document.getElementById('weight').value, document.getElementById('weight-unit').value);
+  const h = toCm(+document.getElementById('height').value, document.getElementById('height-unit').value);
+  const act = +document.getElementById('activity').value;
+  if (!age || !w || !h) throw 0;
+  const bmr = gender === 'male' ? (10*w + 6.25*h - 5*age + 5) : (10*w + 6.25*h - 5*age - 161);
+  const tdee = Math.round(bmr * act);
+  return resultHeader() + `
+    <div class="result-grid">
+      <div class="result-item"><div class="value">${Math.round(bmr)}</div><div class="label">BMR</div></div>
+      <div class="result-item highlight"><div class="value">${tdee}</div><div class="label">TDEE / Maintenance</div></div>
+    </div>
+    <div class="result-note">
+      ${currentLang==='id'
+        ? 'Ini adalah estimasi kalori agar berat badan tetap stabil. Sesuaikan ±100-200 kcal berdasarkan respons tubuh.'
+        : 'This is an estimate to keep weight stable. Adjust ±100-200 kcal based on real-world response.'}
+    </div>`;
+}
+
+function calcProtein() {
+  const w = toKg(+document.getElementById('weight').value, document.getElementById('weight-unit').value);
+  const g = +document.getElementById('goal').value;
+  if (!w) throw 0;
+  const total = Math.round(w * g);
+  return resultHeader() + `
+    <div class="result-grid">
+      <div class="result-item highlight"><div class="value">${total} g</div><div class="label">${currentLang==='id'?'Protein Harian':'Daily Protein'}</div></div>
+      <div class="result-item"><div class="value">${g} g/kg</div><div class="label">Multiplier</div></div>
+    </div>`;
+}
+
+function calcCreatine() {
+  const w = toKg(+document.getElementById('weight').value, document.getElementById('weight-unit').value);
+  if (!w) throw 0;
+  const loading = Math.round(w * 0.3 * 10) / 10;
+  const loadingPerDose = Math.round((loading / 4) * 10) / 10;
+  return resultHeader() + `
+    <div class="result-grid">
+      <div class="result-item highlight"><div class="value">${loading} g</div><div class="label">${currentLang==='id'?'Loading / hari (5-7 hari)':'Loading / day (5-7 days)'}</div></div>
+      <div class="result-item"><div class="value">${loadingPerDose} g × 4</div><div class="label">${currentLang==='id'?'Dosis per takaran':'Per dose'}</div></div>
+      <div class="result-item"><div class="value">3–5 g</div><div class="label">${currentLang==='id'?'Maintenance harian':'Daily Maintenance'}</div></div>
+    </div>
+    <div class="result-note">
+      ${currentLang==='id'
+        ? 'Setelah loading, lanjutkan 3-5 g setiap hari. Tidak wajib loading; bisa langsung 3-5 g/hari (saturasi lebih lambat ~3-4 minggu).'
+        : 'After loading continue with 3-5 g daily. Loading is optional; you can start directly with 3-5 g/day (slower saturation ~3-4 weeks).'}
+    </div>`;
+}
+
+function calcProteinPerMeal() {
+  const w = toKg(+document.getElementById('weight').value, document.getElementById('weight-unit').value);
+  const meals = +document.getElementById('meals').value;
+  const g = +document.getElementById('goal').value;
+  if (!w || !meals) throw 0;
+  const total = Math.round(w * g);
+  const per = Math.round(total / meals);
+  return resultHeader() + `
+    <div class="result-grid">
+      <div class="result-item highlight"><div class="value">${per} g</div><div class="label">${currentLang==='id'?'Protein / Meal':'Protein / Meal'}</div></div>
+      <div class="result-item"><div class="value">${total} g</div><div class="label">${currentLang==='id'?'Total Harian':'Daily Total'}</div></div>
+      <div class="result-item"><div class="value">${meals}</div><div class="label">Meals</div></div>
+    </div>
+    <div class="result-note">
+      ${currentLang==='id'
+        ? 'Idealnya 20-40 g protein per meal untuk maksimal muscle protein synthesis.'
+        : 'Ideal range is roughly 20-40 g protein per meal for optimal muscle protein synthesis.'}
+    </div>`;
+}
+
+function calcMacroBodyType() {
+  const gender = document.getElementById('gender').value;
+  const age = +document.getElementById('age').value;
+  const w = toKg(+document.getElementById('weight').value, document.getElementById('weight-unit').value);
+  const h = toCm(+document.getElementById('height').value, document.getElementById('height-unit').value);
+  const act = +document.getElementById('activity').value;
+  const type = document.getElementById('bodytype').value;
+  const goal = document.getElementById('goal').value;
+  if (!age || !w || !h) throw 0;
+  const bmr = gender === 'male' ? (10*w + 6.25*h - 5*age + 5) : (10*w + 6.25*h - 5*age - 161);
+  let tdee = Math.round(bmr * act);
+  // Adjust calories by goal
+  if (goal === 'cut') tdee = Math.round(tdee * 0.8);
+  if (goal === 'bulk') tdee = Math.round(tdee * 1.12);
+  // Macro ratios by body type + goal
+  let pPct, cPct, fPct;
+  if (type === 'ecto') {
+    if (goal === 'cut') { pPct=0.35; cPct=0.40; fPct=0.25; }
+    else if (goal === 'bulk') { pPct=0.25; cPct=0.50; fPct=0.25; }
+    else { pPct=0.30; cPct=0.45; fPct=0.25; }
+  } else if (type === 'meso') {
+    if (goal === 'cut') { pPct=0.40; cPct=0.30; fPct=0.30; }
+    else if (goal === 'bulk') { pPct=0.30; cPct=0.40; fPct=0.30; }
+    else { pPct=0.30; cPct=0.40; fPct=0.30; }
+  } else { // endo
+    if (goal === 'cut') { pPct=0.40; cPct=0.25; fPct=0.35; }
+    else if (goal === 'bulk') { pPct=0.30; cPct=0.35; fPct=0.35; }
+    else { pPct=0.35; cPct=0.30; fPct=0.35; }
+  }
+  const protein = Math.round((tdee * pPct) / 4);
+  const carbs = Math.round((tdee * cPct) / 4);
+  const fat = Math.round((tdee * fPct) / 9);
+  return resultHeader() + `
+    <div class="result-grid">
+      <div class="result-item highlight"><div class="value">${tdee}</div><div class="label">Calories</div></div>
+      <div class="result-item"><div class="value">${protein} g</div><div class="label">Protein</div></div>
+      <div class="result-item"><div class="value">${carbs} g</div><div class="label">Carbs</div></div>
+      <div class="result-item"><div class="value">${fat} g</div><div class="label">Fat</div></div>
+    </div>
+    <div class="result-note">
+      ${currentLang==='id'
+        ? `Rasio: Protein ${Math.round(pPct*100)}% · Karbo ${Math.round(cPct*100)}% · Fat ${Math.round(fPct*100)}%. Sesuaikan berdasarkan respons tubuh.`
+        : `Ratio: Protein ${Math.round(pPct*100)}% · Carbs ${Math.round(cPct*100)}% · Fat ${Math.round(fPct*100)}%. Adjust based on response.`}
+    </div>`;
+}
+
+function calcGoalWeightDate() {
+  const curr = toKg(+document.getElementById('current').value, document.getElementById('current-unit').value);
+  const goal = toKg(+document.getElementById('goal-weight').value, document.getElementById('goal-weight-unit').value);
+  const rate = +document.getElementById('rate').value;
+  if (!curr || !goal || rate <= 0) throw 0;
+  const diff = Math.abs(curr - goal);
+  const weeks = Math.ceil(diff / rate);
+  const days = weeks * 7;
+  const date = new Date();
+  date.setDate(date.getDate() + days);
+  const deficit = Math.round(rate * 7700 / 7); // approx kcal/day
+  const isLoss = curr > goal;
+  return resultHeader() + `
+    <div class="result-grid">
+      <div class="result-item highlight"><div class="value">${weeks}</div><div class="label">${currentLang==='id'?'Minggu':'Weeks'}</div></div>
+      <div class="result-item"><div class="value">${days}</div><div class="label">${currentLang==='id'?'Hari':'Days'}</div></div>
+      <div class="result-item"><div class="value">${date.toLocaleDateString(currentLang==='id'?'id-ID':'en-GB')}</div><div class="label">${currentLang==='id'?'Estimasi Tanggal':'Est. Date'}</div></div>
+      <div class="result-item"><div class="value">${isLoss ? '−' : '+'}${deficit}</div><div class="label">kcal / day</div></div>
+    </div>
+    <div class="result-note">
+      ${currentLang==='id'
+        ? `Untuk ${isLoss?'menurunkan':'menaikkan'} ${diff.toFixed(1)} kg dengan laju ${rate} kg/minggu dibutuhkan deficit/surplus sekitar ${deficit} kcal/hari.`
+        : `To ${isLoss?'lose':'gain'} ${diff.toFixed(1)} kg at ${rate} kg/week requires roughly ${deficit} kcal/day ${isLoss?'deficit':'surplus'}.`}
+    </div>`;
+}
+
+function calcCutLength() {
+  const w = toKg(+document.getElementById('weight').value, document.getElementById('weight-unit').value);
+  const bfC = +document.getElementById('bf-current').value;
+  const bfT = +document.getElementById('bf-target').value;
+  const rate = +document.getElementById('rate').value;
+  if (!w || !bfC || !bfT || bfC <= bfT) throw 0;
+  const fatToLose = w * (bfC - bfT) / 100;
+  const weeks = Math.ceil((bfC - bfT) / rate);
+  const dietBreaks = Math.floor(weeks / 8); // every ~6-8 weeks
+  return resultHeader() + `
+    <div class="result-grid">
+      <div class="result-item highlight"><div class="value">${weeks}</div><div class="label">${currentLang==='id'?'Minggu Cut':'Weeks of Cut'}</div></div>
+      <div class="result-item"><div class="value">${fatToLose.toFixed(1)} kg</div><div class="label">${currentLang==='id'?'Lemak yang Harus Hilang':'Fat to Lose'}</div></div>
+      <div class="result-item"><div class="value">${dietBreaks}</div><div class="label">${currentLang==='id'?'Diet Break (est.)':'Diet Breaks (est.)'}</div></div>
+    </div>
+    <div class="result-note">
+      ${currentLang==='id'
+        ? `Disarankan diet break 1-2 minggu setiap 6-8 minggu cut untuk menjaga metabolisme & kepatuhan.`
+        : `Recommended: 1-2 week diet break every 6-8 weeks of cutting to protect metabolism and adherence.`}
+    </div>`;
+}
+
+function calcRefeed() {
+  const maint = +document.getElementById('maint').value;
+  const deficit = +document.getElementById('deficit').value;
+  const weeks = +document.getElementById('weeks').value;
+  const w = toKg(+document.getElementById('weight').value, document.getElementById('weight-unit').value);
+  if (!maint || !deficit || !weeks || !w) throw 0;
+  // Simple logic: refeed closer to maintenance, high carb
+  const refeedCal = Math.round(maint * 0.95 + (maint - deficit) * 0.3);
+  const carbs = Math.round((refeedCal * 0.55) / 4); // 55% carbs
+  const protein = Math.round(w * 2.0);
+  const fat = Math.round((refeedCal - protein*4 - carbs*4) / 9);
+  return resultHeader() + `
+    <div class="result-grid">
+      <div class="result-item highlight"><div class="value">${refeedCal}</div><div class="label">${currentLang==='id'?'Kalori Refeed':'Refeed Calories'}</div></div>
+      <div class="result-item"><div class="value">${carbs} g</div><div class="label">Carbs</div></div>
+      <div class="result-item"><div class="value">${protein} g</div><div class="label">Protein</div></div>
+      <div class="result-item"><div class="value">${Math.max(fat,30)} g</div><div class="label">Fat</div></div>
+    </div>
+    <div class="result-note">
+      ${currentLang==='id'
+        ? `Setelah ${weeks} minggu dieting, refeed 1 hari (atau 1-2 kali/minggu) membantu leptin & kepatuhan. Fokus karbohidrat tinggi.`
+        : `After ${weeks} weeks of dieting, a refeed day (or 1-2×/week) helps leptin and adherence. Keep carbs high.`}
+    </div>`;
+}
+
+function calcWeightLossPhase() {
+  const gender = document.getElementById('gender').value;
+  const age = +document.getElementById('age').value;
+  const curr = toKg(+document.getElementById('current').value, document.getElementById('current-unit').value);
+  const h = toCm(+document.getElementById('height').value, document.getElementById('height-unit').value);
+  const goal = toKg(+document.getElementById('goal-weight').value, document.getElementById('goal-weight-unit').value);
+  const act = +document.getElementById('activity').value;
+  const rate = +document.getElementById('rate').value;
+  if (!age || !curr || !h || !goal || curr <= goal) throw 0;
+  const bmr0 = gender === 'male' ? (10*curr + 6.25*h - 5*age + 5) : (10*curr + 6.25*h - 5*age - 161);
+  const totalLoss = curr - goal;
+  const phases = [];
+  let w = curr;
+  let week = 0;
+  while (w > goal + 0.1) {
+    const bmr = gender === 'male' ? (10*w + 6.25*h - 5*age + 5) : (10*w + 6.25*h - 5*age - 161);
+    const tdee = Math.round(bmr * act);
+    const phaseLoss = Math.min(rate * 4, w - goal); // 4-week phase
+    const weeksThis = Math.ceil(phaseLoss / rate);
+    const targetCal = Math.round(tdee - (rate * 7700 / 7));
+    phases.push({
+      from: w.toFixed(1),
+      to: (w - phaseLoss).toFixed(1),
+      weeks: weeksThis,
+      cal: targetCal,
+      tdee
+    });
+    w -= phaseLoss;
+    week += weeksThis;
+    if (phases.length > 8) break; // safety
+  }
+  let table = `<table class="result-table"><thead><tr>
+    <th>${currentLang==='id'?'Fase':'Phase'}</th>
+    <th>${currentLang==='id'?'Berat':'Weight'}</th>
+    <th>${currentLang==='id'?'Minggu':'Weeks'}</th>
+    <th>Target kcal</th>
+  </tr></thead><tbody>`;
+  phases.forEach((p,i) => {
+    table += `<tr><td>${i+1}</td><td>${p.from} → ${p.to} kg</td><td>${p.weeks}</td><td>${p.cal}</td></tr>`;
+  });
+  table += `</tbody></table>`;
+  return resultHeader() + `
+    <div class="result-grid">
+      <div class="result-item highlight"><div class="value">${week}</div><div class="label">${currentLang==='id'?'Total Minggu':'Total Weeks'}</div></div>
+      <div class="result-item"><div class="value">${totalLoss.toFixed(1)} kg</div><div class="label">${currentLang==='id'?'Total Turun':'Total Loss'}</div></div>
+      <div class="result-item"><div class="value">${phases.length}</div><div class="label">${currentLang==='id'?'Jumlah Fase':'Phases'}</div></div>
+    </div>
+    ${table}
+    <div class="result-note">
+      ${currentLang==='id'
+        ? 'Setiap fase ~4 minggu. Target kalori turun seiring berat badan turun (TDEE menurun).'
+        : 'Each phase ~4 weeks. Calorie target drops as bodyweight (and TDEE) decreases.'}
+    </div>`;
+}
+
+function calcBMI() {
+  const w = toKg(+document.getElementById('weight').value, document.getElementById('weight-unit').value);
+  const h = toCm(+document.getElementById('height').value, document.getElementById('height-unit').value) / 100;
+  if (!w || !h) throw 0;
+  const bmi = w / (h * h);
+  let cat, badge;
+  if (bmi < 18.5) { cat = currentLang==='id'?'Kurus':'Underweight'; badge='badge-blue'; }
+  else if (bmi < 25) { cat = currentLang==='id'?'Normal':'Normal'; badge='badge-green'; }
+  else if (bmi < 30) { cat = currentLang==='id'?'Overweight':'Overweight'; badge='badge-yellow'; }
+  else { cat = currentLang==='id'?'Obesitas':'Obese'; badge='badge-red'; }
+  return resultHeader() + `
+    <div class="result-grid">
+      <div class="result-item highlight"><div class="value">${bmi.toFixed(1)}</div><div class="label">BMI</div></div>
+      <div class="result-item"><div class="value"><span class="badge ${badge}">${cat}</span></div><div class="label">${currentLang==='id'?'Kategori':'Category'}</div></div>
+    </div>
+    <div class="result-note">
+      ${currentLang==='id'
+        ? 'BMI tidak membedakan otot vs lemak. Atlet berotot sering "overweight" padahal sehat. Gunakan bersama body fat %.'
+        : 'BMI does not distinguish muscle from fat. Muscular athletes are often classified as overweight despite being healthy. Use with body-fat %. '}
+    </div>`;
+}
+
+function calcIdealWeight() {
+  const gender = document.getElementById('gender').value;
+  const h = toCm(+document.getElementById('height').value, document.getElementById('height-unit').value);
+  if (!h) throw 0;
+  const inches = h / 2.54;
+  const over5 = inches - 60;
+  let devine, robinson, miller, hamwi;
+  if (gender === 'male') {
+    devine = 50 + 2.3 * over5;
+    robinson = 52 + 1.9 * over5;
+    miller = 56.2 + 1.41 * over5;
+    hamwi = 48 + 2.7 * over5;
+  } else {
+    devine = 45.5 + 2.3 * over5;
+    robinson = 49 + 1.7 * over5;
+    miller = 53.1 + 1.36 * over5;
+    hamwi = 45.5 + 2.2 * over5;
+  }
+  const avg = (devine + robinson + miller + hamwi) / 4;
+  return resultHeader() + `
+    <div class="result-grid">
+      <div class="result-item highlight"><div class="value">${avg.toFixed(1)} kg</div><div class="label">${currentLang==='id'?'Rata-rata':'Average'}</div></div>
+      <div class="result-item"><div class="value">${devine.toFixed(1)}</div><div class="label">Devine</div></div>
+      <div class="result-item"><div class="value">${robinson.toFixed(1)}</div><div class="label">Robinson</div></div>
+      <div class="result-item"><div class="value">${miller.toFixed(1)}</div><div class="label">Miller</div></div>
+      <div class="result-item"><div class="value">${hamwi.toFixed(1)}</div><div class="label">Hamwi</div></div>
+    </div>
+    <div class="result-note">
+      ${currentLang==='id'
+        ? 'Ini adalah estimasi "ideal" berdasarkan tinggi. Ideal sebenarnya sangat individual (komposisi tubuh, preferensi, performa).'
+        : 'These are height-based "ideal" estimates. True ideal is highly individual (body composition, preference, performance).'}
+    </div>`;
+}
+
+function calcBodyFat() {
+  const gender = document.getElementById('gender').value;
+  const h = toCm(+document.getElementById('height').value, document.getElementById('height-unit').value);
+  const neck = toCm(+document.getElementById('neck').value, document.getElementById('neck-unit').value);
+  const waist = toCm(+document.getElementById('waist').value, document.getElementById('waist-unit').value);
+  let bf;
+  if (gender === 'male') {
+    if (!h || !neck || !waist) throw 0;
+    bf = 495 / (1.0324 - 0.19077 * Math.log10(waist - neck) + 0.15456 * Math.log10(h)) - 450;
+  } else {
+    const hip = toCm(+document.getElementById('hip').value, document.getElementById('hip-unit').value);
+    if (!h || !neck || !waist || !hip) throw 0;
+    bf = 495 / (1.29579 - 0.35004 * Math.log10(waist + hip - neck) + 0.22100 * Math.log10(h)) - 450;
+  }
+  bf = Math.max(3, Math.min(60, bf));
+  let cat, badge;
+  if (gender === 'male') {
+    if (bf < 6) { cat='Essential'; badge='badge-blue'; }
+    else if (bf < 14) { cat='Athletic'; badge='badge-green'; }
+    else if (bf < 18) { cat='Fitness'; badge='badge-green'; }
+    else if (bf < 25) { cat='Average'; badge='badge-yellow'; }
+    else { cat='Obese'; badge='badge-red'; }
+  } else {
+    if (bf < 14) { cat='Essential'; badge='badge-blue'; }
+    else if (bf < 21) { cat='Athletic'; badge='badge-green'; }
+    else if (bf < 25) { cat='Fitness'; badge='badge-green'; }
+    else if (bf < 32) { cat='Average'; badge='badge-yellow'; }
+    else { cat='Obese'; badge='badge-red'; }
+  }
+  return resultHeader() + `
+    <div class="result-grid">
+      <div class="result-item highlight"><div class="value">${bf.toFixed(1)}%</div><div class="label">Body Fat</div></div>
+      <div class="result-item"><div class="value"><span class="badge ${badge}">${cat}</span></div><div class="label">${currentLang==='id'?'Kategori':'Category'}</div></div>
+    </div>
+    <div class="result-note">
+      ${currentLang==='id'
+        ? 'Metode US Navy (circumference). Akurasi ±3%. Ukur leher di bawah jakun, pinggang di pusar (pria) / tersempit, pinggul terlebar (wanita).'
+        : 'US Navy circumference method. Accuracy ±3%. Measure neck below Adam’s apple, waist at navel (men) / narrowest, hips at widest (women).'}
+    </div>`;
+}
+
+function calcMuscleMass() {
+  // Lee 2000 simplified using available inputs (height, weight, gender + limb circ as proxy)
+  // Actual Lee uses more precise anthropometrics. We'll use a practical approximation.
+  const gender = document.getElementById('gender').value;
+  const w = toKg(+document.getElementById('weight').value, document.getElementById('weight-unit').value);
+  const h = toCm(+document.getElementById('height').value, document.getElementById('height-unit').value) / 100;
+  const arm = +document.getElementById('arm').value;
+  const thigh = +document.getElementById('thigh').value;
+  const calf = +document.getElementById('calf').value;
+  if (!w || !h || !arm || !thigh || !calf) throw 0;
+  // Lee et al. 2000 (simplified practical version)
+  // SMM (kg) ≈ Height(m) × (0.00744×CAG² + 0.00088×CTG² + 0.00441×CCG²) + 2.4×sex − 0.048×age + race + 7.8
+  // We don't have age/race precisely here, use a practical estimate from limb circumferences.
+  const sex = gender === 'male' ? 1 : 0;
+  // Corrected arm/thigh/calf girth rough (without skinfold we approximate)
+  const smm = h * (0.00744 * arm*arm + 0.00088 * thigh*thigh + 0.00441 * calf*calf) + 2.4 * sex + 7.8;
+  const smmPct = (smm / w) * 100;
+  return resultHeader() + `
+    <div class="result-grid">
+      <div class="result-item highlight"><div class="value">${smm.toFixed(1)} kg</div><div class="label">${currentLang==='id'?'Muscle Mass':'Skeletal Muscle Mass'}</div></div>
+      <div class="result-item"><div class="value">${smmPct.toFixed(1)}%</div><div class="label">% of Body Weight</div></div>
+      <div class="result-item"><div class="value">${toLb(smm).toFixed(1)} lb</div><div class="label">in lb</div></div>
+    </div>
+    <div class="result-note">
+      ${currentLang==='id'
+        ? 'Estimasi berdasarkan formula Lee 2000 (dimodifikasi). Ukur lingkar di bagian terbesar otot (lengan, paha, betis).'
+        : 'Estimate based on Lee 2000 formula (practical adaptation). Measure at the largest part of the muscle (arm, thigh, calf).'}
+    </div>`;
+}
+
+function calcMaxHR() {
+  const age = +document.getElementById('age').value;
+  if (!age || age < 10 || age > 100) throw 0;
+  const classic = 220 - age;
+  const tanaka = Math.round(208 - 0.7 * age);
+  const gellish = Math.round(207 - 0.7 * age);
+  return resultHeader() + `
+    <div class="result-grid">
+      <div class="result-item"><div class="value">${classic}</div><div class="label">220 − age</div></div>
+      <div class="result-item highlight"><div class="value">${tanaka}</div><div class="label">Tanaka</div></div>
+      <div class="result-item"><div class="value">${gellish}</div><div class="label">Gellish</div></div>
+    </div>
+    <div class="result-note">
+      ${currentLang==='id'
+        ? 'Formula Tanaka (208 − 0.7×usia) umumnya lebih akurat daripada 220−usia. Gunakan sebagai estimasi; HRmax aktual paling akurat diuji di lab.'
+        : 'Tanaka formula (208 − 0.7×age) is generally more accurate than 220−age. Use as estimate; true HRmax is best measured in a lab.'}
+    </div>`;
+}
+
+function calcVO2() {
+  const gender = document.getElementById('gender').value;
+  const age = +document.getElementById('age').value;
+  const method = document.getElementById('method').value;
+  let vo2;
+  if (method === 'cooper') {
+    const dist = +document.getElementById('distance').value; // meters
+    if (!dist) throw 0;
+    vo2 = (dist - 504.9) / 44.73;
+  } else if (method === 'resting') {
+    const rhr = +document.getElementById('rhr').value;
+    if (!age || !rhr) throw 0;
+    // Uth–Sørensen–Overgaard–Pedersen estimation
+    vo2 = 15.3 * ((220 - age) / rhr);
+  } else {
+    // Simple age/sex estimate (very rough)
+    if (!age) throw 0;
+    vo2 = gender === 'male' ? (60 - 0.55 * age) : (48 - 0.37 * age);
+  }
+  vo2 = Math.max(15, Math.min(90, vo2));
+  let rating, badge;
+  // Simplified ACSM-ish rating for adults
+  if (vo2 >= 50) { rating = currentLang==='id'?'Sangat Baik / Elite':'Excellent / Elite'; badge='badge-green'; }
+  else if (vo2 >= 40) { rating = currentLang==='id'?'Baik':'Good'; badge='badge-green'; }
+  else if (vo2 >= 30) { rating = currentLang==='id'?'Rata-rata':'Average'; badge='badge-yellow'; }
+  else { rating = currentLang==='id'?'Di Bawah Rata-rata':'Below Average'; badge='badge-red'; }
+  return resultHeader() + `
+    <div class="result-grid">
+      <div class="result-item highlight"><div class="value">${vo2.toFixed(1)}</div><div class="label">VO₂ max (ml/kg/min)</div></div>
+      <div class="result-item"><div class="value"><span class="badge ${badge}">${rating}</span></div><div class="label">${currentLang==='id'?'Rating':'Rating'}</div></div>
+    </div>
+    <div class="result-note">
+      ${currentLang==='id'
+        ? 'VO₂ max mengukur kapasitas aerobik. Cooper test paling praktis di lapangan. Hasil adalah estimasi.'
+        : 'VO₂ max measures aerobic capacity. Cooper test is the most practical field method. Results are estimates.'}
+    </div>`;
+}
+
+function calcStrengthStandards() {
+  const gender = document.getElementById('gender').value;
+  const bw = toKg(+document.getElementById('bw').value, document.getElementById('bw-unit').value);
+  const lift = document.getElementById('lift').value;
+  const lifted = toKg(+document.getElementById('lifted').value, document.getElementById('lifted-unit').value);
+  if (!bw || !lifted) throw 0;
+  // Approximate standards (kg) relative to bodyweight – simplified from common strength standards
+  // Format: [beginner, novice, intermediate, advanced, elite] as multiplier of BW
+  const standards = {
+    male: {
+      bench:    [0.5, 0.75, 1.0, 1.5, 2.0],
+      squat:    [0.75, 1.25, 1.5, 2.25, 2.75],
+      deadlift: [1.0, 1.5, 2.0, 2.75, 3.25],
+      ohp:      [0.35, 0.5, 0.75, 1.0, 1.25]
+    },
+    female: {
+      bench:    [0.25, 0.4, 0.7, 1.0, 1.3],
+      squat:    [0.5, 0.75, 1.25, 1.75, 2.25],
+      deadlift: [0.75, 1.0, 1.5, 2.0, 2.5],
+      ohp:      [0.2, 0.3, 0.5, 0.7, 0.9]
+    }
+  };
+  const mults = standards[gender][lift];
+  const ratio = lifted / bw;
+  const levels = currentLang === 'id'
+    ? ['Untrained', 'Novice', 'Intermediate', 'Advanced', 'Elite']
+    : ['Untrained', 'Novice', 'Intermediate', 'Advanced', 'Elite'];
+  let level = levels[0];
+  let badge = 'badge-blue';
+  for (let i = mults.length - 1; i >= 0; i--) {
+    if (ratio >= mults[i]) {
+      level = levels[i];
+      badge = i >= 3 ? 'badge-green' : (i >= 2 ? 'badge-yellow' : 'badge-blue');
+      break;
+    }
+  }
+  const nextIdx = Math.min(levels.indexOf(level) + 1, levels.length - 1);
+  const nextTarget = (mults[nextIdx] * bw).toFixed(1);
+  return resultHeader() + `
+    <div class="result-grid">
+      <div class="result-item highlight"><div class="value"><span class="badge ${badge}">${level}</span></div><div class="label">${currentLang==='id'?'Level':'Level'}</div></div>
+      <div class="result-item"><div class="value">${ratio.toFixed(2)}×</div><div class="label">${currentLang==='id'?'× Bodyweight':'× Bodyweight'}</div></div>
+      <div class="result-item"><div class="value">${nextTarget} kg</div><div class="label">${currentLang==='id'?'Target Level Berikutnya':'Next Level Target'}</div></div>
+    </div>
+    <div class="result-note">
+      ${currentLang==='id'
+        ? 'Standar relatif terhadap bodyweight. Ini adalah estimasi umum; standar kompetisi powerlifting lebih spesifik per weight class.'
+        : 'Standards relative to bodyweight. These are general estimates; competitive powerlifting standards are more specific by weight class.'}
+    </div>`;
+}
+
+function calcWeightTrend() {
+  const raw = document.getElementById('weights').value.trim();
+  const unit = document.getElementById('unit').value;
+  const targetRate = parseFloat(document.getElementById('target-rate').value) || null;
+  if (!raw) throw 0;
+  const weights = raw.split(/[\n,;]+/).map(s => parseFloat(s.trim())).filter(n => !isNaN(n));
+  if (weights.length < 3) throw 0;
+  const n = weights.length;
+  // Simple linear regression slope (per entry, assume ~daily or every few days)
+  let sumX = 0, sumY = 0, sumXY = 0, sumX2 = 0;
+  for (let i = 0; i < n; i++) {
+    sumX += i;
+    sumY += weights[i];
+    sumXY += i * weights[i];
+    sumX2 += i * i;
+  }
+  const slope = (n * sumXY - sumX * sumY) / (n * sumX2 - sumX * sumX); // per entry
+  const avg = sumY / n;
+  const first = weights[0];
+  const last = weights[n-1];
+  const totalChange = last - first;
+  // Estimate weekly rate assuming entries are roughly every 1-2 days → rough weekly
+  const weeklyEst = slope * 7; // very rough if daily
+  // Noise band: standard deviation
+  const mean = avg;
+  const variance = weights.reduce((a,b) => a + (b-mean)**2, 0) / n;
+  const sd = Math.sqrt(variance);
+  let status, badge, advice;
+  if (Math.abs(slope) < sd * 0.15) {
+    status = currentLang==='id' ? 'Noise / Stabil' : 'Noise / Stable';
+    badge = 'badge-blue';
+    advice = currentLang==='id'
+      ? 'Perubahan masih dalam noise. Tunggu data lebih banyak sebelum mengubah diet.'
+      : 'Change is still within noise. Wait for more data before adjusting diet.';
+  } else if (slope < -0.05) {
+    status = currentLang==='id' ? 'Turun (On Track)' : 'Losing (On Track)';
+    badge = 'badge-green';
+    advice = currentLang==='id'
+      ? 'Tren penurunan terdeteksi. Pertahankan jika sesuai target.'
+      : 'Downward trend detected. Maintain if matching your target.';
+  } else if (slope > 0.05) {
+    status = currentLang==='id' ? 'Naik' : 'Gaining';
+    badge = 'badge-yellow';
+    advice = currentLang==='id'
+      ? 'Tren kenaikan. Jika sedang cut, periksa adherence atau naikan deficit sedikit.'
+      : 'Upward trend. If cutting, check adherence or increase deficit slightly.';
+  } else {
+    status = currentLang==='id' ? 'Stabil' : 'Stable';
+    badge = 'badge-blue';
+    advice = currentLang==='id' ? 'Berat relatif stabil.' : 'Weight is relatively stable.';
+  }
+  if (targetRate !== null) {
+    if (Math.abs(weeklyEst - targetRate) < 0.15) {
+      advice += currentLang==='id' ? ' Sesuai target mingguan.' : ' Matching weekly target.';
+    }
+  }
+  return resultHeader() + `
+    <div class="result-grid">
+      <div class="result-item highlight"><div class="value"><span class="badge ${badge}">${status}</span></div><div class="label">${currentLang==='id'?'Status Tren':'Trend Status'}</div></div>
+      <div class="result-item"><div class="value">${totalChange > 0 ? '+' : ''}${totalChange.toFixed(2)} ${unit}</div><div class="label">${currentLang==='id'?'Perubahan Total':'Total Change'}</div></div>
+      <div class="result-item"><div class="value">${avg.toFixed(2)} ${unit}</div><div class="label">${currentLang==='id'?'Rata-rata':'Average'}</div></div>
+      <div class="result-item"><div class="value">${sd.toFixed(2)}</div><div class="label">SD (noise)</div></div>
+    </div>
+    <div class="result-note">${advice}</div>`;
+}
+
+/* ========== NEW FORMS (109-113) ========== */
+function formTDEEMacro() {
+  const goals = currentLang === 'id' ? [
+    ['cut','Cut / Fat Loss (−20%)'],
+    ['maintain','Maintain'],
+    ['bulk','Bulk / Muscle Gain (+12%)']
+  ] : [
+    ['cut','Cut / Fat Loss (−20%)'],
+    ['maintain','Maintain'],
+    ['bulk','Bulk / Muscle Gain (+12%)']
+  ];
+  return `<div class="form-grid">
+    ${genderSelect()}
+    <div class="form-group"><label>${t('age')}</label><input type="number" id="age" placeholder="30" /></div>
+    ${weightInput()}
+    ${heightInput()}
+    ${activitySelect()}
+    <div class="form-group full">
+      <label>${t('goal')}</label>
+      <select id="goal">${goals.map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select>
+    </div>
+  </div>`;
+}
+
+function formWaterIntake() {
+  return `<div class="form-grid">
+    ${weightInput()}
+    <div class="form-group">
+      <label>${currentLang==='id'?'Durasi Olahraga (menit/hari)':'Exercise Duration (min/day)'}</label>
+      <input type="number" id="exercise-min" placeholder="45" value="0" />
+    </div>
+    <div class="form-group full">
+      <label>${currentLang==='id'?'Iklim / Kondisi':'Climate / Condition'}</label>
+      <select id="climate">
+        <option value="1.0">${currentLang==='id'?'Normal':'Normal'}</option>
+        <option value="1.15">${currentLang==='id'?'Panas / Lembab':'Hot / Humid'}</option>
+        <option value="1.1">${currentLang==='id'?'Dingin':'Cold'}</option>
+      </select>
+    </div>
+  </div>`;
+}
+
+function formWHtR() {
+  return `<div class="form-grid">
+    ${heightInput()}
+    <div class="form-group">
+      <label>${currentLang==='id'?'Lingkar Pinggang':'Waist Circumference'}</label>
+      <div class="unit-row">
+        <input type="number" id="waist" step="0.1" placeholder="80" />
+        <select id="waist-unit"><option value="cm">cm</option><option value="in">in</option></select>
+      </div>
+    </div>
+  </div>`;
+}
+
+function formRPE() {
+  return `<div class="form-grid">
+    <div class="form-group">
+      <label>RPE (1–10)</label>
+      <input type="number" id="rpe" min="1" max="10" step="0.5" placeholder="8" />
+    </div>
+    <div class="form-group">
+      <label>${currentLang==='id'?'Reps yang Dilakukan':'Reps Performed'}</label>
+      <input type="number" id="reps" min="1" max="20" placeholder="5" />
+    </div>
+    <div class="form-group full">
+      <label>${currentLang==='id'?'Berat yang Diangkat (opsional, untuk working weight)':'Weight Lifted (optional, for working weight)'}</label>
+      <div class="unit-row">
+        <input type="number" id="lifted" step="0.5" placeholder="100" />
+        <select id="lifted-unit"><option value="kg">kg</option><option value="lb">lb</option></select>
+      </div>
+    </div>
+    <div class="form-group full">
+      <label>1RM ${currentLang==='id'?'(opsional, jika sudah tahu)':'(optional, if known)'}</label>
+      <div class="unit-row">
+        <input type="number" id="orm" step="0.5" placeholder="" />
+        <select id="orm-unit"><option value="kg">kg</option><option value="lb">lb</option></select>
+      </div>
+    </div>
+  </div>`;
+}
+
+function formHRZone() {
+  return `<div class="form-grid">
+    <div class="form-group">
+      <label>${t('age')}</label>
+      <input type="number" id="age" placeholder="30" />
+    </div>
+    <div class="form-group">
+      <label>${currentLang==='id'?'Resting HR (opsional)':'Resting HR (optional)'}</label>
+      <input type="number" id="rhr" placeholder="60" />
+    </div>
+    <div class="form-group full">
+      <label>${currentLang==='id'?'Formula HRmax':'HRmax Formula'}</label>
+      <select id="hr-formula">
+        <option value="tanaka">Tanaka (208 − 0.7×age)</option>
+        <option value="classic">220 − age</option>
+        <option value="gellish">Gellish (207 − 0.7×age)</option>
+      </select>
+    </div>
+  </div>`;
+}
+
+/* ========== NEW CALCS (109-113) ========== */
+function calcTDEEMacro() {
+  const gender = document.getElementById('gender').value;
+  const age = +document.getElementById('age').value;
+  const w = toKg(+document.getElementById('weight').value, document.getElementById('weight-unit').value);
+  const h = toCm(+document.getElementById('height').value, document.getElementById('height-unit').value);
+  const act = +document.getElementById('activity').value;
+  const goal = document.getElementById('goal').value;
+  if (!age || !w || !h) throw 0;
+  const bmr = gender === 'male' ? (10*w + 6.25*h - 5*age + 5) : (10*w + 6.25*h - 5*age - 161);
+  let tdee = Math.round(bmr * act);
+  let target = tdee;
+  if (goal === 'cut') target = Math.round(tdee * 0.80);
+  if (goal === 'bulk') target = Math.round(tdee * 1.12);
+  // Standard macro split by goal
+  let pG, cPct, fPct;
+  if (goal === 'cut') { pG = 2.2; cPct = 0.30; fPct = 0.30; }
+  else if (goal === 'bulk') { pG = 1.8; cPct = 0.45; fPct = 0.25; }
+  else { pG = 1.8; cPct = 0.40; fPct = 0.30; }
+  const protein = Math.round(w * pG);
+  const fat = Math.round((target * fPct) / 9);
+  const carbs = Math.round((target - protein*4 - fat*9) / 4);
+  return resultHeader() + `
+    <div class="result-grid">
+      <div class="result-item"><div class="value">${Math.round(bmr)}</div><div class="label">BMR</div></div>
+      <div class="result-item"><div class="value">${tdee}</div><div class="label">TDEE</div></div>
+      <div class="result-item highlight"><div class="value">${target}</div><div class="label">${currentLang==='id'?'Target Kalori':'Target Calories'}</div></div>
+      <div class="result-item"><div class="value">${protein} g</div><div class="label">Protein</div></div>
+      <div class="result-item"><div class="value">${carbs} g</div><div class="label">Carbs</div></div>
+      <div class="result-item"><div class="value">${fat} g</div><div class="label">Fat</div></div>
+    </div>
+    <div class="result-note">
+      ${currentLang==='id'
+        ? 'Protein diprioritaskan (g/kg). Karbo & fat menyesuaikan sisa kalori. Sesuaikan ±100–200 kcal berdasarkan respons tubuh.'
+        : 'Protein is prioritized (g/kg). Carbs & fat fill remaining calories. Adjust ±100–200 kcal based on real response.'}
+    </div>`;
+}
+
+function calcWaterIntake() {
+  const w = toKg(+document.getElementById('weight').value, document.getElementById('weight-unit').value);
+  const mins = +document.getElementById('exercise-min').value || 0;
+  const climate = +document.getElementById('climate').value;
+  if (!w) throw 0;
+  // Base: 35 ml/kg + 12 ml per minute of exercise
+  let ml = (w * 35 + mins * 12) * climate;
+  const liters = (ml / 1000).toFixed(2);
+  const flOz = (ml / 29.5735).toFixed(0);
+  const glasses = Math.round(ml / 250);
+  return resultHeader() + `
+    <div class="result-grid">
+      <div class="result-item highlight"><div class="value">${liters} L</div><div class="label">${currentLang==='id'?'Target Harian':'Daily Target'}</div></div>
+      <div class="result-item"><div class="value">${flOz} fl oz</div><div class="label">US fl oz</div></div>
+      <div class="result-item"><div class="value">±${glasses}</div><div class="label">${currentLang==='id'?'Gelas (250 ml)':'Glasses (250 ml)'}</div></div>
+    </div>
+    <div class="result-note">
+      ${currentLang==='id'
+        ? 'Rumus: 35 ml/kg + 12 ml per menit olahraga, disesuaikan iklim. Minum lebih banyak jika berkeringat deras atau di ketinggian.'
+        : 'Formula: 35 ml/kg + 12 ml per minute of exercise, adjusted for climate. Drink more if sweating heavily or at altitude.'}
+    </div>`;
+}
+
+function calcWHtR() {
+  const h = toCm(+document.getElementById('height').value, document.getElementById('height-unit').value);
+  const waist = toCm(+document.getElementById('waist').value, document.getElementById('waist-unit').value);
+  if (!h || !waist) throw 0;
+  const ratio = waist / h;
+  let risk, badge;
+  if (ratio < 0.40) { risk = currentLang==='id'?'Terlalu Kurus':'Underweight risk'; badge='badge-blue'; }
+  else if (ratio < 0.50) { risk = currentLang==='id'?'Sehat (Ideal)':'Healthy (Ideal)'; badge='badge-green'; }
+  else if (ratio < 0.60) { risk = currentLang==='id'?'Risiko Meningkat':'Increased Risk'; badge='badge-yellow'; }
+  else { risk = currentLang==='id'?'Risiko Tinggi':'High Risk'; badge='badge-red'; }
+  return resultHeader() + `
+    <div class="result-grid">
+      <div class="result-item highlight"><div class="value">${ratio.toFixed(3)}</div><div class="label">WHtR</div></div>
+      <div class="result-item"><div class="value"><span class="badge ${badge}">${risk}</span></div><div class="label">${currentLang==='id'?'Status':'Status'}</div></div>
+    </div>
+    <div class="result-note">
+      ${currentLang==='id'
+        ? 'Target ideal: pinggang < separuh tinggi badan (WHtR < 0.5). Lebih baik dari BMI sebagai prediktor risiko kesehatan.'
+        : 'Ideal target: waist < half your height (WHtR < 0.5). Better than BMI as a predictor of health risk.'}
+    </div>`;
+}
+
+function calcRPE() {
+  const rpe = +document.getElementById('rpe').value;
+  const reps = +document.getElementById('reps').value;
+  const liftedVal = document.getElementById('lifted').value;
+  const ormVal = document.getElementById('orm').value;
+  if (!rpe || !reps) throw 0;
+  // RIR = 10 - RPE
+  const rir = 10 - rpe;
+  // Approximate %1RM from RPE chart (common values)
+  // RPE 10 = 100%, RPE 9 ≈ 95-97%, RPE 8 ≈ 90-93%, etc. adjusted by reps
+  // Using a practical lookup approximation
+  const basePct = {
+    10: 1.00, 9.5: 0.98, 9: 0.96, 8.5: 0.94, 8: 0.92,
+    7.5: 0.89, 7: 0.86, 6.5: 0.84, 6: 0.82, 5: 0.78
+  };
+  let pct = basePct[rpe] || basePct[Math.round(rpe)] || 0.85;
+  // Adjust slightly for higher reps
+  if (reps >= 8) pct *= 0.97;
+  if (reps >= 12) pct *= 0.96;
+  pct = Math.min(1, Math.max(0.5, pct));
+  let html = resultHeader() + `
+    <div class="result-grid">
+      <div class="result-item highlight"><div class="value">${rir}</div><div class="label">RIR (Reps in Reserve)</div></div>
+      <div class="result-item"><div class="value">${(pct*100).toFixed(0)}%</div><div class="label">≈ %1RM</div></div>
+    </div>`;
+  if (liftedVal) {
+    const lifted = toKg(+liftedVal, document.getElementById('lifted-unit').value);
+    const est1rm = Math.round(lifted / pct);
+    html += `<div class="result-grid" style="margin-top:12px">
+      <div class="result-item"><div class="value">${est1rm} kg</div><div class="label">${currentLang==='id'?'Estimasi 1RM':'Estimated 1RM'}</div></div>
+      <div class="result-item"><div class="value">${toLb(est1rm).toFixed(1)} lb</div><div class="label">in lb</div></div>
+    </div>`;
+  }
+  if (ormVal) {
+    const orm = toKg(+ormVal, document.getElementById('orm-unit').value);
+    const working = Math.round(orm * pct);
+    html += `<div class="result-grid" style="margin-top:12px">
+      <div class="result-item highlight"><div class="value">${working} kg</div><div class="label">${currentLang==='id'?'Working Weight':'Working Weight'}</div></div>
+      <div class="result-item"><div class="value">${toLb(working).toFixed(1)} lb</div><div class="label">in lb</div></div>
+    </div>`;
+  }
+  html += `<div class="result-note">
+    ${currentLang==='id'
+      ? 'RPE 10 = gagal (0 RIR). RPE 8 ≈ 2 reps tersisa. Gunakan untuk mengatur intensitas tanpa selalu test 1RM.'
+      : 'RPE 10 = failure (0 RIR). RPE 8 ≈ 2 reps left. Use to regulate intensity without constantly testing 1RM.'}
+  </div>`;
+  return html;
+}
+
+function calcHRZone() {
+  const age = +document.getElementById('age').value;
+  const rhr = +document.getElementById('rhr').value || null;
+  const formula = document.getElementById('hr-formula').value;
+  if (!age) throw 0;
+  let hrmax;
+  if (formula === 'tanaka') hrmax = Math.round(208 - 0.7 * age);
+  else if (formula === 'gellish') hrmax = Math.round(207 - 0.7 * age);
+  else hrmax = 220 - age;
+  // Zones (% of HRmax) – classic 5-zone model
+  // Zone 1: 50-60%, Zone 2: 60-70%, Zone 3: 70-80%, Zone 4: 80-90%, Zone 5: 90-100%
+  const zones = [
+    { name: 'Zone 1', lo: 0.50, hi: 0.60, desc: currentLang==='id'?'Recovery / Sangat Ringan':'Recovery / Very Light' },
+    { name: 'Zone 2', lo: 0.60, hi: 0.70, desc: currentLang==='id'?'Aerobic Base / Fat Burn':'Aerobic Base / Fat Burn' },
+    { name: 'Zone 3', lo: 0.70, hi: 0.80, desc: currentLang==='id'?'Tempo / Aerobic':'Tempo / Aerobic' },
+    { name: 'Zone 4', lo: 0.80, hi: 0.90, desc: currentLang==='id'?'Threshold / Keras':'Threshold / Hard' },
+    { name: 'Zone 5', lo: 0.90, hi: 1.00, desc: currentLang==='id'?'VO₂ Max / Maksimal':'VO₂ Max / Maximal' }
+  ];
+  // If RHR provided, also show Karvonen (HRR) method for Zone 2 as bonus
+  let table = `<table class="result-table"><thead><tr>
+    <th>Zone</th><th>bpm</th><th>${currentLang==='id'?'Deskripsi':'Description'}</th>
+  </tr></thead><tbody>`;
+  zones.forEach(z => {
+    const lo = Math.round(hrmax * z.lo);
+    const hi = Math.round(hrmax * z.hi);
+    table += `<tr><td><strong>${z.name}</strong></td><td>${lo} – ${hi}</td><td>${z.desc}</td></tr>`;
+  });
+  table += `</tbody></table>`;
+  let karvonenNote = '';
+  if (rhr) {
+    const hrr = hrmax - rhr;
+    const z2lo = Math.round(rhr + hrr * 0.60);
+    const z2hi = Math.round(rhr + hrr * 0.70);
+    karvonenNote = `<div class="result-note" style="margin-top:12px">
+      ${currentLang==='id'
+        ? `Karvonen (HRR) Zone 2: <strong>${z2lo}–${z2hi} bpm</strong> (lebih akurat jika Resting HR diketahui).`
+        : `Karvonen (HRR) Zone 2: <strong>${z2lo}–${z2hi} bpm</strong> (more accurate when Resting HR is known).`}
+    </div>`;
+  }
+  return resultHeader() + `
+    <div class="result-grid">
+      <div class="result-item highlight"><div class="value">${hrmax}</div><div class="label">HRmax (bpm)</div></div>
+    </div>
+    ${table}
+    ${karvonenNote}
+    <div class="result-note">
+      ${currentLang==='id'
+        ? 'Zona berdasarkan % HRmax. Zone 2 paling penting untuk endurance & fat oxidation. Gunakan Tanaka sebagai default.'
+        : 'Zones based on % HRmax. Zone 2 is most important for endurance & fat oxidation. Tanaka is the recommended default.'}
+    </div>`;
+}
+
+/* ========== NEW FORMS (114-117) ========== */
+function formCooper() {
+  return `<div class="form-grid">
+    ${genderSelect()}
+    <div class="form-group"><label>${t('age')}</label><input type="number" id="age" placeholder="30" /></div>
+    <div class="form-group full">
+      <label>${currentLang==='id'?'Jarak 12 menit (meter)':'12-min Distance (meters)'}</label>
+      <input type="number" id="distance" placeholder="2400" />
+    </div>
+  </div>`;
+}
+
+function formRaceTime() {
+  return `<div class="form-grid">
+    <div class="form-group">
+      <label>${currentLang==='id'?'Jarak Race yang Sudah Dijalankan':'Recent Race Distance'}</label>
+      <select id="known-dist">
+        <option value="5">5K</option>
+        <option value="10">10K</option>
+        <option value="21.0975">Half Marathon</option>
+        <option value="42.195">Marathon</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>${currentLang==='id'?'Waktu (jam:menit:detik)':'Time (h:mm:ss)'}</label>
+      <input type="text" id="known-time" placeholder="0:25:00" />
+    </div>
+  </div>
+  <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">
+    ${currentLang==='id'?'Contoh: 0:25:00 untuk 25 menit, atau 1:45:30 untuk 1 jam 45 menit 30 detik.':'Example: 0:25:00 for 25 min, or 1:45:30 for 1h 45m 30s.'}
+  </p>`;
+}
+
+function formIntervalWalk() {
+  return `<div class="form-grid">
+    ${weightInput()}
+    <div class="form-group">
+      <label>${currentLang==='id'?'Protokol':'Protocol'}</label>
+      <select id="protocol" onchange="toggleWalkCustom()">
+        <option value="3-3">${currentLang==='id'?'Jepang 3-3 (3 menit cepat + 3 menit lambat)':'Japanese 3-3 (3 min fast + 3 min slow)'}</option>
+        <option value="custom">${currentLang==='id'?'Custom':'Custom'}</option>
+      </select>
+    </div>
+    <div class="form-group" id="custom-fast" style="display:none">
+      <label>${currentLang==='id'?'Menit Cepat':'Fast Minutes'}</label>
+      <input type="number" id="fast-min" value="3" min="1" />
+    </div>
+    <div class="form-group" id="custom-slow" style="display:none">
+      <label>${currentLang==='id'?'Menit Lambat':'Slow Minutes'}</label>
+      <input type="number" id="slow-min" value="3" min="1" />
+    </div>
+    <div class="form-group">
+      <label>${currentLang==='id'?'Jumlah Siklus':'Number of Cycles'}</label>
+      <input type="number" id="cycles" value="5" min="1" max="20" />
+    </div>
+    <div class="form-group">
+      <label>${currentLang==='id'?'Pace Cepat (menit/km)':'Fast Pace (min/km)'}</label>
+      <input type="number" id="fast-pace" step="0.1" value="7" placeholder="7" />
+    </div>
+    <div class="form-group">
+      <label>${currentLang==='id'?'Pace Lambat (menit/km)':'Slow Pace (min/km)'}</label>
+      <input type="number" id="slow-pace" step="0.1" value="12" placeholder="12" />
+    </div>
+  </div>`;
+}
+
+function toggleWalkCustom() {
+  const p = document.getElementById('protocol').value;
+  document.getElementById('custom-fast').style.display = p === 'custom' ? 'block' : 'none';
+  document.getElementById('custom-slow').style.display = p === 'custom' ? 'block' : 'none';
+}
+
+function formIdealProtein() {
+  return `<div class="form-grid">
+    ${weightInput()}
+    <div class="form-group full">
+      <label>${currentLang==='id'?'Tujuan Utama':'Primary Goal'}</label>
+      <select id="goal">
+        <option value="sedentary">${currentLang==='id'?'Sedentary / Umum':'Sedentary / General'}</option>
+        <option value="endurance">${currentLang==='id'?'Endurance / Kardio':'Endurance / Cardio'}</option>
+        <option value="fatloss">${currentLang==='id'?'Fat Loss / Cut':'Fat Loss / Cut'}</option>
+        <option value="muscle">${currentLang==='id'?'Muscle Gain / Hypertrophy':'Muscle Gain / Hypertrophy'}</option>
+        <option value="athlete">${currentLang==='id'?'Athlete / Intense Training':'Athlete / Intense Training'}</option>
+        <option value="elderly">${currentLang==='id'?'Lansia / Master':'Older Adult / Master'}</option>
+      </select>
+    </div>
+  </div>`;
+}
+
+/* ========== NEW CALCS (114-117) ========== */
+function calcCooper() {
+  const gender = document.getElementById('gender').value;
+  const age = +document.getElementById('age').value;
+  const dist = +document.getElementById('distance').value;
+  if (!dist || !age) throw 0;
+  const vo2 = (dist - 504.9) / 44.73;
+  // Pace min/km
+  const paceMin = (12 / (dist / 1000));
+  const paceMinFloor = Math.floor(paceMin);
+  const paceSec = Math.round((paceMin - paceMinFloor) * 60);
+  // Fitness rating by age/sex (simplified ACSM-ish)
+  let rating, badge;
+  const thresholds = gender === 'male'
+    ? { excellent: 55, good: 45, avg: 35 }
+    : { excellent: 50, good: 40, avg: 30 };
+  // age adjustment rough
+  const ageAdj = Math.max(0, (age - 20) * 0.3);
+  const adjVo2 = vo2 + ageAdj;
+  if (adjVo2 >= thresholds.excellent) { rating = currentLang==='id'?'Sangat Baik':'Excellent'; badge='badge-green'; }
+  else if (adjVo2 >= thresholds.good) { rating = currentLang==='id'?'Baik':'Good'; badge='badge-green'; }
+  else if (adjVo2 >= thresholds.avg) { rating = currentLang==='id'?'Rata-rata':'Average'; badge='badge-yellow'; }
+  else { rating = currentLang==='id'?'Di Bawah Rata-rata':'Below Average'; badge='badge-red'; }
+  return resultHeader() + `
+    <div class="result-grid">
+      <div class="result-item highlight"><div class="value">${vo2.toFixed(1)}</div><div class="label">VO₂ max</div></div>
+      <div class="result-item"><div class="value"><span class="badge ${badge}">${rating}</span></div><div class="label">${currentLang==='id'?'Rating':'Rating'}</div></div>
+      <div class="result-item"><div class="value">${paceMinFloor}:${String(paceSec).padStart(2,'0')}</div><div class="label">${currentLang==='id'?'Pace (min/km)':'Pace (min/km)'}</div></div>
+      <div class="result-item"><div class="value">${(dist/1000).toFixed(2)} km</div><div class="label">${currentLang==='id'?'Jarak':'Distance'}</div></div>
+    </div>
+    <div class="result-note">
+      ${currentLang==='id'
+        ? 'Cooper Test: lari sejauh mungkin dalam 12 menit. Formula: VO₂ = (jarak_m − 504.9) / 44.73. Lakukan di track datar.'
+        : 'Cooper Test: run as far as possible in 12 minutes. Formula: VO₂ = (distance_m − 504.9) / 44.73. Perform on flat track.'}
+    </div>`;
+}
+
+function parseTimeToSeconds(str) {
+  const parts = str.trim().split(':').map(Number);
+  if (parts.length === 3) return parts[0]*3600 + parts[1]*60 + parts[2];
+  if (parts.length === 2) return parts[0]*60 + parts[1];
+  if (parts.length === 1) return parts[0];
+  return 0;
+}
+
+function formatTime(sec) {
+  const h = Math.floor(sec / 3600);
+  const m = Math.floor((sec % 3600) / 60);
+  const s = Math.round(sec % 60);
+  if (h > 0) return `${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  return `${m}:${String(s).padStart(2,'0')}`;
+}
+
+function calcRaceTime() {
+  const knownDist = +document.getElementById('known-dist').value; // km
+  const timeStr = document.getElementById('known-time').value;
+  const knownSec = parseTimeToSeconds(timeStr);
+  if (!knownSec || knownSec < 60) throw 0;
+  // Riegel formula: T2 = T1 * (D2/D1)^1.06
+  const targets = [
+    { name: '5K', dist: 5 },
+    { name: '10K', dist: 10 },
+    { name: 'Half Marathon', dist: 21.0975 },
+    { name: 'Marathon', dist: 42.195 }
+  ];
+  let table = `<table class="result-table"><thead><tr>
+    <th>${currentLang==='id'?'Jarak':'Distance'}</th>
+    <th>${currentLang==='id'?'Prediksi Waktu':'Predicted Time'}</th>
+    <th>Pace</th>
+  </tr></thead><tbody>`;
+  targets.forEach(t => {
+    const predSec = knownSec * Math.pow(t.dist / knownDist, 1.06);
+    const paceSec = predSec / t.dist;
+    const paceStr = formatTime(paceSec);
+    table += `<tr><td><strong>${t.name}</strong></td><td>${formatTime(predSec)}</td><td>${paceStr} /km</td></tr>`;
+  });
+  table += `</tbody></table>`;
+  return resultHeader() + table + `
+    <div class="result-note">
+      ${currentLang==='id'
+        ? 'Formula Riegel: T₂ = T₁ × (D₂/D₁)^1.06. Prediksi paling akurat jika race acuan masih fresh (±4 minggu) dan kondisi mirip.'
+        : 'Riegel formula: T₂ = T₁ × (D₂/D₁)^1.06. Most accurate when the reference race is recent (±4 weeks) and conditions are similar.'}
+    </div>`;
+}
+
+function calcIntervalWalk() {
+  const w = toKg(+document.getElementById('weight').value, document.getElementById('weight-unit').value);
+  const protocol = document.getElementById('protocol').value;
+  const cycles = +document.getElementById('cycles').value;
+  const fastPace = +document.getElementById('fast-pace').value; // min/km
+  const slowPace = +document.getElementById('slow-pace').value;
+  let fastMin = 3, slowMin = 3;
+  if (protocol === 'custom') {
+    fastMin = +document.getElementById('fast-min').value || 3;
+    slowMin = +document.getElementById('slow-min').value || 3;
+  }
+  if (!w || !cycles || !fastPace || !slowPace) throw 0;
+  const totalFastMin = fastMin * cycles;
+  const totalSlowMin = slowMin * cycles;
+  const totalMin = totalFastMin + totalSlowMin;
+  // Distance
+  const fastDist = totalFastMin / fastPace; // km
+  const slowDist = totalSlowMin / slowPace;
+  const totalDist = fastDist + slowDist;
+  // Calories: walking MET ≈ 3.5 slow, 5.0 brisk (rough)
+  // kcal = MET * weight_kg * hours
+  const calFast = 5.0 * w * (totalFastMin / 60);
+  const calSlow = 3.5 * w * (totalSlowMin / 60);
+  const totalCal = Math.round(calFast + calSlow);
+  return resultHeader() + `
+    <div class="result-grid">
+      <div class="result-item highlight"><div class="value">${totalMin} min</div><div class="label">${currentLang==='id'?'Total Durasi':'Total Duration'}</div></div>
+      <div class="result-item"><div class="value">${totalDist.toFixed(2)} km</div><div class="label">${currentLang==='id'?'Total Jarak':'Total Distance'}</div></div>
+      <div class="result-item"><div class="value">${totalCal}</div><div class="label">${currentLang==='id'?'Estimasi Kalori':'Est. Calories'}</div></div>
+      <div class="result-item"><div class="value">${cycles}</div><div class="label">${currentLang==='id'?'Siklus':'Cycles'}</div></div>
+    </div>
+    <div class="result-note">
+      ${currentLang==='id'
+        ? `Protokol: ${fastMin} menit cepat + ${slowMin} menit lambat × ${cycles} siklus. Japanese Interval Walking terbukti meningkatkan kebugaran pada usia menengah–lanjut.`
+        : `Protocol: ${fastMin} min fast + ${slowMin} min slow × ${cycles} cycles. Japanese Interval Walking is proven to improve fitness in middle-aged and older adults.`}
+    </div>`;
+}
+
+function calcIdealProtein() {
+  const w = toKg(+document.getElementById('weight').value, document.getElementById('weight-unit').value);
+  const goal = document.getElementById('goal').value;
+  if (!w) throw 0;
+  const ranges = {
+    sedentary: { lo: 0.8, hi: 1.2, note: currentLang==='id'?'Cukup untuk orang tidak aktif. RDA minimum 0.8 g/kg.':'Adequate for inactive people. RDA minimum 0.8 g/kg.' },
+    endurance: { lo: 1.2, hi: 1.6, note: currentLang==='id'?'Mendukung recovery endurance & menjaga otot.':'Supports endurance recovery and muscle maintenance.' },
+    fatloss:   { lo: 1.6, hi: 2.2, note: currentLang==='id'?'Tinggi protein membantu mempertahankan otot saat defisit kalori.':'Higher protein helps preserve muscle in a calorie deficit.' },
+    muscle:    { lo: 1.6, hi: 2.2, note: currentLang==='id'?'Optimal untuk hipertrofi. Lebih dari 2.2 g/kg jarang memberi manfaat tambahan.':'Optimal for hypertrophy. Above 2.2 g/kg rarely adds benefit.' },
+    athlete:   { lo: 1.8, hi: 2.4, note: currentLang==='id'?'Atlet volume tinggi / strength. Perhatikan total kalori juga.':'High-volume / strength athletes. Watch total calories too.' },
+    elderly:   { lo: 1.2, hi: 1.6, note: currentLang==='id'?'Lansia butuh lebih tinggi untuk lawan sarcopenia.':'Older adults need more to combat sarcopenia.' }
+  };
+  const r = ranges[goal];
+  const loG = Math.round(w * r.lo);
+  const hiG = Math.round(w * r.hi);
+  const mid = Math.round(w * ((r.lo + r.hi) / 2));
+  return resultHeader() + `
+    <div class="result-grid">
+      <div class="result-item highlight"><div class="value">${loG}–${hiG} g</div><div class="label">${currentLang==='id'?'Rentang Harian':'Daily Range'}</div></div>
+      <div class="result-item"><div class="value">${mid} g</div><div class="label">${currentLang==='id'?'Target Tengah':'Mid Target'}</div></div>
+      <div class="result-item"><div class="value">${r.lo}–${r.hi}</div><div class="label">g / kg</div></div>
+    </div>
+    <div class="result-note">${r.note}</div>
+    <div class="result-note" style="margin-top:8px;border-left-color:var(--primary)">
+      ${currentLang==='id'
+        ? 'Sebar protein merata di 3–5 meal (≈20–40 g per meal) untuk maksimal muscle protein synthesis.'
+        : 'Spread protein evenly across 3–5 meals (≈20–40 g per meal) for maximal muscle protein synthesis.'}
+    </div>`;
+}
+
+/* ===================== FOOD NUTRITION DATABASE (per 100g) ===================== */
+const foodDB = [
+  // —— Karbohidrat / Grains ——
+  { key:'nasi_putih',   id:'Nasi Putih', en:'White Rice', kcal:130, p:2.7, c:28, f:0.3, cat:'carb' },
+  { key:'nasi_merah',   id:'Nasi Merah', en:'Brown Rice', kcal:123, p:2.7, c:26, f:1.0, cat:'carb' },
+  { key:'nasi_goreng',  id:'Nasi Goreng (1 porsi)', en:'Fried Rice (1 serving)', kcal:350, p:10, c:45, f:14, cat:'carb' },
+  { key:'mie_instan',   id:'Mie Instan (1 bungkus masak)', en:'Instant Noodles (1 pack cooked)', kcal:380, p:8, c:52, f:15, cat:'carb' },
+  { key:'mie_telur',    id:'Mie Telur (rebus)', en:'Egg Noodles (boiled)', kcal:138, p:4.5, c:25, f:2.1, cat:'carb' },
+  { key:'pasta',        id:'Pasta (masak)', en:'Pasta (cooked)', kcal:131, p:5, c:25, f:1.1, cat:'carb' },
+  { key:'oat',          id:'Oat / Oatmeal', en:'Oats', kcal:389, p:17, c:66, f:7, cat:'carb' },
+  { key:'roti_tawar',   id:'Roti Tawar Putih (1 iris)', en:'White Bread (1 slice)', kcal:70, p:2.5, c:13, f:1, cat:'carb' },
+  { key:'roti_gandum',  id:'Roti Gandum (1 iris)', en:'Whole Wheat Bread (1 slice)', kcal:80, p:4, c:14, f:1.1, cat:'carb' },
+  { key:'kentang',      id:'Kentang (rebus)', en:'Potato (boiled)', kcal:77, p:2, c:17, f:0.1, cat:'carb' },
+  { key:'ubi_jalar',    id:'Ubi Jalar', en:'Sweet Potato', kcal:86, p:1.6, c:20, f:0.1, cat:'carb' },
+  { key:'singkong',     id:'Singkong (rebus)', en:'Cassava (boiled)', kcal:160, p:1.4, c:38, f:0.3, cat:'carb' },
+  { key:'jagung',       id:'Jagung Manis', en:'Sweet Corn', kcal:86, p:3.2, c:19, f:1.2, cat:'carb' },
+  { key:'quinoa',       id:'Quinoa (masak)', en:'Quinoa (cooked)', kcal:120, p:4.4, c:21, f:1.9, cat:'carb' },
+  // —— Protein Hewani ——
+  { key:'dada_ayam',    id:'Dada Ayam (tanpa kulit)', en:'Chicken Breast (skinless)', kcal:165, p:31, c:0, f:3.6, cat:'meat' },
+  { key:'paha_ayam',    id:'Paha Ayam', en:'Chicken Thigh', kcal:209, p:26, c:0, f:10.9, cat:'meat' },
+  { key:'ayam_goreng',  id:'Ayam Goreng (1 potong sedang)', en:'Fried Chicken (1 medium piece)', kcal:280, p:22, c:8, f:18, cat:'meat' },
+  { key:'hati_ayam',    id:'Hati Ayam', en:'Chicken Liver', kcal:119, p:17, c:0.9, f:4.8, cat:'meat' },
+  { key:'daging_sapi',  id:'Daging Sapi (lean)', en:'Lean Beef', kcal:250, p:26, c:0, f:15, cat:'meat' },
+  { key:'daging_sapi_rendang', id:'Rendang Daging (1 porsi)', en:'Beef Rendang (1 serving)', kcal:320, p:22, c:6, f:24, cat:'meat' },
+  { key:'daging_kambing', id:'Daging Kambing', en:'Goat / Mutton', kcal:143, p:27, c:0, f:3.5, cat:'meat' },
+  { key:'daging_babi',  id:'Daging Babi (lean)', en:'Lean Pork', kcal:242, p:27, c:0, f:14, cat:'meat' },
+  { key:'bakso',        id:'Bakso Sapi (5 butir)', en:'Beef Meatballs (5 pcs)', kcal:180, p:12, c:10, f:10, cat:'meat' },
+  { key:'sosis',        id:'Sosis Ayam (1 batang)', en:'Chicken Sausage (1 stick)', kcal:90, p:6, c:3, f:6, cat:'meat' },
+  { key:'ikan_tuna',    id:'Ikan Tuna', en:'Tuna', kcal:132, p:28, c:0, f:1.3, cat:'fish' },
+  { key:'ikan_salmon',  id:'Ikan Salmon', en:'Salmon', kcal:208, p:20, c:0, f:13, cat:'fish' },
+  { key:'ikan_lele',    id:'Ikan Lele', en:'Catfish', kcal:105, p:18, c:0, f:2.9, cat:'fish' },
+  { key:'ikan_bandeng', id:'Ikan Bandeng', en:'Milkfish', kcal:129, p:20, c:0, f:4.8, cat:'fish' },
+  { key:'ikan_tongkol', id:'Ikan Tongkol', en:'Skipjack Tuna', kcal:130, p:28, c:0, f:1.5, cat:'fish' },
+  { key:'ikan_kembung', id:'Ikan Kembung', en:'Mackerel', kcal:158, p:20, c:0, f:8, cat:'fish' },
+  { key:'udang',        id:'Udang', en:'Shrimp', kcal:99, p:24, c:0.2, f:0.3, cat:'fish' },
+  { key:'cumi',         id:'Cumi-cumi', en:'Squid', kcal:92, p:16, c:3, f:1.4, cat:'fish' },
+  { key:'telur_utuh',   id:'Telur Ayam Utuh (1 butir ≈50g)', en:'Whole Egg (1 large ≈50g)', kcal:78, p:6.5, c:0.6, f:5.3, cat:'egg' },
+  { key:'putih_telur',  id:'Putih Telur (1 butir)', en:'Egg White (1 large)', kcal:17, p:3.6, c:0.2, f:0.1, cat:'egg' },
+  { key:'telur_bebek',  id:'Telur Bebek (1 butir)', en:'Duck Egg (1 large)', kcal:130, p:9, c:1, f:10, cat:'egg' },
+  // —— Protein Nabati ——
+  { key:'tahu',         id:'Tahu', en:'Tofu', kcal:76, p:8, c:1.9, f:4.8, cat:'plant' },
+  { key:'tempe',        id:'Tempe', en:'Tempeh', kcal:193, p:19, c:9.4, f:11, cat:'plant' },
+  { key:'edamame',      id:'Edamame', en:'Edamame', kcal:122, p:11, c:10, f:5, cat:'plant' },
+  { key:'kacang_tanah', id:'Kacang Tanah', en:'Peanuts', kcal:567, p:26, c:16, f:49, cat:'plant' },
+  { key:'kacang_hijau', id:'Kacang Hijau (rebus)', en:'Mung Beans (boiled)', kcal:105, p:7, c:19, f:0.4, cat:'plant' },
+  { key:'kacang_merah', id:'Kacang Merah (rebus)', en:'Kidney Beans (boiled)', kcal:127, p:8.7, c:23, f:0.5, cat:'plant' },
+  { key:'lentil',       id:'Lentil (rebus)', en:'Lentils (boiled)', kcal:116, p:9, c:20, f:0.4, cat:'plant' },
+  // —— Susu & Dairy ——
+  { key:'susu_full',    id:'Susu Full Cream', en:'Whole Milk', kcal:61, p:3.2, c:4.8, f:3.3, cat:'dairy' },
+  { key:'susu_skim',    id:'Susu Skim', en:'Skim Milk', kcal:34, p:3.4, c:5, f:0.1, cat:'dairy' },
+  { key:'susu_uht',     id:'Susu UHT Plain', en:'UHT Plain Milk', kcal:60, p:3.2, c:4.7, f:3.2, cat:'dairy' },
+  { key:'yogurt',       id:'Yogurt Plain', en:'Plain Yogurt', kcal:61, p:3.5, c:4.7, f:3.3, cat:'dairy' },
+  { key:'greek_yogurt', id:'Greek Yogurt', en:'Greek Yogurt', kcal:97, p:9, c:3.6, f:5, cat:'dairy' },
+  { key:'keju',         id:'Keju Cheddar', en:'Cheddar Cheese', kcal:402, p:25, c:1.3, f:33, cat:'dairy' },
+  { key:'keju_slice',   id:'Keju Slice (1 lembar)', en:'Cheese Slice (1 pc)', kcal:60, p:4, c:1, f:4.5, cat:'dairy' },
+  { key:'whey',         id:'Whey Protein (1 scoop ≈30g)', en:'Whey Protein (1 scoop ≈30g)', kcal:120, p:24, c:3, f:1.5, cat:'supp' },
+  { key:'casein',       id:'Casein Protein (1 scoop)', en:'Casein Protein (1 scoop)', kcal:120, p:24, c:3, f:1, cat:'supp' },
+  { key:'mass_gainer',  id:'Mass Gainer (1 scoop)', en:'Mass Gainer (1 scoop)', kcal:300, p:20, c:50, f:5, cat:'supp' },
+  // —— Sayuran ——
+  { key:'brokoli',      id:'Brokoli', en:'Broccoli', kcal:34, p:2.8, c:7, f:0.4, cat:'veg' },
+  { key:'bayam',        id:'Bayam', en:'Spinach', kcal:23, p:2.9, c:3.6, f:0.4, cat:'veg' },
+  { key:'kangkung',     id:'Kangkung', en:'Water Spinach', kcal:19, p:2.6, c:3.1, f:0.2, cat:'veg' },
+  { key:'sawi',         id:'Sawi Hijau', en:'Mustard Greens', kcal:22, p:2.2, c:3.5, f:0.3, cat:'veg' },
+  { key:'wortel',       id:'Wortel', en:'Carrot', kcal:41, p:0.9, c:10, f:0.2, cat:'veg' },
+  { key:'timun',        id:'Timun', en:'Cucumber', kcal:15, p:0.7, c:3.6, f:0.1, cat:'veg' },
+  { key:'tomat',        id:'Tomat', en:'Tomato', kcal:18, p:0.9, c:3.9, f:0.2, cat:'veg' },
+  { key:'selada',       id:'Selada', en:'Lettuce', kcal:15, p:1.4, c:2.9, f:0.2, cat:'veg' },
+  { key:'kol',          id:'Kol / Kubis', en:'Cabbage', kcal:25, p:1.3, c:6, f:0.1, cat:'veg' },
+  { key:'buncis',       id:'Buncis', en:'Green Beans', kcal:31, p:1.8, c:7, f:0.1, cat:'veg' },
+  { key:'terong',       id:'Terong', en:'Eggplant', kcal:25, p:1, c:6, f:0.2, cat:'veg' },
+  { key:'labu_siam',    id:'Labu Siam', en:'Chayote', kcal:19, p:0.8, c:4.5, f:0.1, cat:'veg' },
+  { key:'jamur',        id:'Jamur Kancing', en:'Button Mushroom', kcal:22, p:3.1, c:3.3, f:0.3, cat:'veg' },
+  { key:'paprika',      id:'Paprika', en:'Bell Pepper', kcal:31, p:1, c:6, f:0.3, cat:'veg' },
+  // —— Buah ——
+  { key:'pisang',       id:'Pisang (1 buah sedang ≈120g)', en:'Banana (1 medium ≈120g)', kcal:105, p:1.3, c:27, f:0.4, cat:'fruit' },
+  { key:'apel',         id:'Apel (1 buah)', en:'Apple (1 medium)', kcal:95, p:0.5, c:25, f:0.3, cat:'fruit' },
+  { key:'jeruk',        id:'Jeruk (1 buah)', en:'Orange (1 medium)', kcal:62, p:1.2, c:15, f:0.2, cat:'fruit' },
+  { key:'pepaya',       id:'Pepaya', en:'Papaya', kcal:43, p:0.5, c:11, f:0.3, cat:'fruit' },
+  { key:'semangka',     id:'Semangka', en:'Watermelon', kcal:30, p:0.6, c:7.6, f:0.2, cat:'fruit' },
+  { key:'melon',        id:'Melon', en:'Melon', kcal:34, p:0.8, c:8, f:0.2, cat:'fruit' },
+  { key:'mangga',       id:'Mangga', en:'Mango', kcal:60, p:0.8, c:15, f:0.4, cat:'fruit' },
+  { key:'alpukat',      id:'Alpukat', en:'Avocado', kcal:160, p:2, c:8.5, f:15, cat:'fruit' },
+  { key:'anggur',       id:'Anggur', en:'Grapes', kcal:69, p:0.7, c:18, f:0.2, cat:'fruit' },
+  { key:'stroberi',     id:'Stroberi', en:'Strawberry', kcal:32, p:0.7, c:7.7, f:0.3, cat:'fruit' },
+  { key:'nanas',        id:'Nanas', en:'Pineapple', kcal:50, p:0.5, c:13, f:0.1, cat:'fruit' },
+  { key:'kurma',        id:'Kurma (3 butir)', en:'Dates (3 pcs)', kcal:70, p:0.6, c:18, f:0.1, cat:'fruit' },
+  // —— Lemak & Kacang ——
+  { key:'almond',       id:'Almond', en:'Almonds', kcal:579, p:21, c:22, f:50, cat:'fat' },
+  { key:'walnut',       id:'Walnut', en:'Walnuts', kcal:654, p:15, c:14, f:65, cat:'fat' },
+  { key:'kacang_mete',  id:'Kacang Mete', en:'Cashews', kcal:553, p:18, c:30, f:44, cat:'fat' },
+  { key:'selai_kacang', id:'Selai Kacang', en:'Peanut Butter', kcal:588, p:25, c:20, f:50, cat:'fat' },
+  { key:'minyak_zaitun', id:'Minyak Zaitun (1 sdm)', en:'Olive Oil (1 tbsp)', kcal:119, p:0, c:0, f:13.5, cat:'fat' },
+  { key:'minyak_kelapa', id:'Minyak Goreng (1 sdm)', en:'Cooking Oil (1 tbsp)', kcal:120, p:0, c:0, f:14, cat:'fat' },
+  { key:'mentega',      id:'Mentega (1 sdm)', en:'Butter (1 tbsp)', kcal:102, p:0.1, c:0, f:11.5, cat:'fat' },
+  { key:'chia',         id:'Biji Chia', en:'Chia Seeds', kcal:486, p:17, c:42, f:31, cat:'fat' },
+  // —— Minuman & Lainnya ——
+  { key:'kopi_hitam',   id:'Kopi Hitam (1 cangkir)', en:'Black Coffee (1 cup)', kcal:2, p:0.3, c:0, f:0, cat:'drink' },
+  { key:'teh_manis',    id:'Teh Manis (1 gelas)', en:'Sweet Tea (1 glass)', kcal:70, p:0, c:18, f:0, cat:'drink' },
+  { key:'jus_jeruk',    id:'Jus Jeruk (1 gelas)', en:'Orange Juice (1 glass)', kcal:110, p:1.7, c:26, f:0.3, cat:'drink' },
+  { key:'susu_coklat',  id:'Susu Coklat', en:'Chocolate Milk', kcal:83, p:3.2, c:12, f:2.5, cat:'drink' },
+  { key:'air_kelapa',   id:'Air Kelapa Muda (1 gelas)', en:'Coconut Water (1 glass)', kcal:45, p:1.7, c:9, f:0.5, cat:'drink' },
+  { key:'gatorade',     id:'Minuman Isotonik (500ml)', en:'Sports Drink (500ml)', kcal:120, p:0, c:30, f:0, cat:'drink' },
+  { key:'gula',         id:'Gula Pasir (1 sdm)', en:'Sugar (1 tbsp)', kcal:48, p:0, c:12.5, f:0, cat:'other' },
+  { key:'madu',         id:'Madu (1 sdm)', en:'Honey (1 tbsp)', kcal:64, p:0.1, c:17, f:0, cat:'other' },
+  { key:'kecap_manis',  id:'Kecap Manis (1 sdm)', en:'Sweet Soy Sauce (1 tbsp)', kcal:40, p:0.5, c:9, f:0, cat:'other' },
+  { key:'sambal',       id:'Sambal (1 sdm)', en:'Chili Sauce (1 tbsp)', kcal:15, p:0.3, c:3, f:0.5, cat:'other' },
+  { key:'gorengan',     id:'Gorengan (1 buah)', en:'Fried Snack (1 pc)', kcal:120, p:2, c:12, f:7, cat:'other' },
+  { key:'pisang_goreng', id:'Pisang Goreng (1 buah)', en:'Fried Banana (1 pc)', kcal:150, p:1.5, c:22, f:7, cat:'other' },
+  { key:'bubur_ayam',   id:'Bubur Ayam (1 mangkuk)', en:'Chicken Porridge (1 bowl)', kcal:280, p:12, c:40, f:8, cat:'other' },
+  { key:'gado_gado',    id:'Gado-gado (1 porsi)', en:'Gado-gado (1 serving)', kcal:350, p:12, c:30, f:20, cat:'other' },
+  { key:'sate_ayam',    id:'Sate Ayam (10 tusuk)', en:'Chicken Satay (10 sticks)', kcal:350, p:28, c:12, f:20, cat:'other' },
+  { key:'sop_ayam',     id:'Sop Ayam (1 mangkuk)', en:'Chicken Soup (1 bowl)', kcal:180, p:15, c:12, f:8, cat:'other' }
+];
+
+let foodRowCounter = 0;
+
+function foodRowHTML(idx) {
+  const catNames = currentLang==='id'
+    ? {carb:'Karbohidrat',meat:'Daging',fish:'Ikan & Seafood',egg:'Telur',plant:'Nabati',dairy:'Susu & Dairy',supp:'Suplemen',veg:'Sayuran',fruit:'Buah',fat:'Lemak & Kacang',drink:'Minuman',other:'Lainnya / Lokal'}
+    : {carb:'Carbs/Grains',meat:'Meat',fish:'Fish & Seafood',egg:'Eggs',plant:'Plant Protein',dairy:'Dairy',supp:'Supplements',veg:'Vegetables',fruit:'Fruit',fat:'Fats & Nuts',drink:'Drinks',other:'Other / Local'};
+  const cats = ['carb','meat','fish','egg','plant','dairy','supp','veg','fruit','fat','drink','other'];
+  let opts = '';
+  cats.forEach(cat => {
+    const items = foodDB.filter(f => f.cat === cat);
+    if (!items.length) return;
+    opts += `<optgroup label="${catNames[cat]||cat}">`;
+    items.forEach(f => { opts += `<option value="${f.key}">${currentLang==='id'?f.id:f.en}</option>`; });
+    opts += `</optgroup>`;
+  });
+  return `
+    <div class="food-row" id="food-row-${idx}">
+      <select class="food-select">${opts}</select>
+      <input type="number" class="food-grams" value="100" min="0" step="1" />
+      <span class="food-unit">g</span>
+      <button type="button" class="btn-remove-row" onclick="removeFoodRow(${idx})">✕</button>
+    </div>`;
+}
+
+function formFoodCalc() {
+  foodRowCounter = 5;
+  const rowsHtml = [0,1,2,3,4].map(i => foodRowHTML(i)).join('');
+  const nFoods = foodDB.length;
+  return `
+    <div class="result-note" style="margin-bottom:16px;border-left-color:var(--primary)">
+      ${currentLang==='id'
+        ? `Database <strong>${nFoods} jenis makanan</strong>: nasi, daging, ikan, telur, tahu/tempe, sayur, buah, susu, minyak, makanan lokal (gado-gado, sate, bubur, dll). Isi gram sesuai porsi yang dimakan hari ini.`
+        : `<strong>${nFoods} foods</strong> in the database: rice, meat, fish, eggs, tofu/tempeh, vegetables, fruit, dairy, oils, local meals (gado-gado, satay, porridge, etc.). Enter grams for what you ate today.`}
+    </div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>${currentLang==='id'?'Target Kalori Harian (opsional)':'Daily Calorie Target (optional)'}</label>
+        <input type="number" id="target-kcal" placeholder="2500" />
+      </div>
+      <div class="form-group">
+        <label>${currentLang==='id'?'Target Protein Harian (opsional)':'Daily Protein Target (optional)'}</label>
+        <input type="number" id="target-protein" placeholder="140" />
+      </div>
+    </div>
+    <label style="display:block;margin-bottom:10px;">${currentLang==='id'?'Makanan yang Dimakan Hari Ini':'Foods Eaten Today'}</label>
+    <div id="food-rows">${rowsHtml}</div>
+    <button type="button" class="btn-add-row" onclick="addFoodRow()">+ ${currentLang==='id'?'Tambah Makanan':'Add Food'}</button>`;
+}
+
+function addFoodRow() {
+  const container = document.getElementById('food-rows');
+  const wrap = document.createElement('div');
+  wrap.innerHTML = foodRowHTML(foodRowCounter);
+  container.appendChild(wrap.firstElementChild);
+  foodRowCounter++;
+}
+
+function removeFoodRow(idx) {
+  const row = document.getElementById('food-row-' + idx);
+  if (row) row.remove();
+}
+
+function calcFoodNutrition() {
+  const rows = document.querySelectorAll('.food-row');
+  if (!rows.length) throw 0;
+  let totalKcal = 0, totalP = 0, totalC = 0, totalF = 0, any = false;
+  let tableRows = '';
+  rows.forEach(row => {
+    const key = row.querySelector('.food-select').value;
+    const grams = +row.querySelector('.food-grams').value;
+    if (!grams) return;
+    any = true;
+    const f = foodDB.find(x => x.key === key);
+    const factor = grams / 100;
+    const kcal = f.kcal * factor, p = f.p * factor, c = f.c * factor, fat = f.f * factor;
+    totalKcal += kcal; totalP += p; totalC += c; totalF += fat;
+    const name = currentLang === 'id' ? f.id : f.en;
+    tableRows += `<tr><td>${name}</td><td>${grams} g</td><td>${Math.round(kcal)}</td><td>${p.toFixed(1)} g</td><td>${c.toFixed(1)} g</td><td>${fat.toFixed(1)} g</td></tr>`;
+  });
+  if (!any) throw 0;
+
+  const targetKcal = +document.getElementById('target-kcal').value;
+  const targetProtein = +document.getElementById('target-protein').value;
+  let compareHtml = '';
+  if (targetKcal || targetProtein) {
+    compareHtml += `<div class="result-grid" style="margin-top:16px;">`;
+    if (targetKcal) {
+      const pct = Math.round((totalKcal / targetKcal) * 100);
+      compareHtml += `<div class="result-item"><div class="value">${pct}%</div><div class="label">${currentLang==='id'?'dari Target Kalori':'of Calorie Target'}</div></div>`;
+    }
+    if (targetProtein) {
+      const pctP = Math.round((totalP / targetProtein) * 100);
+      compareHtml += `<div class="result-item"><div class="value">${pctP}%</div><div class="label">${currentLang==='id'?'dari Target Protein':'of Protein Target'}</div></div>`;
+    }
+    compareHtml += `</div>`;
+  }
+
+  return resultHeader() + `
+    <div class="result-grid">
+      <div class="result-item highlight"><div class="value">${Math.round(totalKcal)}</div><div class="label">${currentLang==='id'?'Total Kalori (kcal)':'Total Calories (kcal)'}</div></div>
+      <div class="result-item"><div class="value">${totalP.toFixed(1)} g</div><div class="label">${currentLang==='id'?'Protein':'Protein'}</div></div>
+      <div class="result-item"><div class="value">${totalC.toFixed(1)} g</div><div class="label">${currentLang==='id'?'Karbohidrat':'Carbs'}</div></div>
+      <div class="result-item"><div class="value">${totalF.toFixed(1)} g</div><div class="label">${currentLang==='id'?'Lemak':'Fat'}</div></div>
+    </div>
+    ${compareHtml}
+    <table class="result-table"><thead><tr>
+      <th>${currentLang==='id'?'Makanan':'Food'}</th><th>${currentLang==='id'?'Jumlah':'Amount'}</th><th>Kcal</th><th>Protein</th><th>${currentLang==='id'?'Karbo':'Carbs'}</th><th>${currentLang==='id'?'Lemak':'Fat'}</th>
+    </tr></thead><tbody>${tableRows}</tbody></table>
+    <div class="result-note">
+      ${currentLang==='id'
+        ? 'Nilai gizi per 100 gram bahan umum (mentah/masak standar) dan bisa berbeda tergantung merek & cara memasak. Gunakan sebagai estimasi, bukan angka pasti. Cocok untuk atlet memantau asupan protein & kalori harian di sekitar sesi latihan.'
+        : 'Nutrition values are per 100g of common raw/cooked food and may vary by brand and cooking method. Use as an estimate, not an exact figure — handy for athletes tracking daily protein and calorie intake around training.'}
+    </div>`;
+}
+
+
+/* ===================== NEW NUTRITION CALCULATORS ===================== */
+function formCarbLoad() {
+  return `
+    <div class="form-grid">
+      <div class="form-group">
+        <label>${currentLang==='id'?'Berat Badan':'Body Weight'}</label>
+        <div class="unit-row">
+          <input type="number" id="weight" step="0.1" placeholder="70" />
+          <select id="weight-unit"><option value="kg">kg</option><option value="lb">lb</option></select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>${currentLang==='id'?'Jenis Event':'Event Type'}</label>
+        <select id="event-type">
+          <option value="endurance">${currentLang==='id'?'Endurance (>90 menit)':'Endurance (>90 min)'}</option>
+          <option value="team">${currentLang==='id'?'Tim / Intermittent':'Team / Intermittent'}</option>
+          <option value="strength">${currentLang==='id'?'Strength / Power':'Strength / Power'}</option>
+          <option value="weightlifting">${currentLang==='id'?'Angkat Besi / Weightlifting':'Weightlifting'}</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>${currentLang==='id'?'Durasi Loading':'Loading Duration'}</label>
+        <select id="load-days">
+          <option value="1">${currentLang==='id'?'1 hari (cepat)':'1 day (rapid)'}</option>
+          <option value="2" selected>2 ${currentLang==='id'?'hari':'days'}</option>
+          <option value="3">3 ${currentLang==='id'?'hari':'days'}</option>
+        </select>
+      </div>
+    </div>`;
+}
+function calcCarbLoad() {
+  const w = toKg(+document.getElementById('weight').value, document.getElementById('weight-unit').value);
+  const event = document.getElementById('event-type').value;
+  const days = +document.getElementById('load-days').value;
+  if (!w) throw 0;
+  // g/kg recommendations
+  const map = {
+    endurance: { lo: 8, hi: 12, note_id: 'Event panjang (>90 menit): simpan glikogen otot maksimal.', note_en: 'Long events (>90 min): maximize muscle glycogen stores.' },
+    team: { lo: 6, hi: 8, note_id: 'Olahraga intermittent: fokus karbo + hidrasi.', note_en: 'Intermittent sports: focus on carbs + hydration.' },
+    strength: { lo: 5, hi: 7, note_id: 'Strength/power: loading ringan sudah cukup.', note_en: 'Strength/power: moderate loading is enough.' },
+    weightlifting: { lo: 5, hi: 7, note_id: 'Angkat besi: jaga berat badan kelas tanding; loading jangan berlebih.', note_en: 'Weightlifting: respect weight class; avoid excess loading.' }
+  };
+  const r = map[event];
+  const lo = Math.round(w * r.lo);
+  const hi = Math.round(w * r.hi);
+  const mid = Math.round(w * ((r.lo+r.hi)/2));
+  const note = currentLang==='id' ? r.note_id : r.note_en;
+  return resultHeader() + `
+    <div class="result-grid">
+      <div class="result-item highlight"><div class="value">${lo}–${hi} g</div><div class="label">${currentLang==='id'?'Karbo / hari':'Carbs / day'}</div></div>
+      <div class="result-item"><div class="value">${mid} g</div><div class="label">${currentLang==='id'?'Target Tengah':'Mid Target'}</div></div>
+      <div class="result-item"><div class="value">${r.lo}–${r.hi}</div><div class="label">g / kg</div></div>
+      <div class="result-item"><div class="value">${days}</div><div class="label">${currentLang==='id'?'Hari Loading':'Loading Days'}</div></div>
+    </div>
+    <div class="result-note">${note}</div>
+    <div class="result-note" style="margin-top:8px;border-left-color:var(--primary)">
+      ${currentLang==='id'
+        ? 'Kurangi serat & fat tinggi 24–48 jam sebelum lomba agar lambung nyaman. Utamakan nasi, pasta, roti, pisang, juice. Tetap minum 3–5 L air/hari.'
+        : 'Reduce high fiber & fat 24–48h before the event for GI comfort. Prefer rice, pasta, bread, banana, juice. Drink 3–5 L water/day.'}
+    </div>`;
+}
+
+function formPrePost() {
+  return `
+    <div class="form-grid">
+      <div class="form-group">
+        <label>${currentLang==='id'?'Berat Badan':'Body Weight'}</label>
+        <div class="unit-row">
+          <input type="number" id="weight" step="0.1" placeholder="70" />
+          <select id="weight-unit"><option value="kg">kg</option><option value="lb">lb</option></select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>${currentLang==='id'?'Durasi Latihan (menit)':'Session Duration (min)'}</label>
+        <input type="number" id="duration" value="90" min="20" max="300" />
+      </div>
+      <div class="form-group">
+        <label>${currentLang==='id'?'Intensitas':'Intensity'}</label>
+        <select id="intensity">
+          <option value="moderate">${currentLang==='id'?'Sedang':'Moderate'}</option>
+          <option value="hard" selected>${currentLang==='id'?'Berat / High Volume':'Hard / High Volume'}</option>
+          <option value="competition">${currentLang==='id'?'Kompetisi':'Competition'}</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>${currentLang==='id'?'Goal':'Goal'}</label>
+        <select id="goal">
+          <option value="performance">${currentLang==='id'?'Performa':'Performance'}</option>
+          <option value="muscle">${currentLang==='id'?'Bentuk Otot':'Muscle Gain'}</option>
+          <option value="fatloss">${currentLang==='id'?'Fat Loss':'Fat Loss'}</option>
+        </select>
+      </div>
+    </div>`;
+}
+function calcPrePost() {
+  const w = toKg(+document.getElementById('weight').value, document.getElementById('weight-unit').value);
+  const dur = +document.getElementById('duration').value;
+  const intensity = document.getElementById('intensity').value;
+  const goal = document.getElementById('goal').value;
+  if (!w || !dur) throw 0;
+  // Pre: 1–4g/kg carb 1–4h before; protein 0.3g/kg
+  // Post: 0.3g/kg protein; carb 1–1.2g/kg for recovery if hard
+  let preCarbLo = 1, preCarbHi = 2, postCarbLo = 0.8, postCarbHi = 1.2;
+  if (intensity === 'hard' || intensity === 'competition') {
+    preCarbLo = 2; preCarbHi = 3;
+    postCarbLo = 1; postCarbHi = 1.5;
+  }
+  if (dur < 60) { preCarbLo *= 0.7; preCarbHi *= 0.7; postCarbLo *= 0.7; postCarbHi *= 0.7; }
+  if (goal === 'fatloss') { preCarbLo *= 0.7; preCarbHi *= 0.7; postCarbLo *= 0.6; postCarbHi *= 0.7; }
+  const preP = Math.round(w * 0.3);
+  const postP = Math.round(w * 0.3);
+  const preCLo = Math.round(w * preCarbLo), preCHi = Math.round(w * preCarbHi);
+  const postCLo = Math.round(w * postCarbLo), postCHi = Math.round(w * postCarbHi);
+  return resultHeader() + `
+    <div class="result-title">${currentLang==='id'?'SEBELUM LATIHAN (1–3 jam)':'PRE-WORKOUT (1–3 hours before)'}</div>
+    <div class="result-grid">
+      <div class="result-item highlight"><div class="value">${preCLo}–${preCHi} g</div><div class="label">${currentLang==='id'?'Karbohidrat':'Carbs'}</div></div>
+      <div class="result-item"><div class="value">${preP} g</div><div class="label">${currentLang==='id'?'Protein':'Protein'}</div></div>
+    </div>
+    <div class="result-title" style="margin-top:20px">${currentLang==='id'?'SETELAH LATIHAN (0–2 jam)':'POST-WORKOUT (0–2 hours after)'}</div>
+    <div class="result-grid">
+      <div class="result-item highlight"><div class="value">${postCLo}–${postCHi} g</div><div class="label">${currentLang==='id'?'Karbohidrat':'Carbs'}</div></div>
+      <div class="result-item"><div class="value">${postP} g</div><div class="label">${currentLang==='id'?'Protein':'Protein'}</div></div>
+    </div>
+    <div class="result-note">
+      ${currentLang==='id'
+        ? 'Pre: karbo mudah cerna (nasi, pisang, roti). Post: kombinasikan protein + karbo (dada ayam + nasi, whey + pisang). Minum 500–750 ml air di sekitar sesi.'
+        : 'Pre: easy-digest carbs (rice, banana, bread). Post: combine protein + carbs (chicken + rice, whey + banana). Drink 500–750 ml water around the session.'}
+    </div>`;
+}
+
+function formFiber() {
+  return `
+    <div class="form-grid">
+      <div class="form-group">
+        <label>${currentLang==='id'?'Metode':'Method'}</label>
+        <select id="fiber-method" onchange="document.getElementById('fiber-kcal-wrap').style.display=this.value==='kcal'?'block':'none';document.getElementById('fiber-wt-wrap').style.display=this.value==='weight'?'block':'none'">
+          <option value="kcal">${currentLang==='id'?'Dari Target Kalori':'From Calorie Target'}</option>
+          <option value="weight">${currentLang==='id'?'Dari Berat Badan':'From Body Weight'}</option>
+        </select>
+      </div>
+      <div class="form-group" id="fiber-kcal-wrap">
+        <label>${currentLang==='id'?'Target Kalori Harian (kcal)':'Daily Calorie Target (kcal)'}</label>
+        <input type="number" id="calories" value="2500" />
+      </div>
+      <div class="form-group" id="fiber-wt-wrap" style="display:none">
+        <label>${currentLang==='id'?'Berat Badan':'Body Weight'}</label>
+        <div class="unit-row">
+          <input type="number" id="weight" step="0.1" placeholder="70" />
+          <select id="weight-unit"><option value="kg">kg</option><option value="lb">lb</option></select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>${currentLang==='id'?'Jenis Atlet':'Athlete Type'}</label>
+        <select id="athlete-type">
+          <option value="general">${currentLang==='id'?'Umum':'General'}</option>
+          <option value="endurance">${currentLang==='id'?'Endurance':'Endurance'}</option>
+          <option value="cutting">${currentLang==='id'?'Sedang Cut / Defisit':'Cutting / Deficit'}</option>
+        </select>
+      </div>
+    </div>`;
+}
+function calcFiber() {
+  const method = document.getElementById('fiber-method').value;
+  const type = document.getElementById('athlete-type').value;
+  let target;
+  if (method === 'kcal') {
+    const cal = +document.getElementById('calories').value;
+    if (!cal) throw 0;
+    // 14g per 1000 kcal (IOM)
+    target = Math.round((cal / 1000) * 14);
+  } else {
+    const w = toKg(+document.getElementById('weight').value, document.getElementById('weight-unit').value);
+    if (!w) throw 0;
+    target = Math.round(w * 0.5); // ~14g/1000kcal ≈ 0.5g/kg at maintenance-ish
+  }
+  if (type === 'endurance') target = Math.round(target * 1.1);
+  if (type === 'cutting') target = Math.max(25, Math.round(target * 0.9));
+  const lo = Math.max(25, target - 5);
+  const hi = target + 5;
+  return resultHeader() + `
+    <div class="result-grid">
+      <div class="result-item highlight"><div class="value">${target} g</div><div class="label">${currentLang==='id'?'Target Serat / hari':'Fiber Target / day'}</div></div>
+      <div class="result-item"><div class="value">${lo}–${hi} g</div><div class="label">${currentLang==='id'?'Rentang':'Range'}</div></div>
+    </div>
+    <div class="result-note">
+      ${currentLang==='id'
+        ? 'Sumber: oat, sayuran, buah, kacang-kacangan, biji chia. Kurangi serat 24–48 jam sebelum kompetisi jika khawatir lambung. Minimum umum 25 g/hari (wanita) / 30–38 g (pria).'
+        : 'Sources: oats, vegetables, fruit, legumes, chia seeds. Reduce fiber 24–48h before competition if GI is a concern. General minimum ~25 g/day (women) / 30–38 g (men).'}
+    </div>`;
+}
+
+function formCaffeine() {
+  return `
+    <div class="form-grid">
+      <div class="form-group">
+        <label>${currentLang==='id'?'Berat Badan':'Body Weight'}</label>
+        <div class="unit-row">
+          <input type="number" id="weight" step="0.1" placeholder="70" />
+          <select id="weight-unit"><option value="kg">kg</option><option value="lb">lb</option></select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>${currentLang==='id'?'Tujuan':'Purpose'}</label>
+        <select id="purpose">
+          <option value="training">${currentLang==='id'?'Latihan':'Training'}</option>
+          <option value="competition" selected>${currentLang==='id'?'Kompetisi / Max Performa':'Competition / Max Performance'}</option>
+          <option value="endurance">${currentLang==='id'?'Endurance panjang':'Long Endurance'}</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>${currentLang==='id'?'Toleransi Kafein':'Caffeine Tolerance'}</label>
+        <select id="tolerance">
+          <option value="low">${currentLang==='id'?'Rendah / Jarang minum kopi':'Low / Rarely drinks coffee'}</option>
+          <option value="moderate" selected>${currentLang==='id'?'Sedang':'Moderate'}</option>
+          <option value="high">${currentLang==='id'?'Tinggi (setiap hari)':'High (daily user)'}</option>
+        </select>
+      </div>
+    </div>`;
+}
+function calcCaffeine() {
+  const w = toKg(+document.getElementById('weight').value, document.getElementById('weight-unit').value);
+  const purpose = document.getElementById('purpose').value;
+  const tol = document.getElementById('tolerance').value;
+  if (!w) throw 0;
+  // ISSN: 3–6 mg/kg, up to 9 mg/kg for some; safe upper ~400mg/day for most adults
+  let lo = 3, hi = 6;
+  if (purpose === 'training') { lo = 2; hi = 4; }
+  if (purpose === 'endurance') { lo = 3; hi = 6; }
+  if (tol === 'low') { lo = Math.max(1.5, lo - 1); hi = Math.min(hi, 4); }
+  if (tol === 'high') { lo = Math.min(lo + 0.5, 5); hi = Math.min(hi + 1, 6); }
+  let mgLo = Math.round(w * lo);
+  let mgHi = Math.round(w * hi);
+  const cap = 400; // general daily safe-ish upper for healthy adults
+  const capped = mgHi > cap;
+  if (mgHi > cap) mgHi = cap;
+  if (mgLo > cap) mgLo = cap;
+  const coffeeCups = (mgLo/95).toFixed(1) + '–' + (mgHi/95).toFixed(1);
+  return resultHeader() + `
+    <div class="result-grid">
+      <div class="result-item highlight"><div class="value">${mgLo}–${mgHi} mg</div><div class="label">${currentLang==='id'?'Dosis Kafein':'Caffeine Dose'}</div></div>
+      <div class="result-item"><div class="value">${lo}–${hi}</div><div class="label">mg / kg</div></div>
+      <div class="result-item"><div class="value">≈${coffeeCups}</div><div class="label">${currentLang==='id'?'Cangkir kopi (≈95mg)':'Cups of coffee (≈95mg)'}</div></div>
+    </div>
+    <div class="result-note">
+      ${currentLang==='id'
+        ? 'Minum 30–60 menit sebelum sesi. ISSN merekomendasikan 3–6 mg/kg. Jangan coba dosis baru di hari kompetisi. Hindari >400 mg/hari jika tidak terbiasa. Tidak untuk anak/remaja & ibu hamil tanpa saran dokter.'
+        : 'Take 30–60 min before the session. ISSN recommends 3–6 mg/kg. Never try a new dose on competition day. Avoid >400 mg/day if unaccustomed. Not for children/teens or pregnancy without medical advice.'}
+      ${capped ? (currentLang==='id'?' Dosis dibatasi 400 mg untuk keamanan.':' Dose capped at 400 mg for safety.') : ''}
+    </div>`;
+}
+
+function formTrainDayCarb() {
+  return `
+    <div class="form-grid">
+      <div class="form-group">
+        <label>${currentLang==='id'?'Berat Badan':'Body Weight'}</label>
+        <div class="unit-row">
+          <input type="number" id="weight" step="0.1" placeholder="70" />
+          <select id="weight-unit"><option value="kg">kg</option><option value="lb">lb</option></select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>${currentLang==='id'?'Tipe Atlet':'Athlete Type'}</label>
+        <select id="sport">
+          <option value="weightlifting">${currentLang==='id'?'Angkat Besi / Strength':'Weightlifting / Strength'}</option>
+          <option value="team">${currentLang==='id'?'Olahraga Tim':'Team Sport'}</option>
+          <option value="endurance">${currentLang==='id'?'Endurance':'Endurance'}</option>
+          <option value="hybrid">${currentLang==='id'?'Hybrid / Cross-training':'Hybrid / Cross-training'}</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>${currentLang==='id'?'Goal':'Goal'}</label>
+        <select id="goal">
+          <option value="maintain">${currentLang==='id'?'Maintain':'Maintain'}</option>
+          <option value="muscle">${currentLang==='id'?'Bulking / Muscle':'Bulking / Muscle'}</option>
+          <option value="cut">${currentLang==='id'?'Cutting / Fat Loss':'Cutting / Fat Loss'}</option>
+        </select>
+      </div>
+    </div>`;
+}
+function calcTrainDayCarb() {
+  const w = toKg(+document.getElementById('weight').value, document.getElementById('weight-unit').value);
+  const sport = document.getElementById('sport').value;
+  const goal = document.getElementById('goal').value;
+  if (!w) throw 0;
+  // base g/kg for hard / moderate / rest
+  const bases = {
+    weightlifting: { hard: [5,7], mod: [4,5], rest: [3,4] },
+    team: { hard: [6,8], mod: [5,6], rest: [3,4] },
+    endurance: { hard: [8,12], mod: [5,7], rest: [3,5] },
+    hybrid: { hard: [6,9], mod: [4,6], rest: [3,4] }
+  };
+  const b = bases[sport];
+  let mult = 1;
+  if (goal === 'muscle') mult = 1.1;
+  if (goal === 'cut') mult = 0.85;
+  function rng(arr) {
+    return [Math.round(w * arr[0] * mult), Math.round(w * arr[1] * mult)];
+  }
+  const hard = rng(b.hard), mod = rng(b.mod), rest = rng(b.rest);
+  return resultHeader() + `
+    <div class="result-grid">
+      <div class="result-item highlight"><div class="value">${hard[0]}–${hard[1]} g</div><div class="label">${currentLang==='id'?'Hari Berat (Hard)':'Hard Day'}</div></div>
+      <div class="result-item"><div class="value">${mod[0]}–${mod[1]} g</div><div class="label">${currentLang==='id'?'Hari Sedang':'Moderate Day'}</div></div>
+      <div class="result-item"><div class="value">${rest[0]}–${rest[1]} g</div><div class="label">${currentLang==='id'?'Hari Istirahat':'Rest Day'}</div></div>
+    </div>
+    <div class="result-note">
+      ${currentLang==='id'
+        ? 'Sesuaikan karbo dengan volume latihan (carb periodization). Hari hard: lebih banyak di sekitar sesi. Hari rest: prioritaskan protein & sayur, karbo lebih rendah.'
+        : 'Match carbs to training volume (carb periodization). Hard days: more carbs around sessions. Rest days: prioritize protein & vegetables, lower carbs.'}
+    </div>`;
+}
+
+
+
+function formElectrolyte() {
+  return `
+    <div class="form-grid">
+      <div class="form-group">
+        <label>${currentLang==='id'?'Berat Badan':'Body Weight'}</label>
+        <div class="unit-row">
+          <input type="number" id="weight" step="0.1" placeholder="70" />
+          <select id="weight-unit"><option value="kg">kg</option><option value="lb">lb</option></select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>${currentLang==='id'?'Durasi Latihan (menit)':'Training Duration (min)'}</label>
+        <input type="number" id="duration" value="90" />
+      </div>
+      <div class="form-group">
+        <label>${currentLang==='id'?'Intensitas / Iklim':'Intensity / Climate'}</label>
+        <select id="climate">
+          <option value="cool">${currentLang==='id'?'Sejuk / AC':'Cool / Indoor AC'}</option>
+          <option value="warm" selected>${currentLang==='id'?'Hangat':'Warm'}</option>
+          <option value="hot">${currentLang==='id'?'Panas / Lembap':'Hot / Humid'}</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>${currentLang==='id'?'Tingkat Keringat':'Sweat Rate'}</label>
+        <select id="sweat">
+          <option value="low">${currentLang==='id'?'Rendah':'Low'}</option>
+          <option value="avg" selected>${currentLang==='id'?'Sedang':'Average'}</option>
+          <option value="high">${currentLang==='id'?'Tinggi (baju basah)':'High (soaked shirt)'}</option>
+        </select>
+      </div>
+    </div>`;
+}
+function calcElectrolyte() {
+  const w = toKg(+document.getElementById('weight').value, document.getElementById('weight-unit').value);
+  const dur = +document.getElementById('duration').value;
+  const climate = document.getElementById('climate').value;
+  const sweat = document.getElementById('sweat').value;
+  if (!w || !dur) throw 0;
+  // L/hour base
+  let rate = 0.8;
+  if (climate === 'warm') rate = 1.0;
+  if (climate === 'hot') rate = 1.3;
+  if (sweat === 'low') rate *= 0.7;
+  if (sweat === 'high') rate *= 1.4;
+  const hours = dur / 60;
+  const fluidL = rate * hours;
+  const fluidMl = Math.round(fluidL * 1000);
+  // sodium ~300–700 mg per liter sweat
+  const na = Math.round(fluidL * 500);
+  const k = Math.round(fluidL * 200);
+  return resultHeader() + `
+    <div class="result-grid">
+      <div class="result-item highlight"><div class="value">${fluidMl} ml</div><div class="label">${currentLang==='id'?'Cairan Hilang (est.)':'Est. Fluid Lost'}</div></div>
+      <div class="result-item"><div class="value">${na} mg</div><div class="label">${currentLang==='id'?'Sodium (est.)':'Sodium (est.)'}</div></div>
+      <div class="result-item"><div class="value">${k} mg</div><div class="label">${currentLang==='id'?'Kalium (est.)':'Potassium (est.)'}</div></div>
+      <div class="result-item"><div class="value">${(rate).toFixed(1)} L/j</div><div class="label">${currentLang==='id'?'Laju Keringat':'Sweat Rate'}</div></div>
+    </div>
+    <div class="result-note">
+      ${currentLang==='id'
+        ? `Minum ≈${Math.round(fluidMl*1.2)}–${Math.round(fluidMl*1.5)} ml di sekitar sesi (sebelum+selama+sesudah). Gunakan oralit, air kelapa, atau sports drink jika latihan >60 menit di panas. 1/4 sdt garam ≈ 500–600 mg sodium.`
+        : `Drink about ${Math.round(fluidMl*1.2)}–${Math.round(fluidMl*1.5)} ml around the session (before+during+after). Use ORS, coconut water, or sports drink if training >60 min in heat. 1/4 tsp salt ≈ 500–600 mg sodium.`}
+    </div>`;
+}
+
+function formMakingWeight() {
+  return `
+    <div class="form-grid">
+      <div class="form-group">
+        <label>${currentLang==='id'?'Berat Sekarang (kg)':'Current Weight (kg)'}</label>
+        <input type="number" id="current-wt" step="0.1" placeholder="73.5" />
+      </div>
+      <div class="form-group">
+        <label>${currentLang==='id'?'Kelas Tanding (kg)':'Weight Class Limit (kg)'}</label>
+        <input type="number" id="class-limit" step="0.1" placeholder="73" />
+      </div>
+      <div class="form-group">
+        <label>${currentLang==='id'?'Hari sampai Timbang':'Days until Weigh-in'}</label>
+        <input type="number" id="days" value="14" min="1" max="90" />
+      </div>
+      <div class="form-group">
+        <label>${currentLang==='id'?'Tinggi (cm) — opsional':'Height (cm) — optional'}</label>
+        <input type="number" id="height" placeholder="170" />
+      </div>
+    </div>`;
+}
+function calcMakingWeight() {
+  const cur = +document.getElementById('current-wt').value;
+  const limit = +document.getElementById('class-limit').value;
+  const days = +document.getElementById('days').value;
+  if (!cur || !limit || !days) throw 0;
+  const diff = cur - limit;
+  if (diff <= 0) {
+    return resultHeader() + `<div class="result-note" style="border-left-color:var(--primary)">${currentLang==='id'
+      ? `Anda sudah di bawah/pas kelas (${cur} kg ≤ ${limit} kg). Fokus maintain + performa.`
+      : `You are already at/under class (${cur} kg ≤ ${limit} kg). Focus on maintain + performance.`}</div>`;
+  }
+  const perWeek = (diff / days) * 7;
+  let safety, badge;
+  if (perWeek <= 0.5) { safety = currentLang==='id'?'Aman (bertahap)':'Safe (gradual)'; badge='badge-green'; }
+  else if (perWeek <= 1.0) { safety = currentLang==='id'?'Moderat — pantau performa':'Moderate — monitor performance'; badge='badge-yellow'; }
+  else { safety = currentLang==='id'?'Agresif — risiko tinggi':'Aggressive — high risk'; badge='badge-red'; }
+  const dailyDef = Math.round((diff * 7700) / days); // rough kcal
+  return resultHeader() + `
+    <div class="result-grid">
+      <div class="result-item highlight"><div class="value">${diff.toFixed(1)} kg</div><div class="label">${currentLang==='id'?'Harus Turun':'Must Lose'}</div></div>
+      <div class="result-item"><div class="value">${perWeek.toFixed(2)} kg</div><div class="label">${currentLang==='id'?'per Minggu':'per Week'}</div></div>
+      <div class="result-item"><div class="value">≈${dailyDef}</div><div class="label">${currentLang==='id'?'Defisit kcal/hari (kasar)':'Est. kcal deficit/day'}</div></div>
+      <div class="result-item"><div class="value"><span class="badge ${badge}">${safety}</span></div><div class="label">${currentLang==='id'?'Penilaian':'Assessment'}</div></div>
+    </div>
+    <div class="result-note">
+      ${currentLang==='id'
+        ? 'Idealnya turun ≤0.5–1% berat badan/minggu. Hindari dehidrasi ekstrem & sauna berlebih menjelang timbang (berbahaya & merusak performa). Prioritaskan defisit makanan + latihan, jaga protein tinggi (1.8–2.2 g/kg).'
+        : 'Ideally lose ≤0.5–1% body weight/week. Avoid extreme dehydration & excessive sauna before weigh-in (dangerous and hurts performance). Prefer food deficit + training; keep protein high (1.8–2.2 g/kg).'}
+    </div>`;
+}
+
+function formOmega3() {
+  return `
+    <div class="form-grid">
+      <div class="form-group">
+        <label>${currentLang==='id'?'Berat Badan':'Body Weight'}</label>
+        <div class="unit-row">
+          <input type="number" id="weight" step="0.1" placeholder="70" />
+          <select id="weight-unit"><option value="kg">kg</option><option value="lb">lb</option></select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>${currentLang==='id'?'Tujuan':'Goal'}</label>
+        <select id="goal">
+          <option value="general">${currentLang==='id'?'Kesehatan umum':'General health'}</option>
+          <option value="recovery" selected>${currentLang==='id'?'Recovery / Anti-inflamasi':'Recovery / Anti-inflammatory'}</option>
+          <option value="joint">${currentLang==='id'?'Sendi & nyeri':'Joints & pain'}</option>
+        </select>
+      </div>
+    </div>`;
+}
+function calcOmega3() {
+  const w = toKg(+document.getElementById('weight').value, document.getElementById('weight-unit').value);
+  const goal = document.getElementById('goal').value;
+  if (!w) throw 0;
+  // EPA+DHA targets (mg/day) - not strictly weight-based but scale mildly
+  let lo = 250, hi = 500;
+  if (goal === 'recovery') { lo = 1000; hi = 2000; }
+  if (goal === 'joint') { lo = 2000; hi = 3000; }
+  // scale for larger athletes
+  if (w > 90) { lo = Math.round(lo * 1.15); hi = Math.round(hi * 1.15); }
+  if (w < 55) { lo = Math.round(lo * 0.85); hi = Math.round(hi * 0.85); }
+  return resultHeader() + `
+    <div class="result-grid">
+      <div class="result-item highlight"><div class="value">${lo}–${hi} mg</div><div class="label">${currentLang==='id'?'EPA + DHA / hari':'EPA + DHA / day'}</div></div>
+    </div>
+    <div class="result-note">
+      ${currentLang==='id'
+        ? 'Baca label: yang dihitung EPA+DHA, bukan total minyak ikan. Sumber makanan: ikan berlemak (salmon, kembung, tongkol) 2–3×/minggu. Konsultasi dokter jika memakai pengencer darah.'
+        : 'Read labels: count EPA+DHA, not total fish oil. Food sources: fatty fish (salmon, mackerel) 2–3×/week. Check with a doctor if on blood thinners.'}
+    </div>`;
+}
+
+
+/* ===================== INIT ===================== */
+document.getElementById('stat-count').textContent = calcOrder.length;
+renderHome();
+</script>
+</body>
+</html>
