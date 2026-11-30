@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Analisis Kinetik Jenis Angkatan Angkat Besi</title>
+<style>
+:root{--bg:#0b1620;--pn:#12212d;--ln:#29404f;--tx:#e8f0f5;--mu:#8ea3b3;--f:#ff6b6b;--v:#4db8ff;--h:#5ee08a;--x:#ffb84d;--ac:#4da3ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 "Segoe UI",system-ui,sans-serif;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+.w{max-width:1100px;margin:0 auto;padding:16px 14px 40px}
+h1{font-size:22px;margin:0 0 2px}
+.s{color:var(--mu);margin:0 0 12px;font-size:13px}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;align-items:center}
+button,.fl,select,input[type=number],input[type=text]{font:inherit;color:var(--tx);background:var(--pn);border:1px solid var(--ln);border-radius:9px;padding:8px 12px;cursor:pointer}
+button.on{background:var(--ac);border-color:var(--ac);color:#06121c;font-weight:700}
+input[type=number]{width:78px;cursor:text}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.d{color:var(--mu);font-size:13px;margin:0 0 10px}
+.st{position:relative;background:linear-gradient(#0e3b57,#0b2233);border:1px solid var(--ln);border-radius:14px;overflow:hidden;aspect-ratio:300/330}
+.st svg,.st video{width:100%;height:100%;display:block}
+.st video{position:absolute;inset:0;object-fit:contain;background:#000;display:none}
+#ov{position:absolute;inset:0;z-index:1;pointer-events:none;display:none}
+#ov.pick{pointer-events:auto;cursor:crosshair;outline:3px dashed #ffb84d;outline-offset:-3px}
+.bn{position:absolute;left:10px;top:10px;z-index:2;background:rgba(10,20,30,.88);border:1.5px solid var(--ac);border-radius:9px;padding:5px 10px;font-weight:700;font-size:13px}
+.cs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.c{background:var(--pn);border:1px solid var(--ln);border-radius:11px;padding:8px 10px}
+.c small{display:block;color:var(--mu);font-size:11px}
+.c b{font-size:21px}
+.pl{display:grid;grid-template-columns:3fr 2fr;gap:8px;margin:8px 0}
+.p{background:var(--pn);border:1px solid var(--ln);border-radius:11px;padding:6px}
+.p h2{font-size:11px;margin:2px 4px;color:var(--mu);font-weight:600}
+.p svg{width:100%;display:block}
+#sl{flex:1;min-width:120px}
+.kp button{font-size:13px;padding:5px 9px}
+.kp button.on{background:#fff;border-color:#fff}
+.n{color:var(--mu);font-size:12px;margin:10px 0}
+.tvr{display:flex;gap:8px;margin:6px 0;line-height:1.45}.tvr i{flex:none;width:10px;height:10px;border-radius:50%;margin-top:5px}.tvr b{color:var(--tx)}
+.ex{background:var(--pn);border:1px solid var(--ln);border-radius:11px;padding:10px 14px;margin:8px 0;font-size:13px;color:var(--mu)}
+.ex h3{margin:0 0 6px;font-size:13px;color:var(--tx)}
+.ex ul{margin:0 0 10px;padding-left:18px}
+.ex ul:last-child{margin-bottom:0}
+.ex li{margin:3px 0}
+.ex b{color:var(--tx)}
+.sw{display:inline-block;width:20px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.dt{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:middle;margin-right:6px;border:1.5px solid #fff}
+.g{display:grid;grid-template-columns:minmax(250px,340px) 1fr;gap:16px;align-items:start}
+.L{position:sticky;top:10px}
+.R{min-width:0}
+@media(max-width:860px){.g{grid-template-columns:1fr}.L{position:static;max-width:380px;margin:0 auto;width:100%}}
+footer{margin-top:22px;text-align:center;color:var(--mu)}
+footer b{color:var(--tx);font-size:17px}
+@media(max-width:520px){.cs{grid-template-columns:1fr 1fr}.pl{grid-template-columns:1fr}}
+input[type=text]{width:130px;cursor:text}
+#bb{width:136px}
+.st:fullscreen{aspect-ratio:auto;border-radius:0}
+.fl:focus-visible{outline:3px solid #fff}
+@media print{:root{--bg:#fff;--pn:#fff;--ln:#999;--tx:#000;--mu:#444}.row,.kp,#tabs{display:none!important}.L{position:static}.st{break-inside:avoid}}
+.rf{border-radius:9px;white-space:nowrap}
+#rcb{background:#c8312b;border-color:#c8312b;color:#fff;font-weight:700}
+.grp{border:1px solid var(--ln);border-radius:11px;padding:6px 10px 6px;margin:0 0 8px;background:rgba(255,255,255,.02)}
+.grp[hidden]{display:none}
+.grp h4{margin:0 0 6px;font-size:11px;letter-spacing:.05em;color:var(--mu);text-transform:uppercase;font-weight:600}
+.grp .row{margin-bottom:6px}
+.grp button,.grp select,.grp input,.grp .fl{min-height:38px}
+.grp .fl{display:inline-flex;align-items:center}
+.grp label{display:inline-flex;align-items:center;gap:6px}
+.p h2{flex-wrap:wrap!important}
+.rf{min-height:38px;min-width:92px;padding:6px 12px;font-size:12px}
+.rfall{font-weight:700}
+.sc{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:8px}
+.sc .c b{font-size:30px;line-height:1.1;display:block}
+.sc .c small:last-child{min-height:14px}
+.sr{color:#ff5a5a}.sb{color:#4da3ff}.sg{color:#5ee08a}
+#scgo{min-height:38px}
+</style>
+</head>
+<body>
+<div class="w">
+  <h1>Analisis Kinetik Jenis Angkatan</h1>
+  <p class="s">Angkat besi: angkatan pertandingan dan angkatan latihan</p>
+
+  <div class="g">
+    <div class="L">
+  <div class="row" role="group" aria-label="Jenis angkatan" id="tabs">
+    <button data-g="c" class="on">Pertandingan</button>
+    <button data-g="t">Latihan</button>
+  </div>
+  <div class="st">
+    <div class="bn" id="bn"></div>
+    <svg id="stg" viewBox="0 0 300 330" aria-label="Tampilan skematis barbel"></svg>
+    <video id="vid" playsinline muted></video>
+    <svg id="ov" aria-label="Bar path pada video"></svg>
+  </div>
+    <div class="sc" id="sc" aria-live="polite">
+      <div class="c"><small>NILAI POSE LIVE</small><b id="scp">&mdash;</b><small id="scps"></small></div>
+      <div class="c"><small>NILAI BAR PATH</small><b id="scb">&mdash;</b><small id="scbs"></small></div>
+      <div class="c"><small>NILAI TOTAL</small><b id="sct">&mdash;</b><small id="scts"></small></div>
+      <button id="scgo" style="grid-column:1/-1">Hitung nilai</button>
+      <p class="n" style="grid-column:1/-1;margin:0">Skala 0 sampai 100: <b class="sr">merah &le; 60</b>, <b class="sb">biru 61 sampai 80</b>, <b class="sg">hijau 81 sampai 100</b>. Tiap fase dinilai hijau = 100, kuning = 65, merah = 30, lalu dirata-rata. Total = rata-rata nilai bar path dan pose (kalau hanya satu tersedia, total = nilai itu).</p>
+    </div>
+    </div>
+    <div class="R">
+  <div class="row" id="chips"></div>
+  <p class="d" id="desc"></p>
+
+
+  <div class="grp" aria-label="Sumber video">
+    <h4>1 &middot; Sumber video</h4>
+    <div class="row">
+      <button id="rcb">&#127909; Rekam dari kamera HP</button><input id="rc" type="file" accept="video/*" capture="environment" hidden>
+      <label class="fl">Muat video dari file<input id="fv" type="file" accept="video/*" hidden></label>
+      <button id="rv" hidden>Lepas video</button>
+    </div>
+    <div class="row">
+      <select id="sm" hidden aria-label="Kecepatan rekam video"><option value="1">Rekaman normal</option><option value="2">Slow-mo 2x</option><option value="4">Slow-mo 4x</option><option value="8">Slow-mo 8x</option></select>
+      <select id="cam" hidden aria-label="Sudut kamera"><option value="s">Tampak samping</option><option value="f">Tampak depan</option><option value="b">Tampak belakang</option><option value="d">Tampak 45&deg;</option></select>
+      <select id="fc" hidden aria-label="Arah hadap atlet"><option value="r">Atlet menghadap kanan</option><option value="l">Atlet menghadap kiri</option></select>
+    </div>
+  </div>
+  <div class="grp" aria-label="Pemutaran">
+    <h4>2 &middot; Pemutaran</h4>
+    <div class="row">
+      <button id="pp">Putar</button>
+      <button id="pz">Jeda</button>
+      <button id="of">Reset awal</button>
+      <button id="fb" hidden aria-label="Mundur 1 frame">&#9664; frame</button>
+      <button id="ff" hidden aria-label="Maju 1 frame">frame &#9654;</button>
+      <select id="sp" aria-label="Kecepatan putar"><option value="1">1x</option><option value=".5">0.5x</option><option value=".25">0.25x</option></select>
+      <button id="fs">Layar penuh</button>
+    </div>
+    <div class="row">
+      <input id="sl" type="range" min="0" max="1000" value="0" aria-label="Posisi waktu">
+      <span id="tm" style="min-width:70px;text-align:right">0.00 s</span>
+    </div>
+  </div>
+  <div class="grp" aria-label="Data atlet">
+    <h4>3 &middot; Data atlet dan beban</h4>
+    <div class="row">
+      <label>Tinggi atlet <input id="tb" type="number" min="140" max="210" value="178"> cm</label>
+      <label>Beban <input id="kg" type="number" min="20" max="300" value="100"> kg</label>
+      <input id="bb" type="number" min="40" max="200" placeholder="BB atlet kg" aria-label="Berat badan atlet (opsional)">
+      <input id="nm" type="text" maxlength="40" placeholder="Nama atlet" aria-label="Nama atlet">
+    </div>
+  </div>
+  <div class="grp vg" hidden aria-label="Bar path">
+    <h4>4 &middot; Bar path (pelacakan barbel)</h4>
+    <div class="row">
+      <button id="bs" hidden>Tandai titik awal bar path</button>
+      <button id="cal" hidden>Kalibrasi plat 45 cm</button>
+      <button id="fix" hidden>Koreksi titik</button>
+      <button id="bx" hidden>Hapus bar path</button>
+    </div>
+  </div>
+  <div class="grp vg" hidden aria-label="Fase gerakan">
+    <h4>5 &middot; Fase gerakan</h4>
+    <div class="row">
+      <button id="bd" hidden>Baca fase otomatis dari bar path</button>
+      <button id="mk" hidden>Tandai fase: mati</button>
+      <button id="mn" hidden class="on">Tandai sekarang</button>
+      <button id="mr" hidden>Reset tanda</button>
+    </div>
+  </div>
+  <div class="grp vg" hidden aria-label="Analisis teknik">
+    <h4>6 &middot; Analisis teknik</h4>
+    <div class="row">
+      <button id="bt" hidden>Nilai teknik per fase</button>
+      <button id="pse" hidden>Pose live: Off</button>
+    </div>
+  </div>
+  <div class="grp" aria-label="Data dan laporan">
+    <h4>7 &middot; Data dan laporan</h4>
+    <div class="row">
+      <label class="fl">Impor CSV (waktu, tinggi)<input id="ic" type="file" accept=".csv,.txt,text/csv" hidden></label>
+      <button id="sv">Simpan hasil</button>
+      <select id="cp" aria-label="Bandingkan dengan hasil tersimpan"><option value="">Bandingkan: tidak ada</option></select>
+      <button id="dl2">Hapus pilihan</button>
+    </div>
+    <div class="row">
+      <button id="csv">Ekspor CSV</button>
+      <button id="prt">Cetak / PDF</button>
+    </div>
+  </div>
+  <p class="d" id="mi" hidden role="status"></p>
+  <p class="d" id="bi" hidden role="status"></p>
+  <div class="row kp" id="kp"></div>
+  <div class="ex" id="tv" hidden></div>
+
+  <div class="cs">
+    <div class="c"><small>GAYA VERTIKAL BAR</small><b id="mf" style="color:var(--f)"></b></div>
+    <div class="c"><small>KECEPATAN VERTIKAL</small><b id="mv" style="color:var(--v)"></b></div>
+    <div class="c"><small>TINGGI BAR</small><b id="mh" style="color:var(--h)"></b></div>
+    <div class="c"><small>POSISI HORIZONTAL</small><b id="mx" style="color:var(--x)"></b></div>
+  </div>
+  <p class="d" id="stat"></p>
+
+  <div class="row" style="margin-top:6px"><button id="rfa" class="rf rfall">&#8635; Refresh semua panel</button></div>
+  <div class="pl">
+    <div class="p"><h2 style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span>KINETIK WAKTU: GAYA DAN KECEPATAN</span><button class="rf" data-p="c1" aria-label="Muat ulang panel Kinetik Waktu">&#8635; Refresh</button></h2><svg id="c1" viewBox="0 0 400 240"></svg></div>
+    <div class="p"><h2 style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span>PROFIL JALUR BAR 2D (m)</span><button class="rf" data-p="c2" aria-label="Muat ulang panel Profil Jalur Bar">&#8635; Refresh</button></h2><svg id="c2" viewBox="0 0 200 240"></svg></div>
+  </div>
+
+  <div class="p" style="margin:8px 0"><h2 style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span>DAYA TERHADAP WAKTU (W): oranye model, putih putus-putus terukur, abu pembanding</span><button class="rf" data-p="c3" aria-label="Muat ulang panel Daya terhadap Waktu">&#8635; Refresh</button></h2><svg id="c3" viewBox="0 0 400 180"></svg></div>
+  <div class="ex" id="mt"></div>
+
+  <div class="ex">
+    <h3>Cara membaca panel Kinetik Waktu</h3>
+    <ul>
+      <li><span class="sw" style="background:#ff6b6b"></span><b>Garis merah: gaya vertikal pada barbel</b>, dalam persen berat barbel (skala kiri). 100% berarti barbel diam atau bergerak dengan kecepatan tetap. Di atas 100% atlet sedang mempercepat barbel ke atas (puncaknya di tarikan kedua). Di bawah 100% barbel melambat, dan mendekati 0% barbel hampir jatuh bebas.</li>
+      <li><span class="sw" style="background:#4db8ff"></span><b>Garis biru: kecepatan vertikal barbel</b>, dalam m/s (skala kanan). Nilai positif berarti barbel naik, nilai negatif berarti turun, dan titik nol berarti barbel berhenti sesaat.</li>
+      <li><span class="dt" style="background:#ffb84d"></span><b>Titik berwarna di garis biru</b> adalah titik kunci (fase gerakan). Warnanya sama dengan tombol fase di bawah video.</li>
+      <li><b>Garis putih tegak</b> dan dua titik merah-biru menunjukkan waktu saat ini, bergerak mengikuti video. Sumbu datar adalah waktu dalam detik.</li>
+    </ul>
+    <h3>Cara membaca panel Profil Jalur Bar 2D</h3>
+    <ul>
+      <li><span class="sw" style="background:rgba(255,255,255,.3)"></span><b>Garis putih tipis</b> adalah jalur penuh barbel dari awal sampai akhir gerakan. <span class="sw" style="background:#fff"></span><b>Garis putih tebal</b> adalah bagian jalur yang sudah ditempuh sampai waktu saat ini.</li>
+      <li><span class="dt" style="background:#fff"></span><b>Lingkaran putih</b> adalah posisi barbel sekarang. <span class="dt" style="background:#b388ff"></span><b>Titik berwarna</b> adalah titik kunci, warnanya sama dengan titik di panel Kinetik dan tombol fase.</li>
+      <li><b>Sumbu tegak</b> adalah tinggi barbel dari lantai (m). <b>Sumbu datar</b> adalah pergeseran horizontal (m) terhadap garis referensi 0, yaitu posisi horizontal barbel saat lift off. Makin jauh dari 0, makin jauh barbel dari jalur lurus.</li>
+      <li>Garis putus-putus pada kedua panel dan panel Daya adalah data terukur (video atau CSV impor); garis abu putus-putus adalah hasil tersimpan yang dibandingkan. Garis tegas adalah model referensi. Jalur kuning di atas video berasal dari pelacakan barbel di video Anda sendiri.</li>
+    </ul>
+  </div>
+
+  <p class="n">Kurva dihitung dari model referensi atlet setinggi 178 cm (tinggi, waktu, dan posisi bar di tiap titik kunci), lalu tinggi bar disesuaikan dengan isian Tinggi atlet; tinggi lift off tidak berubah karena ditentukan diameter plat, bukan hasil ukur dari video. Gaya = 100% x (1 + percepatan/g). Kalau video dimuat, aktifkan Tandai fase lalu tandai waktu tiap fase di video, supaya grafik dan kartu sinkron dengan gerakan atlet di video. Untuk menampilkan bar path di video, tekan Tandai titik awal bar path lalu klik pusat plat barbel di video; aplikasi melacak barbel di video itu sendiri, jadi jalur kuning ikut bergerak serentak dengan barbel (kamera sebaiknya diam).</p>
+    </div>
+  </div>
+  <footer>Hari Setiawan</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+var G=9.81,DT=.01,COL=["#4da3ff","#ff9f43","#f7d154","#5ee08a","#b388ff","#ff6b6b","#4dd0e1","#f48fb1","#c5e1a5","#ffcc80","#90caf9","#ce93d8"];
+var LIFTS={
+ snatch:{g:"c",n:"Snatch",d:"Angkatan pertandingan: barbel dari lantai ke atas kepala dalam satu gerakan, ditangkap dalam squat penuh.",
+  k:[["Lift off",.25,.22,0],["Akhir tarikan 1",.8,.67,-.03],["Akhir transisi",.86,.73,-.03],["Akhir tarikan 2",1,1.04,-.01],["Tinggi maksimum",1.2,1.35,0],["Kecepatan minimum",1.33,1.3,-.03],["Catch",1.55,1.18,-.04],["Berdiri akhir",2.3,1.95,-.05]]},
+ cj:{g:"c",n:"Clean & Jerk",d:"Angkatan pertandingan: clean ke bahu, lalu jerk ke atas kepala dengan split.",
+  k:[["Lift off",.25,.22,0],["Akhir tarikan 1",.75,.62,-.02],["Akhir transisi",.81,.68,-.03],["Akhir tarikan 2",.95,1.06,-.03],["Tinggi maks clean",1.12,1.22,-.05],["Catch clean",1.35,1.05,-.07],["Berdiri rack",2.1,1.38,-.06],["Dip jerk",2.5,1.3,-.06],["Akhir dorongan",2.7,1.58,-.05],["Tinggi maks jerk",2.9,1.98,-.02],["Catch jerk",3.05,1.9,0],["Kunci akhir",3.7,1.95,0]]},
+ psn:{g:"t",n:"Power Snatch",d:"Snatch dengan catch di atas paralel. Melatih kecepatan dan daya tarikan.",
+  k:[["Lift off",.25,.22,0],["Akhir tarikan 1",.75,.62,-.02],["Akhir transisi",.81,.68,-.03],["Akhir tarikan 2",.95,1.02,-.03],["Tinggi maksimum",1.12,1.4,-.03],["Catch",1.32,1.3,-.05],["Berdiri akhir",1.9,1.95,-.05]]},
+ hsn:{g:"t",n:"Hang Snatch",d:"Snatch mulai dari posisi gantung di atas lutut. Melatih tarikan kedua dan posisi catch.",
+  k:[["Posisi hang",.2,.52,0],["Reload lutut",.4,.5,-.02],["Akhir tarikan 2",.62,1.02,-.03],["Tinggi maksimum",.8,1.32,-.03],["Catch",1,1.14,-.04],["Berdiri akhir",1.6,1.95,-.05]]},
+ pcl:{g:"t",n:"Power Clean",d:"Clean dengan catch di atas paralel. Melatih daya eksplosif dari lantai.",
+  k:[["Lift off",.25,.22,0],["Akhir tarikan 1",.75,.62,-.02],["Akhir transisi",.81,.68,-.03],["Akhir tarikan 2",.95,1.04,-.03],["Tinggi maksimum",1.1,1.2,-.05],["Catch",1.28,1.08,-.06],["Berdiri rack",1.85,1.36,-.06]]},
+ snp:{g:"t",n:"Snatch Pull",d:"Tarikan snatch tanpa catch, dengan beban lebih berat dari snatch.",
+  k:[["Lift off",.25,.22,0],["Akhir tarikan 1",.9,.68,-.03],["Akhir transisi",.96,.74,-.03],["Akhir tarikan 2",1.14,1.12,-.02],["Tinggi maksimum",1.3,1.22,-.02],["Turun",2,.6,-.01],["Kembali ke lantai",2.6,.22,0]]},
+ clp:{g:"t",n:"Clean Pull",d:"Tarikan clean tanpa catch, dengan beban lebih berat dari clean.",
+  k:[["Lift off",.25,.22,0],["Akhir tarikan 1",.85,.65,-.02],["Akhir transisi",.91,.71,-.03],["Akhir tarikan 2",1.08,1.1,-.03],["Tinggi maksimum",1.25,1.17,-.03],["Turun",1.95,.6,-.01],["Kembali ke lantai",2.5,.22,0]]},
+ pj:{g:"t",n:"Push Jerk",d:"Dorongan dari rack dengan catch di atas kepala tanpa split. Melatih dip dan dorongan kaki.",
+  k:[["Posisi rack",.2,1.36,0],["Dip bawah",.45,1.27,0],["Akhir dorongan",.65,1.56,-.01],["Tinggi maksimum",.82,1.97,0],["Catch",1,1.88,0],["Kunci akhir",1.6,1.93,0]]},
+ sj:{g:"t",n:"Split Jerk",d:"Jerk dari rack dengan catch split (kaki terbuka depan-belakang). Melatih dip, dorongan kaki, dan stabilitas kunci di atas kepala.",
+  k:[["Posisi rack",.2,1.36,0],["Dip bawah",.45,1.27,0],["Akhir dorongan",.65,1.57,-.01],["Tinggi maksimum",.82,1.99,0],["Catch split",1,1.89,0],["Kunci akhir",1.7,1.95,0]]},
+ pp:{g:"t",n:"Push Press",d:"Dorongan dari rack dengan dip dan dorongan kaki, tanpa catch di bawah barbel. Melatih kekuatan dorong di atas kepala.",
+  k:[["Posisi rack",.2,1.36,0],["Dip bawah",.45,1.28,0],["Akhir dorongan",.68,1.56,-.01],["Tinggi maksimum",.95,1.96,0],["Kunci akhir",1.5,1.95,0]]},
+ pcj:{g:"t",n:"Power Clean + Jerk",d:"Power clean (catch di atas paralel) langsung dilanjutkan jerk. Melatih transisi dari clean ke jerk.",
+  k:[["Lift off",.25,.22,0],["Akhir tarikan 1",.75,.62,-.02],["Akhir transisi",.81,.68,-.03],["Akhir tarikan 2",.95,1.04,-.03],["Tinggi maks clean",1.1,1.2,-.05],["Catch clean",1.28,1.08,-.06],["Berdiri rack",1.85,1.38,-.06],["Dip jerk",2.2,1.3,-.06],["Akhir dorongan",2.4,1.58,-.05],["Tinggi maks jerk",2.6,1.98,-.02],["Catch jerk",2.75,1.9,0],["Kunci akhir",3.4,1.95,0]]}
+};
+var STR={"psn": 1.23, "hsn": 1.38, "cj": 1.29, "pcl": 1.33, "clp": 1.15, "pj": 1.3, "sj": 1.3, "pcj": 1.2};
+Object.keys(LIFTS).forEach(function(id){var f=1.3*(STR[id]||1);LIFTS[id].k.forEach(function(k){if(k[1]>.25)k[1]=Math.round((.25+(k[1]-.25)*f)*100)/100})});
+var $=function(i){return document.getElementById(i)};
+var L,K,T,N,H,X,V,F,S,hm,gr="c",t=0,play=false,last=0,sp=1,hasVid=false,ch={},ps=[],p2=[],cur="snatch",REF=178,vm=[],pid=null,mark=false,bp=null,pm=null,tracking=false,trk=0,wp=false,sel=-1;
+
+function pchip(xs,ys){
+  var n=xs.length,d=[],m=[],i;
+  for(i=0;i<n-1;i++)d[i]=(ys[i+1]-ys[i])/(xs[i+1]-xs[i]);
+  m[0]=d[0];m[n-1]=d[n-2];
+  for(i=1;i<n-1;i++)m[i]=d[i-1]*d[i]<=0?0:2*d[i-1]*d[i]/(d[i-1]+d[i]);
+  return function(x){
+    var j=0;while(j<n-2&&x>xs[j+1])j++;
+    var h=xs[j+1]-xs[j],u=(x-xs[j])/h,u2=u*u,u3=u2*u;
+    return (2*u3-3*u2+1)*ys[j]+(u3-2*u2+u)*h*m[j]+(-2*u3+3*u2)*ys[j+1]+(u3-u2)*h*m[j+1];
+  };
+}
+function sm(a,r){
+  var b=[],i,j,s,c;
+  for(i=0;i<a.length;i++){s=0;c=0;for(j=i-r;j<=i+r;j++){if(j>=0&&j<a.length){s+=a[j];c++}}b[i]=s/c}
+  return b;
+}
+function f2(v,d){return (v>=0?"+":"")+v.toFixed(d)}
+
+function build(id){
+  cur=id;if(pid!==id){vm=[];pid=id;sel=-1}L=LIFTS[id];
+  var sc=(+$("tb").value||REF)/REF;
+  K=L.k.map(function(k){return [k[0],k[1],Math.abs(k[2]-.22)<.001?k[2]:Math.round(k[2]*sc*1000)/1000,k[3]]});
+  var ts=[0],hs=[K[0][2]],xs=[0],i;
+  for(i=0;i<K.length;i++){ts.push(K[i][1]);hs.push(K[i][2]);xs.push(K[i][3])}
+  T=K[K.length-1][1]+.15;
+  ts[ts.length]=T;hs[hs.length]=hs[hs.length-1];xs[xs.length]=xs[xs.length-1];
+  var fh=pchip(ts,hs),fx=pchip(ts,xs);
+  N=Math.floor(T/DT)+1;H=[];X=[];
+  for(i=0;i<N;i++){H[i]=fh(Math.min(i*DT,T));X[i]=fx(Math.min(i*DT,T))}
+  var v=[],a=[];
+  for(i=0;i<N;i++){v[i]=i>0&&i<N-1?(H[i+1]-H[i-1])/(2*DT):0}
+  V=sm(v,2);
+  for(i=0;i<N;i++){a[i]=i>0&&i<N-1?(V[i+1]-V[i-1])/(2*DT):0}
+  a=sm(a,9);
+  F=a.map(function(x){return Math.max(-100,Math.min(300,100*(1+x/G)))});
+  window._A=a;
+  var mx=0;H.forEach(function(x){if(x>mx)mx=x});
+  S=Math.min(130,270/(mx+.2));
+  hm=Math.max(.4,Math.ceil(mx*5)/5);
+  buildStage();buildCharts();buildKp();stats();
+  $("desc").textContent=L.d;
+  seek(0);
+}
+function stats(){
+  var m=+$("kg").value||100,pv=0,fv=0,vv=0,i;
+  for(i=0;i<N;i++){
+    if(V[i]>vv)vv=V[i];if(F[i]>fv)fv=F[i];
+    var p=m*(G+window._A[i])*V[i];if(p>pv)pv=p;
+  }
+  $("stat").textContent="Kecepatan puncak "+vv.toFixed(2)+" m/s, gaya puncak "+Math.round(fv)+"%, daya puncak "+(pv/1000).toFixed(1)+" kW pada beban "+m+" kg.";
+}
+
+function buildStage(){
+  var s="",i,R=.225*S;
+  s+='<rect x="0" y="302" width="300" height="28" fill="#1c2f3d"/><rect x="0" y="302" width="300" height="3" fill="#c8312b"/>';
+  s+='<line x1="150" x2="150" y1="6" y2="302" stroke="#9ec9ff" stroke-opacity=".45" stroke-dasharray="3 4"/><text x="154" y="14" fill="#9ec9ff" font-size="8">0.00 m REF</text>';
+  s+='<text x="8" y="322" fill="#8ea3b3" font-size="8">Tampak samping: ujung barbel dan plat 45 cm</text>';
+  s+='<polyline id="sT" fill="none" stroke="#ffb84d" stroke-width="2" stroke-linecap="round"/>';
+  K.forEach(function(k,j){var h=k[2];s+='<circle cx="'+(150+k[3]*S).toFixed(1)+'" cy="'+(302-h*S).toFixed(1)+'" r="3.5" fill="'+COL[j%COL.length]+'"/>'});
+  s+='<g id="sB">';
+  [0].forEach(function(x){s+='<circle cx="'+x+'" cy="0" r="'+R.toFixed(1)+'" fill="#c8312b" stroke="#fff" stroke-opacity=".5" stroke-width="1.5"/><circle cx="'+x+'" cy="0" r="'+(R*.35).toFixed(1)+'" fill="#0e3b57" stroke="#cfd8dc" stroke-width="1.5"/>'});
+  s+='</g>';
+  $("stg").innerHTML=s;
+  ps=[];for(i=0;i<N;i++)ps[i]=(150+X[i]*S).toFixed(1)+","+(302-H[i]*S).toFixed(1);
+}
+function buildCharts(){
+  var W=400,Ht=240,l=36,r=32,tp=8,b=20,pw=W-l-r,ph=Ht-tp-b,i,s="",f,v,tk;
+  var cx=function(t){return l+t/T*pw},yf=function(f){return tp+(300-f)/400*ph},yv=function(v){return tp+(2.5-v)/5*ph};
+  for(f=-100;f<=300;f+=100)s+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+yf(f)+'" y2="'+yf(f)+'" stroke="#29404f"/><text x="'+(l-4)+'" y="'+(yf(f)+3)+'" text-anchor="end" fill="#8ea3b3" font-size="9">'+f+'%</text>';
+  for(v=-2;v<=2;v++)s+='<text x="'+(W-r+4)+'" y="'+(yv(v)+3)+'" fill="#8ea3b3" font-size="9">'+(v>0?"+":"")+v+'</text>';
+  var stp=T>3?1:.5;
+  for(tk=0;tk<=T;tk+=stp)s+='<line x1="'+cx(tk)+'" x2="'+cx(tk)+'" y1="'+tp+'" y2="'+(tp+ph)+'" stroke="#29404f"/><text x="'+cx(tk)+'" y="'+(Ht-6)+'" text-anchor="middle" fill="#8ea3b3" font-size="9">'+tk.toFixed(1)+'s</text>';
+  var pf="",pv="";
+  for(i=0;i<N;i++){pf+=(i?"L":"M")+cx(i*DT).toFixed(1)+" "+yf(F[i]).toFixed(1);pv+=(i?"L":"M")+cx(i*DT).toFixed(1)+" "+yv(V[i]).toFixed(1)}
+  s+='<path d="'+pf+'" fill="none" stroke="#ff6b6b" stroke-width="2"/><path d="'+pv+'" fill="none" stroke="#4db8ff" stroke-width="2"/>';
+  K.forEach(function(k,j){var i=Math.round(k[1]/DT);s+='<circle cx="'+cx(k[1]).toFixed(1)+'" cy="'+yv(V[i]).toFixed(1)+'" r="3" fill="'+COL[j%COL.length]+'"/>'});
+  s+='<line id="cl" y1="'+tp+'" y2="'+(tp+ph)+'" stroke="#fff" stroke-width="1.5"/><circle id="cf" r="4" fill="#ff6b6b" stroke="#fff"/><circle id="cv" r="4" fill="#4db8ff" stroke="#fff"/>';
+  $("c1").innerHTML=s;
+  ch.cx=cx;ch.yf=yf;ch.yv=yv;
+
+  var W2=200,l2=30,r2=8,pw2=W2-l2-r2;s="";
+  var X2=function(x){return l2+(x+.1)/.2*pw2},Y2=function(h){return tp+(hm-h)/hm*ph};
+  var st=hm>1.5?.5:.25;
+  for(v=0;v<=hm+.001;v+=st)s+='<line x1="'+l2+'" x2="'+(W2-r2)+'" y1="'+Y2(v)+'" y2="'+Y2(v)+'" stroke="#29404f"/><text x="'+(l2-4)+'" y="'+(Y2(v)+3)+'" text-anchor="end" fill="#8ea3b3" font-size="9">'+v.toFixed(2)+'</text>';
+  [-.1,0,.1].forEach(function(x){s+='<text x="'+X2(x)+'" y="'+(Ht-6)+'" text-anchor="middle" fill="#8ea3b3" font-size="9">'+f2(x,2)+'</text>'});
+  p2=[];for(i=0;i<N;i++)p2[i]=X2(X[i]).toFixed(1)+","+Y2(H[i]).toFixed(1);
+  s+='<polyline points="'+p2.join(" ")+'" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2"/><polyline id="pb" fill="none" stroke="#fff" stroke-width="2.5"/>';
+  K.forEach(function(k,j){s+='<circle cx="'+X2(k[3]).toFixed(1)+'" cy="'+Y2(k[2]).toFixed(1)+'" r="3.5" fill="'+COL[j%COL.length]+'"/>'});
+  s+='<circle id="pc" r="4.5" fill="#fff" stroke="#4da3ff" stroke-width="2"/>';
+  $("c2").innerHTML=s;
+  ch.X2=X2;ch.Y2=Y2;
+}
+function buildKp(){
+  var h="";
+  K.forEach(function(k,j){h+='<button data-j="'+j+'" style="border-color:'+COL[j%COL.length]+'">'+(j+1)+". "+k[0]+(vm[j]!=null?" \u2713 "+vm[j].toFixed(2)+"s":"")+'</button>'});
+  $("kp").innerHTML=h;
+}
+function chips(){
+  var h="";
+  Object.keys(LIFTS).forEach(function(id){
+    if(LIFTS[id].g===gr)h+='<button data-id="'+id+'" class="'+(LIFTS[id]===L?"on":"")+'">'+LIFTS[id].n+'</button>';
+  });
+  $("chips").innerHTML=h;
+}
+
+function upd(){
+  var i=Math.min(N-1,Math.round(t/DT)),j,a=-1;
+  $("mf").textContent=F[i].toFixed(1)+" %";
+  $("mv").textContent=V[i].toFixed(2)+" m/s";
+  $("mh").textContent=H[i].toFixed(2)+" m";
+  $("mx").textContent=f2(X[i],2)+" m";
+  var vv=$("vid");
+  if(hasVid&&vv.duration){$("tm").textContent=vv.currentTime.toFixed(2)+" s";$("sl").value=Math.round(vv.currentTime/vv.duration*1000)}
+  else{$("tm").textContent=t.toFixed(2)+" s";$("sl").value=Math.round(t/T*1000)}
+  var x=ch.cx(t);
+  $("cl").setAttribute("x1",x);$("cl").setAttribute("x2",x);
+  $("cf").setAttribute("cx",x);$("cf").setAttribute("cy",ch.yf(F[i]));
+  $("cv").setAttribute("cx",x);$("cv").setAttribute("cy",ch.yv(V[i]));
+  $("sB").setAttribute("transform","translate("+(150+X[i]*S).toFixed(1)+" "+(302-H[i]*S).toFixed(1)+")");
+  $("sT").setAttribute("points",ps.slice(0,i+1).join(" "));
+  $("pb").setAttribute("points",p2.slice(0,i+1).join(" "));
+  var q=p2[i].split(",");$("pc").setAttribute("cx",q[0]);$("pc").setAttribute("cy",q[1]);
+  for(j=0;j<K.length;j++){if(t>=K[j][1]-.001)a=j}
+  var bn=$("bn");
+  bn.textContent=a<0?"Posisi awal":"Titik kunci: "+K[a][0];
+  bn.style.borderColor=a<0?"#4da3ff":COL[a%COL.length];
+  var bs=$("kp").children;
+  for(j=0;j<bs.length;j++)bs[j].className=j===a?"on":"";
+  drawOv();
+}
+function lay(){
+  var o=$("ov"),v=$("vid"),W=o.clientWidth,Hh=o.clientHeight,vw=v.videoWidth||1,vh=v.videoHeight||1,
+      k=Math.min(W/vw,Hh/vh),w=vw*k,h=vh*k;
+  return {W:W,H:Hh,ox:(W-w)/2,oy:(Hh-h)/2,w:w,h:h};
+}
+function binfo(m){var e=$("bi");e.hidden=!m;e.textContent=m||""}
+function endPick(){pm=null;$("ov").classList.remove("pick");$("bs").textContent="Tandai titik awal bar path"}
+function stopTrack(){trk++;tracking=false;wp=false;$("pp").disabled=false;$("sl").disabled=false}
+function at(tm){
+  var a=bp.pts,i,u;
+  if(tm<=a[0].t)return a[0];
+  for(i=1;i<a.length;i++){
+    if(tm<=a[i].t){u=(tm-a[i-1].t)/((a[i].t-a[i-1].t)||1);return {x:a[i-1].x+u*(a[i].x-a[i-1].x),y:a[i-1].y+u*(a[i].y-a[i-1].y)}}
+  }
+  return a[a.length-1];
+}
+function drawOv(){
+  var o=$("ov");
+  if(!hasVid){o.style.display="none";return}
+  o.style.display="block";
+  var Ly=lay(),s="";
+  o.setAttribute("viewBox","0 0 "+Ly.W+" "+Ly.H);
+  if(bp&&bp.pts&&bp.pts.length){
+    var ct=$("vid").currentTime,all=[],tr=[],i,p,c,
+        px=function(q){return (Ly.ox+q.x*Ly.w).toFixed(1)+","+(Ly.oy+q.y*Ly.h).toFixed(1)};
+    for(i=0;i<bp.pts.length;i++){p=bp.pts[i];all.push(px(p));if(p.t<=ct)tr.push(px(p))}
+    c=at(ct);tr.push(px(c));
+    var st=bp.pts[0],x0=Ly.ox+st.x*Ly.w,y0=Ly.oy+st.y*Ly.h,cc=px(c).split(",");
+    s+='<polyline points="'+all.join(" ")+'" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2" stroke-dasharray="4 4"/>';
+    s+='<polyline points="'+tr.join(" ")+'" fill="none" stroke="#000" stroke-opacity=".6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>';
+    s+='<polyline points="'+tr.join(" ")+'" fill="none" stroke="#ffe600" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>';
+    s+='<g stroke="#000" stroke-width="3"><line x1="'+(x0-9)+'" x2="'+(x0+9)+'" y1="'+y0+'" y2="'+y0+'"/><line x1="'+x0+'" x2="'+x0+'" y1="'+(y0-9)+'" y2="'+(y0+9)+'"/></g>';
+    s+='<g stroke="#5ee08a" stroke-width="1.8"><line x1="'+(x0-9)+'" x2="'+(x0+9)+'" y1="'+y0+'" y2="'+y0+'"/><line x1="'+x0+'" x2="'+x0+'" y1="'+(y0-9)+'" y2="'+(y0+9)+'"/></g>';
+    s+='<circle cx="'+x0+'" cy="'+y0+'" r="11" fill="none" stroke="#5ee08a" stroke-width="2"/>';
+    K.forEach(function(k,j){
+      if(vm[j]==null)return;
+      var m=at(vm[j]),mx=Ly.ox+m.x*Ly.w,my=Ly.oy+m.y*Ly.h;
+      s+='<g opacity="'+(vm[j]<=ct+.001?1:.45)+'"><circle cx="'+mx.toFixed(1)+'" cy="'+my.toFixed(1)+'" r="8" fill="'+COL[j%COL.length]+'" stroke="#fff" stroke-width="1.5"/><text x="'+mx.toFixed(1)+'" y="'+(my+3.2).toFixed(1)+'" text-anchor="middle" font-size="9" font-weight="700" fill="#000">'+(j+1)+'</text></g>';
+    });
+    s+='<circle cx="'+cc[0]+'" cy="'+cc[1]+'" r="6" fill="#ff3b30" stroke="#fff" stroke-width="2"/>';
+  }
+  if(poseOn&&poseLm)s+=skel(Ly);
+  o.innerHTML=s;
+}
+function seekTo(v,tm){
+  return new Promise(function(res){
+    var done=false,tmo;
+    function f(){if(done)return;done=true;clearTimeout(tmo);v.removeEventListener("seeked",f);res()}
+    if(Math.abs(v.currentTime-tm)<1e-4){res();return}
+    v.addEventListener("seeked",f);
+    tmo=setTimeout(f,2000);
+    v.currentTime=tm;
+  });
+}
+function track(){
+  var v=$("vid"),tok=++trk,vw=v.videoWidth,vh=v.videoHeight;
+  if(!vw||!vh){binfo("Video belum siap.");return}
+  var cw=Math.min(360,vw),chh=Math.round(cw*vh/vw),cv=document.createElement("canvas");
+  cv.width=cw;cv.height=chh;
+  var g=cv.getContext("2d",{willReadFrequently:true}),
+      hs=Math.max(8,Math.round(cw*.04)),R=Math.max(14,Math.round(cw*.07)),n=(2*hs+1)*(2*hs+1),
+      t0=bp.t0,dur=v.duration,step=1/30,tpl=new Float32Array(n),
+      x=Math.max(hs,Math.min(cw-1-hs,Math.round(bp.x*cw))),y=Math.max(hs,Math.min(chh-1-hs,Math.round(bp.y*chh))),
+      pts=[{t:t0,x:bp.x,y:bp.y}],sv=null;
+  bp.pts=pts;tracking=true;wp=true;$("pp").disabled=true;$("sl").disabled=true;
+  /* pelacakan memakai salinan video tersembunyi, jadi video yang tampil tidak bergerak/loncat */
+  var tv=document.createElement("video");
+  tv.muted=true;tv.playsInline=true;tv.preload="auto";tv.setAttribute("aria-hidden","true");
+  tv.style.cssText="position:fixed;left:-9999px;top:0;width:4px;height:4px;opacity:0;pointer-events:none";
+  document.body.appendChild(tv);
+  function cleanup(){
+    try{tv.pause();tv.removeAttribute("src");tv.load()}catch(e){}
+    if(tv.parentNode)tv.parentNode.removeChild(tv);
+  }
+  function grab(){
+    g.drawImage(sv,0,0,cw,chh);
+    var d=g.getImageData(0,0,cw,chh).data,a=new Uint8Array(cw*chh),i;
+    for(i=0;i<a.length;i++)a[i]=(d[4*i]*77+d[4*i+1]*150+d[4*i+2]*29)>>8;
+    return a;
+  }
+  function patch(a,px,py,al){
+    var k=0,xx,yy,val;
+    for(yy=-hs;yy<=hs;yy++)for(xx=-hs;xx<=hs;xx++){val=a[(py+yy)*cw+px+xx];tpl[k]=al>=1?val:tpl[k]*(1-al)+val*al;k++}
+  }
+  (async function(){
+    try{
+      await new Promise(function(res,rej){
+        var to=setTimeout(function(){rej(new Error("timeout"))},8000);
+        tv.addEventListener("loadeddata",function(){clearTimeout(to);res()},{once:true});
+        tv.addEventListener("error",function(){clearTimeout(to);rej(new Error("error"))},{once:true});
+        tv.src=v.currentSrc||v.src;
+      });
+      sv=tv;
+    }catch(e0){cleanup();sv=v}
+    try{
+      await seekTo(sv,t0);
+      if(tok!==trk){cleanup();return}
+      var a=grab(),tm=t0+step,bx,by,best,sx,sy,sad,k,xx,yy,row,df,x1,x2,y1,y2;
+      patch(a,x,y,1);
+      while(tm<dur&&tok===trk){
+        await seekTo(sv,tm);
+        if(tok!==trk){cleanup();return}
+        a=grab();
+        bx=x;by=y;best=1e18;
+        x1=Math.max(hs,x-R);x2=Math.min(cw-1-hs,x+R);y1=Math.max(hs,y-R);y2=Math.min(chh-1-hs,y+R);
+        for(sy=y1;sy<=y2;sy++)for(sx=x1;sx<=x2;sx++){
+          sad=0;k=0;
+          for(yy=-hs;yy<=hs&&sad<best;yy++){
+            row=(sy+yy)*cw+sx-hs;
+            for(xx=0;xx<=2*hs;xx++){df=a[row+xx]-tpl[k++];sad+=df<0?-df:df}
+            k=(yy+hs+1)*(2*hs+1);
+          }
+          if(sad<best){best=sad;bx=sx;by=sy}
+        }
+        if(best/n<45){x=bx;y=by;patch(a,x,y,.15)}
+        pts.push({t:tm,x:x/cw,y:y/chh});
+        binfo("Melacak barbel... "+Math.round((tm-t0)/Math.max(.01,dur-t0)*100)+"%. Video tetap diam selama proses ini."+(wp?" Tekan Jeda bila tidak ingin diputar otomatis.":""));
+        drawOv();
+        tm+=step;
+      }
+      if(tok!==trk){cleanup();return}
+      var xs=sm(pts.map(function(q){return q.x}),1),ys=sm(pts.map(function(q){return q.y}),1);
+      pts.forEach(function(q,i){q.x=xs[i];q.y=ys[i]});
+      pts[0].x=bp.x;pts[0].y=bp.y;
+      cleanup();
+      tracking=false;$("pp").disabled=false;$("sl").disabled=false;
+      if(sv===v||Math.abs(v.currentTime-t0)>.05)await seekTo(v,t0);
+      t=v2m(t0);upd();
+      var c=detect(),auto=wp;
+      if(c){
+        var lastT=0,cut;
+        vm.forEach(function(x){if(x!=null&&x>lastT)lastT=x});
+        cut=lastT+1;
+        while(pts.length>20&&pts[pts.length-1].t>cut)pts.pop();
+        drawOv();
+      }
+      binfo("Selesai. "+(c?"Fase terbaca otomatis: "+c+" dari "+K.length+" fase (titik bernomor di jalur). Periksa, lalu koreksi lewat Tandai fase bila perlu. ":"Fase belum terbaca dari jalur. ")+(auto?"Video diputar otomatis. ":"Tekan Putar untuk melihat bar path. ")+"Kalau jalur melenceng, tandai ulang titik awal tepat di pusat plat.");
+      if(auto)setPlay(true);
+    }catch(err){
+      cleanup();
+      if(tok===trk){stopTrack();bp=null;binfo("Pelacakan gagal. Coba tandai ulang titik awal atau muat ulang video.");drawOv()}
+    }
+  })();
+}
+function zig(a,th){
+  var ex=[],up=null,mx=0,mn=0,i;
+  for(i=1;i<a.length;i++){
+    if(a[i]>a[mx])mx=i;
+    if(a[i]<a[mn])mn=i;
+    if(up===null){
+      if(a[i]-a[mn]>=th){up=true;ex.push({i:mn,m:-1});mx=i}
+      else if(a[mx]-a[i]>=th){up=false;ex.push({i:mx,m:1});mn=i}
+    }else if(up){
+      if(a[mx]-a[i]>=th){ex.push({i:mx,m:1});up=false;mn=i}
+    }else{
+      if(a[i]-a[mn]>=th){ex.push({i:mn,m:-1});up=true;mx=i}
+    }
+  }
+  if(up===true)ex.push({i:mx,m:1});else if(up===false)ex.push({i:mn,m:-1});
+  return ex;
+}
+function detectE(P,id){
+  var n=P.length,dt=1/30,i,E={};
+  if(n<20)return E;
+  var h=sm(P.map(function(q){return -q.y}),2),tt=P.map(function(q){return q.t}),v=[];
+  for(i=0;i<n;i++)v[i]=i>0&&i<n-1?(h[i+1]-h[i-1])/(2*dt):0;
+  v=sm(v,2);
+  function amax(a,b,c){var m=b,k;for(k=b;k<=c;k++)if(a[k]>a[m])m=k;return m}
+  function amin(a,b,c){var m=b,k;for(k=b;k<=c;k++)if(a[k]<a[m])m=k;return m}
+  var h0=h[0],hg=amax(h,0,n-1),Rg=h[hg]-h0,pk=hg,z0,R,s=0;
+  if(Rg<.05)return E;
+  z0=zig(h,.04*Rg);
+  for(i=0;i<z0.length;i++){if(z0[i].m===1&&h[z0[i].i]-h0>.4*Rg){pk=z0[i].i;break}}
+  R=h[pk]-h0;
+  for(i=0;i<n;i++)if(h[i]-h0>.04*R){s=i;break}
+  while(s>0&&h[s]-h0>.01*R)s--;
+  function pulls(a,b){
+    var vm2=amax(v,a,b),z=zig(v.slice(a,vm2+1),.06*v[vm2]),k;
+    E["Akhir tarikan 2"]=tt[vm2];
+    for(k=0;k+1<z.length;k++){
+      if(z[k].m===1&&z[k+1].m===-1){E["Akhir tarikan 1"]=tt[a+z[k].i];E["Akhir transisi"]=tt[a+z[k+1].i];break}
+    }
+  }
+  function catchAfter(p0,win,th){
+    var c=amin(h,p0,Math.min(n-1,p0+Math.round(win/dt)));
+    return h[p0]-h[c]>=th?c:-1;
+  }
+  function post(pk){
+    var cu,k,top,tg;
+    if(id==="snp"||id==="clp"){
+      E["Turun"]=tt[amin(v,pk,n-1)];
+      for(k=pk;k<n;k++){if(h[k]<=h0+.05*R){E["Kembali ke lantai"]=tt[k];break}}
+      return;
+    }
+    cu=catchAfter(pk,1,.02*R);
+    if(cu<0)return;
+    E["Kecepatan minimum"]=tt[amin(v,pk,cu)];
+    E["Catch"]=tt[cu];E["Catch split"]=tt[cu];
+    top=amax(h,cu,n-1);tg=h[cu]+.9*(h[top]-h[cu]);
+    for(k=cu;k<n;k++){if(h[k]>=tg){E["Berdiri akhir"]=tt[k];E["Berdiri rack"]=tt[k];E["Kunci akhir"]=tt[k];break}}
+  }
+  if(id==="cj"||id==="pcj"){
+    var ex=zig(h.slice(s),.03*Rg);
+    while(ex.length&&ex[0].m===1)ex.shift();
+    E["Lift off"]=tt[s];
+    if(ex[1]){E["Tinggi maks clean"]=tt[s+ex[1].i];pulls(s,s+ex[1].i)}
+    if(ex[2])E["Catch clean"]=tt[s+ex[2].i];
+    if(ex[3])E["Berdiri rack"]=tt[s+ex[3].i];
+    if(ex[4])E["Dip jerk"]=tt[s+ex[4].i];
+    var iDip=-1,pJ=-1,dr=-1,cJ=-1,kj=-1,k2,zc,w1,topJ,tgJ,bs0,vq,ok,q,kO=-1,iRk;
+    /* Jalur utama: puncak jerk HARUS di atas kepala (>=85% tinggi maks bar). Goyangan kecil di posisi rack tidak dihitung. */
+    if(ex[3]){
+      iRk=s+ex[3].i;
+      for(k2=iRk;k2<n;k2++){if(h[k2]>=h0+.85*Rg){kO=k2;break}}
+      if(kO>iRk){
+        iDip=amin(h,iRk,kO);
+        pJ=amax(h,kO,Math.min(n-1,kO+Math.round(.3/dt)));
+        for(k2=kO;k2<Math.min(n-2,kO+Math.round(.6/dt));k2++){
+          if(v[k2]<=0&&v[k2+1]<=0){pJ=amax(h,kO,k2);break}
+        }
+        dr=amax(v,iDip,pJ);
+        E["Dip jerk"]=tt[iDip];
+      }
+    }
+    /* Cadangan bila bar tidak pernah mencapai ketinggian overhead di jalur */
+    if(pJ<0&&ex[5]){
+      var pJ0=s+ex[5].i;
+      iDip=s+ex[4].i;dr=amax(v,iDip,pJ0);pJ=pJ0;
+      for(k2=dr;k2<Math.min(n-2,dr+Math.round(.6/dt));k2++){
+        if(v[k2]<=0&&v[k2+1]<=0){pJ=amax(h,dr,k2);break}
+      }
+    }
+    if(pJ>=0){
+      vq=.12*v[dr];
+      /* 11. Catch jerk: titik terendah PERTAMA setelah puncak (bukan titik terendah global 0.9 s) */
+      w1=Math.min(n,pJ+Math.round(1/dt)+1);
+      zc=zig(h.slice(pJ,w1),.008*Rg);
+      if(zc.length>1&&zc[1].m===-1)cJ=pJ+zc[1].i;
+      else cJ=catchAfter(pJ,.9,.008*Rg);
+      E["Tinggi maks jerk"]=tt[pJ];E["Akhir dorongan"]=tt[dr];
+      if(cJ>=0)E["Catch jerk"]=tt[cJ];
+      bs0=cJ>=0?cJ:pJ;
+      /* 12. Kunci akhir: bar naik lagi saat recovery dan mencapai 90% tinggi akhirnya */
+      if(cJ>=0){
+        w1=Math.min(n-1,cJ+Math.round(3/dt));
+        topJ=amax(h,cJ,w1);
+        if(h[topJ]-h[cJ]>=.004*Rg){
+          tgJ=h[cJ]+.9*(h[topJ]-h[cJ]);
+          for(k2=cJ+1;k2<=w1;k2++){if(h[k2]>=tgJ){kj=k2;break}}
+        }
+      }
+      if(kj<0){
+        /* cadangan: bar diam stabil, dicari mulai 0.25 s setelah catch/puncak */
+        for(var kq=bs0+Math.round(.25/dt);kq<n-8;kq++){
+          ok=true;
+          for(q=0;q<8;q++){if(Math.abs(v[kq+q])>vq){ok=false;break}}
+          if(ok){kj=kq;break}
+        }
+      }
+      if(kj>=0)E["Kunci akhir"]=tt[kj];
+    }
+  }else if(id==="pp"){
+    var dq=amin(h,0,pk),lk=pk,kk;
+    E["Posisi rack"]=tt[0];E["Dip bawah"]=tt[dq];
+    E["Akhir dorongan"]=tt[amax(v,dq,pk)];E["Tinggi maksimum"]=tt[pk];
+    for(kk=pk;kk<n;kk++){if(h[kk]>=h[pk]-.03*R)lk=kk}
+    E["Kunci akhir"]=tt[lk];
+  }else if(id==="pj"||id==="sj"){
+    var dp=amin(h,0,pk);
+    E["Posisi rack"]=tt[0];E["Dip bawah"]=tt[dp];
+    E["Akhir dorongan"]=tt[amax(v,dp,pk)];E["Tinggi maksimum"]=tt[pk];
+    post(pk);
+  }else if(id==="hsn"){
+    var dh=amin(h,0,pk);
+    E["Posisi hang"]=tt[0];E["Reload lutut"]=tt[dh];
+    E["Akhir tarikan 2"]=tt[amax(v,dh,pk)];E["Tinggi maksimum"]=tt[pk];
+    post(pk);
+  }else{
+    E["Lift off"]=tt[s];pulls(s,pk);E["Tinggi maksimum"]=tt[pk];
+    post(pk);
+  }
+  return E;
+}
+function detect(){
+  if(!bp||!bp.pts)return 0;
+  var E=detectE(bp.pts,cur),last=-1,cnt=0;
+  vm=[];
+  K.forEach(function(k,j){
+    var e=E[k[0]];
+    if(e!=null&&e>last+.01){vm[j]=e;last=e;cnt++}else vm[j]=null;
+  });
+  buildKp();t=v2m($("vid").currentTime);upd();
+  return cnt;
+}
+function anc(){
+  var d=$("vid").duration||0,a=[[0,0]],o,i;
+  K.forEach(function(k,j){if(vm[j]!=null)a.push([k[1],vm[j]])});
+  a.push([T,d]);
+  a.sort(function(p,q){return p[0]-q[0]});
+  o=[a[0]];
+  for(i=1;i<a.length;i++){if(a[i][0]>o[o.length-1][0]&&a[i][1]>o[o.length-1][1])o.push(a[i])}
+  return o;
+}
+function ip(a,x,f,g){
+  var i,u,z;
+  if(x<=a[0][f])return a[0][g]+(x-a[0][f]);
+  for(i=1;i<a.length;i++){if(x<=a[i][f]){u=(x-a[i-1][f])/(a[i][f]-a[i-1][f]);return a[i-1][g]+u*(a[i][g]-a[i-1][g])}}
+  z=a[a.length-1];return z[g]+(x-z[f]);
+}
+function m2v(x){return ip(anc(),x,0,1)}
+function v2m(x){return Math.max(0,Math.min(T,ip(anc(),x,1,0)))}
+function seek(tt){
+  t=Math.max(0,Math.min(T,tt));
+  if(hasVid&&$("vid").duration)$("vid").currentTime=m2v(t);
+  upd();
+}
+function setPlay(on){
+  if(on&&tracking)return;
+  play=on;$("pp").className=on?"on":"";
+  var v=$("vid");
+  if(on){
+    if(t>=T-.01){t=0;if(hasVid)v.currentTime=0}
+    if(hasVid){v.playbackRate=sp;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){setPlay(false)})}
+    last=performance.now();requestAnimationFrame(tick);
+  }else if(hasVid)v.pause();
+}
+function tick(now){
+  if(!play)return;
+  var v=$("vid");
+  if(hasVid&&v.duration){t=v2m(v.currentTime)}
+  else{t+=(now-last)/1000*sp}
+  last=now;
+  if(t>=T){t=T;upd();setPlay(false);return}
+  upd();requestAnimationFrame(tick);
+}
+
+$("tabs").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  gr=b.dataset.g;
+  Array.prototype.forEach.call($("tabs").children,function(c){c.className=c===b?"on":""});
+  var first=Object.keys(LIFTS).filter(function(id){return LIFTS[id].g===gr})[0];
+  setPlay(false);build(first);chips();if(bp&&bp.pts)detect();
+});
+$("chips").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  setPlay(false);build(b.dataset.id);chips();if(bp&&bp.pts)detect();
+});
+$("kp").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  var j=+b.dataset.j,v=$("vid");setPlay(false);
+  wp=false;
+  seek(K[j][1]);
+  if(hasVid&&mark&&v.duration){sel=j;guide()}
+});
+$("pp").onclick=function(){if(!play)setPlay(true)};
+$("pz").onclick=function(){wp=false;setPlay(false)};
+$("of").onclick=function(){if(tracking){stopTrack();bp=null;binfo("Pelacakan dibatalkan.")}wp=false;setPlay(false);seek(0);drawOv()};
+$("sl").addEventListener("input",function(){
+  var v=$("vid");
+  if(hasVid&&v.duration){setPlay(false);v.currentTime=this.value/1000*v.duration;t=v2m(v.currentTime);upd()}
+  else seek(this.value/1000*T);
+});
+function stepV(d){
+  var v=$("vid");if(!hasVid||!v.duration)return;
+  setPlay(false);v.currentTime=Math.max(0,Math.min(v.duration,v.currentTime+d));t=v2m(v.currentTime);upd();
+}
+$("fb").onclick=function(){stepV(-1/FR)};
+$("ff").onclick=function(){stepV(1/FR)};
+function nextUn(){for(var j=0;j<K.length;j++)if(vm[j]==null)return j;return -1}
+function say(m){$("mi").textContent=m}
+function guide(){
+  var n=sel>=0?sel:nextUn(),d=0;vm.forEach(function(x){if(x!=null)d++});
+  if(sel>=0){say("Fase \u00ab"+K[sel][0]+"\u00bb dipilih"+(vm[sel]!=null?" (sekarang di "+vm[sel].toFixed(2)+" s)":"")+". Geser video atau tekan tombol frame ke momen yang tepat, lalu tekan Tandai sekarang.");return}
+  say(n<0?"Semua fase sudah ditandai. Matikan Tandai fase, lalu tekan Putar.":"Langkah "+(d+1)+" dari "+K.length+": geser video atau tekan tombol frame sampai fase \u00ab"+K[n][0]+"\u00bb terjadi, lalu tekan Tandai sekarang.");
+}
+function doMark(j){
+  var v=$("vid"),c=v.currentTime,k,pv=-1,nx=1e9;
+  if(!hasVid||!v.duration||j<0)return;
+  for(k=j-1;k>=0;k--)if(vm[k]!=null){pv=vm[k];break}
+  for(k=j+1;k<K.length;k++)if(vm[k]!=null){nx=vm[k];break}
+  if(c<=pv+.01||c>=nx-.01){say("Tidak bisa: \u00ab"+K[j][0]+"\u00bb harus terjadi setelah fase sebelumnya dan sebelum fase sesudahnya di video. Geser video dulu ke momen yang benar.");return}
+  vm[j]=c;sel=-1;buildKp();t=v2m(c);upd();
+  var n=nextUn();
+  if(n<0)guide();else{guide();$("mi").textContent="\u2713 "+K[j][0]+" ditandai pada "+c.toFixed(2)+" s. "+$("mi").textContent}
+}
+function vbtn(on){["rv","mk","fb","ff","mr","bs","bd","bx","bt","cam","fc","pse","cal","fix","sm"].forEach(function(i){$(i).hidden=!on});if(!on){stopTrack();bp=null;endPick();binfo("");mark=false;$("mi").hidden=true;$("mn").hidden=true;$("mk").textContent="Tandai fase: mati"}}
+$("mk").onclick=function(){
+  mark=!mark;sel=-1;this.textContent="Tandai fase: "+(mark?"HIDUP":"mati");
+  $("mi").hidden=!mark;$("mn").hidden=!mark;
+  if(mark){setPlay(false);guide()}
+};
+$("mn").onclick=function(){doMark(sel>=0?sel:nextUn())};
+$("mr").onclick=function(){vm=[];sel=-1;buildKp();var v=$("vid");t=v2m(v.currentTime);upd();if(mark)guide()};
+$("sp").onchange=function(){sp=+this.value;if(hasVid)$("vid").playbackRate=sp};
+$("kg").onchange=function(){clampIn("kg",20,300,100);stats()};
+$("tb").onchange=function(){clampIn("tb",140,210,178);setPlay(false);build(cur);chips();refresh()};
+$("fv").onchange=function(){
+  var f=this.files[0];if(!f)return;
+  var v=$("vid");if(vurl)URL.revokeObjectURL(vurl);vurl=URL.createObjectURL(f);v.src=vurl;v.style.display="block";
+  v.onloadedmetadata=function(){hasVid=true;stopTrack();bp=null;endPick();binfo("");vm=[];buildKp();vbtn(true);seek(0);ext=null;CAL=0;refresh();detFps()};
+  v.onended=function(){setPlay(false)};
+};
+$("rv").onclick=function(){
+  var v=$("vid");setPlay(false);v.removeAttribute("src");v.load();v.style.display="none";if(vurl){URL.revokeObjectURL(vurl);vurl=null}
+  hasVid=false;vm=[];buildKp();vbtn(false);$("fv").value="";seek(0);
+};
+
+$("bs").onclick=function(){
+  if(tracking){stopTrack();bp=null;binfo("");drawOv()}
+  if(pm){endPick();binfo("");return}
+  wp=false;setPlay(false);pm="s";$("ov").classList.add("pick");this.textContent="Batal tandai titik awal";
+  binfo("Geser video ke momen barbel masih di posisi awal (sebelum lift off), lalu klik di video tepat pada pusat plat barbel.");
+};
+$("bd").onclick=function(){
+  if(tracking)return;
+  if(!bp||!bp.pts){binfo("Tandai titik awal bar path dulu agar barbel terlacak.");return}
+  var c=detect();
+  binfo(c?"Fase terbaca otomatis dari jalur: "+c+" dari "+K.length+" fase (titik berwarna bernomor di jalur). Pastikan jenis angkatan yang dipilih sudah benar; koreksi lewat Tandai fase bila perlu.":"Fase belum terbaca dari jalur ini. Pastikan jenis angkatan benar dan seluruh gerakan terlacak.");
+};
+function techEval(){
+  var P=bp&&bp.pts;
+  if(!P||P.length<20)return {err:"Lacak bar path dulu (Tandai titik awal bar path), lalu tekan Baca fase dari bar path."};
+  if(cur!=="snatch"&&cur!=="cj")return {err:"Penilaian teknik tersedia untuk Snatch dan Clean & Jerk."};
+  var vv=$("vid"),vw=vv.videoWidth||1,vh=vv.videoHeight||1,Ha=+$("tb").value||178,sc=Ha/178,H=Ha/100,
+      dir=$("fc").value==="l"?-1:1,n=P.length,cj=cur==="cj",
+      hs=sm(P.map(function(q){return -q.y}),2),xs=P.map(function(q){return q.x}),tt=P.map(function(q){return q.t/SMF}),
+      hmx=Math.max.apply(null,hs),mpp=CAL?CAL*vh:(1.95*sc-.225)/Math.max(1e-6,hmx-hs[0]),
+      hm=hs.map(function(a){return .225+(a-hs[0])*mpp}),mp0=(mpxL=mpp/vh),
+      xm=xs.map(function(a){return (a-xs[0])*vw*mpp/vh*dir}),
+      vel=sm(hm.map(function(a,k){var a0=Math.max(0,k-1),a1=Math.min(n-1,k+1);return (hm[a1]-hm[a0])/Math.max(1e-3,tt[a1]-tt[a0])}),2),
+      I=K.map(function(k,j){if(vm[j]==null)return -1;var b=0,q;for(q=0;q<n;q++)if(Math.abs(tt[q]-vm[j]/SMF)<Math.abs(tt[b]-vm[j]/SMF))b=q;return b}),
+      out=[],cam=$("cam").value,fbv=cam==="f"||cam==="b";
+  if(cam==="d")xm=xm.map(function(q){return q*1.414});
+  function cm(m){return Math.abs(m*100).toFixed(0)}
+  function vmax(a,b){var m=-9,q;for(q=Math.max(0,a);q<=Math.min(n-1,b);q++)if(vel[q]>m)m=vel[q];return m}
+  function wob(a,b){var m=0,q;for(q=a;q<=b;q++)m=Math.max(m,Math.abs(xm[q]-xm[a]));return m}
+  K.forEach(function(k,j){
+    var nm=k[0],lv=0,tx=[],ok=true,i=I,d,dx,e;
+    function add(l,t){lv=Math.max(lv,l);tx.push(t)}
+    function need(){for(var a=0;a<arguments.length;a++)if(i[arguments[a]]<0)ok=false;return !ok}
+    function chk(v,a,b,c,e2,lo,hi,good){
+      var l=v>=a&&v<=b?0:(v>=c&&v<=e2?1:2);
+      add(l,v<a?lo:(v>b?hi:good));
+    }
+    function chkH(){if(!fbv)chk.apply(null,arguments)}
+    if(j===0){
+      if(need(0,1)){out.push({j:j,l:-1,t:"Tandai fase 2 (Akhir tarikan 1) dulu agar tarikan pertama bisa dinilai."});return}
+      dx=xm[i[1]]-xm[i[0]];d=(hm[i[1]]-hm[i[0]])/Math.max(.05,tt[i[1]]-tt[i[0]]);
+      chkH(dx,-.06,.02,-.09,.05,"Bar tertarik ± "+cm(dx)+" cm ke arah tubuh (berat di tumit). Ratakan tekanan di seluruh telapak kaki.",
+        "Bar menjauh ± "+cm(dx)+" cm dari titik awal. Biasanya pinggul naik lebih dulu atau berat di jari kaki sehingga badan condong ke depan. Jaga bar menempel tulang kering dan dorong lantai dengan kaki.",
+        "Jalur bar lurus dan dekat tulang kering (geser "+cm(dx)+" cm).");
+      chk(d,.45,1.2,.3,1.4,"Tarikan pertama lambat ("+d.toFixed(2)+" m/s); beban terasa berat atau start kurang tegang.",
+        "Tarikan pertama terlalu cepat ("+d.toFixed(2)+" m/s); lebih terkontrol agar posisi punggung terjaga.",
+        "Kecepatan tarikan pertama "+d.toFixed(2)+" m/s, terkontrol.");
+    }else if(j===1){
+      if(need(1)){out.push({j:j,l:-1,t:"Fase belum ditandai."});return}
+      d=hm[i[1]]/H;dx=xm[i[1]]-xm[i[0]];
+      chk(d,.30,.42,.26,.46,"Tarikan pertama berhenti rendah (bar "+(d*100).toFixed(0)+"% tinggi badan, sekitar lutut atau lebih rendah); transisi terlalu dini.",
+        "Tarikan pertama terlalu panjang (bar "+(d*100).toFixed(0)+"% tinggi badan); transisi ke tarikan kedua terlambat.",
+        "Tinggi bar di akhir tarikan pertama "+(d*100).toFixed(0)+"% tinggi badan (sekitar lutut-paha bawah), wajar.");
+      if(i[0]>=0)chkH(dx,-.08,.03,-.11,.06,"Bar terlalu ke belakang saat melewati lutut ("+cm(dx)+" cm); bar membentur paha atau pinggul bergerak ke belakang.",
+        "Bar menjauh ("+cm(dx)+" cm) saat melewati lutut; kemungkinan torso condong dan bar tidak menempel.","Bar tetap dekat tubuh melewati lutut.");
+    }else if(j===2){
+      if(need(1,2)||vel[i[1]]<.2){out.push({j:j,l:-1,t:"Transisi belum terbaca (tarikan pertama dan kedua menyatu) atau belum ditandai. Tandai manual bila ada pelambatan."});return}
+      d=vel[i[2]]/vel[i[1]];
+      chk(d,.3,.9,.1,.97,"Bar hampir berhenti di transisi (tinggal "+(d*100).toFixed(0)+"% kecepatan); momentum hilang sebelum tarikan kedua.",
+        "Hampir tidak ada pelambatan di transisi; reposisi lutut ('scoop') kurang sehingga tarikan terasa datar.",
+        "Ada pelambatan terkontrol di transisi ("+(d*100).toFixed(0)+"% dari kecepatan sebelumnya), tanda reposisi lutut yang baik.");
+    }else if(j===3){
+      if(need(3)){out.push({j:j,l:-1,t:"Fase belum ditandai."});return}
+      d=vmax(i[3]-4,i[3]+4);dx=xm[i[3]]-xm[i[0]];
+      chk(d,cj?1.45:1.55,99,cj?1.2:1.3,99,"",
+        "","Kecepatan puncak tarikan kedua "+d.toFixed(2)+" m/s, baik untuk beban kompetisi.");
+      if(d<(cj?1.45:1.55))tx.pop(),lv=0,add(d<(cj?1.2:1.3)?2:1,"Kecepatan puncak "+d.toFixed(2)+" m/s lebih rendah dari acuan "+(cj?"clean ≈1.5–1.8":"snatch ≈1.6–2.0")+" m/s (pada beban kompetisi). Ledakan ekstensi pinggul-lutut perlu ditingkatkan; wajar bila beban sangat berat.");
+      if(i[0]>=0)chkH(dx,-.10,.03,-.13,.06,"Bar terlalu menempel/ke belakang ("+cm(dx)+" cm) di tarikan kedua; pinggul terlalu cepat melompat ke belakang.",
+        "Bar menjauh "+cm(dx)+" cm dari titik awal; kemungkinan badan condong ke depan dan bar tidak mengikuti jalur dekat paha.","Bar dekat paha saat ekstensi.");
+    }else if(j===4){
+      if(need(4)){out.push({j:j,l:-1,t:"Fase belum ditandai."});return}
+      d=hm[i[4]]/H;dx=xm[i[4]]-xm[i[0]];
+      chk(d,cj?.56:.62,cj?.68:.74,cj?.50:.56,cj?.74:.80,"Bar kurang tinggi ("+(d*100).toFixed(0)+"% tinggi badan): ekstensi kurang penuh atau terlalu cepat turun ke bawah bar.",
+        "Bar naik tinggi ("+(d*100).toFixed(0)+"% tinggi badan); menarik terlalu lama dengan lengan atau beban terlalu ringan. Wajar untuk beban ringan.",
+        "Tinggi puncak "+(d*100).toFixed(0)+"% tinggi badan, sesuai kisaran umum.");
+      if(i[0]>=0)chkH(dx,-.12,.04,-.15,.07,"Bar terlalu dekat/ke belakang ("+cm(dx)+" cm) pada puncak; catch cenderung di belakang.",
+        "Bar menjauh "+cm(dx)+" cm pada puncak; catch akan jatuh di depan, perlu tarik bar lebih dekat.","Posisi horizontal bar pada puncak baik.");
+    }else if(!cj&&j===5){
+      if(need(5)){out.push({j:j,l:-1,t:"Fase belum ditandai."});return}
+      d=vel[i[5]];
+      chk(d,-.9,.3,-1.3,.5,"Bar jatuh cepat ("+d.toFixed(2)+" m/s) sebelum ditangkap; pull-under lambat.","","Bar turun terkendali ("+d.toFixed(2)+" m/s); atlet masuk ke bawah bar dengan cepat.");
+    }else if((!cj&&j===6)||(cj&&j===5)){
+      var pk=I[4],ct=I[j];
+      if(pk<0||ct<0){out.push({j:j,l:-1,t:"Tandai puncak dan catch dulu."});return}
+      d=hm[pk]-hm[ct];dx=xm[ct]-xm[i[0]>=0?i[0]:0];
+      chk(d,cj?.05:.08,cj?.22:.28,cj?.02:.04,cj?.30:.34,"Bar hanya turun "+cm(d)+" cm sebelum ditangkap: catch sangat dangkal (power catch) atau puncak terlalu rendah.",
+        "Bar turun "+cm(d)+" cm sebelum ditangkap: pull-under terlambat sehingga catch dalam dan keras.","Jarak turun bar sebelum catch "+cm(d)+" cm, efisien.");
+      chkH(dx,-.10,.06,-.14,.10,"Bar tertangkap ± "+cm(dx)+" cm di belakang titik awal; berat cenderung ke tumit.",
+        "Bar tertangkap ± "+cm(dx)+" cm di depan titik awal; badan condong ke depan, sulit bangkit.","Catch dekat di atas titik awal, bar seimbang di atas tumpuan.");
+    }else if((!cj&&j===7)||(cj&&j===6)){
+      var c0=I[cj?5:6],e1=I[j];
+      if(c0<0||e1<0){out.push({j:j,l:-1,t:"Tandai catch dan fase ini dulu."});return}
+      d=tt[e1]-tt[c0];e=wob(c0,e1);
+      chk(d,0,cj?1.6:1.8,0,cj?2.6:3,"",cj?"Bangkit dari catch lambat ("+d.toFixed(2)+" s). Kaki/punggung kurang kuat atau bar condong ke depan.":"Bangkit dari catch lambat ("+d.toFixed(2)+" s). Periksa kekuatan squat dan posisi catch.","Waktu bangkit dari catch "+d.toFixed(2)+" s, baik.");
+      chkH(e,0,.05,0,.09,"","Bar bergeser maju-mundur "+cm(e)+" cm saat bangkit; torso condong ke depan atau pinggul naik lebih dulu.","Bar stabil saat bangkit (goyang "+cm(e)+" cm).");
+    }else if(cj&&j===7){
+      if(need(6,7)){out.push({j:j,l:-1,t:"Tandai berdiri rack dan dip dulu."});return}
+      d=hm[i[6]]-hm[i[7]];dx=xm[i[7]]-xm[i[6]];
+      chk(d,.06*sc,.14*sc,.04*sc,.18*sc,"Dip dangkal ("+cm(d)+" cm); dorongan kaki kurang tenaga.",
+        "Dip terlalu dalam ("+cm(d)+" cm); tenaga hilang dan badan cenderung condong.","Kedalaman dip "+cm(d)+" cm, sesuai kisaran umum.");
+      chkH(dx,-.03,.03,-.05,.05,"Bar bergeser "+cm(dx)+" cm ke belakang saat dip; dip terlalu ke belakang.","Bar maju "+cm(dx)+" cm saat dip; torso condong ke depan, dorongan akan miring.","Bar turun vertikal saat dip.");
+    }else if(cj&&j===8){
+      if(need(7,8)){out.push({j:j,l:-1,t:"Tandai dip dan akhir dorongan dulu."});return}
+      d=vmax(i[7],i[8]+2);dx=xm[i[8]]-xm[i[7]];
+      chk(d,1.4,99,1.1,99,"Dorongan lemah ("+d.toFixed(2)+" m/s); acuan jerk ≈1.5–2.0 m/s pada beban kompetisi.","","Kecepatan dorongan "+d.toFixed(2)+" m/s, baik.");
+      chkH(dx,-.04,.04,-.06,.07,"Bar bergerak ke belakang "+cm(dx)+" cm saat dorongan.","Bar terdorong ke depan "+cm(dx)+" cm saat dorongan; dorongan kaki tidak vertikal (torso condong).","Dorongan vertikal.");
+    }else if(cj&&j===9){
+      if(need(9)){out.push({j:j,l:-1,t:"Fase belum ditandai."});return}
+      d=hm[i[9]]/H;dx=i[6]>=0?xm[i[9]]-xm[i[6]]:0;
+      chk(d,1.02,1.22,.95,1.28,"Puncak jerk rendah ("+(d*100).toFixed(0)+"% tinggi badan); atlet harus masuk split sambil menekan bar.","Puncak jerk tinggi ("+(d*100).toFixed(0)+"% tinggi badan); wajar bila beban ringan.","Tinggi puncak jerk "+(d*100).toFixed(0)+"% tinggi badan, baik.");
+      if(i[6]>=0)chkH(dx,-.05,.05,-.08,.08,"Bar bergeser ke belakang "+cm(dx)+" cm dari posisi rack.","Bar terdorong ke depan "+cm(dx)+" cm dari posisi rack; catch di depan kepala.","Bar naik lurus dari rack.");
+    }else if(cj&&j===10){
+      if(need(9,10)){out.push({j:j,l:-1,t:"Tandai puncak dan catch jerk dulu."});return}
+      d=tt[i[10]]-tt[i[9]];e=hm[i[9]]-hm[i[10]];dx=i[6]>=0?xm[i[10]]-xm[i[6]]:0;
+      chk(d,.08,.32,.05,.42,"Catch sangat cepat ("+d.toFixed(2)+" s); pastikan landing kaki seimbang.","Catch terlambat ("+d.toFixed(2)+" s setelah puncak); kaki lambat masuk split dan bar turun terlalu jauh.","Waktu dari puncak ke catch "+d.toFixed(2)+" s, baik.");
+      chk(e,.02,.14,0,.20,"Bar hampir tidak turun; atlet menekan bar ke atas dengan baik.","Bar turun "+cm(e)+" cm sebelum ditangkap; split terlambat.","Bar turun "+cm(e)+" cm saat catch split, wajar.");
+      if(i[6]>=0)chkH(dx,-.06,.06,-.09,.09,"Bar tertangkap ke belakang "+cm(dx)+" cm dari posisi rack.","Bar tertangkap "+cm(dx)+" cm di depan posisi rack; lengan tidak sejajar telinga, lockout berisiko gagal.","Bar tertangkap tepat di atas posisi rack.");
+    }else if(cj&&j===11){
+      if(need(10,11)){out.push({j:j,l:-1,t:"Tandai catch jerk dan kunci akhir dulu."});return}
+      d=tt[i[11]]-tt[i[10]];dx=xm[i[11]]-xm[i[10]];
+      chk(d,0,1.0,0,1.8,"","Pemulihan dari split lambat ("+d.toFixed(2)+" s); stabilitas kaki/lockout perlu dilatih.","Pemulihan dari split "+d.toFixed(2)+" s, cukup cepat.");
+      chkH(dx,-.04,.04,-.07,.07,"Bar bergeser ke belakang "+cm(dx)+" cm saat pemulihan.","Bar bergeser ke depan "+cm(dx)+" cm saat pemulihan.","Bar stabil saat pemulihan.");
+    }
+    if(fbv&&I[j]>=0&&(nm.indexOf("Tinggi maks")===0||nm.indexOf("Catch")===0||nm==="Kunci akhir"||nm==="Berdiri akhir")){
+      var lat=Math.abs(xm[I[j]]-xm[I[0]>=0?I[0]:0]);
+      chk(lat,0,.05,0,.09,"","Bar bergeser ke samping "+cm(lat)+" cm dari titik awal; tarikan atau dorongan tidak simetris.","Bar tetap lurus ke samping (geser "+cm(lat)+" cm).");
+    }
+    out.push({j:j,l:lv,t:tx.join(" ")});
+  });
+  return {rows:out};
+}
+
+var PL=null,poseOn=false,poseLm=null,poseBusy=false,poseT=-1,poseTm=null,poseLoading=null,mpxL=.002,
+    CONN=[[11,13],[13,15],[12,14],[14,16],[11,12],[11,23],[12,24],[23,24],[23,25],[25,27],[24,26],[26,28],[27,31],[28,32],[27,29],[28,30]];
+function loadPose(){
+  if(PL)return Promise.resolve(PL);
+  if(poseLoading)return poseLoading;
+  var B="https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
+  poseLoading=import(B+"/vision_bundle.mjs").then(function(M){
+    return M.FilesetResolver.forVisionTasks(B+"/wasm").then(function(fs){
+      var mk=function(d){return M.PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:"https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task",delegate:d},runningMode:"IMAGE",numPoses:1})};
+      return mk("GPU").catch(function(){return mk("CPU")});
+    });
+  }).then(function(p){PL=p;return p}).catch(function(e){poseLoading=null;throw e});
+  return poseLoading;
+}
+function poseTick(){
+  var v=$("vid");
+  if(!poseOn||!PL||poseBusy||!hasVid||!v.videoWidth)return;
+  if(Math.abs(v.currentTime-poseT)<.001)return;
+  poseBusy=true;poseT=v.currentTime;
+  try{var r=PL.detect(v);poseLm=r.landmarks&&r.landmarks[0]||null}catch(e){poseLm=null}
+  poseBusy=false;drawOv();
+}
+function skel(Ly){
+  var s="",lm=poseLm,i,a,b,X=function(p){return (Ly.ox+p.x*Ly.w).toFixed(1)},Y=function(p){return (Ly.oy+p.y*Ly.h).toFixed(1)};
+  if(!lm)return s;
+  CONN.forEach(function(c){a=lm[c[0]];b=lm[c[1]];
+    if(a&&b&&a.visibility>.4&&b.visibility>.4)s+='<line x1="'+X(a)+'" y1="'+Y(a)+'" x2="'+X(b)+'" y2="'+Y(b)+'" stroke="#00e5ff" stroke-width="3" stroke-linecap="round" stroke-opacity=".9"/>'});
+  [11,12,13,14,15,16,23,24,25,26,27,28].forEach(function(k){a=lm[k];if(a&&a.visibility>.4)s+='<circle cx="'+X(a)+'" cy="'+Y(a)+'" r="4" fill="#fff" stroke="#00b8d4" stroke-width="1.5"/>'});
+  return s;
+}
+function bodyM(lm,vw,vh){
+  if(!lm)return null;
+  var fd=$("fc").value==="l"?-1:1,L=[11,13,15,23,25,27,31,29],R=[12,14,16,24,26,28,32,30],vs=function(a){return a.reduce(function(s,k){return s+(lm[k].visibility||0)},0)},
+      u=vs(L)>=vs(R)?L:R,
+      P=function(k){return {x:lm[u[k]].x*vw,y:lm[u[k]].y*vh}},
+      sh=P(0),el=P(1),wr=P(2),hp=P(3),kn=P(4),an=P(5);
+  function ang(a,b,c){var x1=a.x-b.x,y1=a.y-b.y,x2=c.x-b.x,y2=c.y-b.y,d=Math.sqrt(x1*x1+y1*y1)*Math.sqrt(x2*x2+y2*y2)||1;
+    return Math.acos(Math.max(-1,Math.min(1,(x1*x2+y1*y2)/d)))*180/Math.PI}
+  return {lean:Math.atan2((sh.x-hp.x)*fd,hp.y-sh.y)*180/Math.PI,knee:ang(hp,kn,an),hip:ang(sh,hp,kn),elb:ang(sh,el,wr),
+    deep:hp.y>=kn.y-.01*vh,wh:(wr.x-hp.x)*fd*mpxL,wa:(wr.x-an.x)*fd*mpxL,elh:(el.y-sh.y)*mpxL};
+}
+function bodyNote(nm,m,m0){
+  var l=0,tx=[];
+  function cm(x){return Math.abs(x*100).toFixed(0)}
+  function d0(v){return v.toFixed(0)+"\u00b0"}
+  function c(v,a,b,w1,w2,lo,hi,g){var q=v>=a&&v<=b?0:(v>=w1&&v<=w2?1:2);l=Math.max(l,q);tx.push(v<a?lo:(v>b?hi:g))}
+  var sn=cur==="snatch";
+  if(nm==="Lift off"){
+    c(m.lean,sn?40:35,sn?65:60,sn?30:25,sn?72:68,"Batang tubuh terlalu tegak di start ("+d0(m.lean)+" dari vertikal): pinggul terlalu rendah, tarikan dominan lutut dan bar cenderung menjauh.","Batang tubuh terlalu condong di start ("+d0(m.lean)+" dari vertikal): pinggul terlalu tinggi, beban bertumpu di punggung bawah.","Sudut batang tubuh di start "+d0(m.lean)+" dari vertikal, sesuai kisaran umum.");
+    c(m.knee,70,120,60,135,"Lutut sangat menekuk di start ("+d0(m.knee)+").","Lutut kurang menekuk di start ("+d0(m.knee)+"): start terlalu tinggi.","Sudut lutut di start "+d0(m.knee)+", wajar.");
+    c(m.elb,165,181,150,181,"Siku menekuk di start ("+d0(m.elb)+"): lengan ikut menarik terlalu dini.","","Lengan lurus di start.");
+  }else if(nm==="Akhir tarikan 1"){
+    var dl=m0?m.lean-m0.lean:0;
+    c(dl,-90,6,-90,12,"","Batang tubuh makin mendatar "+d0(dl)+" dibanding start: pinggul naik lebih cepat dari bahu (hips shoot up), beban pindah ke punggung.","Sudut batang tubuh terjaga (berubah "+d0(dl)+" dari start), pinggul dan bahu naik seirama.");
+    c(m.elb,160,181,145,181,"Siku menekuk ("+d0(m.elb)+") sebelum ekstensi selesai.","","Lengan tetap lurus.");
+  }else if(nm==="Akhir transisi"){
+    c(m.lean,5,45,0,55,"Batang tubuh sudah sangat tegak ("+d0(m.lean)+") sebelum tarikan kedua.","Batang tubuh masih terlalu condong ("+d0(m.lean)+") saat transisi; bahu tertinggal di belakang bar.","Posisi tubuh saat transisi baik (condong "+d0(m.lean)+").");
+  }else if(nm==="Akhir tarikan 2"){
+    c(m.lean,-20,12,-28,20,"Badan terlalu condong ke belakang ("+d0(m.lean)+") saat ekstensi.","Badan masih condong ke depan ("+d0(m.lean)+") saat ekstensi: ekstensi belum penuh.","Badan tegak saat ekstensi ("+d0(m.lean)+").");
+    c(Math.min(m.knee,m.hip),165,181,155,181,"","Ekstensi lutut/pinggul belum penuh (lutut "+d0(m.knee)+", pinggul "+d0(m.hip)+"): ledakan kaki kurang tuntas.","Lutut dan pinggul terekstensi penuh.");
+  }else if(nm==="Tinggi maksimum"||nm==="Tinggi maks clean"){
+    c(m.lean,-25,18,-32,28,"","Badan masih condong ("+d0(m.lean)+") di puncak tarikan.","Badan tegak di puncak tarikan.");
+  }else if(nm==="Catch"||nm==="Catch clean"){
+    tx.push(m.deep?"Pinggul sejajar atau di bawah lutut: catch squat dalam.":"Pinggul masih di atas lutut: catch dangkal (power catch) atau squat kurang dalam.");
+    if(!m.deep&&sn)l=Math.max(l,1);
+    c(m.lean,-10,30,-15,40,"","Badan condong ke depan "+d0(m.lean)+" di catch; risiko bar terlepas ke depan.","Batang tubuh tegak di catch ("+d0(m.lean)+").");
+    if(sn)c(m.elb,165,181,155,181,"Siku belum terkunci di catch ("+d0(m.elb)+").","","Siku terkunci di catch.");
+    else c(m.elh,-9,.08,-9,.14,"","Siku turun "+cm(m.elh)+" cm di bawah bahu: rack jatuh, bar menekan lengan.","Siku tinggi di rack.");
+    if(sn)c(m.wa,-.10,.10,-.16,.16,"Bar di belakang tumpuan kaki "+cm(m.wa)+" cm.","Bar di depan tumpuan kaki "+cm(m.wa)+" cm.","Bar berada di atas tumpuan kaki.");
+  }else if(nm==="Berdiri akhir"||nm==="Berdiri rack"){
+    c(m.knee,170,181,160,181,"","Lutut belum lurus ("+d0(m.knee)+").","Berdiri tegak penuh.");
+    c(m.lean,-12,12,-18,20,"Badan condong ke belakang ("+d0(m.lean)+").","Badan masih condong ("+d0(m.lean)+"): bangkit dengan pinggul lebih dulu.","Batang tubuh tegak saat berdiri.");
+  }else if(nm==="Dip jerk"){
+    c(m.lean,-8,12,-14,20,"Badan condong ke belakang ("+d0(m.lean)+") saat dip.","Badan condong ke depan ("+d0(m.lean)+") saat dip; dip harus vertikal.","Batang tubuh vertikal saat dip ("+d0(m.lean)+").");
+    c(m.knee,125,162,115,168,"Dip terlalu dalam (lutut "+d0(m.knee)+").","Lutut hampir tidak menekuk ("+d0(m.knee)+"): dip terlalu dangkal.","Tekukan lutut dip "+d0(m.knee)+", wajar.");
+  }else if(nm==="Akhir dorongan"){
+    c(m.knee,165,181,155,181,"","Lutut belum terekstensi penuh ("+d0(m.knee)+") di akhir dorongan.","Kaki terekstensi penuh di akhir dorongan.");
+    c(m.lean,-10,12,-16,20,"Badan condong ke belakang ("+d0(m.lean)+").","Badan condong ke depan ("+d0(m.lean)+") saat mendorong.","Badan vertikal saat mendorong.");
+  }else if(nm==="Tinggi maks jerk"){
+    c(m.elb,150,181,125,181,"Siku masih menekuk ("+d0(m.elb)+") di puncak; dorongan lengan belum selesai.","","Lengan menekan bar ke atas dengan baik.");
+  }else if(nm==="Catch jerk"||nm==="Kunci akhir"){
+    var lk=nm==="Kunci akhir";
+    c(m.elb,lk?172:170,181,160,181,"Siku belum terkunci ("+d0(m.elb)+").","","Siku terkunci.");
+    c(m.lean,-10,lk?8:12,-16,lk?15:20,"Badan condong ke belakang ("+d0(m.lean)+").","Badan condong ke depan ("+d0(m.lean)+").","Batang tubuh tegak ("+d0(m.lean)+").");
+    c(m.wh,-.06,.06,-.10,.10,"Bar ada "+cm(m.wh)+" cm di belakang pinggul.","Bar ada "+cm(m.wh)+" cm di depan pinggul; bar harus sejajar telinga-bahu-pinggul.","Bar sejajar pinggul.");
+    if(lk)c(m.knee,170,181,160,181,"","Kaki belum lurus ("+d0(m.knee)+").","Kaki lurus.");
+  }else return null;
+  return {l:l,t:tx.join(" ")};
+}
+function bodyM3(lm,wl){
+  if(!lm||!wl)return null;
+  var L=[11,13,15,23,25,27,31,29],R=[12,14,16,24,26,28,32,30],vs=function(a){return a.reduce(function(s,k){return s+(lm[k].visibility||0)},0)},
+      u=vs(L)>=vs(R)?L:R,W=function(k){return wl[u[k]]},sh=W(0),el=W(1),wr=W(2),hp=W(3),kn=W(4),an=W(5),ft=W(6),hl=W(7),
+      yd=((an.y-sh.y)*(lm[u[5]].y-lm[u[0]].y))>=0?1:-1,
+      fx=ft.x-hl.x,fz=ft.z-hl.z,fl=Math.sqrt(fx*fx+fz*fz);
+  if(fl<.02){fx=$("fc").value==="l"?-1:1;fz=0;fl=1}
+  fx/=fl;fz/=fl;
+  function ang(a,b,c){var x1=a.x-b.x,y1=a.y-b.y,z1=a.z-b.z,x2=c.x-b.x,y2=c.y-b.y,z2=c.z-b.z,d=Math.sqrt(x1*x1+y1*y1+z1*z1)*Math.sqrt(x2*x2+y2*y2+z2*z2)||1;
+    return Math.acos(Math.max(-1,Math.min(1,(x1*x2+y1*y2+z1*z2)/d)))*180/Math.PI}
+  return {lean:Math.atan2((sh.x-hp.x)*fx+(sh.z-hp.z)*fz,-(sh.y-hp.y)*yd)*180/Math.PI,knee:ang(hp,kn,an),hip:ang(sh,hp,kn),elb:ang(sh,el,wr),
+    deep:hp.y*yd>=kn.y*yd-.01,wh:(wr.x-hp.x)*fx+(wr.z-hp.z)*fz,wa:(wr.x-an.x)*fx+(wr.z-an.z)*fz,elh:(el.y-sh.y)*yd};
+}
+function bodyF(lm,vw,vh){
+  if(!lm)return null;
+  var P=function(k){return {x:lm[k].x*vw,y:lm[k].y*vh}},ls=P(11),rs=P(12),lh=P(23),rh=P(24),lk=P(25),rk=P(26),la=P(27),ra=P(28),lw=P(15),rw=P(16),
+      hw=Math.abs(lh.x-rh.x)||1,mid=(lh.x+rh.x)/2;
+  function tilt(a,b){return Math.atan2(Math.abs(b.y-a.y),Math.abs(b.x-a.x)||1e-6)*180/Math.PI}
+  function val(h,k,a){var o=k.x-(h.x+(a.x-h.x)*(k.y-h.y)/((a.y-h.y)||1e-6));return o*(mid>h.x?1:-1)/hw}
+  return {sh:tilt(ls,rs),hp:tilt(lh,rh),wr:tilt(lw,rw),val:Math.max(val(lh,lk,la),val(rh,rk,ra)),st:Math.abs(la.x-ra.x)/hw,
+    lat:Math.abs((lw.x+rw.x)/2-(la.x+ra.x)/2)*mpxL};
+}
+function bodyNoteF(nm,m){
+  var l=0,tx=[];
+  function d0(v){return v.toFixed(0)+"\u00b0"}
+  function c(v,a,b,w1,w2,lo,hi,g){var q=v>=a&&v<=b?0:(v>=w1&&v<=w2?1:2);l=Math.max(l,q);tx.push(v<a?lo:(v>b?hi:g))}
+  if(!m)return null;
+  var ov=nm==="Catch"&&cur==="snatch"||nm==="Tinggi maks jerk"||nm==="Catch jerk"||nm==="Kunci akhir"||nm==="Berdiri akhir";
+  c(m.sh,0,4,0,8,"","Bahu miring "+d0(m.sh)+": satu sisi lebih tinggi atau dominan.","Bahu sejajar.");
+  c(m.hp,0,4,0,8,"","Pinggul miring "+d0(m.hp)+": beban atau dorongan tidak merata antara kaki kiri dan kanan.","Pinggul sejajar.");
+  if(nm==="Lift off")c(m.st,.9,1.8,.7,2.2,"Stance terlalu sempit ("+m.st.toFixed(1)+"x lebar pinggul).","Stance terlalu lebar ("+m.st.toFixed(1)+"x lebar pinggul).","Lebar kaki di start "+m.st.toFixed(1)+"x lebar pinggul, wajar.");
+  if(nm==="Catch"||nm==="Catch clean"||nm==="Dip jerk")c(m.val,-9,.25,-9,.4,"","Lutut menekuk ke dalam (valgus, ±"+(m.val*100).toFixed(0)+"% lebar pinggul); dorong lutut sejajar jari kaki.","Lutut mengikuti arah jari kaki.");
+  if(ov)c(m.wr,0,3,0,6,"","Bar miring "+d0(m.wr)+" (satu lengan lebih tinggi): dorongan atau penguncian tidak simetris.","Bar rata.");
+  if(nm==="Catch jerk")c(m.st,.6,2,.4,2.6,"Kaki sangat sempit saat split ("+m.st.toFixed(1)+"x lebar pinggul): stabilitas samping kurang.","Kaki terlalu lebar saat split ("+m.st.toFixed(1)+"x lebar pinggul).","Lebar kaki split baik.");
+  if(nm==="Catch"&&cur==="snatch"||nm==="Catch jerk"||nm==="Kunci akhir")c(m.lat,0,.05,0,.09,"","Bar bergeser ke samping "+(m.lat*100).toFixed(0)+" cm dari tengah kaki.","Bar tepat di atas tengah kaki.");
+  return {l:l,t:tx.join(" ")};
+}
+async function poseEval(){
+  var v=$("vid"),vw=v.videoWidth,vh=v.videoHeight,t0=v.currentTime,res={},m0=null,j,m,nt;
+  poseBusy=true;v.pause();
+  try{
+    for(j=0;j<K.length;j++){
+      if(vm[j]==null)continue;
+      await seekTo(v,vm[j]);
+      var r0=PL.detect(v),lm0=(r0.landmarks||[])[0],cm0=$("cam").value;
+      m=cm0==="s"?bodyM(lm0,vw,vh):(cm0==="d"?bodyM3(lm0,(r0.worldLandmarks||[])[0]):bodyF(lm0,vw,vh));
+      if(!m)continue;
+      if(j===0)m0=m;
+      nt=(cm0==="f"||cm0==="b")?bodyNoteF(K[j][0],m):bodyNote(K[j][0],m,m0);
+      if(nt)res[j]=nt;
+    }
+  }finally{await seekTo(v,t0);poseBusy=false;poseT=-1}
+  return res;
+}
+function camNote(){
+  var c=$("cam").value;
+  if(c==="f"||c==="b")return "Tampak "+(c==="f"?"depan":"belakang")+" hanya menilai simetri (kemiringan bahu, pinggul, dan bar), lutut ke dalam, lebar kaki, dan pergeseran bar ke samping. Sudut batang tubuh, kedalaman squat, dan bar maju-mundur tidak bisa dinilai dari sudut ini; gunakan tampak samping untuk itu.";
+  if(c==="d")return "Tampak 45\u00b0 memakai pose 3D perkiraan sehingga sudut kurang akurat dibanding tampak samping; pergeseran bar maju-mundur dikoreksi dengan faktor perkiraan.";
+  return "Pose paling akurat bila kamera tegak lurus dari samping.";
+}
+function renderTech(r,bm,note){
+  var e=$("tv"),h="",c=["#5ee08a","#ffb84d","#ff6b6b"],a=[0,0,0];
+  e.hidden=false;
+  if(r.err){e.textContent=r.err;return}
+  r.rows.forEach(function(x){
+    var b=bm&&bm[x.j],l=Math.max(x.l,b?b.l:-1),t=x.t+(b?' <span style="color:#7fdcff">Tubuh: '+b.t+"</span>":"");
+    if(l>=0)a[l]++;
+    h+='<div class="tvr"><i style="background:'+(l<0?"#7d8a99":c[l])+'"></i><div><b>'+(x.j+1)+". "+K[x.j][0]+"</b>: "+t+"</div></div>";
+  });
+  e.innerHTML='<b style="color:var(--tx)">Penilaian teknik per fase</b> (hijau '+a[0]+", kuning "+a[1]+", merah "+a[2]+")"+h+
+   '<p style="margin:8px 0 0">'+(note||"")+'Catatan: penilaian bar dihitung dari jalur bar; penilaian tubuh (teks biru) dari pose. '+camNote()+' Tubuh yang tertutup plat atau orang lain dan gerakan yang buram menurunkan akurasi; sudut bisa meleset sekitar 5-10 derajat. Rentang acuan bersifat umum (bukan standar resmi) dan bergantung pada beban, jenis kelamin, dan proporsi tubuh. Gunakan sebagai penyaring, lalu konfirmasi dengan video dan pelatih.</p>';
+}
+function camUI(){var c=$("cam").value;$("fc").hidden=!hasVid||c==="f"||c==="b"}
+$("cam").onchange=function(){camUI();if(!$("tv").hidden)$("bt").onclick()};
+var _vb=vbtn;vbtn=function(on){_vb(on);camUI()};
+$("pse").onclick=function(){
+  var b=$("pse");
+  if(poseOn){poseOn=false;poseLm=null;clearInterval(poseTm);b.textContent="Pose live: Off";b.classList.remove("on");drawOv();return}
+  b.textContent="Memuat model pose...";b.disabled=true;
+  loadPose().then(function(){
+    poseOn=true;poseT=-1;b.disabled=false;b.textContent="Pose live: On";b.classList.add("on");
+    clearInterval(poseTm);poseTm=setInterval(poseTick,70);poseTick();
+  }).catch(function(err){
+    b.disabled=false;b.textContent="Pose live: Off";
+    binfo("Model pose gagal dimuat ("+(err&&err.message||err)+"). Fitur ini butuh koneksi internet saat pertama kali dipakai. Periksa koneksi lalu coba lagi.");
+  });
+};
+$("bt").onclick=async function(){
+  var r=techEval();
+  if(r.err){renderTech(r);return}
+  var hint=PL?"":"Aktifkan Pose live lalu tekan tombol ini lagi untuk menambah penilaian posisi tubuh. ";
+  renderTech(r,null,hint);
+  if(PL){
+    try{renderTech(r,await poseEval(),"")}catch(err){renderTech(r,null,"Pose tubuh gagal dianalisis ("+(err&&err.message||err)+"). ")}
+  }
+};
+$("bx").onclick=function(){stopTrack();bp=null;endPick();binfo("");drawOv()};
+$("ov").addEventListener("click",function(e){
+  if(!pm||tracking)return;
+  var v=$("vid"),Ly=lay(),r=this.getBoundingClientRect(),
+      nx=(e.clientX-r.left-Ly.ox)/Ly.w,ny=(e.clientY-r.top-Ly.oy)/Ly.h;
+  if(nx<0||nx>1||ny<0||ny>1){binfo("Klik harus di dalam gambar video.");return}
+  if(pm!=="s"&&pickX(nx,ny))return;
+  if(v.duration-v.currentTime<.2){binfo("Terlalu dekat akhir video. Geser video ke momen awal gerakan.");return}
+  bp={t0:v.currentTime,x:nx,y:ny,pts:null};
+  endPick();track();
+});
+$("vid").addEventListener("seeked",drawOv);
+$("vid").addEventListener("timeupdate",drawOv);
+window.addEventListener("resize",drawOv);
+
+
+/* ===== KINETIKA3: kinetik terukur, kalibrasi plat, ekspor, simpan/bandingkan ===== */
+var CAL=0,MS=null,ext=null,cmp=null,cp1=null,FR=30,SMF=1,vurl=null,STO="kinetika3_hasil";
+function mass(){return +$("kg").value||100}
+function bwt(){return +$("bb").value||0}
+function esc(q){return String(q).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function clampIn(id,lo,hi,df){var e=$(id),x=+e.value,bad=e.value===""||!isFinite(x),y=bad?df:Math.max(lo,Math.min(hi,x));if(bad||y!==x){e.value=y;if(!bad)binfo("Nilai dibatasi ke "+lo+" sampai "+hi+".")}}
+function msFromBp(){
+  var P=bp&&bp.pts;if(!P||P.length<20)return null;
+  var v=$("vid"),vw=v.videoWidth||1,vh=v.videoHeight||1,sc=(+$("tb").value||REF)/REF,
+      hs=sm(P.map(function(q){return -q.y}),2),hx=Math.max.apply(null,hs),
+      mpp=CAL?CAL*vh:(1.95*sc-.225)/Math.max(1e-6,hx-hs[0]),d=$("fc").value==="l"?-1:1;
+  return {src:"vid",tv:P.map(function(q){return q.t}),t:P.map(function(q){return q.t/SMF}),
+    h:hs.map(function(a){return .225+(a-hs[0])*mpp}),x:P.map(function(q){return (q.x-P[0].x)*vw*mpp/vh*d})};
+}
+function mk(t,h,v,a,m){var Nn=[],Pw=[],i;for(i=0;i<t.length;i++){Nn[i]=m*(G+a[i]);Pw[i]=Nn[i]*v[i]}
+  return {t:t,h:h,v:v,a:a,N:Nn,P:Pw,F:a.map(function(x){return Math.max(-100,Math.min(300,100*(1+x/G)))})}}
+function calc(S,m){
+  var n=S.t.length,v=[],a=[],i,i0,i1;
+  for(i=0;i<n;i++){i0=Math.max(0,i-1);i1=Math.min(n-1,i+1);v[i]=(S.h[i1]-S.h[i0])/Math.max(1e-3,S.t[i1]-S.t[i0])}
+  v=sm(v,3);
+  for(i=0;i<n;i++){i0=Math.max(0,i-1);i1=Math.min(n-1,i+1);a[i]=(v[i1]-v[i0])/Math.max(1e-3,S.t[i1]-S.t[i0])}
+  return mk(S.t,S.h,v,sm(a,4),m);
+}
+function modelC(m){var t=[],i;for(i=0;i<N;i++)t[i]=i*DT;return mk(t,H,V,window._A,m)}
+function met(C,m){
+  var n=C.t.length,i,j,r,dt,o={vp:-9,Np:-1e9,Pp:-1e9,I:0,W:0,rfd:0,tp:0,h:-9},im=0;
+  for(i=0;i<n;i++){
+    if(C.v[i]>o.vp)o.vp=C.v[i];if(C.N[i]>o.Np){o.Np=C.N[i];im=i}if(C.P[i]>o.Pp)o.Pp=C.P[i];if(C.h[i]>o.h)o.h=C.h[i];
+    if(i>0){dt=C.t[i]-C.t[i-1];o.I+=Math.max(0,C.N[i]-m*G)*dt;o.W+=Math.max(0,C.P[i])*dt}
+  }
+  for(i=0;i<n;i++){for(j=i+1;j<n&&C.t[j]-C.t[i]<.1;j++);if(j<n){r=(C.N[j]-C.N[i])/(C.t[j]-C.t[i]);if(r>o.rfd)o.rfd=r}}
+  o.tp=C.t[im]-C.t[0];o.ke=.5*m*o.vp*o.vp;o.pe=m*G*(o.h-C.h[0]);return o;
+}
+function fmt(o,m,bw){return "Kecepatan puncak "+o.vp.toFixed(2)+" m/s; gaya puncak "+Math.round(o.Np)+" N ("+(o.Np/(m*G)*100).toFixed(0)+"% berat bar); daya puncak "+Math.round(o.Pp)+" W"+(bw?" ("+(o.Pp/bw).toFixed(1)+" W/kg BB)":"")+"; impuls neto "+o.I.toFixed(0)+" N·s; usaha positif "+Math.round(o.W)+" J; RFD maks "+Math.round(o.rfd)+" N/s; gaya puncak "+o.tp.toFixed(2)+" s dari awal data; energi kinetik puncak "+Math.round(o.ke)+" J; energi potensial puncak "+Math.round(o.pe)+" J."}
+function xmap(S,i){return ch.cx(S.src==="vid"?v2m(S.tv[i]):Math.max(0,Math.min(T,S.t[i]-S.t[0])))}
+function c3(M,C1,C2){
+  var Ht=180,tp=8,ph=Ht-tp-18,mx=100,mn=0,s="",k,p,st;
+  [M,C1,C2].forEach(function(C){if(C)C.P.forEach(function(x){if(x>mx)mx=x;if(x<mn)mn=x})});
+  mn=Math.floor(mn/500)*500;st=Math.ceil((mx-mn)/4/500)*500;mx=mn+4*st;
+  var cy=function(x){return tp+(mx-x)/(mx-mn)*ph};
+  for(k=0;k<=4;k++){p=mn+k*st;s+='<line x1="36" x2="368" y1="'+cy(p)+'" y2="'+cy(p)+'" stroke="#29404f"/><text x="32" y="'+(cy(p)+3)+'" text-anchor="end" fill="#8ea3b3" font-size="9">'+Math.round(p)+'</text>'}
+  for(k=0;k<=T;k+=(T>3?1:.5))s+='<text x="'+ch.cx(k)+'" y="'+(Ht-5)+'" text-anchor="middle" fill="#8ea3b3" font-size="9">'+k.toFixed(1)+'s</text>';
+  function pth(C,S,col,dash,model){var d="",n=C.t.length,i;for(i=0;i<n;i++)d+=(i?"L":"M")+(model?ch.cx(C.t[i]):xmap(S,i)).toFixed(1)+" "+cy(C.P[i]).toFixed(1);return '<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="1.8" stroke-dasharray="'+dash+'"/>'}
+  if(C2)s+=pth(C2,cmp,"#999","2 3");
+  s+=pth(M,null,"#ffb84d","",1);
+  if(C1)s+=pth(C1,MS,"#fff","5 3");
+  s+='<line id="pl3" y1="'+tp+'" y2="'+(tp+ph)+'" stroke="#fff" stroke-width="1.2"/>';
+  $("c3").innerHTML=s;cur3();
+}
+function cur3(){var e=$("pl3");if(!e)return;var x=ch.cx(t);e.setAttribute("x1",x);e.setAttribute("x2",x)}
+function extra(){
+  if(!$("cl")||!H)return;
+  var m=mass(),bw=bwt(),M=modelC(m),C1=MS?calc(MS,m):null,C2=cmp?calc(cmp,m):null,a1="",a2="",i,q=null,q2=null,h;
+  Array.prototype.forEach.call(document.querySelectorAll("#c1 .okm,#c2 .okm"),function(e){e.parentNode.removeChild(e)});
+  function p1(C,S,col,dash){var pf="",pv="",n=C.t.length,x;for(i=0;i<n;i++){x=xmap(S,i).toFixed(1);pf+=(i?"L":"M")+x+" "+ch.yf(C.F[i]).toFixed(1);pv+=(i?"L":"M")+x+" "+ch.yv(Math.max(-2.5,Math.min(2.5,C.v[i]))).toFixed(1)}
+    return '<g class="okm" fill="none" stroke-width="1.6" stroke-dasharray="'+dash+'"><path d="'+pf+'" stroke="'+col[0]+'"/><path d="'+pv+'" stroke="'+col[1]+'"/></g>'}
+  function p2(S,col){var pt=[],n=S.t.length;for(i=0;i<n;i++)pt.push(ch.X2(Math.max(-.1,Math.min(.1,S.x[i]))).toFixed(1)+","+ch.Y2(Math.min(hm,Math.max(0,S.h[i]))).toFixed(1));
+    return '<polyline class="okm" points="'+pt.join(" ")+'" fill="none" stroke="'+col+'" stroke-width="1.8"/>'}
+  if(C2){a1+=p1(C2,cmp,["#bbb","#bbb"],"2 3");a2+=p2(cmp,"#999")}
+  if(C1){a1+=p1(C1,MS,["#ff9a9a","#9fe0ff"],"5 3");a2+=p2(MS,"#ffe600")}
+  $("cl").insertAdjacentHTML("beforebegin",a1);$("pc").insertAdjacentHTML("beforebegin",a2);
+  c3(M,C1,C2);
+  h='<h3>Metrik kinetik (beban '+m+' kg)</h3><p style="margin:4px 0"><b>Model referensi.</b> '+fmt(met(M,m),m,bw)+'</p>';
+  if(C1){q=met(C1,m);h+='<p style="margin:4px 0"><b>Terukur ('+(MS.src==="vid"?"video, "+(CAL?"skala plat 45 cm":"skala perkiraan dari tinggi atlet; kalibrasi plat lebih akurat"):"data impor")+').</b> '+fmt(q,m,bw)+'</p>'}
+  if(C2){q2=met(C2,m);h+='<p style="margin:4px 0"><b>Pembanding ('+esc(cmp.name)+').</b> '+fmt(q2,m,bw)+(q?' Selisih terukur dikurangi pembanding: kecepatan puncak '+f2(q.vp-q2.vp,2)+' m/s, daya puncak '+f2(q.Pp-q2.Pp,0)+' W.':'')+'</p>'}
+  h+='<p style="margin:6px 0 0">Catatan: gaya dan daya terukur adalah turunan kedua dari posisi bar (per 1/30 s), jadi puncaknya peka terhadap derau. Anggap sebagai estimasi pembanding, bukan ukuran force plate. Pembanding disejajarkan dari awal data.</p>';
+  $("mt").innerHTML=h;
+}
+function refresh(){MS=ext||msFromBp();extra()}
+function ax(){Array.prototype.forEach.call(document.querySelectorAll("#tabs button,#chips button,#kp button,#pp"),function(b){var v=b.classList.contains("on")?"true":"false";if(b.getAttribute("aria-pressed")!==v)b.setAttribute("aria-pressed",v)})}
+var _st=stats;stats=function(){_st();extra()};
+var _up=upd;upd=function(){_up();cur3();ax()};
+var _bi=binfo;binfo=function(m){_bi(m);if(m&&m.indexOf("Selesai.")===0){ext=null;refresh()}};
+var _dt=detect;detect=function(){var r=_dt.apply(this,arguments);refresh();return r};
+var _ep=endPick;endPick=function(){_ep();$("fix").textContent="Koreksi titik"};
+function pickX(nx,ny){
+  var v=$("vid"),vw=v.videoWidth,vh=v.videoHeight,d;
+  if(pm==="c1"){cp1={x:nx,y:ny};pm="c2";binfo("Klik tepi seberang plat (titik kedua).");return true}
+  if(pm==="c2"){d=Math.sqrt(Math.pow((nx-cp1.x)*vw,2)+Math.pow((ny-cp1.y)*vh,2));
+    if(d<8){pm="c1";binfo("Dua titik terlalu dekat. Klik lagi tepi pertama plat.");return true}
+    CAL=.45/d;endPick();binfo("Skala terpasang: "+(CAL*1000).toFixed(2)+" mm per piksel (plat 45 cm). Tinggi, kecepatan, gaya, dan daya dihitung ulang dari skala ini.");refresh();return true}
+  if(pm==="f"){fixPt(nx,ny);return true}
+  return false;
+}
+function fixPt(nx,ny){
+  var P=bp.pts,ct=$("vid").currentTime,k=0,i,w,dx,dy;
+  for(i=1;i<P.length;i++)if(Math.abs(P[i].t-ct)<Math.abs(P[k].t-ct))k=i;
+  if(k===0){binfo("Titik awal tidak dikoreksi di sini; pakai Tandai titik awal bar path.");return}
+  dx=nx-P[k].x;dy=ny-P[k].y;
+  for(i=-8;i<=8;i++){if(k+i<1||k+i>=P.length)continue;w=1-Math.abs(i)/9;P[k+i].x+=dx*w;P[k+i].y+=dy*w}
+  refresh();drawOv();binfo("Titik dikoreksi pada "+P[k].t.toFixed(2)+" s. Klik lagi untuk koreksi lain, atau tekan Selesai koreksi.");
+}
+$("cal").onclick=function(){if(pm==="c1"||pm==="c2"){endPick();binfo("");return}wp=false;setPlay(false);pm="c1";cp1=null;$("ov").classList.add("pick");binfo("Kalibrasi: geser video ke frame yang menampilkan plat jelas, klik satu tepi plat, lalu tepi seberangnya (diameter 45 cm). Kamera harus tegak lurus dari samping.")};
+$("fix").onclick=function(){
+  if(pm==="f"){endPick();binfo("");return}
+  if(!bp||!bp.pts){binfo("Lacak bar path dulu, baru koreksi titik.");return}
+  wp=false;setPlay(false);pm="f";$("ov").classList.add("pick");this.textContent="Selesai koreksi";
+  binfo("Geser video ke frame yang jalurnya melenceng, lalu klik pusat plat yang benar. Titik di sekitarnya ikut bergeser halus.");
+};
+$("sm").onchange=function(){SMF=+this.value||1;refresh()};
+$("bb").onchange=function(){clampIn("bb",40,200,70);extra()};
+$("bx").addEventListener("click",function(){ext=null;refresh()});
+$("rv").addEventListener("click",function(){CAL=0;refresh()});
+$("fs").onclick=function(){var e=document.querySelector(".st");try{if(document.fullscreenElement)document.exitFullscreen();else if(e.requestFullscreen)e.requestFullscreen();else binfo("Browser ini tidak mendukung layar penuh.")}catch(x){}};
+$("prt").onclick=function(){window.print()};
+function dl(name,txt){var a=document.createElement("a"),u=URL.createObjectURL(new Blob([txt],{type:"text/csv"}));a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);if(a.parentNode)a.parentNode.removeChild(a)},500)}
+function csvOf(C,xs,lab){var s="# "+lab+"\nwaktu_s,tinggi_m,posisi_x_m,kecepatan_m_s,gaya_persen,gaya_N,daya_W\n",i;
+  for(i=0;i<C.t.length;i++)s+=[C.t[i].toFixed(3),C.h[i].toFixed(3),xs?xs[i].toFixed(3):"",C.v[i].toFixed(3),C.F[i].toFixed(1),C.N[i].toFixed(1),C.P[i].toFixed(1)].join(",")+"\n";return s}
+$("csv").onclick=function(){var m=mass(),s="# KINETIKA | angkatan: "+L.n+" | beban "+m+" kg | tinggi atlet "+$("tb").value+" cm\n"+csvOf(modelC(m),X,"MODEL REFERENSI");
+  if(MS)s+="\n"+csvOf(calc(MS,m),MS.x,"TERUKUR");dl("kinetika_"+cur+".csv",s)};
+$("ic").onchange=function(){var f=this.files[0],inp=this;if(!f)return;var r=new FileReader();
+  r.onload=function(){var ln=String(r.result).split(/\r?\n/),t=[],h=[],x=[],i,c,hd=null,iv=false,hh,k;
+    for(i=0;i<ln.length;i++){c=ln[i].trim();if(!c||c.charAt(0)==="#")continue;c=c.split(/[;,\t]/);
+      if(isNaN(parseFloat(c[0]))){hd=c;continue}
+      t.push(parseFloat(c[0]));h.push(parseFloat(c[1]));x.push(c.length>2&&c[2]!==""?(parseFloat(c[2])||0):0)}
+    if(hd&&/kec|vel|m\/s/i.test(hd[1]||""))iv=true;
+    if(t.length<20||h.some(function(z){return isNaN(z)})){binfo("CSV tidak terbaca: perlu minimal 20 baris dengan kolom waktu (s) dan tinggi (m) atau kecepatan (m/s). Kolom ketiga opsional: posisi horizontal (m).");inp.value="";return}
+    if(t[t.length-1]>60)t=t.map(function(z){return z/1000});
+    if(iv){hh=[.225];for(k=1;k<t.length;k++)hh[k]=hh[k-1]+(h[k]+h[k-1])/2*(t[k]-t[k-1]);h=hh}
+    ext={src:"ext",t:t,h:h,x:x};refresh();
+    binfo("Data impor dipakai sebagai data terukur ("+t.length+" titik, "+(t[t.length-1]-t[0]).toFixed(2)+" s). Hapus bar path untuk kembali ke video.");inp.value=""};
+  r.readAsText(f)};
+function rd(){try{return JSON.parse(localStorage.getItem(STO)||"[]")}catch(e){return []}}
+function wr(a){try{localStorage.setItem(STO,JSON.stringify(a));return true}catch(e){return false}}
+function fillCp(sel){var a=rd(),h='<option value="">Bandingkan: tidak ada</option>';a.forEach(function(o){h+='<option value="'+esc(o.id)+'">'+esc(o.name)+" · "+esc(o.lift)+" · "+o.kg+" kg · "+esc(o.date)+"</option>"});$("cp").innerHTML=h;if(sel)$("cp").value=sel}
+$("sv").onclick=function(){
+  if(!MS){binfo("Belum ada data terukur: lacak bar path di video atau impor CSV dulu.");return}
+  var a=rd(),t0=MS.t[0],o={id:String(Date.now()),name:($("nm").value||"").trim()||"Atlet",lift:L.n,kg:mass(),date:new Date().toISOString().slice(0,10),
+    t:MS.t.map(function(z){return Math.round((z-t0)*1000)/1000}),h:MS.h.map(function(z){return Math.round(z*1000)/1000}),x:MS.x.map(function(z){return Math.round(z*1000)/1000})};
+  a.push(o);if(wr(a)){fillCp(o.id);binfo("Hasil tersimpan di browser ini ("+a.length+" data). Pilih di Bandingkan untuk menumpuknya di grafik.")}else binfo("Gagal menyimpan: penyimpanan browser diblokir.")};
+$("cp").onchange=function(){var id=this.value,o=rd().filter(function(z){return z.id===id})[0];cmp=o?{src:"ext",t:o.t,h:o.h,x:o.x,name:o.name}:null;extra()};
+$("dl2").onclick=function(){var id=$("cp").value;if(!id)return;wr(rd().filter(function(z){return z.id!==id}));cmp=null;fillCp();extra()};
+function detFps(){
+  var v=$("vid"),last=null,mn=1,k=0,t0=v.currentTime,pr;FR=30;
+  if(!v.requestVideoFrameCallback)return;
+  function cb(n,md){
+    if(last!==null){var d=md.mediaTime-last;if(d>.002&&d<mn)mn=d}
+    last=md.mediaTime;
+    if(++k<12)v.requestVideoFrameCallback(cb);
+    else{v.pause();if(mn<1)FR=Math.max(24,Math.min(240,Math.round(1/mn)));v.currentTime=t0;binfo("Frame rate video terdeteksi "+FR+" fps. Tombol frame memakai 1/"+FR+" s.")}
+  }
+  v.muted=true;v.playbackRate=1;v.requestVideoFrameCallback(cb);pr=v.play();if(pr&&pr.catch)pr.catch(function(){});
+}
+Array.prototype.forEach.call(document.querySelectorAll(".fl"),function(l){l.tabIndex=0;l.setAttribute("role","button");l.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();l.querySelector("input").click()}})});
+fillCp();
+
+function flash(b){if(!b.hasAttribute("data-t"))b.setAttribute("data-t",b.innerHTML);b.innerHTML="&#10003; Dimuat";clearTimeout(b._t);b._t=setTimeout(function(){b.innerHTML=b.getAttribute("data-t")},1300)}
+function rf(id){
+  var nm={c1:"Kinetik Waktu",c2:"Profil Jalur Bar",c3:"Daya terhadap Waktu",all:"Kinetik Waktu, Profil Jalur Bar, dan Daya"}[id];
+  if(id!=="c3")buildCharts();
+  refresh();upd();binfo("Panel "+nm+" dimuat ulang dari data terbaru.");
+}
+Array.prototype.forEach.call(document.querySelectorAll(".rf"),function(b){b.onclick=function(){
+  if(b.id==="rfa"){rf("all");Array.prototype.forEach.call(document.querySelectorAll(".rf"),flash)}else{rf(b.dataset.p);flash(b)}}});
+var _v3=vbtn;vbtn=function(on){_v3(on);Array.prototype.forEach.call(document.querySelectorAll(".vg"),function(g){g.hidden=!on})};
+$("rcb").onclick=function(){binfo("Tips rekam: taruh HP di tripod setinggi bar, tegak lurus dari samping (jarak 3 sampai 4 m), seluruh atlet dan plat terlihat, mode landscape, 60 fps bila bisa, cahaya terang. Setelah merekam, video langsung dimuat ke aplikasi.");$("rc").click()};
+$("rc").onchange=function(){var f=this.files[0];if(!f)return;$("fv").onchange.call(this);this.value=""};
+
+function pts(l){return l===0?100:(l===1?65:30)}
+function avg(a){var q=0;a.forEach(function(x){q+=x});return a.length?Math.round(q/a.length):null}
+function setSc(id,v,sub){var e=$(id);e.className=v===null?"":(v>80?"sg":(v>60?"sb":"sr"));e.textContent=v===null?"\u2014":v;$(id+"s").textContent=sub||""}
+function cat(v){return v>80?"Baik":(v>60?"Cukup":"Perlu perbaikan")}
+function scoreUpd(r,bm){
+  var bar=null,pose=null,nb=0,nr=0,np=0,tot,pp=[];
+  if(r&&r.rows){var a=r.rows.filter(function(x){return x.l>=0}).map(function(x){return pts(x.l)});nb=a.length;nr=r.rows.length;bar=avg(a)}
+  if(bm){Object.keys(bm).forEach(function(j){pp.push(pts(bm[j].l))});np=pp.length;pose=avg(pp)}
+  tot=bar!==null&&pose!==null?Math.round((bar+pose)/2):(bar!==null?bar:pose);
+  setSc("scb",bar,bar!==null?nb+" dari "+nr+" fase":(r&&r.err?r.err.slice(0,70):"Tekan Hitung nilai"));
+  setSc("scp",pose,pose!==null?np+" fase dinilai":"Aktifkan Pose live, lalu Hitung nilai");
+  setSc("sct",tot,tot===null?"":cat(tot)+(bar!==null&&pose!==null?"":" (hanya "+(bar!==null?"bar path":"pose")+")"));
+}
+var _rt=renderTech;renderTech=function(r,bm,note){_rt(r,bm,note);scoreUpd(r,bm)};
+$("scgo").onclick=function(){if(!hasVid){binfo("Muat atau rekam video dulu, lalu lacak bar path.");return}$("bt").onclick()};
+$("bx").addEventListener("click",function(){scoreUpd(null,null)});
+$("rv").addEventListener("click",function(){scoreUpd(null,null)});
+$("vid").addEventListener("loadedmetadata",function(){scoreUpd(null,null)});
+build("snatch");chips();
+})();
+</script>
+</body>
+</html>
