@@ -1,0 +1,921 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Program Angkat Besi 52 Minggu</title>
+<style>
+:root{color-scheme:light dark;--bg:#f4f6f8;--card:#fff;--ink:#17212b;--line:#cfd6de;--acc:#b3202a;--on:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#12171d;--card:#1b232c;--ink:#e8edf2;--line:#37434f;--acc:#e0535b;--on:#12171d}}
+*{box-sizing:border-box}body{margin:0;padding:16px;background:var(--bg);color:var(--ink);font:14px/1.45 "Segoe UI",Arial,sans-serif}
+h1{margin:0 0 12px;font-size:24px;border-bottom:5px solid var(--acc);padding-bottom:8px}h2{font-size:17px;margin:18px 0 8px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:10px}label{display:block;font-size:12px;font-weight:600}
+input,select,button{font:inherit;padding:7px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+button{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:700;cursor:pointer}
+#weeks{display:grid;grid-template-columns:repeat(13,1fr);gap:4px}#weeks button{background:var(--card);color:var(--ink);border-color:var(--line);padding:6px 0}
+#weeks button[aria-pressed=true]{background:var(--acc);color:var(--on)}
+.wrap{overflow-x:auto}table{border-collapse:collapse;background:var(--card);width:100%}th,td{border:1px solid var(--line);padding:5px;text-align:center;white-space:nowrap}
+td input{width:58px;padding:3px}td:first-child{text-align:left;font-weight:600}
+@media print{.row,#weeks{display:none}body{background:#fff;color:#000;padding:0}table{font-size:8px}td input{width:30px;border:0}}
+fieldset{border:1px solid var(--line);margin:0 0 10px;display:inline-block}#slots input{width:20px;height:20px}select{max-width:260px}@media print{fieldset{display:none}select{border:0}}
+#per{max-height:300px;overflow:auto;margin-bottom:8px}#per table{width:auto}#per th{position:sticky;top:0;background:var(--card)}
+table{font-variant-numeric:tabular-nums}td input[type=number]{width:62px;height:32px;text-align:center;font-size:14px;padding:2px;-moz-appearance:textfield;appearance:textfield}input::-webkit-inner-spin-button{-webkit-appearance:none}
+#out td{min-width:48px}#out td:first-child,#out tr:first-child th:first-child{position:sticky;left:0;background:var(--card);z-index:1}#out td:first-child select{width:230px}#out td:last-child input{width:180px;height:32px}
+#weeks b{grid-column:1/-1;font-size:12px;margin-top:6px}
+#chart{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow-x:auto}#chart svg{display:block;width:100%;min-width:760px;height:auto;fill:var(--ink);font-size:11px}
+#chart [data-w]{cursor:pointer}.leg{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;margin:6px 0}.leg i{display:inline-block;width:12px;height:12px;margin-right:4px;vertical-align:-1px}
+.mode label{display:inline-block;margin-right:16px;font-size:14px}fieldset.comp{display:block}#meso td,#meso th{padding:5px 10px}
+#team>summary{font-size:17px;font-weight:700;margin:14px 0;cursor:pointer}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:10px;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px;min-width:0}.card h3{margin:0 0 6px;font-size:14px}.card svg{display:block;width:100%;height:auto;fill:var(--ink);font-size:11px}
+@media(max-width:420px){.grid{grid-template-columns:1fr}}@media print{.gen{display:none}}
+body{max-width:1280px;margin:0 auto}[hidden]{display:none!important}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line);align-items:end}
+nav{display:flex;flex-wrap:wrap;gap:6px}nav button{background:var(--card);color:var(--ink);border-color:var(--line)}nav button[aria-current=page]{background:var(--acc);color:var(--on)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:12px}.panel h2{margin:0 0 10px}.panel h3{font-size:14px;margin:14px 0 6px}
+summary{cursor:pointer;font-weight:700}details[open]>summary{margin-bottom:10px}
+.form{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;align-items:end;margin-bottom:8px}.form input,.form select{display:block;width:100%;max-width:none;height:36px;margin-top:2px}.form button{height:36px}
+#save{width:100%;padding:12px;font-size:16px;margin-bottom:12px}.mode{margin-bottom:6px}.chk{font-size:13px;padding-bottom:8px}
+#out .r{background:rgba(47,158,119,.14)}.key{display:inline-block;width:14px;height:14px;background:rgba(47,158,119,.35);vertical-align:-2px}
+@media(max-width:700px){.top{position:static}}@media print{.top,.noprint{display:none}body{max-width:none}.panel{border:0;padding:0}}
+#del:disabled{opacity:.4;cursor:default}#tab-data .form #del{height:auto;min-height:36px}
+#cetak{display:none}
+#lap table{margin-bottom:8px}#lap td,#cetak td{white-space:normal}
+@media print{@page{size:A4 landscape;margin:8mm}
+body.cetak-minggu>*{display:none!important}body.cetak-minggu>#cetak{display:block!important}
+#cetak{color:#000;font-size:9px;line-height:1.25}#cetak h1{font-size:13px;margin:0 0 2px;padding:0 0 2px;border-bottom:2px solid #000}#cetak p{margin:0 0 3px}
+#cetak h2{font-size:10px;margin:5px 0 1px;break-after:avoid}#cetak table{width:100%;table-layout:fixed;background:#fff;font-size:9px;break-inside:avoid}
+#cetak th,#cetak td{border:1px solid #777;padding:1px 3px;white-space:nowrap;overflow:hidden}#cetak th:first-child,#cetak td:first-child{width:27%;white-space:normal;text-align:left}}
+</style></head><body>
+<h1>Program Angkat Besi 52 Minggu</h1>
+<header class="row top">
+<label>Bahasa<br><select id="lang" data-no><option value="id">Bahasa Indonesia</option><option value="ms">Bahasa Melayu</option></select></label>
+<label>Atlet yang sedang dibuka<br><select id="who"></select></label>
+<nav aria-label="Menu utama"><button data-tab="data">1. Data atlet</button><button data-tab="plan">2. Periodisasi</button><button data-tab="week">3. Program mingguan</button><button data-tab="team">4. Semua atlet</button><button data-tab="lap">5. Laporan</button></nav>
+<button id="gsrefresh" hidden>⟳ Refresh data</button><span id="gsinfo" role="status"></span>
+</header>
+
+<main>
+<section id="tab-data">
+<div class="panel noprint" id="bagi"><h2>Bagikan ke atlet</h2><div class="form"><label hidden>URL Web App Google Sheet<input id="gsurl" type="password" autocomplete="off" data-no></label><label>Sandi pelatih<input id="gssandi" type="password" autocomplete="off"></label><label class="chk"><input id="gslihat" type="checkbox" style="display:inline;width:auto;height:auto"> Tampilkan sandi</label><button id="gssimpan">Simpan dan hubungkan</button><button id="gstarik">Ambil hasil dari Sheet</button><button id="gsganti">Ganti URL</button></div><p id="gsstatus" role="status"></p><div class="row"><button id="bagisatu">Buat file atlet ini</button><button id="bagisemua">Buat file semua atlet</button><label>Terima hasil dari atlet<br><input id="terima" type="file" accept=".json" multiple></label></div><p>Setiap file hanya berisi data satu atlet. Jika Google Sheet terhubung, isian atlet terkirim otomatis. Tanpa Sheet, atlet mengirim file hasil.</p></div>
+<div class="panel noprint" id="mode-atlet" hidden><h2>Halaman atlet: <span id="namaatlet" data-no></span></h2><button id="kirim">Kirim hasil ke pelatih</button><p id="kirimstatus" role="status"></p><p>Isi hasil REAL, kesiapan, tes 1RM, dan hasil kejuaraan. Setelah selesai, tekan tombol di atas lalu kirim file hasilnya kepada pelatih.</p></div>
+<div class="panel"><h2>A. Identitas atlet</h2><div class="form">
+<label>Nama<input id="name" autocomplete="off"></label>
+<label>Putra / Putri<select id="sex"><option value="">— Pilih —</option><option>Putra</option><option>Putri</option></select></label>
+<label>Tahun lahir<input id="born" type="number" min="1940" max="2030" autocomplete="off"></label>
+<label>Kategori usia<select id="kat"><option value="">— Pilih —</option><option>Remaja</option><option>Junior</option><option>Senior</option></select></label>
+<label>Kelas berat badan<input id="kelas" autocomplete="off" placeholder="contoh: 71 kg"></label>
+<button id="del">Hapus atlet</button>
+</div></div>
+<div class="panel"><h2>B. Angkatan terbaik (1RM)</h2><div class="form">
+<label>Snatch (kg)<input id="sn" type="number" min="1"></label>
+<label>Clean &amp; Jerk (kg)<input id="cj" type="number" min="1"></label>
+<label>Total (kg)<input id="tot" type="number" readonly></label>
+</div></div>
+<div class="panel"><h2>C. Pengaturan latihan (Smart Program Generator)</h2><div class="form">
+<label>Tanggal mulai<input id="date" type="date"></label>
+<label>Level atlet<select id="level"><option value="-7">Pemula</option><option value="-3">Menengah</option><option value="0" selected>Lanjutan</option></select></label>
+<label>Fokus<select id="focus"><option value="">Seimbang</option><option value="sn">Snatch</option><option value="cj">Clean &amp; Jerk</option><option value="sq">Kekuatan kaki</option></select></label>
+<label>Kesalahan teknik 1<select id="f1"></select></label>
+<label>Kesalahan teknik 2<select id="f2"></select></label>
+</div>
+<div id="fixinfo" aria-live="polite"></div>
+<div class="form"><label>Acuan latihan squat (kg), boleh dikosongkan<input id="sq" type="number" min="1" placeholder="otomatis 130% C&amp;J"></label></div>
+<h3>Jadwal sesi latihan (centang)</h3><div class="wrap"><table id="slots"></table></div><p id="note"></p></div>
+<div class="panel"><h2>D. Jadwal kejuaraan</h2>
+<div class="form"><label>Nama kejuaraan<input id="cname"></label><label>Tanggal<input id="cdate" type="date"></label><button id="cadd">Tambah kejuaraan</button></div>
+<div class="wrap"><table id="comps"></table></div></div>
+<button id="save">Buat / simpan program</button>
+<details class="panel"><summary>Kelola data: cadangan dan atlet contoh</summary>
+<div class="row"><button id="exp">Unduh cadangan</button><label>Pulihkan cadangan<br><input id="imp" type="file" accept=".json"></label></div>
+<div class="row"><button id="demo">Muat 4 atlet contoh</button><button id="nodemo">Hapus atlet contoh</button></div></details>
+<div class="panel" id="siappanel"><h2>D. Kesiapan atlet</h2><div class="form">
+<label>Tanggal kesiapan<input id="sdate" type="date"></label><label>Jam tidur<input id="stidur" type="number" min="0" max="24" step="0.5"></label><label>Berat badan (kg)<input id="sbb" type="number" min="20" max="250" step="0.1"></label>
+<label>Kelelahan<select id="slelah"><option value="">—</option><option value="1">1 - sangat ringan</option><option value="2">2 - ringan</option><option value="3">3 - sedang</option><option value="4">4 - berat</option><option value="5">5 - sangat berat</option></select></label><label>Nyeri otot<select id="snyeri"><option value="">—</option><option value="1">1 - sangat ringan</option><option value="2">2 - ringan</option><option value="3">3 - sedang</option><option value="4">4 - berat</option><option value="5">5 - sangat berat</option></select></label><label>Stres<select id="sstres"><option value="">—</option><option value="1">1 - sangat ringan</option><option value="2">2 - ringan</option><option value="3">3 - sedang</option><option value="4">4 - berat</option><option value="5">5 - sangat berat</option></select></label>
+<label>Cedera<select id="scedera"><option value="0">Tidak ada</option><option value="1">Ringan</option><option value="2">Sedang atau berat</option></select></label><label>Bagian tubuh cedera<select id="sbagian"><option value="">—</option><option value="Leher">Leher</option><option value="Bahu">Bahu</option><option value="Siku">Siku</option><option value="Pergelangan tangan">Pergelangan tangan</option><option value="Tangan dan jari">Tangan dan jari</option><option value="Punggung atas">Punggung atas</option><option value="Punggung bawah">Punggung bawah</option><option value="Pinggul">Pinggul</option><option value="Paha depan">Paha depan</option><option value="Paha belakang (hamstring)">Paha belakang (hamstring)</option><option value="Lutut">Lutut</option><option value="Betis">Betis</option><option value="Pergelangan kaki">Pergelangan kaki</option><option value="Kaki">Kaki</option><option value="Lainnya">Lainnya</option></select></label><label>Catatan lain<input id="scatat" autocomplete="off" data-no></label>
+<button id="ssimpan">Simpan kesiapan</button></div><div id="sriwayat" class="wrap"></div></div>
+</section>
+
+<section id="tab-plan" hidden>
+<div class="panel"><h2>Grafik periodisasi</h2>
+<div class="mode"><b>Program mengikuti:</b> <label><input type="radio" name="mode" value="meso" checked> Mesosiklus</label><label><input type="radio" name="mode" value="comp"> Jadwal kejuaraan</label></div>
+<p id="warn" role="status"></p><div id="chart"></div><div class="leg" id="leg"></div><p>Klik satu minggu pada grafik untuk membuka program latihannya.</p></div>
+<div class="panel"><h2>Ringkasan 4 mesosiklus (masing-masing 13 minggu)</h2><div class="wrap"><table id="meso"></table></div></div>
+<details class="panel" open><summary>Periodisasi 52 minggu: fase, intensitas dan volume (bisa diedit)</summary>
+<p>Intensitas = % 1RM set kerja. Volume = target repetisi per latihan per sesi.</p><div id="per"></div><button id="reset">Kembalikan periodisasi awal</button></details>
+</section>
+
+<section id="tab-week" hidden>
+<div class="panel noprint"><h2>Pilih minggu</h2><div id="weeks"></div></div>
+<div class="row"><button id="print">Cetak minggu ini</button><label class="chk"><input type="checkbox" id="allsets" checked> Tampilkan semua 10 set (untuk menambah set)</label></div>
+<p class="noprint"><span class="key"></span> Kolom berwarna hijau = REAL, diisi setelah latihan. Kolom putih = PLAN.</p>
+<details class="panel noprint"><summary>Kelola jenis latihan (tambah, edit, hapus)</summary>
+<div class="form"><label>Latihan<select id="exsel"></select></label><label>Nama latihan<input id="exname" autocomplete="off"></label><label>Kategori latihan<input id="excat" list="cats"><datalist id="cats"></datalist></label>
+<label>Acuan 1RM<select id="exref"><option value="total">Total Snatch + Clean &amp; Jerk</option><option value="sn">Snatch</option><option value="cj">Clean &amp; Jerk</option><option value="sq">Back Squat</option></select></label>
+<label>Beban dasar (% dari acuan)<input id="expct" type="number" min="0" max="200" step="1"></label>
+<button id="exsave">Simpan latihan</button><button id="exdel">Hapus latihan</button></div></details>
+<div id="out"></div>
+</section>
+
+<section id="team" class="gen" hidden>
+<div class="panel"><h2>Pengawasan kesiapan semua atlet</h2><div id="pantau" class="wrap"></div></div>
+<div class="panel"><h2>Rekap semua atlet</h2>
+<div class="form"><label>Periode rekap<select id="range"><option value="1-52">52 minggu</option><option value="1-13">Mesosiklus 1 (minggu 1–13)</option><option value="14-26">Mesosiklus 2 (minggu 14–26)</option><option value="27-39">Mesosiklus 3 (minggu 27–39)</option><option value="40-52">Mesosiklus 4 (minggu 40–52)</option></select></label><label>Putra / Putri<select id="fsex"><option value="">Semua</option><option>Putra</option><option>Putri</option></select></label><label>Kategori<select id="fkat"><option value="">Semua</option><option>Remaja</option><option>Junior</option><option>Senior</option></select></label></div>
+<p>Volume = tonase (beban × repetisi). Intensitas rata-rata = % 1RM, dibobot per repetisi. Angka plan mencakup seluruh periode, angka real hanya yang sudah diisi. Kepatuhan = repetisi real ÷ repetisi plan, dihitung untuk minggu yang sudah selesai atau sudah ada isiannya.</p>
+<div class="wrap"><table id="sum"></table></div></div>
+<div class="panel"><h2>Jadwal kejuaraan semua atlet</h2><div id="calendar" class="wrap"></div></div>
+<h2>Grafik tiap atlet</h2><div id="cards" class="grid"></div>
+<h2>Perbandingan antar atlet</h2><div id="compare" class="grid"></div>
+</section>
+<section id="tab-lap" hidden>
+<div class="panel"><div class="form"><label>Isi laporan<select id="lapsiapa"><option value="1">Atlet yang dibuka</option><option value="all">Semua atlet</option></select></label><button id="lapcetak">Cetak laporan</button></div></div>
+<div class="panel" id="lapisi"><h2>Catat tes 1RM terbaru</h2><div class="form"><label>Tanggal tes<input id="tdate" type="date"></label><label>Snatch (kg)<input id="tsn" type="number" min="1"></label><label>Clean &amp; Jerk (kg)<input id="tcj" type="number" min="1"></label><label>Total (kg)<input id="ttot" type="number" readonly></label><button id="tadd">Simpan hasil tes</button></div>
+<p>Hasil tes dengan tanggal terbaru menjadi 1RM acuan, sehingga beban program ikut berubah.</p><label>Catatan pelatih<textarea id="lapnote" rows="3" style="width:100%;font:inherit" data-no></textarea></label></div>
+<div class="panel" id="lomba"><h2>Target dan hasil kejuaraan</h2><div class="form"><label>Pilih kejuaraan<select id="hcomp"></select></label><label>Target Snatch (kg)<input id="htsn" type="number" min="1"></label><label>Target Clean &amp; Jerk (kg)<input id="htcj" type="number" min="1"></label></div>
+<div class="form"><label>Snatch 1 (kg)<input id="hs1" type="number" min="1"></label><label>Hasil Snatch 1<select id="hso1"><option value="">—</option><option value="1">Berhasil</option><option value="0">Gagal</option></select></label><label>Snatch 2 (kg)<input id="hs2" type="number" min="1"></label><label>Hasil Snatch 2<select id="hso2"><option value="">—</option><option value="1">Berhasil</option><option value="0">Gagal</option></select></label><label>Snatch 3 (kg)<input id="hs3" type="number" min="1"></label><label>Hasil Snatch 3<select id="hso3"><option value="">—</option><option value="1">Berhasil</option><option value="0">Gagal</option></select></label></div><div class="form"><label>Clean &amp; Jerk 1 (kg)<input id="hc1" type="number" min="1"></label><label>Hasil Clean &amp; Jerk 1<select id="hco1"><option value="">—</option><option value="1">Berhasil</option><option value="0">Gagal</option></select></label><label>Clean &amp; Jerk 2 (kg)<input id="hc2" type="number" min="1"></label><label>Hasil Clean &amp; Jerk 2<select id="hco2"><option value="">—</option><option value="1">Berhasil</option><option value="0">Gagal</option></select></label><label>Clean &amp; Jerk 3 (kg)<input id="hc3" type="number" min="1"></label><label>Hasil Clean &amp; Jerk 3<select id="hco3"><option value="">—</option><option value="1">Berhasil</option><option value="0">Gagal</option></select></label><button id="hsimpan">Simpan target dan hasil</button></div></div>
+<div id="lap"></div>
+</section>
+</main>
+<script id="cangkang">window.CANGKANG={head:document.head.innerHTML,body:document.body.innerHTML.replace(/<script[\s\S]*?(<\/script>|$)/g,'')};</script>
+<script id="app">
+let LANG='id';try{LANG=localStorage.getItem('bahasa_app')||'id'}catch(e){}
+let LOC=LANG==='ms'?'ms-MY':'id-ID';
+const $=id=>document.getElementById(id),KEY=window.ATLET?'angkatbesi52_atlet_'+window.ATLET.key:'angkatbesi52_v1';
+const esc=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let db={};try{db=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+let id='',week=1;
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){alert('Penyimpanan gagal. Unduh cadangan sekarang.')}window.sesudahSimpan?.()};
+// Lima fase: nama, intensitas dasar (% 1RM), volume dasar (repetisi), warna grafik
+const FASE=[['Persiapan Umum',68,26,'#3b82c4'],['Persiapan Khusus',78,18,'#2f9e77'],['Pra Kompetisi',84,12,'#d9902f'],['Kompetisi',92,7,'#c8404a'],['Transisi',60,12,'#8a78b8']];
+const LIST=[{"name":"Snatch","cat":"Snatch","pct":0.444},{"name":"Hang Snatch – Setinggi Lutut","cat":"Snatch","pct":0.41},{"name":"Snatch dari Blok – Setinggi Lutut","cat":"Snatch","pct":0.42},{"name":"Power Snatch – dari Lantai","cat":"Snatch","pct":0.364},{"name":"Hang Power Snatch – Setinggi Lutut","cat":"Snatch","pct":0.35},{"name":"Power Snatch dari Blok – Setinggi Lutut","cat":"Snatch","pct":0.355},{"name":"Snatch Turnover","cat":"Snatch","pct":0.32},{"name":"Snatch Pull – dari Lantai","cat":"Snatch","pct":0.511},{"name":"Hang Snatch Pull – Setinggi Lutut","cat":"Snatch","pct":0.49},{"name":"Snatch Pull dari Blok – Setinggi Lutut","cat":"Snatch","pct":0.51},{"name":"Clean and Jerk","cat":"Clean","pct":0.556},{"name":"Clean – di Atas Blok (Tanpa Sentuh) / Start Hang","cat":"Clean","pct":0.52},{"name":"Hang Clean – Setinggi Lutut","cat":"Clean","pct":0.51},{"name":"Clean dari Blok – Setinggi Lutut","cat":"Clean","pct":0.53},{"name":"Power Clean – dari Lantai","cat":"Clean","pct":0.456},{"name":"Hang Power Clean – Setinggi Lutut","cat":"Clean","pct":0.44},{"name":"Power Clean dari Blok – Setinggi Lutut","cat":"Clean","pct":0.445},{"name":"Clean Pull – dari Lantai","cat":"Clean","pct":0.667},{"name":"Hang Clean Pull – Setinggi Lutut","cat":"Clean","pct":0.64},{"name":"Clean Pull dari Blok – Setinggi Lutut","cat":"Clean","pct":0.66},{"name":"Deadlift Snatch – dari Lantai","cat":"Deadlift","pct":0.533},{"name":"Deadlift Clean – dari Lantai","cat":"Deadlift","pct":0.639},{"name":"Dip Jerk – Jeda","cat":"Jerk","pct":0.57},{"name":"Drive Jerk","cat":"Jerk","pct":0.55},{"name":"Power Jerk","cat":"Jerk","pct":0.525},{"name":"Split Jerk – Jeda","cat":"Jerk","pct":0.54},{"name":"Back Squat","cat":"Squat","pct":0.72},{"name":"Back Squat – Kaki Sempit","cat":"Squat","pct":0.68},{"name":"Back Squat – Jeda","cat":"Squat","pct":0.65},{"name":"Front Squat","cat":"Squat","pct":0.62},{"name":"Front Squat – Kaki Sempit","cat":"Squat","pct":0.59},{"name":"Front Squat – Jeda","cat":"Squat","pct":0.56},{"name":"Overhead Squat – Grip Snatch","cat":"Squat","pct":0.48},{"name":"Push Press","cat":"Press","pct":0.445},{"name":"Overhead Press (Strict / Tentera)","cat":"Press","pct":0.334},{"name":"Overhead Press – dari Pin","cat":"Press","pct":0.35},{"name":"Overhead Press – Kedudukan Split Jerk","cat":"Press","pct":0.3},{"name":"Snatch Press – Squat Penuh","cat":"Press","pct":0.25},{"name":"Bench Press","cat":"Press","pct":0.4},{"name":"Bent Over Row – Grip Atas","cat":"Belakang","pct":0.45},{"name":"Lat Pulldown","cat":"Belakang","pct":0.35},{"name":"Pull Up","cat":"Belakang","pct":0},{"name":"Plank – Meniarap","cat":"Core (Perut dan Teras Tubuh)","pct":0},{"name":"Calf Raise – Piawai (Berdiri)","cat":"Kaki","pct":0.5},{"name":"Lunge – Grip Front Squat","cat":"Kaki","pct":0.45},{"name":"Back Extension – Bangku Miring 45 Darjah","cat":"Belakang Bawah dan Punggung (Glute)","pct":0.35},{"name":"Good Morning","cat":"Belakang Bawah dan Punggung (Glute)","pct":0.45},{"name":"Hip Thrust – Barbell","cat":"Belakang Bawah dan Punggung (Glute)","pct":0.6},{"name":"Reverse Hyperextension","cat":"Belakang Bawah dan Punggung (Glute)","pct":0.3},{"name":"Face Pull","cat":"Bahu","pct":0.15}];
+const HARI=['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'],nm=i=>HARI[i>>1]+(i%2?' sore':' pagi');
+$('slots').innerHTML='<tr><th></th>'+HARI.map(h=>`<th>${h}</th>`).join('')+'</tr>'+['Pagi','Sore'].map((t,o)=>`<tr><th>${t}</th>${HARI.map((h,d)=>`<td><input type="checkbox" value="${d*2+o}" aria-label="${h} ${t}"></td>`).join('')}</tr>`).join('');
+const boxes=[...$('slots').querySelectorAll('input')],checked=()=>boxes.filter(b=>b.checked).map(b=>+b.value).sort((a,b)=>a-b),setBoxes=l=>boxes.forEach(b=>b.checked=l.includes(+b.value));
+let EXS={};try{EXS=JSON.parse(localStorage.getItem(KEY+'_latihan'))||{}}catch(e){}
+const cari=n=>LIST.find(x=>x.name===n),nama=x=>x.label||x.name;
+function muatLatihan(){for(const[k,v]of Object.entries(EXS)){const x=cari(k);if(x)Object.assign(x,v);else if(v.custom)LIST.push({name:k,...v})}}
+muatLatihan();
+// Latihan yang dihapus tetap tampil di baris yang sudah punya hasil real
+function exAt(a,w,slot,r,def){const ex=a.pick[[w,slot,r].join('-')]??def;if(!ex||!cari(ex)?.del)return ex;const p=[w,slot,r,ex,''].join('|');return Object.keys(a.real).some(k=>k.startsWith(p)&&a.real[k]!=='')?ex:''}
+const find=n=>(LIST.find(x=>x.name===n)||LIST.find(x=>x.name.startsWith(n))||{name:n}).name;
+const DAYS=[['Snatch','Clean and Jerk','Back Squat'],['Power Snatch','Power Clean','Front Squat'],['Snatch Pull','Split Jerk','Back Squat'],['Snatch','Clean and Jerk','Clean Pull'],['Hang Snatch','Hang Clean','Front Squat'],['Snatch','Power Jerk','Clean Pull']].map(d=>d.map(find));
+// Kesalahan teknik -> latihan koreksi (patokan awal pelatihan, bisa disesuaikan)
+const FAULT={
+'Bar path menjauh dari badan':['Snatch Pull – dari Lantai','Hang Snatch – Setinggi Lutut','Clean Pull – dari Lantai','Hang Clean – Setinggi Lutut'],
+'Melompat mundur (ke belakang)':['Snatch dari Blok – Setinggi Lutut','Hang Snatch Pull – Setinggi Lutut','Power Snatch – dari Lantai','Clean dari Blok – Setinggi Lutut'],
+'Melompat ke depan':['Snatch Pull – dari Lantai','Back Squat – Jeda','Clean Pull – dari Lantai','Snatch dari Blok – Setinggi Lutut'],
+'Pinggul naik terlalu cepat':['Deadlift Snatch – dari Lantai','Front Squat – Jeda','Deadlift Clean – dari Lantai'],
+'Tarikan tidak penuh (ekstensi kurang)':['Snatch Pull dari Blok – Setinggi Lutut','Clean Pull dari Blok – Setinggi Lutut','Hang Power Snatch – Setinggi Lutut'],
+'Lambat masuk ke bawah bar':['Snatch Turnover','Hang Power Snatch – Setinggi Lutut','Power Clean dari Blok – Setinggi Lutut'],
+'Snatch tidak stabil saat menangkap':['Overhead Squat – Grip Snatch','Snatch Press – Squat Penuh'],
+'Sulit berdiri dari Clean':['Front Squat – Jeda','Front Squat – Kaki Sempit'],
+'Jerk: bar terdorong ke depan':['Dip Jerk – Jeda','Overhead Press – Kedudukan Split Jerk','Split Jerk – Jeda'],
+'Jerk: siku lambat terkunci':['Push Press','Overhead Press – dari Pin','Power Jerk'],
+'Jerk: badan condong ke depan saat dip':['Dip Jerk – Jeda','Front Squat – Jeda','Push Press'],
+'Jerk: kaki split tidak stabil':['Split Jerk – Jeda','Overhead Press – Kedudukan Split Jerk','Lunge – Grip Front Squat'],
+'Siku menekuk terlalu cepat saat tarikan':['Snatch Pull – dari Lantai','Clean Pull – dari Lantai','Hang Snatch Pull – Setinggi Lutut'],
+'Punggung membungkuk saat tarikan':['Deadlift Clean – dari Lantai','Back Extension – Bangku Miring 45 Darjah','Good Morning'],
+'Bar terpental ke depan dari paha/pinggul':['Hang Snatch – Setinggi Lutut','Snatch Pull dari Blok – Setinggi Lutut','Hang Clean – Setinggi Lutut'],
+'Siku turun saat menangkap Clean':['Front Squat – Jeda','Front Squat – Kaki Sempit','Hang Clean – Setinggi Lutut'],
+'Dada jatuh ke depan saat berdiri dari squat':['Front Squat – Jeda','Back Squat – Jeda','Good Morning']};
+const GROUP={'Tarikan (Snatch & Clean)':['Bar path menjauh dari badan','Melompat mundur (ke belakang)','Melompat ke depan','Pinggul naik terlalu cepat','Tarikan tidak penuh (ekstensi kurang)','Siku menekuk terlalu cepat saat tarikan','Punggung membungkuk saat tarikan','Bar terpental ke depan dari paha/pinggul'],
+'Menangkap dan berdiri':['Lambat masuk ke bawah bar','Snatch tidak stabil saat menangkap','Siku turun saat menangkap Clean','Sulit berdiri dari Clean','Dada jatuh ke depan saat berdiri dari squat'],
+'Jerk':['Jerk: badan condong ke depan saat dip','Jerk: bar terdorong ke depan','Jerk: siku lambat terkunci','Jerk: kaki split tidak stabil']};
+const faultsAt=(a,w)=>[...(a.faults||[])].reverse().find(e=>e.from<=w)?.list||[];
+// Baris 4 dan 5 diisi latihan koreksi, bergiliran tiap sesi; tidak di minggu lomba
+function fixes(a,slot,w,main){const out=['',''];if(!w||info(w,a).taper)return out;const n=Math.max(0,a.slots.indexOf(slot));
+ faultsAt(a,w).slice(0,2).forEach((f,i)=>{const L=FAULT[f];if(!L)return;for(let k=0;k<L.length;k++){const ex=L[(n+k)%L.length];if(!main.includes(ex)&&!out.includes(ex)){out[i]=ex;break}}});return out}
+// Latihan koreksi: 3 set x 3 rep, maksimal 75%. Latihan lain mengikuti rencana minggu itu
+function rowPlan(a,w,slot,r,P){if(r>=3&&a.pick[[w,slot,r].join('-')]===undefined&&P.sets.length&&dayEx(a,slot,w)[r]){const i=Math.min(P.sets[P.sets.length-1],75);return{rep:3,sets:[i,i,i]}}return P}
+const EXTRA={sn:find('Snatch Pull'),cj:find('Clean Pull'),sq:find('Front Squat')};
+function dayEx(a,slot,w){const d=[...DAYS[((slot>>1)+3*(slot%2))%6]],x=EXTRA[a.focus];if(x&&slot%2===0&&!d.includes(x))d[2]=x;return[...d,...fixes(a,slot,w,d)]}
+function defSlots(n){const out=[];if(n<=6){[0,1,3,4,2,5].slice(0,n).forEach(d=>out.push(d*2))}else for(let d=0;d<6;d++){out.push(d*2);if(d<n-6)out.push(d*2+1)}return out.sort((a,b)=>a-b)}
+function migrate(){for(const a of Object.values(db)){a.pick=a.pick||{};if(a.slots)continue;a.slots=defSlots(a.ses||4);
+ for(const k of Object.keys(a.real)){const p=k.split('-');if(p.length!==4)continue;const[w,s,ex,i]=p,slot=a.slots[s];if(slot===undefined)continue;
+  const name=find(/^\d$/.test(ex)?(dayEx(a,slot)[ex]||''):ex==='Clean & Jerk'?'Clean and Jerk':ex==='Jerk'?'Split Jerk':ex);
+  const rows=dayEx(a,slot).map((n,r)=>a.pick[[w,slot,r].join('-')]??n);let r=rows.indexOf(name);
+  if(r<0){r=rows.indexOf('');if(r<0)continue;a.pick[[w,slot,r].join('-')]=name}
+  a.real[[w,slot,r,name,i,'k'].join('|')]=a.real[k];delete a.real[k]}}}
+$('f1').innerHTML=$('f2').innerHTML='<option value="">Tidak ada</option>'+Object.entries(GROUP).map(([g,L])=>`<optgroup label="${g}">${L.map(f=>`<option>${f}</option>`).join('')}</optgroup>`).join('');
+const chosen=()=>[...new Set([$('f1').value,$('f2').value].filter(Boolean))];
+function fixInfo(){$('fixinfo').innerHTML=chosen().map(f=>`<p><b>${f}</b><br>Latihan koreksi: ${FAULT[f].join(', ')}</p>`).join('')+(chosen().length?'<p>3 set × 3 rep, maksimal 75%. Tekan Buat / simpan program. Untuk atlet lama, berlaku mulai minggu yang sedang berjalan.</p>':'')}
+$('f1').onchange=$('f2').onchange=fixInfo;
+migrate();
+function base(a,n){const u=cari(n);if(u?.ref)return Math.round((u.ref==='total'?a.sn+a.cj:a[u.ref])*u.pct);if(n==='Snatch')return a.sn;if(n==='Clean and Jerk')return a.cj;if(n.startsWith('Back Squat'))return a.sq;const x=LIST.find(e=>e.name===n);return x?Math.round((a.sn+a.cj)*x.pct):0}
+function options(sel){const L=LIST.filter(x=>!x.del||x.name===sel);return'<option value="">— Kosong —</option>'+[...new Set(L.map(x=>x.cat))].map(c=>`<optgroup label="${esc(c)}">${L.filter(x=>x.cat===c).map(x=>`<option value="${esc(x.name)}"${x.name===sel?' selected':''}>${esc(nama(x))}</option>`).join('')}</optgroup>`).join('')}
+// Batas usia IWF (tahun berjalan dikurangi tahun lahir). maks = batas intensitas, vol = pengali volume (patokan awal, bisa diubah)
+const KAT={Remaja:{min:13,max:17,maks:85,vol:.8},Junior:{min:15,max:20,maks:92,vol:.9},Senior:{min:15,max:99,maks:110,vol:1}};
+const ageOf=(born,date)=>(date?+date.slice(0,4):new Date().getFullYear())-born;
+let draft=[],draftMode='meso';
+const compsOf=a=>(a?a.comps:draft)||[],modeOf=a=>(a?a.mode:draftMode)||'meso';
+const weekOf=(start,d)=>Math.floor(Math.round((new Date(d+'T12:00')-new Date(start+'T12:00'))/864e5)/7)+1;
+const compWeeks=a=>a?.date?compsOf(a).map(c=>({...c,w:weekOf(a.date,c.date)})).filter(c=>c.w>=1&&c.w<=52).sort((x,y)=>x.w-y.w):[];
+// Fase, penyesuaian intensitas, dan minggu pemulihan untuk 52 minggu
+function schedule(a){const C=compWeeks(a),byComp=modeOf(a)==='comp'&&C.length>0;let prev=-1,k=0;
+ return Array.from({length:52},(_,i)=>{const w=i+1,m=Math.floor(i/13),n=i%13+1,next=C.find(c=>c.w>=w),d=next?next.w-w:null;let auto;
+  if(!byComp)auto=w===52?4:m;
+  else if(d!==null&&d<=1)auto=3;
+  else if(C.some(c=>c.w===w-1))auto=4;
+  else if(d===null)auto=w-C[C.length-1].w<=2?4:0;
+  else auto=d<=5?2:d<=11?1:0;
+  const manual=a?.ph?.[w],ph=FASE[manual]?+manual:auto;k=ph===prev?k+1:0;prev=ph;
+  let deload=false,add=0,taper=false;
+  if(ph!==4){if(!byComp){deload=n%4===0||n===13;add=deload?-8:Math.floor((n-1)/4)*3}
+   else if(ph<2){deload=k%4===3;add=deload?-8:Math.min(6,Math.floor(k/4)*3)}
+   else if(ph===2)add=d===null||d>=4?0:d===3?3:6;
+   else if(d===0){taper=true;add=-4}}
+  return{m,n,ph,deload,add,taper}})}
+const info=(w,a=db[id])=>schedule(a)[w-1];
+function list(){$('who').innerHTML='<option value="">Atlet baru</option>'+Object.entries(db).map(([k,a])=>`<option value="${esc(k)}">${esc(a.name)}</option>`).join('');$('who').value=id}
+function per(a,w){const x=info(w,a),f=FASE[x.ph],def=[f[1]+x.add+(+a.level||0),Math.round(f[2]*(x.deload?.6:x.taper?.7:1))],o=a.per?.[w]||[];const K=KAT[a.kat];if(K){def[0]=Math.min(def[0],K.maks);def[1]=Math.round(def[1]*K.vol)}return[o[0]??def[0],o[1]??def[1]]}
+function plan(a,w){let[I,V]=per(a,w);if(a.slots.length>6)V=Math.round(V*.6);const rep=I<=70?5:I<=80?3:I<=87?2:1,n=V>0?Math.min(10,Math.ceil(V/rep)):0;return{rep,sets:Array.from({length:n},(_,i)=>n>2&&i<2?I-(i?10:20):I)}}
+const tag=x=>x.deload?' (pemulihan)':x.taper?' (minggu lomba)':'';
+// Total repetisi dan tonase seluruh latihan dalam satu minggu (sama dengan tabel latihan)
+function weekTotal(a,w){const P=plan(a,w);let reps=0,kg=0;
+ for(const slot of a.slots)dayEx(a,slot,w).forEach((def,r)=>{const ex=exAt(a,w,slot,r,def);if(!ex)return;const b=base(a,ex),Q=rowPlan(a,w,slot,r,P);
+  for(let i=0;i<10;i++){const pc=a.pct?.[[w,slot,r,ex,i].join('|')]??Q.sets[i]??0;if(!pc)continue;reps+=Q.rep;kg+=Math.round(b*pc/100*faktor(a,w,slot))*Q.rep}});
+ return{reps,kg}}
+const num=v=>Math.round(v).toLocaleString(LOC);
+// Rencana dan realisasi satu minggu: repetisi, tonase, jumlah %×rep untuk intensitas
+function weekStat(a,w){const P=plan(a,w),t={pr:0,pk:0,pi:0,pn:0,rr:0,rk:0,ri:0,rn:0,filled:false};
+ for(const slot of a.slots)dayEx(a,slot,w).forEach((def,r)=>{const ex=exAt(a,w,slot,r,def);if(!ex)return;const b=base(a,ex),Q=rowPlan(a,w,slot,r,P);
+  for(let i=0;i<10;i++){const key=[w,slot,r,ex,i].join('|'),pc=a.pct?.[key]??Q.sets[i]??0,k=+a.real[key+'|k']||0,n=+a.real[key+'|r']||0;
+   if(pc){t.pr+=Q.rep;t.pk+=Math.round(b*pc/100*faktor(a,w,slot))*Q.rep;if(b){t.pi+=pc*Q.rep;t.pn+=Q.rep}}
+   if(n){t.filled=true;t.rr+=n;t.rk+=k*n;if(b&&k){t.ri+=k/b*100*n;t.rn+=n}}}});
+ return t}
+const ended=(a,w)=>{if(!a.date)return false;const d=new Date(a.date+'T00:00');d.setDate(d.getDate()+7*w);return d<=new Date()};
+function athleteStat(a,from,to){const weeks=Array.from({length:52},(_,i)=>weekStat(a,i+1)),t={name:a.name,weeks,pr:0,pk:0,pi:0,pn:0,rr:0,rk:0,ri:0,rn:0,due:0,done:0};
+ for(let w=from;w<=to;w++){const q=weeks[w-1];for(const f of ['pr','pk','pi','pn','rr','rk','ri','rn'])t[f]+=q[f];if(q.filled||ended(a,w)){t.due+=q.pr;t.done+=q.rr}}
+ t.ip=t.pn?t.pi/t.pn:null;t.ir=t.rn?t.ri/t.rn:null;t.comp=t.due?t.done/t.due*100:null;return t}
+const pct1=v=>v===null?'—':Math.round(v)+'%',pct0=v=>v===null?'—':Math.round(v)+'%';
+// Batang horizontal: satu baris per atlet, plan (pudar) dan real (penuh)
+function bars(title,list,plan,real,fmt,color){const max=Math.max(1,...list.flatMap(t=>[plan?plan(t)||0:0,real(t)||0]));
+ const rows=list.map((t,i)=>{const y=i*30,p=plan?plan(t):null,r=real(t),w=v=>(v||0)/max*170;
+  return`<text x="0" y="${y+17}">${esc(t.name.length>16?t.name.slice(0,15)+'…':t.name)}<title>${esc(t.name)}</title></text>`+(plan?`<rect x="105" y="${y+3}" width="${w(p)}" height="11" fill="${color}" opacity=".35"/><text x="${109+w(p)}" y="${y+12}">${fmt(p)}</text><rect x="105" y="${y+16}" width="${w(r)}" height="11" fill="${color}"/><text x="${109+w(r)}" y="${y+26}">${r===null?'—':fmt(r)}</text>`:`<rect x="105" y="${y+6}" width="${w(r)}" height="17" fill="${color}"/><text x="${109+w(r)}" y="${y+18}">${fmt(r)}</text>`)}).join('');
+ return`<div class="card"><h3>${title}${plan?' (pudar = plan, penuh = real)':''}</h3><svg viewBox="0 0 340 ${list.length*30+4}" role="img" aria-label="${title} tiap atlet">${rows}</svg></div>`}
+function mini(a,t,from,to){const S=schedule(a),V=S.map((_,i)=>per(a,i+1)),X=w=>30+(w-1)*6,maxV=Math.max(30,...V.map(q=>q[1])),maxC=Math.max(100,...t.weeks.map(q=>q.pr?q.rr/q.pr*100:0));
+ let g=`<rect x="${X(from)}" y="14" width="${(to-from+1)*6}" height="178" fill="currentColor" opacity=".07"/><text x="30" y="11">Intensitas % (garis) dan volume rep (batang)</text><text x="30" y="127">Kepatuhan per minggu (%)</text><text x="26" y="24" text-anchor="end">110</text><text x="26" y="${102-40/110*80}" text-anchor="end">40</text><text x="26" y="${188-100/maxC*52}" text-anchor="end">100</text><line x1="30" x2="342" y1="${188-100/maxC*52}" y2="${188-100/maxC*52}" stroke="currentColor" stroke-dasharray="3 3" opacity=".5"/><line x1="30" x2="342" y1="188" y2="188" stroke="currentColor" opacity=".4"/>`;
+ S.forEach((x,i)=>{const w=i+1,q=t.weeks[i],c=q.filled||ended(a,w)?(q.pr?q.rr/q.pr*100:0):null,h=V[i][1]/maxV*34;
+  g+=`<rect x="${X(w)}" y="${102-h}" width="5" height="${h}" fill="${FASE[x.ph][3]}"><title>Minggu ${w}: ${FASE[x.ph][0]}, ${V[i][0]}%, ${V[i][1]} rep</title></rect>`;
+  if(c!==null)g+=`<rect x="${X(w)}" y="${188-Math.max(1,c/maxC*52)}" width="5" height="${Math.max(1,c/maxC*52)}" fill="${c>=90?'#2f9e77':c>=70?'#d9902f':'#c8404a'}"><title>Minggu ${w}: kepatuhan ${Math.round(c)}%</title></rect>`;
+  if(w%13===1)g+=`<text x="${X(w)}" y="202">${w}</text>`});
+ g+=`<polyline points="${V.map((q,i)=>X(i+1)+2.5+','+(102-q[0]/110*80)).join(' ')}" fill="none" stroke="currentColor" stroke-width="1.3"/>`;
+ for(const c of compWeeks(a))g+=`<line x1="${X(c.w)+2.5}" x2="${X(c.w)+2.5}" y1="16" y2="102" stroke="#c8404a" stroke-width="1.5"><title>${esc(c.name)} (minggu ${c.w})</title></line><text x="${X(c.w)+5}" y="24" font-weight="700">★</text>`;
+ return`<svg viewBox="0 0 345 206" role="img" aria-label="Periodisasi dan kepatuhan ${esc(a.name)}">${g}</svg>`}
+// Semua kejuaraan ditampilkan, termasuk yang belum punya minggu program
+const compList=a=>compsOf(a).map(c=>{const w=a.date?weekOf(a.date,c.date):null;return`★ ${esc(c.name)}: ${new Date(c.date+'T12:00').toLocaleDateString(LOC)} (${w===null?'isi tanggal mulai atlet agar masuk grafik':w<1||w>52?'di luar 52 minggu program':'minggu '+w})`}).join('<br>')||'Belum ada kejuaraan';
+function calendar(L){const all=L.flatMap(t=>compsOf(t.a).map(c=>c.date)).sort();if(!all.length)return'<p>Belum ada kejuaraan. Tambahkan di tab 1, panel D.</p>';
+ const t=d=>+new Date(d+'T12:00'),first=new Date(t(all[0])),last=new Date(t(all.at(-1))),from=+new Date(first.getFullYear(),first.getMonth(),1),to=+new Date(last.getFullYear(),last.getMonth()+1,1),X=v=>130+(v-from)/(to-from)*830,H=30+L.length*30;
+ let g='';const months=(last.getFullYear()-first.getFullYear())*12+last.getMonth()-first.getMonth()+1,step=Math.ceil(months/12);
+ for(let m=0;m<months;m+=step){const d=new Date(first.getFullYear(),first.getMonth()+m,1);g+=`<line x1="${X(+d)}" x2="${X(+d)}" y1="20" y2="${H}" style="stroke:var(--line)"/><text x="${X(+d)+3}" y="14">${d.toLocaleDateString(LOC,{month:'short',year:'2-digit'})}</text>`}
+ L.forEach((q,i)=>{const y=40+i*30;g+=`<line x1="0" x2="970" y1="${y+10}" y2="${y+10}" style="stroke:var(--line)"/><text x="0" y="${y}">${esc(q.name.length>16?q.name.slice(0,15)+'…':q.name)}</text>`;
+  const C=compsOf(q.a);if(!C.length)g+=`<text x="134" y="${y}" opacity=".6">Belum ada kejuaraan</text>`;
+  for(const c of C){const x=X(t(c.date)),left=x>780,d=new Date(t(c.date)).toLocaleDateString(LOC,{day:'numeric',month:'short'});g+=`<g><title>${esc(q.name)}: ${esc(c.name)}, ${new Date(t(c.date)).toLocaleDateString(LOC)}</title><text x="${x}" y="${y+1}" text-anchor="middle" style="fill:#c8404a;font-size:18px">★</text><text x="${left?x-11:x+11}" y="${y}" text-anchor="${left?'end':'start'}">${esc(c.name.slice(0,18))} (${d})</text></g>`}});
+ return`<svg viewBox="0 0 970 ${H}" style="display:block;width:100%;min-width:760px;fill:var(--ink);font-size:11px" role="img" aria-label="Jadwal kejuaraan semua atlet">${g}</svg>`}
+function showTeam(){if($('team').hidden)return;showPantau();const[from,to]=$('range').value.split('-').map(Number),E=Object.entries(db).filter(([k,a])=>(!$('fsex').value||a.sex===$('fsex').value)&&(!$('fkat').value||a.kat===$('fkat').value)).sort((x,y)=>x[1].name.localeCompare(y[1].name));
+ const who=a=>esc([a.sex,a.kat,a.contoh?'contoh':''].filter(Boolean).join(' · ')||'Belum diisi');
+ if(!E.length){$('compare').innerHTML='<p>Tidak ada atlet untuk ditampilkan.</p>';$('sum').innerHTML=$('cards').innerHTML=$('calendar').innerHTML='';return}
+ const L=E.map(([k,a])=>({k,a,...athleteStat(a,from,to)}));
+ $('compare').innerHTML=bars('Total volume (kg)',L,t=>t.pk,t=>t.rr?t.rk:null,v=>v===null?'—':num(v),'#3b82c4')+bars('Total repetisi',L,t=>t.pr,t=>t.rr?t.rr:null,v=>v===null?'—':num(v),'#2f9e77')+bars('Intensitas rata-rata',L,t=>t.ip,t=>t.ir,pct1,'#d9902f')+bars('Kepatuhan',L,null,t=>t.comp,pct0,'#8a78b8');
+ $('sum').innerHTML='<tr><th>Atlet</th><th>Putra/Putri · Kategori</th><th>Volume plan (kg)</th><th>Volume real (kg)</th><th>Rep plan</th><th>Rep real</th><th>Int% plan</th><th>Int% real</th><th>Kepatuhan</th></tr>'+L.map(t=>`<tr><td>${esc(t.name)}</td><td>${who(t.a)}</td><td>${num(t.pk)}</td><td>${t.rr?num(t.rk):'—'}</td><td>${num(t.pr)}</td><td>${t.rr?num(t.rr):'—'}</td><td>${pct1(t.ip)}</td><td>${pct1(t.ir)}</td><td>${pct0(t.comp)}</td></tr>`).join('');
+ $('calendar').innerHTML=calendar(L);
+ $('cards').innerHTML=L.map(t=>`<div class="card"><h3>${esc(t.name)} <small>(${who(t.a)})</small></h3>${mini(t.a,t,from,to)}<p>${compList(t.a)}<br>Mengikuti: ${modeOf(t.a)==='comp'&&compWeeks(t.a).length?'jadwal kejuaraan':'mesosiklus'}</p><button data-open="${esc(t.k)}">Buka program</button></div>`).join('')}
+$('range').onchange=$('fsex').onchange=$('fkat').onchange=()=>showTeam();
+$('cards').onclick=e=>{const k=e.target.dataset.open;if(k){id=k;pick();tab('week');scrollTo(0,0)}};
+// Empat atlet contoh (ditandai contoh:true) untuk latihan memahami aplikasi
+function loadDemo(){const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7)-56);
+ const iso=x=>new Date(x-x.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+ for(const[key,name,sex,kat,age,sn,cj,sq,level,slots,mode,done]of[
+  ['contoh1','Andi','Putra','Senior',24,100,125,170,'0',[0,2,4,6,8],'comp',10],
+  ['contoh2','Sari','Putri','Junior',19,65,82,115,'-3',[0,2,4,6],'comp',8],
+  ['contoh3','Bima','Putra','Remaja',15,50,65,90,'-7',[0,4,8],'comp',6],
+  ['contoh4','Dewi','Putri','Senior',22,72,92,125,'-3',[0,2,6,8],'comp',9]]){
+  const a=db[key]={contoh:true,name,sex,kat,born:d.getFullYear()-age,sn,cj,sq,level,slots,mode,focus:'',date:iso(d),comps:[{name:'Kejuaraan 1',date:'2027-03-30'},{name:'Kejuaraan 2',date:'2027-08-20'}],real:{},pick:{},pct:{},ph:{}};
+  for(let w=1;w<=8;w++){const P=plan(a,w);for(const slot of a.slots)dayEx(a,slot).forEach((ex,r)=>{if(ex)P.sets.forEach((pc,i)=>{if((i+r+w)%10>=done)return;const k=[w,slot,r,ex,i].join('|');a.real[k+'|k']=String(Math.round(base(a,ex)*pc/100));a.real[k+'|r']=String(P.rep)})})}}}
+$('demo').onclick=()=>{loadDemo();store();id='contoh1';week=1;$('fsex').value=$('fkat').value='';$('range').value='1-52';pick();tab('team');scrollTo(0,0)};
+$('nodemo').onclick=()=>{for(const k of Object.keys(db))if(db[k].contoh)delete db[k];if(!db[id])id='';store();pick()};
+function tab(n){for(const t of ['data','plan','week','team','lap'])$(t==='team'?'team':'tab-'+t).hidden=t!==n;
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===n?'page':'false'));if(n==='team')showTeam();if(n==='lap')showLap()}
+document.querySelector('nav').onclick=e=>{const n=e.target.dataset.tab;if(n){tab(n);scrollTo(0,0)}};
+$('allsets').onchange=()=>show();
+$('sdate').onchange=()=>formSiap();
+$('pantau').onclick=e=>{const k=e.target.dataset.buka;if(!k)return;$('who').value=k;$('who').dispatchEvent(new Event('change'));tab('data');$('sdate').scrollIntoView?.({block:'center'})};
+$('ssimpan').onclick=()=>{const a=db[id],d=$('sdate').value;if(!a)return alert('Simpan data atlet terlebih dahulu.');if(!d||d>hariIni())return alert('Isi tanggal kesiapan (tidak boleh di masa depan).');
+ const v=Object.fromEntries(SF.map(f=>[f,$('s'+f).value.trim()]));if(+v.tidur<0||+v.tidur>24||v.bb&&(+v.bb<20||+v.bb>250))return alert('Periksa jam tidur dan berat badan.');
+ if(+v.cedera&&!v.bagian)return alert('Pilih bagian tubuh yang cedera.');if(!+v.cedera)v.bagian='';
+ (a.siap??={})[d]=v;store();formSiap(true);show()};
+$('out').addEventListener('click',e=>{const k=e.target.dataset.kurang,a=db[id];if(!k||!a)return;(a.kurang??={})[k]=!a.kurang?.[k];store();show()});
+$('tsn').oninput=$('tcj').oninput=()=>{const x=+$('tsn').value,y=+$('tcj').value;$('ttot').value=x>0&&y>0?Math.round(x)+Math.round(y):''};
+$('hcomp').onchange=()=>formLomba();
+$('hsimpan').onclick=()=>{const a=db[id],k=$('hcomp').value;if(!a||!k)return;const h=Object.fromEntries(HF.map(f=>[f,$('h'+f).value]));
+ for(const x of ['s','c'])for(const i of [1,2,3])if(h[x+'o'+i]&&!(+h[x+i]>0))return alert('Isi beban untuk setiap angkatan yang punya hasil.');
+ (a.hasil??={})[k]=h;store();showLap()};
+$('lapsiapa').onchange=()=>showLap();
+$('lapcetak').onclick=()=>{susunCetak();window.print()};
+$('lapnote').onchange=e=>{const a=db[id];if(a){a.catatan=e.target.value;store();showLap()}};
+$('tadd').onclick=()=>{const a=db[id],date=$('tdate').value,[sn,cj]=['tsn','tcj'].map(i=>Math.round(+$(i).value));if(!a)return;const sq=a.sq;
+ if(!date||date>hariIni()||!(sn>0&&cj>0&&sq>0))return alert('Isi tanggal tes (tidak boleh di masa depan) dan 1RM Snatch serta Clean & Jerk.');
+ const H=[...riwayat(a).filter(h=>h.date!==date),{date,sn,cj,sq,...(window.ATLET&&{atlet:true})}].sort((x,y)=>x.date.localeCompare(y.date)),z=H.at(-1);
+ Object.assign(a,{hist:H,sn:+z.sn,cj:+z.cj});for(const i of ['tdate','tsn','tcj','ttot'])$(i).value='';store();pick()};
+function asal(x){if(x.ref)return[x.ref,x.pct];if(x.name==='Snatch')return['sn',1];if(x.name==='Clean and Jerk')return['cj',1];if(x.name.startsWith('Back Squat'))return['sq',1];return['total',x.pct]}
+function formLatihan(){const x=cari($('exsel').value),[ref,f]=x?asal(x):['total',.4];$('exname').value=x?nama(x):'';$('excat').value=x?x.cat:'';$('exref').value=ref;$('expct').value=Math.round(f*100);$('exdel').disabled=!x;$('exdel').textContent=x?.del?'Pulihkan latihan':'Hapus latihan'}
+function daftarLatihan(k=''){$('exsel').innerHTML='<option value="">— Latihan baru —</option>'+LIST.map(x=>`<option value="${esc(x.name)}">${x.del?'✕ ':''}${esc(nama(x))}</option>`).join('');$('exsel').value=k;$('cats').innerHTML=[...new Set(LIST.map(x=>x.cat))].map(c=>`<option value="${esc(c)}">`).join('');formLatihan()}
+function simpanLatihan(k,v){EXS[k]={...EXS[k],...v};try{localStorage.setItem(KEY+'_latihan',JSON.stringify(EXS))}catch(e){alert('Penyimpanan gagal. Unduh cadangan sekarang.')}muatLatihan();daftarLatihan(k);redraw()}
+$('exsel').onchange=formLatihan;
+$('exsave').onclick=()=>{let k=$('exsel').value;const n=$('exname').value.trim(),cat=$('excat').value.trim(),f=$('expct').value;
+ if(!n||!cat||f===''||+f<0||+f>200)return alert('Isi nama, kategori, dan beban dasar (0 sampai 200).');
+ if(/[|]/.test(n))return alert('Nama latihan tidak boleh memakai tanda |.');
+ if(LIST.some(x=>x.name!==k&&[x.name,nama(x)].some(t=>t.toLowerCase()===n.toLowerCase())))return alert('Nama latihan sudah ada.');
+ const lama=k?asal(cari(k)):null,ref=$('exref').value,faktor=lama&&lama[0]===ref&&Math.round(lama[1]*100)===Math.round(+f)?lama[1]:Math.round(+f)/100;
+ const baru=!k;if(baru)k=n;const v={cat,pct:faktor,ref};
+ if(baru)v.custom=true;if(baru||n!==nama(cari(k)))v.label=n;simpanLatihan(k,v)};
+$('exdel').onclick=()=>{const x=cari($('exsel').value);if(!x)return;if(!x.del&&!confirm('Hapus latihan ini dari daftar? Hasil real yang sudah diisi tetap disimpan.'))return;simpanLatihan(x.name,{del:!x.del})};
+daftarLatihan();
+
+function showPer(){const a=db[id];$('per').innerHTML=a?'<table><tr><th>Minggu</th><th>Mesosiklus</th><th>Fase</th><th>Intensitas %</th><th>Volume (rep)</th><th>Kejuaraan</th></tr>'+Array.from({length:52},(_,i)=>{const w=i+1,x=info(w),v=per(a,w);return`<tr><td>${w}</td><td>${x.m+1}</td><td><select data-ph="${w}" aria-label="Fase minggu ${w}">${FASE.map((f,j)=>`<option value="${j}"${j===x.ph?' selected':''}>${f[0]}</option>`).join('')}</select>${tag(x)}</td>${[0,1].map(j=>`<td><input type="number" min="0" max="${j?100:110}" value="${v[j]}" data-w="${w}" data-j="${j}" aria-label="${j?'Volume':'Intensitas'} minggu ${w}"></td>`).join('')}<td>${esc(compWeeks(a).filter(c=>c.w===w).map(c=>c.name).join(', '))}</td></tr>`}).join('')+'</table>':'<p>Buat program dulu.</p>'}
+function redraw(){const top=$('per').scrollTop;showPer();$('per').scrollTop=top;show()}
+$('per').onchange=e=>{const{w,j,ph}=e.target.dataset,a=db[id];
+ if(ph){a.ph=a.ph||{};a.ph[ph]=+e.target.value;if(a.per)delete a.per[ph]}
+ else if(w){a.per=a.per||{};const o=a.per[w]=a.per[w]||[];o[j]=e.target.value===''?null:Math.max(0,Math.min(j==='1'?100:110,Math.round(+e.target.value)))}
+ else return;store();redraw()};
+$('reset').onclick=()=>{if(!db[id])return;delete db[id].per;delete db[id].ph;store();redraw()};
+function showComps(){const a=db[id],L=compsOf(a),start=a?a.date:$('date').value;
+ $('comps').innerHTML=L.length?'<tr><th>Kejuaraan</th><th>Tanggal</th><th>Minggu program</th><th></th></tr>'+L.map((c,i)=>{const w=start?weekOf(start,c.date):null;return`<tr><td>${esc(c.name)}</td><td>${esc(new Date(c.date+'T12:00').toLocaleDateString(LOC))}</td><td>${w===null?'Isi tanggal mulai':w<1||w>52?'Di luar 52 minggu':w}</td><td><button data-del="${i}" aria-label="Hapus ${esc(c.name)}">Hapus</button></td></tr>`}).join(''):'<tr><td>Belum ada kejuaraan.</td></tr>'}
+function setComps(L){const a=db[id];L.sort((x,y)=>x.date.localeCompare(y.date));if(a){a.comps=L;store()}else draft=L;showComps();redraw()}
+$('cadd').onclick=()=>{const name=$('cname').value.trim(),date=$('cdate').value;if(!name||!date)return alert('Isi nama dan tanggal kejuaraan.');$('cname').value=$('cdate').value='';setComps([...compsOf(db[id]),{name,date}])};
+$('comps').onclick=e=>{const i=e.target.dataset.del;if(i!==undefined)setComps(compsOf(db[id]).filter((_,n)=>n!==+i))};
+document.querySelectorAll('[name=mode]').forEach(r=>r.onchange=()=>{const a=db[id];if(a){a.mode=r.value;store()}else draftMode=r.value;redraw()});
+function showPlan(){const a=db[id]||{level:$('level').value,date:$('date').value,kat:$('kat').value},src=db[id]?a:{...a,comps:draft,mode:draftMode},S=schedule(src),V=S.map((_,i)=>per(src,i+1)),C=compWeeks(src),T=db[id]?S.map((_,i)=>weekTotal(db[id],i+1)):null,sum=(m,f)=>T?num(T.slice(m*13,m*13+13).reduce((t,q)=>t+q[f],0)):'—';
+ $('warn').textContent=modeOf(src)!=='comp'?'':!src.date?'Isi tanggal mulai agar grafik bisa mengikuti jadwal kejuaraan. Sementara memakai mesosiklus.':!C.length?'Belum ada kejuaraan dalam 52 minggu program. Sementara memakai mesosiklus.':'';
+ $('meso').innerHTML='<tr><th>Mesosiklus</th><th>Minggu</th><th>Fase</th><th>Intensitas rata-rata</th><th>Target volume per latihan (rep)</th><th>Total rep semua latihan</th><th>Tonase (kg)</th><th>Kejuaraan</th></tr>'+[0,1,2,3].map(m=>{const from=m*13,v=V.slice(from,from+13);return`<tr><td>${m+1}</td><td>${from+1}–${from+13}</td><td>${[...new Set(S.slice(from,from+13).map(x=>FASE[x.ph][0]))].join(', ')}</td><td>${Math.round(v.reduce((t,q)=>t+q[0],0)/13)}%</td><td>${v.reduce((t,q)=>t+q[1],0)}</td><td>${sum(m,'reps')}</td><td>${sum(m,'kg')}</td><td>${esc(C.filter(c=>c.w>from&&c.w<=from+13).map(c=>c.name).join(', '))||'—'}</td></tr>`}).join('');
+ const L=44,step=18,W=L+52*step+12,X=w=>L+(w-1)*step,maxV=Math.max(30,...V.map(q=>q[1])),loI=Math.min(40,...V.map(q=>q[0])),hiI=Math.max(100,...V.map(q=>q[0])),yI=v=>190-(v-loI)/(hiI-loI)*130,yV=v=>330-v/maxV*100;
+ const txt=(x,y,t,ex='')=>`<text x="${x}" y="${y}" ${ex}>${t}</text>`,ln=(x1,y1,x2,y2,ex)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" ${ex}/>`,grid='style="stroke:var(--line)"';
+ let g=txt(L,54,'Intensitas (% 1RM)','font-weight="700"')+txt(L,222,'Target volume per latihan (rep)','font-weight="700"');
+ const extra=T?[['reps','Total repetisi semua latihan per minggu',460],['kg','Tonase semua latihan per minggu (kg)',590]]:[],end=T?600:340,maxT={};
+ for(const[f,label,y]of extra){maxT[f]=Math.max(1,...T.map(q=>q[f]));g+=txt(L,y-108,label,'font-weight="700"');for(const p of [0,.5,1])g+=ln(L,y-p*100,W-12,y-p*100,grid)+txt(L-6,y-p*100+4,f==='kg'&&maxT[f]>=10000?Math.round(maxT[f]*p/1000)+' t':num(maxT[f]*p),'text-anchor="end"')}
+ for(const v of [loI,(loI+hiI)/2,hiI])g+=ln(L,yI(v),W-12,yI(v),grid)+txt(L-6,yI(v)+4,Math.round(v),'text-anchor="end"');
+ for(const v of [0,maxV/2,maxV])g+=ln(L,yV(v),W-12,yV(v),grid)+txt(L-6,yV(v)+4,Math.round(v),'text-anchor="end"');
+ S.forEach((x,i)=>{const w=i+1,f=FASE[x.ph];g+=`<g data-w="${w}"><title>Minggu ${w}: ${f[0]}${tag(x)}, intensitas ${V[i][0]}%, target ${V[i][1]} rep per latihan${T?`, total ${num(T[i].reps)} rep, tonase ${num(T[i].kg)} kg`:''}</title><rect x="${X(w)}" y="24" width="${step}" height="${end-24}" fill="${w===week?'currentColor':'transparent'}" opacity=".12"/><rect x="${X(w)}" y="${end+6}" width="${step-1}" height="10" fill="${f[3]}"/><rect x="${X(w)+3}" y="${yV(V[i][1])}" width="${step-6}" height="${330-yV(V[i][1])}" fill="${f[3]}"/><circle cx="${X(w)+step/2}" cy="${yI(V[i][0])}" r="3.5" fill="${f[3]}"/>`;for(const[k,,y]of extra){const h=T[i][k]/maxT[k]*100;g+=`<rect x="${X(w)+3}" y="${y-h}" width="${step-6}" height="${h}" fill="${f[3]}"/>`}g+=`</g>`;if(w===1||w%4===0)g+=txt(X(w)+step/2,end+30,w,'text-anchor="middle"')});
+ g+=`<polyline points="${V.map((q,i)=>X(i+1)+step/2+','+yI(q[0])).join(' ')}" fill="none" stroke="currentColor" stroke-width="1.5" pointer-events="none"/>`;
+ for(let m=0;m<4;m++)g+=ln(X(m*13+1),4,X(m*13+1),end+16,'stroke="currentColor" stroke-dasharray="4 3" opacity=".6"')+txt(X(m*13+1)+4,14,'Mesosiklus '+(m+1),'font-weight="700"');
+ C.forEach((c,i)=>{const x=X(c.w)+step/2;g+=`<g><title>${esc(c.name)} (minggu ${c.w})</title>`+ln(x,34,x,end,'stroke="#c8404a" stroke-width="2"')+txt(x,i%2?44:32,'★'+(i+1),'text-anchor="middle" font-weight="700"')+'</g>'});
+ $('chart').innerHTML=`<svg viewBox="0 0 ${W} ${end+38}" role="img" aria-label="Grafik intensitas dan volume 52 minggu">${g}</svg>`;
+ $('leg').innerHTML=FASE.map(f=>`<span><i style="background:${f[3]}"></i>${f[0]}</span>`).join('')+C.map((c,i)=>`<span><b>★${i+1}</b> ${esc(c.name)} (mg ${c.w})</span>`).join('');
+ document.querySelectorAll('[name=mode]').forEach(r=>r.checked=r.value===modeOf(src))}
+$('chart').onclick=e=>{const g=e.target.closest('[data-w]');if(g){week=+g.dataset.w;show();tab('week');scrollTo(0,0)}};
+function show(){
+ const a=db[id];showPlan();showTeam();showLap();formSiap();
+ $('weeks').innerHTML=Array.from({length:52},(_,i)=>(i%13?'':`<b>Mesosiklus ${i/13+1} (minggu ${i+1}–${i+13})</b>`)+`<button data-w="${i+1}" aria-pressed="${i+1===week}" title="${FASE[info(i+1).ph][0]}">${i+1}</button>`).join('');
+ const x=info(week);const tgl=rentang(a,week);
+ const title=`<h2>Minggu ${week}: Mesosiklus ${x.m+1}, ${FASE[x.ph][0]}${tag(x)}${tgl}</h2>`+(a?(t=>`<p><b>Total minggu ini (semua latihan):</b> ${num(t.reps)} repetisi, tonase ${num(t.kg)} kg</p>`)(weekTotal(a,week)):'');
+ if(!a){$('out').innerHTML=title+'<p>Isi data atlet, centang jadwal, lalu tekan Buat program.</p>';return}
+ const used=Math.max(plan(a,week).sets.length,faultsAt(a,week).length?3:0);let last=used;
+ for(const k of [...Object.keys(a.pct||{}),...Object.keys(a.real).filter(k=>a.real[k]!=='')]){const p=k.split('|');if(+p[0]===week&&p.length>=5&&p[4]!=='note')last=Math.max(last,+p[4]+1)}
+ const S=[...Array($('allsets').checked?10:Math.max(1,Math.min(10,last))).keys()],th=(t,n)=>`<th ${n}>${t}</th>`;
+ const head=`<tr>${th('Latihan','rowspan="3"')}${th('1RM Base','rowspan="3"')}${S.map(i=>th('SET '+(i+1),'colspan="6"')).join('')}${['Reps Plan','Reps Real','Vol Plan','Vol Real','Int% Plan','Int% Real','Kepatuhan','Catatan'].map(t=>th(t,'rowspan="3"')).join('')}</tr><tr>${S.map(()=>th('PLAN','colspan="3"')+th('REAL','colspan="3" class="r"')).join('')}</tr><tr>${'<th>%</th><th>Kg</th><th>Rep</th><th class="r">%</th><th class="r">Kg</th><th class="r">Rep</th>'.repeat(S.length)}</tr>`;
+ $('out').innerHTML=title+a.slots.map(slot=>`<h2>${nm(slot)}${tglSesi(a,week,slot)}</h2>${kartuSiap(a,week,slot)}<div class="wrap"><table>${head}${dayEx(a,slot,week).map((def,r)=>{
+  const pk=[week,slot,r].join('-'),ex=exAt(a,week,slot,r,def),b=ex?base(a,ex):0;let rp=0,rr=0,vp=0,vr=0;
+  const P=rowPlan(a,week,slot,r,plan(a,week)),cells=S.map(i=>{const key=[week,slot,r,ex,i].join('|'),auto=ex?P.sets[i]:undefined,pc=ex?(a.pct?.[key]??auto??0):0,rep=pc?P.rep:0,kg=pc?Math.round(b*pc/100*faktor(a,week,slot)):0,k=a.real[key+'|k']??'',n=a.real[key+'|r']??'';
+   rp+=rep;vp+=kg*rep;rr+=+n||0;vr+=(+k||0)*(+n||0);
+   const inp=(v,t,l)=>ex?`<input type="number" min="0" step="1" data-k="${esc(key+'|'+t)}" value="${v===''?'':Math.round(v)}" aria-label="${l} set ${i+1}">`:'';
+   return`<td>${ex?`<input type="number" min="0" max="120" data-c="${esc(key)}" value="${pc?Math.round(pc):''}" aria-label="% plan set ${i+1}">`:'—'}</td><td>${pc?kg:'—'}</td><td>${rep||'—'}</td><td class="r">${k&&b?Math.round(k/b*100)+'%':'—'}</td><td class="r">${inp(k,'k','Kg real')}</td><td class="r">${inp(n,'r','Rep real')}</td>`}).join('');
+  const nk=[week,slot,r,ex,'note'].join('|'),int=(v,n)=>n&&b?Math.round(v/n/b*100)+'%':'—';
+  return`<tr><td><select data-p="${pk}" aria-label="Jenis latihan">${options(ex)}</select>${P.rep===3&&r>=3&&def&&a.pick[pk]===undefined?'<br><small>Latihan koreksi teknik</small>':''}</td><td>${b||'—'}</td>${cells}<td>${rp||'—'}</td><td>${rr||'—'}</td><td>${Math.round(vp)||'—'}</td><td>${Math.round(vr)||'—'}</td><td>${int(vp,rp)}</td><td>${int(vr,rr)}</td><td>${rp&&rr?Math.round(rr/rp*100)+'%':'—'}</td><td><input data-k="${esc(nk)}" value="${esc(a.real[nk])}" aria-label="Catatan"></td></tr>`}).join('')}</table></div>`).join('');
+}
+function note(){const n=checked().length,k=$('kat').value,K=KAT[k];$('note').textContent=(K?`Norma ${k}: ${k==='Senior'?'tanpa batas tambahan':`intensitas otomatis maksimal ${K.maks}%, volume ${K.vol*100}%`}. `:'')+(k==='Remaja'&&n>5?'Perhatian: lebih dari 5 sesi berat untuk atlet remaja. ':'')+n+' sesi dicentang. '+(n>6?'Lebih dari 6 sesi hanya untuk atlet berpengalaman dengan pengawasan pelatih; volume per sesi menjadi 60%.':'')}
+$('slots').onchange=note;
+const hitungTotal=()=>{const x=+$('sn').value,y=+$('cj').value;$('tot').value=x>0&&y>0?x+y:''};$('sn').oninput=$('cj').oninput=hitungTotal;
+function pick(){const a=db[id]||{};for(const f of ['name','sex','born','kelas','kat','sn','cj','sq','date'])$(f).value=a[f]??'';hitungTotal();$('level').value=a.level??'0';$('focus').value=a.focus??'';setBoxes(a.slots||defSlots(4));note();{const L=a.faults?.at(-1)?.list||[];$('f1').value=L[0]||'';$('f2').value=L[1]||''}fixInfo();list();delLabel();showComps();showPer();show()}
+$('who').onchange=e=>{id=e.target.value;draft=[];draftMode='meso';pick()};
+$('born').onchange=$('date').onchange=()=>{const b=+$('born').value;if(b){const u=ageOf(b,$('date').value);$('kat').value=u<13?'':u<=17?'Remaja':u<=20?'Junior':'Senior';if(u<13)alert('Usia di bawah 13 tahun belum masuk kategori IWF.')}note();if(!db[id]){showComps();show()}};
+$('kat').onchange=()=>{note();if(!db[id])show()};$('level').onchange=()=>{if(!db[id]){showComps();show()}};
+$('save').onclick=()=>{const name=$('name').value.trim(),sn=+$('sn').value,cj=+$('cj').value,sq=+$('sq').value||Math.round(cj*1.3);
+ if(!name||!(sn>0&&cj>0))return alert('Isi nama, Snatch, dan Clean & Jerk.');
+ if(!checked().length)return alert('Centang minimal satu sesi.');
+ if(compsOf(db[id]).length&&!$('date').value)return alert('Isi Tanggal mulai (panel C) agar kejuaraan muncul di grafik.');
+ const sex=$('sex').value,kat=$('kat').value,born=+$('born').value||'';
+ if(!sex||!kat)return alert('Pilih Putra/Putri dan kategori usia.');
+ if(born){const u=ageOf(born,$('date').value),K=KAT[kat];if(u<K.min||u>K.max)return alert(`Usia ${u} tahun tidak sesuai kategori ${kat}.`)}
+ if(db[id]&&db[id].name!==name&&confirm(`Nama berubah.\nOK = simpan sebagai atlet BARU (${db[id].name} tetap ada).\nBatal = ganti nama atlet ini.`)){draft=[...(db[id].comps||[])];draftMode=db[id].mode||'meso';id=''}
+ const old=db[id],hist=old?.faults||[],list=chosen();let faults=hist;
+ if((hist.at(-1)?.list||[]).join('|')!==list.join('|')){const t=new Date(),today=new Date(t-t.getTimezoneOffset()*6e4).toISOString().slice(0,10),from=old&&$('date').value?Math.max(1,Math.min(52,weekOf($('date').value,today))):1;faults=[...hist.filter(e=>e.from<from),{from,list}]}
+ id=id||'a'+Date.now();db[id]={...db[id],hist:riwayatBaru(db[id],Math.round(sn),Math.round(cj),Math.round(sq),$('date').value),faults,contoh:old?.contoh&&old.name===name,comps:db[id]?.comps||draft,mode:db[id]?db[id].mode:draftMode,ph:db[id]?.ph||{},sex,kat,born,kelas:$('kelas').value.trim(),name,sn,cj,sq,date:$('date').value,slots:checked(),pick:db[id]?.pick||{},level:$('level').value,focus:$('focus').value,real:db[id]?.real||{},per:db[id]?.level===$('level').value&&db[id]?.kat===kat?db[id]?.per:undefined,pct:db[id]?.pct||{}};draft=[];draftMode='meso';store();pick();redraw();tab('plan');scrollTo(0,0)};
+let armed='',timer;
+function delLabel(){armed='';clearTimeout(timer);const a=db[id];$('del').disabled=!a;$('del').textContent=a?`Hapus atlet "${a.name}"`:'Hapus atlet'}
+$('del').onclick=()=>{if(!db[id])return;if(armed!==id){armed=id;$('del').textContent=`Tekan lagi untuk menghapus "${db[id].name}"`;clearTimeout(timer);timer=setTimeout(delLabel,4000);return}delete db[id];id='';draft=[];draftMode='meso';store();pick()};
+$('weeks').onclick=e=>{const w=+e.target.dataset.w;if(w){week=w;show()}};
+$('out').onchange=e=>{const{k,p,c}=e.target.dataset;if(c){const a=db[id];a.pct=a.pct||{};if(e.target.value==='')delete a.pct[c];else a.pct[c]=Math.max(0,Math.min(120,Math.round(+e.target.value)))}else if(k){const v=e.target.value;db[id].real[k]=v===''||k.endsWith('|note')?v:String(Math.round(+v))}else if(p)db[id].pick[p]=e.target.value;else return;store();const x=[...$('out').querySelectorAll('.wrap')].map(w=>w.scrollLeft);show();$('out').querySelectorAll('.wrap').forEach((w,i)=>w.scrollLeft=x[i])};
+const hariIni=()=>{const t=new Date();return new Date(t-t.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const riwayat=a=>a.hist?.length?a.hist:[{date:a.date&&a.date<hariIni()?a.date:hariIni(),sn:a.sn,cj:a.cj,sq:a.sq}];
+function riwayatBaru(a,sn,cj,sq,mulai){if(!a)return[{date:mulai&&mulai<hariIni()?mulai:hariIni(),sn,cj,sq}];const H=riwayat(a);if(a.sn===sn&&a.cj===cj)return H;return[...H.filter(h=>h.date!==hariIni()||H.length===1),{date:hariIni(),sn,cj,sq}].sort((x,y)=>x.date.localeCompare(y.date))}
+const ANGKAT=[['sn','Snatch','#3b82c4'],['cj','Clean & Jerk','#2f9e77'],['tot','Total','#d9902f']];
+const tglISO=v=>tglPanjang(new Date(v+'T12:00'));
+function grafik1RM(R){const H=R.map(h=>({...h,tot:+h.sn+ +h.cj}));const max=Math.max(...H.flatMap(h=>[+h.tot]))*1.15,n=H.length,X=i=>n>1?50+i*520/(n-1):310,Y=v=>190-v/max*170;
+ let g='';for(const q of [0,.5,1])g+=`<line x1="40" x2="590" y1="${Y(max*q)}" y2="${Y(max*q)}" stroke="currentColor" opacity=".2"/><text x="34" y="${Y(max*q)+4}" text-anchor="end">${Math.round(max*q)}</text>`;
+ for(const[f,,c]of ANGKAT)g+=`<polyline points="${H.map((h,i)=>X(i)+','+Y(h[f])).join(' ')}" fill="none" stroke="${c}" stroke-width="2"/>`+H.map((h,i)=>`<circle cx="${X(i)}" cy="${Y(h[f])}" r="3.5" fill="${c}"/><text x="${X(i)}" y="${Y(h[f])-6}" text-anchor="middle">${Math.round(h[f])}</text>`).join('');
+ H.forEach((h,i)=>{if(n<7||i===0||i===n-1)g+=`<text x="${X(i)}" y="208" text-anchor="middle">${new Date(h.date+'T12:00').toLocaleDateString(LOC)}</text>`});
+ return`<svg viewBox="0 0 600 214" role="img" aria-label="Grafik perkembangan 1RM" style="width:100%;max-width:640px;fill:currentColor;font-size:10px">${g}</svg><p>${ANGKAT.map(([,l,c])=>`<span style="color:${c}">■</span> ${l}`).join(' &nbsp; ')}</p>`}
+function koreksi(a){const F=a.faults||[];if(!F.some(e=>e.list.length))return'<p>Belum ada kelemahan teknik yang dicatat. Pilih di tab 1, panel C.</p>';
+ return F.map((e,n)=>{if(!e.list.length)return'';const akhir=F[n+1]?F[n+1].from-1:52;
+  return`<h3>Minggu ${e.from}–${akhir} (${F[n+1]?'sudah diganti':'aktif'})</h3><table><tr><th>Kelemahan teknik</th><th>Latihan koreksi</th><th>Minggu dikerjakan</th><th>Total rep</th><th>Beban tertinggi (kg)</th></tr>`+e.list.map(f=>(FAULT[f]||[]).map((ex,j)=>{const W=new Set();let reps=0,kg=0;
+   for(const[k,v]of Object.entries(a.real)){const q=k.split('|');if(q[3]!==ex||q[5]!=='r'||!+v||+q[0]<e.from||+q[0]>akhir)continue;W.add(+q[0]);reps+=+v;kg=Math.max(kg,+a.real[q.slice(0,5).join('|')+'|k']||0)}
+   const x=cari(ex);return`<tr><td>${j?'':f}</td><td>${esc(x?nama(x):ex)}</td><td>${W.size||'—'}</td><td>${reps||'—'}</td><td>${Math.round(kg)||'—'}</td></tr>`}).join('')).join('')+'</table>'}).join('')}
+function laporanAtlet(a){const H=riwayat(a),A=H[0],Z=H.at(-1),baris=[...ANGKAT.slice(0,2).map(([f,l])=>[l,+A[f],+Z[f]]),['Total (Snatch + Clean & Jerk)',+A.sn+ +A.cj,+Z.sn+ +Z.cj]];
+ return`<div class="panel"><h2>Laporan prestasi: <span data-no>${esc(a.name)}</span></h2><p>Kategori: ${esc([a.sex,a.kat].filter(Boolean).join(', '))||'—'}. Kelas berat badan: <span data-no>${esc(a.kelas||'—')}</span></p>
+ <h3>Prestasi awal dan progres 1RM</h3><div class="wrap"><table><tr><th>Angkatan</th><th>Awal (kg)<br>${tglISO(A.date)}</th><th>Terbaru (kg)<br>${tglISO(Z.date)}</th><th>Selisih (kg)</th><th>Progres (%)</th></tr>${baris.map(([l,x,y])=>`<tr><td>${l}</td><td>${Math.round(x)}</td><td>${Math.round(y)}</td><td>${y>x?'+':''}${Math.round(y-x)}</td><td>${y>x?'+':''}${x?Math.round((y-x)/x*100):0}%</td></tr>`).join('')}</table></div>
+ <h3>Grafik perkembangan 1RM</h3>${grafik1RM(H)}
+ <h3>Riwayat tes</h3><div class="wrap"><table><tr><th>Tanggal</th><th>Snatch</th><th>Clean &amp; Jerk</th><th>Total</th></tr>${H.map(h=>`<tr><td>${tglISO(h.date)}</td><td>${Math.round(h.sn)}</td><td>${Math.round(h.cj)}</td><td>${Math.round(+h.sn+ +h.cj)}</td></tr>`).join('')}</table></div>
+ ${bagianLomba(a)}${trenSiap(a)}${riwayatCedera(a)}<h3>Kelemahan dan program perbaikan</h3><div class="wrap">${koreksi(a)}</div>${a.catatan?`<h3>Catatan pelatih</h3><p data-no style="white-space:pre-wrap">${esc(a.catatan)}</p>`:''}</div>`}
+const kunciLomba=c=>c.date+'|'+c.name;
+const HF=['tsn','tcj',...['s','c'].flatMap(x=>[1,2,3].flatMap(i=>[x+i,x+'o'+i]))];
+const terbaik=(h,x)=>Math.max(0,...[1,2,3].filter(i=>h[x+'o'+i]==='1').map(i=>+h[x+i]||0));
+function bagianLomba(a){const L=[...(a.comps||[])].sort((x,y)=>x.date.localeCompare(y.date)).filter(c=>a.hasil?.[kunciLomba(c)]);if(!L.length)return'';
+ const ang=(h,x)=>[1,2,3].map(i=>h[x+i]?`${esc(String(h[x+i]))} ${h[x+'o'+i]==='1'?'✓':h[x+'o'+i]==='0'?'✗':''}`:'—').join(' / ');
+ return`<h3>Target dan hasil kejuaraan</h3><div class="wrap"><table><tr><th>Kejuaraan</th><th>Snatch</th><th>Clean &amp; Jerk</th><th>Total</th><th>Target total</th></tr>${L.map(c=>{const h=a.hasil[kunciLomba(c)],x=terbaik(h,'s'),y=terbaik(h,'c'),t=(+h.tsn&&+h.tcj)?+h.tsn+ +h.tcj:0;return`<tr><td><span data-no>${esc(c.name)}</span><br>${tglISO(c.date)}</td><td>${ang(h,'s')}</td><td>${ang(h,'c')}</td><td>${x&&y?x+y:'—'}</td><td>${t||'—'}</td></tr>`}).join('')}</table></div>${capaian(a,L)}`}
+// Persentase dibulatkan ke bawah jika kurang, agar tidak tampil 100% sebelum target tercapai
+function capaian(a,L){const baris=L.flatMap(c=>{const h=a.hasil[kunciLomba(c)],x=terbaik(h,'s'),y=terbaik(h,'c');
+ return[['Snatch',+h.tsn,x],['Clean & Jerk',+h.tcj,y],['Total',(+h.tsn&&+h.tcj)?+h.tsn+ +h.tcj:0,x&&y?x+y:0]].filter(r=>r[1]).map(([n,t,v],i)=>{const ada=['s','c'].some(z=>[1,2,3].some(j=>h[z+'o'+j]));
+  const persen=v?(v<t?Math.floor(v/t*100):Math.round(v/t*100))+'%':'—',status=!ada?['Belum bertanding','inherit']:!v?['Tidak ada angkatan berhasil','#c0262c']:v>t?['Melebihi target','#2f9e77']:v===t?['Mencapai target','#2f9e77']:['Kurang dari target','#c0262c'];
+  return`<tr><td>${i?'':`<span data-no>${esc(c.name)}</span>`}</td><td>${n}</td><td>${t}</td><td>${v||'—'}</td><td>${v?(v>t?'+':'')+(v-t):'—'}</td><td>${persen}</td><td style="color:${status[1]}">${status[0]}</td></tr>`})});
+ return baris.length?`<h3>Persentase pencapaian target</h3><div class="wrap"><table><tr><th>Kejuaraan</th><th>Angkatan</th><th>Target (kg)</th><th>Hasil (kg)</th><th>Selisih (kg)</th><th>Pencapaian</th><th>Status</th></tr>${baris.join('')}</table></div>`:''}
+function formLomba(){const a=db[id],C=a?.comps||[],lama=$('hcomp').value,k=C.some(c=>kunciLomba(c)===lama)?lama:C[0]?kunciLomba(C[0]):'';
+ $('hcomp').innerHTML=C.map(c=>`<option value="${esc(kunciLomba(c))}" data-no>${esc(c.name)} (${esc(c.date)})</option>`).join('')||'<option value="">Belum ada kejuaraan. Tambahkan di tab 1.</option>';$('hcomp').value=k;
+ const h=a?.hasil?.[k]||{};for(const f of HF)$('h'+f).value=h[f]??'';$('hsimpan').disabled=!k}
+function trenSiap(a){const batas=tglLokal(new Date(Date.now()-27*864e5)),D=Object.keys(a.siap||{}).filter(d=>d>=batas).sort();if(!D.length)return'';
+ const t=d=>Date.parse(d),awal=t(batas),X=d=>40+(t(d)-awal)/(27*864e5)*540;
+ return'<h3>Tren kesiapan 4 minggu terakhir</h3>'+[['tidur','Jam tidur','#3b82c4'],['bb','Berat badan (kg)','#2f9e77'],['lelah','Kelelahan (1-5)','#d9902f']].map(([f,l,c])=>{const P=D.filter(d=>a.siap[d][f]!==''&&a.siap[d][f]!==undefined);if(!P.length)return'';
+  const V=P.map(d=>+a.siap[d][f]),lo=Math.min(...V)-1,hi=Math.max(...V)+1,Y=v=>85-(v-lo)/(hi-lo)*65;
+  return`<p style="margin:4px 0">${l}</p><svg viewBox="0 0 600 105" role="img" aria-label="${l}" style="width:100%;max-width:640px;fill:currentColor;font-size:10px"><polyline points="${P.map((d,i)=>X(d)+','+Y(V[i])).join(' ')}" fill="none" stroke="${c}" stroke-width="2"/>${P.map((d,i)=>`<circle cx="${X(d)}" cy="${Y(V[i])}" r="3" fill="${c}"/><text x="${X(d)}" y="${Y(V[i])-6}" text-anchor="middle">${V[i]}</text>`).join('')}<text x="40" y="100">${tglISO(batas)}</text><text x="580" y="100" text-anchor="end">${tglISO(hariIni())}</text></svg>`}).join('')}
+function riwayatCedera(a){const E=[];let kini=null;for(const d of Object.keys(a.siap||{}).sort()){const x=a.siap[d],lv=+x.cedera;
+  if(kini&&(!lv||x.bagian!==kini.bagian)){if(!lv)kini.pulih=d;kini=null}
+  if(lv){if(!kini)E.push(kini={mulai:d,akhir:d,bagian:x.bagian,lv});kini.akhir=d;kini.lv=Math.max(kini.lv,lv)}}
+ if(!E.length)return'';
+ return`<h3>Riwayat cedera</h3><div class="wrap"><table><tr><th>Mulai tercatat</th><th>Bagian tubuh cedera</th><th>Tingkat terberat</th><th>Tercatat pulih</th><th>Lama (hari)</th></tr>${E.reverse().map(e=>`<tr><td>${tglISO(e.mulai)}</td><td>${esc(e.bagian||'—')}</td><td>${e.lv===2?'Sedang atau berat':'Ringan'}</td><td>${e.pulih?tglISO(e.pulih):'Belum ada catatan pulih'}</td><td>${e.pulih?Math.round((Date.parse(e.pulih)-Date.parse(e.mulai))/864e5):'—'}</td></tr>`).join('')}</table></div>`}
+function showLap(){if($('tab-lap').hidden)return;const a=db[id],semua=$('lapsiapa').value==='all',L=semua?Object.values(db):a?[a]:[];
+ $('lapisi').hidden=!a||semua;$('lomba').hidden=!a||semua;formLomba();$('lapnote').value=a?.catatan||'';
+ $('lap').innerHTML=L.map(laporanAtlet).join('')||'<p>Pilih atlet terlebih dahulu.</p>'}
+const tglLokal=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const tglKunci=(a,w,slot)=>a.date?tglLokal(hariKe(a,w,((slot>>1)+1-hariKe(a,w,0).getDay()+7)%7)):'';
+const faktor=(a,w,slot)=>a.kurang?.[w+'-'+slot]?.9:1;
+// Batas ini aturan praktis untuk bahan pertimbangan pelatih, bukan diagnosis
+function nilai(a,d){const x=a.siap?.[d];if(!x)return null;const R=[];
+ const lalu=Object.keys(a.siap).filter(k=>k<d&&a.siap[k].bb).sort().at(-1);
+ if(x.tidur!==''&&+x.tidur<6)R.push('tidur kurang dari 6 jam');
+ if(+x.lelah>=4)R.push('kelelahan tinggi');if(+x.nyeri>=4)R.push('nyeri otot tinggi');if(+x.stres>=4)R.push('stres tinggi');
+ if(x.bb&&lalu&&Math.abs(x.bb-a.siap[lalu].bb)/a.siap[lalu].bb>.02)R.push('berat badan berubah lebih dari 2%');
+ if(+x.cedera===1)R.push('cedera ringan');if(+x.cedera===2)R.push('cedera sedang atau berat');if(+x.cedera&&x.bagian)R.push(x.bagian);
+ const lv=+x.cedera===2?2:R.length?1:0;return{lv,R}}
+const LAMPU=[['#2f9e77','Siap latihan'],['#d9902f','Waspada'],['#c0262c','Hentikan gerakan yang terkait cedera dan periksakan ke tenaga medis']];
+function kartuSiap(a,w,slot){const d=tglKunci(a,w,slot),n=d&&nilai(a,d),k=w+'-'+slot,on=a.kurang?.[k];if(!n&&!on)return'';
+ const[c,t]=n?LAMPU[n.lv]:LAMPU[1];
+ return`<p style="border-left:6px solid ${c};padding:4px 8px">${n?`<b>Kesiapan: ${t}</b>${n.R.length?' ('+n.R.join(', ')+')':''}. `:''}${on?'<b>Beban sesi ini dikurangi 10%.</b> ':''}${on||n?.lv===1?`<button class="noprint" data-kurang="${k}">${on?'Batalkan pengurangan':'Kurangi beban 10% untuk sesi ini'}</button>`:''}</p>`}
+const SF=['tidur','bb','lelah','nyeri','stres','cedera','bagian','catat'];let skunci='';
+function formSiap(paksa){const a=db[id];if(!$('sdate').value)$('sdate').value=hariIni();const d=$('sdate').value,k=id+'|'+d;
+ if(paksa||k!==skunci){skunci=k;for(const f of SF)$('s'+f).value=a?.siap?.[d]?.[f]??(f==='cedera'?0:'')}
+ const L=Object.keys(a?.siap||{}).sort().reverse().slice(0,7);
+ $('sriwayat').innerHTML=L.length?`<table><tr><th>Tanggal</th><th>Jam tidur</th><th>Berat badan</th><th>Kelelahan</th><th>Status</th></tr>${L.map(d=>{const x=a.siap[d],n=nilai(a,d);return`<tr><td>${tglISO(d)}</td><td>${esc(String(x.tidur||'—'))}</td><td>${esc(String(x.bb||'—'))}</td><td>${esc(String(x.lelah||'—'))}</td><td style="color:${LAMPU[n.lv][0]}">${LAMPU[n.lv][1]}</td></tr>`}).join('')}</table>`:''}
+function showPantau(){const sel=x=>esc(String(x||'—'));
+ const L=Object.entries(db).map(([k,a])=>{const d=Object.keys(a.siap||{}).sort().at(-1),n=d?nilai(a,d):null,umur=d?Math.round((new Date(hariIni())-new Date(d))/864e5):null;return{k,a,d,x:d?a.siap[d]:{},n,umur}}).sort((p,q)=>(q.n?.lv??-1)-(p.n?.lv??-1));
+ $('pantau').innerHTML=`<table><tr><th>Atlet</th><th>Catatan terakhir</th><th>Jam tidur</th><th>Berat badan</th><th>Kelelahan</th><th>Nyeri otot</th><th>Stres</th><th>Bagian tubuh cedera</th><th>Status</th></tr>${L.map(({k,a,d,x,n,umur})=>`<tr><td><button data-buka="${esc(k)}" data-no>${esc(a.name)}</button></td><td>${d?tglISO(d)+(umur>1?` <b>(${umur} hari lalu)</b>`:''):'Belum diisi'}</td><td>${sel(x.tidur)}</td><td>${sel(x.bb)}</td><td>${sel(x.lelah)}</td><td>${sel(x.nyeri)}</td><td>${sel(x.stres)}</td><td>${sel(x.bagian)}</td><td style="color:${n?LAMPU[n.lv][0]:'inherit'}">${n?LAMPU[n.lv][1]:'—'}</td></tr>`).join('')}</table>`}
+const tglPanjang=d=>d.toLocaleDateString(LOC,{day:'numeric',month:'long',year:'numeric'});
+function hariKe(a,w,n){const d=new Date(a.date+'T12:00');d.setDate(d.getDate()+7*(w-1)+n);return d}
+// Tanggal sesi: hari yang cocok dalam 7 hari sejak awal minggu program
+function tglSesi(a,w,slot){if(!a?.date)return'';const s=hariKe(a,w,0).getDay();return', '+tglPanjang(hariKe(a,w,((slot>>1)+1-s+7)%7))}
+const rentang=(a,w)=>a?.date?', '+tglPanjang(hariKe(a,w,0))+' sampai '+tglPanjang(hariKe(a,w,6)):'';
+function susunCetak(){if(!$('tab-lap').hidden){showLap();document.body.classList.add('cetak-minggu');$('cetak').innerHTML=$('lap').innerHTML;apply();return}
+ const a=db[id],aktif=!!a&&!$('tab-week').hidden;document.body.classList.toggle('cetak-minggu',aktif);if(!aktif)return;
+ const x=info(week),P0=plan(a,week);
+ const sesi=a.slots.map(slot=>({slot,rows:dayEx(a,slot,week).map((def,r)=>{const ex=exAt(a,week,slot,r,def);if(!ex)return null;const Q=rowPlan(a,week,slot,r,P0),b=base(a,ex);
+  const sets=Array.from({length:10},(_,i)=>{const pc=a.pct?.[[week,slot,r,ex,i].join('|')]??Q.sets[i]??0;return pc?`${Math.round(pc)}% ${b?Math.round(b*pc/100*faktor(a,week,slot))+'×':'×'}${Q.rep}`:''});
+  return{n:cari(ex)?nama(cari(ex)):ex,sets}}).filter(Boolean)}));
+ const N=Math.max(1,...sesi.flatMap(q=>q.rows.map(r=>r.sets.reduce((m,v,i)=>v?i+1:m,0))));
+ const tgl=rentang(a,week);
+ $('cetak').innerHTML=`<h1>Program latihan: <span data-no>${esc(a.name)}</span></h1><p><b>Kategori:</b> ${esc([a.sex,a.kat].filter(Boolean).join(', '))||'—'} &nbsp; <b>Kelas berat badan:</b> <span data-no>${esc(a.kelas||'—')}</span></p><p>Minggu ${week}: Mesosiklus ${x.m+1}, ${FASE[x.ph][0]}${tag(x)}${tgl}. Isi tiap set: % 1RM, beban (kg) × repetisi.</p>`+
+ sesi.map(q=>`<h2>${nm(q.slot)}${tglSesi(a,week,q.slot)}${a.kurang?.[week+'-'+q.slot]?' (beban dikurangi 10%)':''}</h2><table><tr><th>Latihan</th>${Array.from({length:N},(_,i)=>`<th>SET ${i+1}</th>`).join('')}</tr>${q.rows.map(r=>`<tr><td>${esc(r.n)}</td>${r.sets.slice(0,N).map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</table>`).join('');apply()}
+document.body.insertAdjacentHTML('beforeend','<div id="cetak"></div>');
+window.addEventListener('beforeprint',susunCetak);
+$('print').onclick=()=>{susunCetak();window.print()};
+$('exp').onclick=()=>{const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([JSON.stringify({...db,_latihan:EXS})],{type:'application/json'}));l.download='cadangan-52-minggu.json';l.click()};
+$('imp').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text()),L=d._latihan||{};delete d._latihan;if(!Object.values(d).every(a=>a.name&&a.real&&a.sn>0&&a.cj>0&&a.sq>0))throw 0;Object.assign(db,d);Object.assign(EXS,L);try{localStorage.setItem(KEY+'_latihan',JSON.stringify(EXS))}catch(x){}muatLatihan();daftarLatihan();migrate();store();pick();alert('Cadangan dipulihkan.')}catch(x){alert('File cadangan tidak valid.')}e.target.value=''};
+// Pertama kali dibuka: tampilkan atlet contoh. Setelah dihapus tidak muncul lagi.
+let seen=!!window.ATLET;try{seen=seen||!!localStorage.getItem(KEY+'_contoh4')}catch(e){}
+if(!seen){loadDemo();try{localStorage.setItem(KEY,JSON.stringify(db));localStorage.setItem(KEY+'_contoh4','1')}catch(e){}}
+if(db.contoh1?.contoh){id='contoh1'}
+// ---- Berbagi per atlet ----
+// Data yang diisi atlet digabung ke data pelatih; program tetap milik pelatih
+function gabung(p,x){const o={...p};
+ for(const f of ['real','siap','kurang','hasil'])o[f]={...p[f],...x[f]};
+ const T=(x.hist||[]).filter(h=>h.atlet);
+ if(T.length){o.hist=[...riwayat(p).filter(h=>!T.some(t=>t.date===h.date)),...T].sort((a,b)=>a.date.localeCompare(b.date));const z=o.hist.at(-1);o.sn=+z.sn;o.cj=+z.cj}
+ return o}
+const unduh=(isi,file,jenis)=>{const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([isi],{type:jenis}));l.download=file;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(l.href),10000)};
+const namaFile=n=>n.trim().replace(/[^\p{L}\p{N}]+/gu,'_')||'atlet';
+async function panggil(url,isi){let j;try{const r=await fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(isi)});j=await r.json()}catch(e){throw Error('URL tidak bisa dihubungi. Periksa internet, URL /exec, dan akses Web App harus Anyone')}if(!j.ok)throw Error(j.pesan);return j}
+let GS={};try{GS=JSON.parse(localStorage.getItem('angkatbesi52_sheet2'))||{}}catch(e){}
+if(!GS.url)GS.url='https://script.google.com/macros/s/AKfycbxIqTMww-eb_KDjOH6U3_mUfAfoRrATh-HpukFVRQWp6vV_RvlkoKvdYb8_FKUGZzg/exec';
+const jam=()=>new Date().toLocaleTimeString(LOC);
+const tokenBaru=()=>[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');
+async function daftarkan(k){const a=db[k];if(!a.token){a.token=tokenBaru();store()}await panggil(GS.url,{aksi:'daftar',sandi:GS.sandi,token:a.token,id:k,nama:a.name,info:{sex:a.sex,kat:a.kat,kelas:a.kelas,sn:a.sn,cj:a.cj,sq:a.sq},program:programAtlet(a),latihan:EXS})}
+function programAtlet(a){const{real,siap,kurang,hasil,...p}=a;return p}
+async function fileAtlet(k){if(GS.url){try{await daftarkan(k)}catch(e){alert('Gagal mendaftarkan atlet ke Sheet: '+e.message);return}}
+ const A={key:k,data:db[k],latihan:EXS,cap:Date.now(),url:GS.url||''},C=window.CANGKANG,tutup='<\/script>';
+ const data='<script id="data-atlet">window.ATLET='+JSON.stringify(A).replace(/</g,'\\u003c')+';'+tutup;
+ const kode=['app','kamus'].map(i=>'<script id="'+i+'">'+$(i).textContent+tutup).join('\n');
+ unduh('<!doctype html>\n<html lang="id"><head>'+C.head+'</head><body>'+C.body+data+'\n'+kode+'</body></html>','Latihan_'+namaFile(db[k].name)+'.html','text/html')}
+if(!window.ATLET){
+ $('bagisatu').onclick=()=>db[id]?fileAtlet(id):alert('Simpan data atlet terlebih dahulu.');
+ $('bagisemua').onclick=async()=>{for(const k of Object.keys(db).filter(k=>!db[k].contoh)){await fileAtlet(k);await new Promise(r=>setTimeout(r,700))}};
+ let sibuk=false;
+ const tarik=async()=>{if(!GS.url||sibuk)return;if(!GS.sandi){$('gsstatus').textContent='Isi sandi pelatih, lalu tekan Simpan dan hubungkan.';return}sibuk=true;try{const{atlet}=await panggil(GS.url,{aksi:'tarik',sandi:GS.sandi});let ubah=false;
+   for(const x of atlet){const a=db[x.id];if(!a||a.token!==x.token)continue;const b=gabung(a,x.data);if(JSON.stringify(b)===JSON.stringify(a))continue;db[x.id]=b;ubah=true;if(x.id===id&&(a.sn!==b.sn||a.cj!==b.cj)){$('sn').value=b.sn;$('cj').value=b.cj;hitungTotal()}}
+   if(ubah){store();if(!document.activeElement?.matches('input,textarea,select'))redraw()}
+   $('gsstatus').textContent='Terhubung. Data terakhir diambil '+jam()}catch(e){$('gsstatus').textContent='Gagal mengambil data: '+e.message}sibuk=false};
+ const daftarSemua=async()=>{if(!GS.url||!GS.sandi)return;const K=Object.keys(db).filter(k=>!db[k].contoh||db[k].token);
+  try{for(const k of K)await daftarkan(k);$('gsstatus').textContent=K.length?'Terhubung. '+K.length+' atlet tercatat di lembar Daftar Atlet ('+jam()+').':'Terhubung, tetapi belum ada atlet asli. Simpan data atlet dulu; atlet contoh tidak dikirim.'}catch(e){$('gsstatus').textContent='Gagal mengirim ke Sheet: '+e.message}};
+ $('save').addEventListener('click',()=>setTimeout(daftarSemua,300));
+ $('gsganti').onclick=()=>{const u=prompt('Tempel URL Web App yang baru (berakhiran /exec):');if(u?.trim()){$('gsurl').value=u.trim();$('gssimpan').click()}};
+ let tundaProgram;window.sesudahSimpan=()=>{clearTimeout(tundaProgram);tundaProgram=setTimeout(daftarSemua,3000)};
+ $('gsrefresh').hidden=false;
+ $('gsrefresh').onclick=async()=>{const t=$('gsinfo');if(!GS.url||!GS.sandi){t.textContent='Hubungkan Sheet dulu di tab 1.';return}t.textContent='Memuat…';await tarik();await daftarSemua();formSiap(true);redraw();t.textContent=$('gsstatus').textContent};
+ $('gsurl').value=GS.url||'';$('gssandi').value=GS.sandi||'';
+ $('gslihat').onchange=e=>$('gssandi').type=e.target.checked?'text':'password';
+ $('gssimpan').onclick=()=>{GS={url:$('gsurl').value.trim(),sandi:$('gssandi').value};try{localStorage.setItem('angkatbesi52_sheet2',JSON.stringify(GS))}catch(e){}$('gsstatus').textContent=GS.url?'Menghubungkan…':'Sheet tidak dipakai.';tarik().then(()=>{if(!$('gsstatus').textContent.startsWith('Gagal'))daftarSemua()})};
+ $('gstarik').onclick=()=>GS.url?tarik():alert('Isi URL Web App terlebih dahulu.');
+ setTimeout(tarik,500);setInterval(()=>{if(!document.hidden)tarik()},60000);
+ $('terima').onchange=async e=>{const hasil=[];for(const f of e.target.files){try{const d=JSON.parse(await f.text()),a=db[d.hasilAtlet];
+   if(!a||!d.data?.real)throw 0;db[d.hasilAtlet]=gabung(a,d.data);id=d.hasilAtlet;hasil.push('✓ '+a.name)}catch(x){hasil.push('✗ '+f.name)}}
+  e.target.value='';store();pick();alert(hasil.join('\n'))}}
+else{const A=window.ATLET;let lama,cap;try{lama=db[A.key];cap=localStorage.getItem(KEY+'_cap')}catch(e){}
+ db={[A.key]:!lama?A.data:cap===String(A.cap)?lama:gabung(A.data,lama)};id=A.key;EXS=cap===String(A.cap)?{...A.latihan,...EXS}:A.latihan||{};muatLatihan();daftarLatihan();migrate();store();
+ try{localStorage.setItem(KEY+'_cap',A.cap)}catch(e){}
+ $('mode-atlet').hidden=false;$('namaatlet').textContent=db[id].name;$('bagi').hidden=true;
+ $('who').closest('label').hidden=true;document.querySelector('[data-tab=team]').hidden=true;$('del').hidden=true;$('save').hidden=true;
+ for(const d of [$('exsel').closest('details'),$('exp').closest('details')])d.hidden=true;
+ $('lapsiapa').closest('label').hidden=true;
+ $('kirim').onclick=()=>unduh(JSON.stringify({hasilAtlet:id,data:db[id]}),'hasil_'+namaFile(db[id].name)+'_'+hariIni()+'.json','application/json');
+ // Hanya kolom milik atlet yang bisa diubah; selebihnya baca saja
+ const BOLEH='#gsrefresh,#lang,#allsets,#print,#lapcetak,#kirim,nav button,#weeks button,#siappanel *,[data-k],[data-kurang],#lapisi input,#lapisi button,#lomba input,#lomba select,#lomba button';
+ const kunci=()=>document.querySelectorAll('input,select,button,textarea').forEach(el=>{if(!el.matches(BOLEH))el.disabled=true});
+ new MutationObserver(kunci).observe(document.body,{childList:true,subtree:true});
+ var kunciAtlet=kunci;
+ if(A.url){const ANTRE=KEY+'_antre',st=t=>$('kirimstatus').textContent=t;let tunda,versi=0,jalan=false;
+  const milik=()=>{const a=db[id];return{real:a.real,siap:a.siap,kurang:a.kurang,hasil:a.hasil,hist:(a.hist||[]).filter(h=>h.atlet)}};
+  const antre=v=>{try{v?localStorage.setItem(ANTRE,'1'):localStorage.removeItem(ANTRE)}catch(e){}};
+  const kirimSheet=async()=>{if(jalan)return;jalan=true;const v=versi;st('Mengirim…');try{await panggil(A.url,{aksi:'simpan',token:db[id].token,data:milik()});if(v===versi){antre(false);st('✓ Terkirim ke pelatih '+jam())}}catch(e){st('Belum terkirim ('+e.message+'). Akan dicoba lagi.')}jalan=false;if(v!==versi)kirimSheet()};
+  window.sesudahSimpan=()=>{versi++;antre(true);clearTimeout(tunda);tunda=setTimeout(kirimSheet,2500)};
+  $('kirim').textContent='Kirim sekarang';$('kirim').onclick=kirimSheet;
+  let menunggu=false;try{menunggu=!!localStorage.getItem(ANTRE)}catch(e){}
+  window.addEventListener('online',kirimSheet);setInterval(()=>{try{if(localStorage.getItem(ANTRE))kirimSheet()}catch(e){}},30000);
+  if(menunggu)kirimSheet();
+  const segarkan=async()=>{const info=$('gsinfo');info.textContent='Memuat…';try{const j=await panggil(A.url,{aksi:'ambil',token:db[id].token});let a=db[id];
+    if(j.program){a={...j.program,real:a.real,siap:a.siap,kurang:a.kurang,hasil:a.hasil};a=gabung(a,db[id]);EXS=j.latihan||{};try{localStorage.setItem(KEY+'_latihan',JSON.stringify(EXS))}catch(e){}muatLatihan()}
+    if(j.data&&!versi)a=gabung(a,j.data);db[id]=a;migrate();try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}daftarLatihan();pick();formSiap(true);kunci();$('namaatlet').textContent=a.name;info.textContent='Data terbaru dimuat '+jam()}catch(e){info.textContent='Gagal memuat: '+e.message}};
+  $('gsrefresh').hidden=false;$('gsrefresh').onclick=segarkan;segarkan();
+  // Simpan kolom yang masih diketik dan kirim saat atlet pindah aplikasi
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)return;document.activeElement?.blur();try{if(localStorage.getItem(ANTRE)){clearTimeout(tunda);kirimSheet()}}catch(e){}})}
+ else $('kirimstatus').textContent='PERHATIAN: file ini TIDAK tersambung ke Google Sheet. Minta pelatih menghubungkan Sheet lalu membuat file baru.'}
+pick();tab('data');
+if(window.ATLET)kunciAtlet();
+</script>
+<script id="kamus">
+// Terjemahan hanya mengubah tampilan; data tersimpan tetap sama.
+// Format tiap baris: teks asli|Melayu|Indonesia (kolom ke-3 hanya jika teks asli perlu dibetulkan)
+const KAMUS=`
+Bagikan ke atlet|Kongsikan kepada atlet
+Buat file atlet ini|Jana fail atlet ini
+Buat file semua atlet|Jana fail semua atlet
+Terima hasil dari atlet|Terima keputusan daripada atlet
+Kirim hasil ke pelatih|Hantar keputusan kepada jurulatih
+Persentase pencapaian target|Peratus pencapaian sasaran
+Pencapaian|Pencapaian
+Belum bertanding|Belum bertanding
+Tidak ada angkatan berhasil|Tiada angkatan berjaya
+Melebihi target|Melebihi sasaran
+Mencapai target|Mencapai sasaran
+Kurang dari target|Kurang daripada sasaran
+Target dan hasil kejuaraan|Sasaran dan keputusan kejohanan
+Pilih kejuaraan|Pilih kejohanan
+Belum ada kejuaraan. Tambahkan di tab 1.|Belum ada kejohanan. Tambah di tab 1.
+Hasil|Keputusan
+Berhasil|Berjaya
+Gagal|Gagal
+Simpan target dan hasil|Simpan sasaran dan keputusan
+Target total|Sasaran jumlah
+belum tercapai|belum tercapai
+tercapai|tercapai
+Tren kesiapan 4 minggu terakhir|Trend kesediaan 4 minggu terakhir
+Riwayat cedera|Sejarah kecederaan
+Mulai tercatat|Mula direkodkan
+Tingkat terberat|Tahap paling teruk
+Tercatat pulih|Direkodkan pulih
+Belum ada catatan pulih|Belum ada rekod pulih
+Lama (hari)|Tempoh (hari)
+Isi beban untuk setiap angkatan yang punya hasil.|Isikan beban bagi setiap angkatan yang mempunyai keputusan.
+Pengawasan kesiapan semua atlet|Pemantauan kesediaan semua atlet
+Bagian tubuh cedera|Bahagian badan yang cedera
+Catatan lain|Catatan lain
+Catatan terakhir|Catatan terakhir
+hari lalu|hari lalu
+Pilih bagian tubuh yang cedera.|Pilih bahagian badan yang cedera.
+Pergelangan tangan|Pergelangan tangan
+Tangan dan jari|Tangan dan jari
+Punggung atas|Belakang atas|Punggung atas
+Punggung bawah|Belakang bawah|Punggung bawah
+Paha depan|Paha hadapan
+Paha belakang (hamstring)|Paha belakang (hamstring)|Paha belakang (hamstring)
+Pergelangan kaki|Buku lali
+Lainnya|Lain-lain
+D. Kesiapan atlet|D. Kesediaan atlet
+Tanggal kesiapan|Tarikh kesediaan
+Jam tidur|Jam tidur
+Kelelahan|Keletihan
+Nyeri otot|Sakit otot
+Stres|Tekanan
+sangat ringan|sangat ringan
+sangat berat|sangat berat
+Sedang atau berat|Sederhana atau teruk
+Bagian tubuh dan catatan lain|Bahagian badan dan catatan lain
+Simpan kesiapan|Simpan kesediaan
+tidur kurang dari 6 jam|tidur kurang daripada 6 jam
+kelelahan tinggi|keletihan tinggi
+nyeri otot tinggi|sakit otot tinggi
+stres tinggi|tekanan tinggi
+berat badan berubah lebih dari 2%|berat badan berubah lebih daripada 2%
+cedera ringan|kecederaan ringan
+cedera sedang atau berat|kecederaan sederhana atau teruk
+Cedera|Kecederaan
+Siap latihan|Sedia berlatih
+Waspada|Berwaspada
+Hentikan gerakan yang terkait cedera dan periksakan ke tenaga medis|Hentikan pergerakan berkaitan kecederaan dan dapatkan pemeriksaan perubatan
+Kesiapan|Kesediaan
+Beban sesi ini dikurangi 10%.|Beban sesi ini dikurangkan 10%.
+beban dikurangi 10%|beban dikurangkan 10%
+Batalkan pengurangan|Batalkan pengurangan
+Kurangi beban 10% untuk sesi ini|Kurangkan beban 10% untuk sesi ini
+Simpan data atlet terlebih dahulu.|Simpan data atlet terlebih dahulu.
+Isi tanggal kesiapan (tidak boleh di masa depan).|Isikan tarikh kesediaan (bukan tarikh akan datang).
+Periksa jam tidur dan berat badan.|Semak jam tidur dan berat badan.
+Isi tanggal tes (tidak boleh di masa depan) dan 1RM Snatch serta Clean & Jerk.|Isikan tarikh ujian (bukan tarikh akan datang) dan 1RM Snatch serta Clean & Jerk.
+boleh kosong|boleh dikosongkan
+Laporan prestasi|Laporan prestasi
+Laporan|Laporan
+Isi laporan|Kandungan laporan
+Atlet yang dibuka|Atlet yang dibuka
+Cetak laporan|Cetak laporan
+Catat tes 1RM terbaru|Rekod ujian 1RM terkini
+Tanggal tes|Tarikh ujian
+Simpan hasil tes|Simpan keputusan ujian
+Hasil tes dengan tanggal terbaru menjadi 1RM acuan, sehingga beban program ikut berubah.|Keputusan ujian bertarikh terkini menjadi 1RM rujukan, maka beban program turut berubah.
+Catatan pelatih|Catatan jurulatih
+Prestasi awal dan progres 1RM|Prestasi awal dan kemajuan 1RM
+Angkatan|Angkatan
+Awal|Awal
+Terbaru|Terkini
+Selisih|Perbezaan
+Progres|Kemajuan
+Grafik perkembangan 1RM|Graf perkembangan 1RM
+Riwayat tes|Sejarah ujian
+Kelemahan dan program perbaikan|Kelemahan dan program penambahbaikan
+Belum ada kelemahan teknik yang dicatat. Pilih di tab 1, panel C.|Belum ada kelemahan teknik direkodkan. Pilih di tab 1, panel C.
+Kelemahan teknik|Kelemahan teknik
+sudah diganti|sudah diganti
+aktif|aktif
+Minggu dikerjakan|Minggu dilaksanakan
+Total rep|Jumlah rep
+Beban tertinggi|Beban tertinggi
+Pilih atlet terlebih dahulu.|Pilih atlet terlebih dahulu.
+Isi tanggal tes (tidak boleh di masa depan) dan ketiga 1RM.|Isikan tarikh ujian (bukan tarikh akan datang) dan ketiga-tiga 1RM.
+sampai|hingga
+Isi tiap set|Isi setiap set
+contoh: 71 kg|contoh: 71 kg
+Kelola jenis latihan (tambah, edit, hapus)|Urus jenis latihan (tambah, sunting, padam)
+Latihan baru|Latihan baharu
+Nama latihan sudah ada|Nama latihan sudah wujud
+Kategori latihan|Kategori latihan
+Acuan 1RM|Rujukan 1RM
+Beban dasar (% dari acuan)|Beban asas (% daripada rujukan)
+Simpan latihan|Simpan latihan
+Hapus latihan ini dari daftar? Hasil real yang sudah diisi tetap disimpan.|Padam latihan ini daripada senarai? Keputusan sebenar yang telah diisi tetap disimpan.|Hapus latihan ini dari daftar? Hasil aktual yang sudah diisi tetap disimpan.
+Hapus latihan|Padam latihan
+Pulihkan latihan|Pulihkan latihan
+Isi nama, kategori, dan beban dasar (0 sampai 200).|Isikan nama, kategori dan beban asas (0 hingga 200).
+Nama latihan tidak boleh memakai tanda|Nama latihan tidak boleh menggunakan tanda
+Program Angkat Besi 52 Minggu|Program Angkat Berat 52 Minggu
+Kamis|Khamis
+Identitas|Identiti
+Pengaturan latihan|Tetapan latihan
+Level atlet|Tahap atlet
+Fase|Fasa
+Target|Sasaran
+target|sasaran
+Buat / simpan program|Jana / simpan program
+Buat program dulu|Jana program dahulu
+Buat program|Jana program
+Unduh cadangan|Muat turun sandaran
+Pulihkan cadangan|Pulihkan sandaran
+Cadangan dipulihkan|Sandaran dipulihkan
+File cadangan tidak valid|Fail sandaran tidak sah
+Penyimpanan gagal|Penyimpanan gagal
+Kelola data: cadangan dan atlet contoh|Urus data: sandaran dan atlet contoh
+Muat 4 atlet contoh|Muatkan 4 atlet contoh
+Atlet yang sedang dibuka|Atlet yang sedang dibuka
+Semua atlet|Semua atlet
+Program mingguan|Program mingguan
+Data atlet|Data atlet
+Putra / Putri|Lelaki / Wanita
+Putra/Putri|Lelaki/Wanita
+Putra|Lelaki
+Putri|Wanita
+Kategori usia|Kategori umur
+Tahun lahir|Tahun lahir
+Tanggal mulai|Tarikh mula
+Tanggal|Tarikh
+Pemula|Pemula
+Menengah|Pertengahan
+Kekuatan kaki|Kekuatan kaki
+Kesalahan teknik|Kesilapan teknik
+Jadwal sesi latihan (centang)|Jadual sesi latihan (tandakan)
+Jadwal kejuaraan|Jadual kejohanan
+Jadwal|Jadual
+jadwal|jadual
+Kejuaraan|Kejohanan
+kejuaraan|kejohanan
+Tambah|Tambah
+Tambahkan|Tambahkan
+Hapus|Padam
+dihapus|dipadam
+menghapus|memadam
+Tekan lagi untuk|Tekan sekali lagi untuk
+Grafik|Graf
+grafik|graf
+Mesosiklus|Mesokitaran
+mesosiklus|mesokitaran
+Periodisasi|Periodisasi
+Ringkasan|Ringkasan
+masing-masing|setiap satu
+bisa diedit|boleh disunting
+Kembalikan periodisasi awal|Pulihkan periodisasi asal
+Intensitas|Intensiti
+intensitas|intensiti
+Volume|Volum latihan
+volume|volum latihan
+set kerja|set kerja
+repetisi|ulangan
+Repetisi|Ulangan
+Pilih minggu|Pilih minggu
+Cetak minggu ini|Cetak minggu ini
+Tampilkan semua 10 set|Paparkan kesemua 10 set
+untuk menambah set|untuk menambah set
+Kolom berwarna hijau|Lajur berwarna hijau
+Kolom putih|Lajur putih
+diisi setelah latihan|diisi selepas latihan
+Rekap semua atlet|Rumusan semua atlet
+Periode rekap|Tempoh rumusan
+Semua|Semua
+beban × repetisi|beban × ulangan
+dibobot per repetisi|diberi pemberat mengikut ulangan
+Angka plan mencakup seluruh periode|Angka pelan merangkumi seluruh tempoh
+angka real hanya yang sudah diisi|angka sebenar hanya yang telah diisi
+Kepatuhan|Pematuhan
+kepatuhan|pematuhan
+dihitung untuk minggu yang sudah selesai atau sudah ada isiannya|dikira bagi minggu yang telah tamat atau sudah diisi
+Grafik tiap atlet|Graf setiap atlet
+Perbandingan antar atlet|Perbandingan antara atlet
+tiap atlet|setiap atlet
+Klik satu minggu pada grafik untuk membuka program latihannya|Klik satu minggu pada graf untuk membuka program latihannya
+Program mengikuti|Program mengikut
+Mengikuti|Mengikut
+mengikuti|mengikut
+Persiapan Umum|Persediaan Umum
+Persiapan Khusus|Persediaan Khusus
+Pra Kompetisi|Pra Pertandingan
+Kompetisi|Pertandingan
+Transisi|Peralihan
+pemulihan|pemulihan
+minggu lomba|minggu pertandingan
+Senin|Isnin
+Selasa|Selasa
+Jumat|Jumaat
+Pagi|Pagi
+Sore|Petang
+pagi|pagi
+sore|petang
+Latihan koreksi teknik|Latihan pembetulan teknik
+Latihan koreksi|Latihan pembetulan
+maksimal|maksimum
+Untuk atlet lama, berlaku mulai minggu yang sedang berjalan|Bagi atlet sedia ada, berkuat kuasa mulai minggu semasa
+Jenis latihan|Jenis latihan
+Kosong|Kosong
+Tidak ada atlet untuk ditampilkan|Tiada atlet untuk dipaparkan
+Tidak ada|Tiada
+Belum ada|Belum ada
+Belum diisi|Belum diisi
+Atlet baru|Atlet baharu
+atlet BARU|atlet BAHARU
+Total minggu ini (semua latihan)|Jumlah minggu ini (semua latihan)
+Total|Jumlah
+total|jumlah
+tonase|tanan
+Tonase|Tanan
+rata-rata|purata
+Reps Real|Ulangan Sebenar|Rep Aktual
+Reps Plan|Ulangan Pelan|Rep Rencana
+1RM Base|1RM Asas|1RM Dasar
+Vol Plan|Vol Pelan|Vol Rencana
+mulai|bermula
+Rep real|Ulangan sebenar|Rep aktual
+Kg real|Kg sebenar|Kg aktual
+Vol Real|Vol Sebenar|Vol Aktual
+Int% Real|Int% Sebenar|Int% Aktual
+Int% real|Int% sebenar|Int% aktual
+Volume real|Volum sebenar|Volume aktual
+REAL|SEBENAR|AKTUAL
+Real|Sebenar|Aktual
+real|sebenar|aktual
+PLAN|PELAN|RENCANA
+Plan|Pelan|Rencana
+plan|pelan|rencana
+Catatan|Catatan
+pudar|pudar
+penuh = |penuh = 
+garis|garisan
+batang|bar
+per minggu|setiap minggu
+per latihan|setiap latihan
+di luar|di luar
+Di luar|Di luar
+agar masuk grafik|supaya masuk graf
+agar|supaya
+Isi nama dan ketiga 1RM|Isikan nama dan ketiga-tiga 1RM
+Isi data atlet, centang jadwal, lalu tekan|Isikan data atlet, tandakan jadual, kemudian tekan
+Isi|Isikan
+isi tanggal mulai|isikan tarikh mula
+Centang minimal satu sesi|Tandakan sekurang-kurangnya satu sesi
+sesi dicentang|sesi ditandakan
+Perhatian|Perhatian
+Norma|Norma
+tanpa batas tambahan|tanpa had tambahan
+intensitas otomatis maksimal|intensiti automatik maksimum
+untuk atlet remaja|untuk atlet remaja
+Lebih dari|Lebih daripada
+lebih dari|lebih daripada
+hanya untuk atlet berpengalaman dengan pengawasan pelatih|hanya untuk atlet berpengalaman di bawah pengawasan jurulatih
+menjadi|menjadi
+Pilih|Pilih
+Usia di bawah 13 tahun belum masuk kategori IWF|Umur bawah 13 tahun belum termasuk dalam kategori IWF
+Usia|Umur
+tidak sesuai kategori|tidak sepadan dengan kategori
+Nama berubah|Nama telah berubah
+OK = simpan sebagai|OK = simpan sebagai
+tetap ada|kekal ada
+Batal = ganti nama atlet ini|Batal = tukar nama atlet ini
+Buka program|Buka program
+Sementara memakai|Buat sementara menggunakan
+bisa|boleh
+dalam|dalam
+Bar path menjauh dari badan|Laluan bar menjauhi badan
+Melompat mundur (ke belakang)|Melompat ke belakang|Melompat mundur (ke belakang)
+Melompat ke depan|Melompat ke hadapan
+Pinggul naik terlalu cepat|Pinggul naik terlalu cepat
+Tarikan tidak penuh (ekstensi kurang)|Tarikan tidak penuh (ekstensi kurang)
+Lambat masuk ke bawah bar|Lambat masuk ke bawah bar
+Snatch tidak stabil saat menangkap|Snatch tidak stabil semasa menyambut
+Sulit berdiri dari Clean|Sukar berdiri daripada Clean
+Jerk: bar terdorong ke depan|Jerk: bar tertolak ke hadapan
+Jerk: siku lambat terkunci|Jerk: siku lambat dikunci
+Jerk: badan condong ke depan saat dip|Jerk: badan condong ke hadapan semasa dip
+Jerk: kaki split tidak stabil|Jerk: kaki split tidak stabil
+Siku menekuk terlalu cepat saat tarikan|Siku bengkok terlalu awal semasa tarikan
+Punggung membungkuk saat tarikan|Belakang membongkok semasa tarikan
+Bar terpental ke depan dari paha/pinggul|Bar melantun ke hadapan daripada paha/pinggul
+Siku turun saat menangkap Clean|Siku jatuh semasa menyambut Clean
+Dada jatuh ke depan saat berdiri dari squat|Dada jatuh ke hadapan semasa bangun daripada squat
+Menangkap dan berdiri|Menyambut dan berdiri
+Belakang Bawah dan Punggung (Glute)|Belakang Bawah dan Punggung (Glute)|Punggung Bawah dan Bokong (Glute)
+Belakang|Belakang|Punggung
+Core (Perut dan Teras Tubuh)|Core (Perut dan Teras Tubuh)|Core (Perut dan Otot Inti)
+Bangku Miring 45 Darjah|Bangku Condong 45 Darjah|Bangku Miring 45 Derajat
+Tentera|Tentera|Militer
+Kedudukan|Kedudukan|Posisi
+Piawai|Piawai|Standar
+Meniarap|Meniarap|Telungkup
+Setinggi Lutut|Paras Lutut
+dari|daripada
+saat|semasa
+`.replace(/^\n+|\n+$/g,'').split('\n').map(x=>x.split('|'));
+const MAP=new Map(KAMUS.map(([a,m,i])=>[a,{ms:m,id:i??a}]));
+const RE=new RegExp('(?<![\\p{L}])('+[...MAP.keys()].sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![\\p{L}])','gu');
+function tr(s){ // nama atlet dan kejuaraan buatan pengguna tidak diterjemahkan
+ const own=[...Object.values(db).filter(a=>!a.contoh).flatMap(a=>[a.name,...(a.comps||[]).map(c=>c.name)]),...draft.map(c=>c.name),...LIST.filter(x=>x.label).map(x=>x.label)].filter(Boolean).sort((a,b)=>b.length-a.length);
+ own.forEach((n,i)=>s=s.split(n).join('\u0001'+i+'\u0001'));
+ return s.replace(RE,k=>MAP.get(k)[LANG]).replace(/\u0001(\d+)\u0001/g,(_,i)=>own[i])}
+const cache=new WeakMap();
+function put(node,key,now,set){let m=cache.get(node);if(!m)cache.set(node,m={});let c=m[key];if(!c||c.out!==now)c=m[key]={src:now};c.out=tr(c.src);if(c.out!==now)set(c.out)}
+function walk(n){if(n.nodeType===3){put(n,'t',n.data,v=>n.data=v);return}
+ if(n.nodeType!==1||n.matches('script,style,[data-no]'))return;
+ if(n.tagName==='OPTION'){if(!n.hasAttribute('value'))n.setAttribute('value',n.textContent);if(n.parentNode.id==='who'&&n.value&&!db[n.value]?.contoh)return}
+ for(const a of ['aria-label','title','label'])if(n.hasAttribute(a))put(n,a,n.getAttribute(a),v=>n.setAttribute(a,v));
+ n.childNodes.forEach(walk)}
+const A=window.alert.bind(window),C=window.confirm.bind(window);window.alert=t=>A(tr(t));window.confirm=t=>C(tr(t));
+function apply(){document.documentElement.lang=LANG;document.title=tr('Program Angkat Besi 52 Minggu');walk(document.body)}
+new MutationObserver(apply).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-label','title','label']});
+$('lang').value=LANG;
+$('lang').onchange=e=>{LANG=e.target.value;LOC=LANG==='ms'?'ms-MY':'id-ID';try{localStorage.setItem('bahasa_app',LANG)}catch(x){}redraw();showComps();note();fixInfo();delLabel();apply()};
+apply();
+</script></body></html>
